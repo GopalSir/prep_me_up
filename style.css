@@ -203,7 +203,7 @@ kbd + kbd { margin-left: var(--sp-1); }
 
 .card {
   position: relative;
-  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  padding: 10px var(--sp-3);
   border-radius: var(--r-md);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -214,43 +214,13 @@ kbd + kbd { margin-left: var(--sp-1); }
 .node.focused .card { border-color: var(--accent); }
 .node.dim .card { opacity: 0.55; }
 
-.tag-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-1);
-}
-.tag-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.node.focused .tag-row .label { color: var(--accent); }
 
-/* E / M / H pips: answered state per difficulty */
-.pips { display: flex; gap: 3px; flex: none; }
-.pip {
-  width: 14px;
-  height: 14px;
-  border-radius: 2px;
-  border: 1px solid var(--line-2);
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  line-height: 12px;
-  text-align: center;
-  color: var(--ink-3);
-}
-.pip.right { border-color: var(--pass); color: var(--pass); background: var(--pass-soft); }
-.pip.wrong { border-color: var(--fail); color: var(--fail); background: var(--fail-soft); }
-.pip.open { outline: 1px solid var(--accent); outline-offset: 1px; }
 
 .title {
   font-size: var(--fs-md);
   font-weight: 600;
   line-height: var(--lh-tight);
   letter-spacing: var(--track-head);
-}
-.text {
-  margin-top: var(--sp-1);
-  font-size: var(--fs-base);
-  line-height: var(--lh-body);
-  color: var(--ink-2);
 }
 
 /* optional `q` prompt, shown once a node is opened */
@@ -264,24 +234,9 @@ kbd + kbd { margin-left: var(--sp-1); }
   font-size: 13px;
   line-height: 1.45;
 }
-.node.asked .prompt { display: flex; gap: var(--sp-2); }
+.live .node.asked .prompt { display: flex; gap: var(--sp-2); }
 .prompt-key { flex: none; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--accent); padding-top: 2px; }
 
-.hint {
-  margin-top: var(--sp-2);
-  padding-top: var(--sp-2);
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  color: var(--ink-3);
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: 26px;
-}
-.hint:empty { display: none; }
-.node.focused .hint { color: var(--ink-2); }
-.hint .push { margin-left: auto; }
 
 /* blank slots in 1:1 live mode */
 .node.hidden .card { background: transparent; border: 1px dashed var(--line-2); box-shadow: none; }
@@ -662,7 +617,6 @@ kbd + kbd { margin-left: var(--sp-1); }
   #subject { font-size: var(--fs-base); }
   #crumbs button { max-width: 150px; }
   #status .push { display: none; }
-  .text { font-size: var(--fs-sm); }
   .recall-shell { padding: var(--sp-4); }
 }
 

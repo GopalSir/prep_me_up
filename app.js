@@ -160,7 +160,7 @@
       results: saved.q || {},          // { easy: { status: "right" | "wrong", at } }
       qLevel: null,                    // open question level, or null
       session: {},                     // per-level answer state for this visit
-      el: null, card: null, hintEl: null, pipsEl: null, qEl: null, path: null,
+      el: null, card: null, qEl: null, path: null,
       x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, h: 0, w: 0, cw: NODE_W,
     };
     allNodes.push(n);
@@ -213,7 +213,7 @@
   function applySizing() {
     const vw = stage.clientWidth;
     const phone = vw < 640;
-    NODE_W = Math.round(Math.max(216, Math.min(268, vw * 0.72)));
+    NODE_W = Math.round(Math.max(150, Math.min(210, vw * 0.42)));
     Q_W = Math.round(Math.min(420, vw - 24));
     H_GAP = phone ? H_GAP_PHONE : H_GAP_DESKTOP;
     V_GAP = phone ? V_GAP_PHONE : V_GAP_DESKTOP;
@@ -352,28 +352,13 @@
     const el = mk("div", "node");
     const card = mk("div", "card");
 
-    const tagRow = mk("div", "tag-row");
-    tagRow.append(mk("span", "label", n.tag || (n.parent ? n.parent.title : "Topic")));
-    if (n.questions) {
-      const pips = mk("span", "pips");
-      for (const lvl of LEVELS) {
-        const p = mk("span", "pip", lvl[0].toUpperCase());
-        p.dataset.level = lvl;
-        p.title = `${LEVEL_NAME[lvl]} question`;
-        pips.append(p);
-      }
-      tagRow.append(pips);
-      n.pipsEl = pips;
-    }
-    card.append(tagRow, mk("div", "title", n.title));
-    if (n.text) card.append(mk("div", "text", n.text));
-    if (n.promptQ) {
+    // Default view is a pure concept map: the topic name only.
+    card.append(mk("div", "title", n.title));
+    if (n.promptQ) { // asked aloud in 1:1 live mode only (hidden by CSS otherwise)
       const pr = mk("div", "prompt");
       pr.append(mk("span", "prompt-key", "Q"), document.createTextNode(n.promptQ));
       card.append(pr);
     }
-    const hint = mk("div", "hint");
-    card.append(hint);
     el.append(card);
     world.append(el);
 
@@ -389,7 +374,7 @@
       card.style.animationDelay = "";
     });
 
-    n.el = el; n.card = card; n.hintEl = hint;
+    n.el = el; n.card = card;
 
     if (n.parent) {
       n.x = n.parent.x;
@@ -411,7 +396,7 @@
       n.qEl = mk("div", "qpanel");
       ["click", "touchstart", "touchmove", "touchend"].forEach(type =>
         n.qEl.addEventListener(type, e => e.stopPropagation(), { passive: true }));
-      n.card.insertBefore(n.qEl, n.hintEl);
+      n.card.append(n.qEl);
     }
     const level = n.qLevel;
     renderQuestion(n.qEl, n.questions[level], sessionFor(n, level), {
@@ -513,34 +498,12 @@
   }
 
   function updateClasses() {
-    const key = isTouch ? "tap" : "↵";
     for (const n of visibleNodes()) {
       const focused = n === focus;
       n.el.classList.toggle("focused", focused);
       n.el.classList.toggle("dim", !focused && !isOnFocusPath(n) && n.parent !== focus && n.parent !== focus.parent);
       if (n.path) n.path.classList.toggle("active", isOnFocusPath(n) || n.parent === focus);
 
-      if (n.pipsEl) {
-        for (const p of n.pipsEl.children) {
-          const r = n.results[p.dataset.level];
-          p.className = "pip" + (r ? " " + r.status : "") + (n.qLevel === p.dataset.level ? " open" : "");
-        }
-      }
-
-      let hint = "";
-      const label = actionLabel(n);
-      if (appMode === "live" && n.expanded && !n.liveRevealed) {
-        hint = (focused ? `<kbd>${key}</kbd> reveal answers` : "masked") + `<span class="push">${n.children.length} terms</span>`;
-      } else if (focused) {
-        hint = label ? `<kbd>${key}</kbd> ${label.toLowerCase()}` : "leaf concept";
-        if (n.questions && !isTouch) {
-          const tabWhat = !n.qLevel ? "question" : n.qLevel === "hard" ? "hide" : "harder";
-          hint += `<span class="push"><kbd>Tab</kbd> ${tabWhat}</span>`;
-        }
-      } else if (n.children.length && !n.expanded) {
-        hint = `${n.children.length} subtopics`;
-      }
-      n.hintEl.innerHTML = hint;
     }
     renderCrumbs();
     renderControls();
@@ -648,6 +611,7 @@
 
   function setMode(next) {
     appMode = next;
+    document.documentElement.classList.toggle("live", appMode === "live");
     if (appMode === "explore") allNodes.forEach(n => { if (n.expanded) n.liveRevealed = true; });
     refresh();
   }
@@ -952,6 +916,7 @@
   // Boot (after fonts, so card heights are measured correctly)
   // =========================================================
   function boot() {
+    document.documentElement.classList.toggle("live", appMode === "live");
     applySizing();
     markSeen(root);
     if (appMode === "explore") {
