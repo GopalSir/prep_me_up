@@ -1,62 +1,64 @@
-# GATE Concept Explorer & 3-Day Rolling Recall Engine
+# GATE Concept Explorer: Operating Systems
 
-A zero-build, static, open-source active-recall learning workspace built for **GATE CSE** preparation and **1-on-1 mentored concept sessions**.
+A zero-build, static study app for **GATE CSE Operating Systems**. Students walk the syllabus as a concept graph and, on any node, press **Tab** to pull up a real past-year question. Each further press steps from Easy to Medium to Hard, and the fourth press hides it. Recall is built in: on a new day the map opens only after two questions from the last 48 hours of exploration.
 
-It unifies three learning loops in one keyboard-first and mobile-ready interface:
-1. **Concept Map Graph Explorer** — Interactive spring-damped syllabus tree giving students the complete structural map of a subject (`Fit All` with `F`).
-2. **Verified Objective Question Explorer** — 1-tap / keypress (`1`–`4`) objective checks anchored strictly to official **IIT GATE Master Papers** and **GATE Overflow** verified IDs (zero hallucinated questions).
-3. **3-Day Rolling Window Recall (`localStorage`)** — Automatically tracks studied concepts and surfaces a **Daily 2-Question Pulse** (`R` key) drawn from the last 72 hours of preparation, prioritizing `weak` nodes before memory decays.
-4. **1-on-1 Live Guided Mode (`?mode=live`)** — Progressive blank-slot reveal mode designed for live screen-shared tutoring sessions.
+## How it works
 
-## Quickstart (Local Preview)
+- **Concept graph:** 28 nodes cover the full GATE OS syllabus, from processes, threads and scheduling through synchronization, deadlock, memory, paging, virtual memory, file systems and disks. Enter opens a node, ←/→ move between siblings (past the edge goes up), ↑ goes to the parent, F fits the map.
+- **Tab questions:** every node has three real GATE CSE questions (Easy, Medium, Hard). Keys 1–4 answer single-answer questions and toggle multi-select ones (Enter checks); numerical questions take a typed answer. The small E/M/H pips on each node show what you have solved. On phones, the **Q** button does what Tab does.
+- **First-layer hint:** the first time you reach a top-level topic, a popup explains Tab/Q.
+- **Recall gate:** on a new day, if you explored nodes in the last 48 hours (before today), you must answer 2 random questions from them before the map loads. Press `R` or use the Recall button to run a round any time.
+- **1:1 live mode** (`?mode=live` or the Explore/1:1 Live button): children appear as blank slots until revealed, for screen-shared tutoring.
 
-No `npm install`, bundler, or backend required:
+## Run it
 
 ```bash
 python3 -m http.server 8770
-# Open http://localhost:8770
-# For 1-on-1 Live Guided Mode: http://localhost:8770/?mode=live
+# open http://localhost:8770   (live mode: http://localhost:8770/?mode=live)
 ```
 
-## Cloud Deployment (Public Static Hosting)
+To deploy, upload `index.html`, `style.css`, `app.js` and `data.js` to any static host, for example Hostinger `public_html/`, GitHub Pages or Netlify.
 
-Upload the root files (`index.html`, `style.css`, `app.js`, `data.js`) directly to any static host:
-- **Cloudflare Pages / GitHub Pages / Netlify / Vercel:** Set publish directory to `/` (root) with empty build command.
-- **Shared Hosting (Hostinger `public_html`):** Upload the 4 root web files directly into `public_html/`.
+## Question bank
 
-## Repository Structure
+All 84 questions come from GATE CSE papers (2004–2025). Each links to its page on [examside](https://questions.examside.com/past-years/gate/gate-cse/operating-systems), where the original paper wording and the community-verified answer appear.
+
+- Question text is reworded; data, code, options and keys follow the original paper. Explanations are our own.
+- `pipeline/verify_answers.py` recomputes 41 of the 84 answers (every scheduling, paging, TLB, page-replacement, disk, inode, fork and race-condition numerical) by simulation. The other 43 are conceptual and were checked by reasoning against the source key.
+- Questions with a disputed key or a missing figure were left out.
+
+## Repository structure
 
 ```text
 prep_me_up/
-├── index.html            # App shell, inspector, phone dock + quiz bar, recall modal, loading/empty/error overlay
-├── style.css             # Utility Dark tokens & responsive layout
-├── app.js                # Spring graph engine, objective checks, 3-day rolling recall, live mode
-├── data.js               # GATE CSE Operating Systems graph, `q` prompts & checks
-├── CLAUDE.md             # AI contributor guardrails (Anti-Slop + Zero Hallucination)
-├── CONTRIBUTING.md       # How to add subjects & submit verified PYQs
-├── pipeline/             # verified_pyqs.json (source of every check), validator, sync_checks.py,
-│                         # unverified_checks.json (removed checks + leads), trace generator
-└── spec/                 # Original requirements bundle, kept as delivered
-    ├── docs/requirements/PRD.md
-    ├── docs/architecture/{SYSTEM_ARCHITECTURE,UI_DESIGN_SYSTEM}.md
-    ├── docs/methodology/{ZERO_HALLUCINATION_PIPELINE,SPACED_RECALL_ENGINE}.md
-    ├── docs/implementation/IMPLEMENTATION_PLAN.md
-    └── …reference build files
+├── index.html                 # App shell: top bar, graph stage, Tab hint, recall dialog, dock, states
+├── style.css                  # Utility Dark tokens and components
+├── app.js                     # Spring graph engine, Tab questions, recall gate, live mode
+├── data.js                    # GENERATED from pipeline/graph.json + pipeline/questions.json
+├── CLAUDE.md                  # Contributor guardrails (interaction contract, zero hallucination, design)
+├── CONTRIBUTING.md
+├── pipeline/
+│   ├── graph.json             # Concept tree: id, tag, term, note, q prompt, children
+│   ├── questions.json         # One easy/medium/hard question per node, with source_url
+│   ├── schema.json            # Record format for questions.json
+│   ├── ingest_pyq.py          # Validator: schema, answer shape, full coverage
+│   ├── verify_answers.py      # Recomputes numerical/algorithmic answers by simulation
+│   ├── build_data.py          # Writes data.js (--check fails if it is stale)
+│   └── generate_deterministic_traces.py
+└── spec/                      # Original requirements bundle, kept as delivered (partly superseded)
 ```
 
-## Known Gaps
-
-- **Question coverage:** 8 of the 15 concept nodes have a verified check (see `pipeline/verified_pyqs.json`). The other 7 had checks in the original bundle that could not be matched to a real single-answer GATE (2007+) or ISRO question; they were removed and are logged with the closest real source in `pipeline/unverified_checks.json`. Three of those leads are multiple-select questions, which the app does not support yet.
-- **How checks were verified:** each record was matched to its GATE Overflow page and the accepted answer there, cross-checked against Testbook / GeeksforGeeks answer listings. The official answer-key PDFs were not opened. Stems are paraphrased (`"wording": "paraphrased"`); options and keys match the original.
-- **Phase 4 roadmap** (`spec/docs/implementation/IMPLEMENTATION_PLAN.md`) is not started: multi-subject registry, progress export/import, CI validation, offline service worker.
-
-## Validating Questions Before Contributing
+## Changing content
 
 ```bash
-python3 pipeline/ingest_pyq.py              # validate pipeline/verified_pyqs.json
-python3 pipeline/sync_checks.py             # write the verified checks into data.js
-python3 pipeline/sync_checks.py --check     # fail if data.js has drifted (for CI)
-python3 pipeline/generate_deterministic_traces.py
+python3 pipeline/ingest_pyq.py         # validate questions.json against graph.json
+python3 pipeline/verify_answers.py     # recompute every computable answer
+python3 pipeline/build_data.py         # regenerate data.js
 ```
 
-`check` objects in `data.js` are generated. To add or fix a question, edit `pipeline/verified_pyqs.json` (one record per node `id`, with its GATE Overflow ID) and run `sync_checks.py`.
+Edit `pipeline/graph.json` to change the concept tree and `pipeline/questions.json` to change questions. Never edit `data.js` by hand.
+
+## Known gaps
+
+- Answers were checked against examside's answer and our own derivation, not against the official answer-key PDFs.
+- Only Operating Systems so far. The multi-subject registry, progress export/import, CI and offline service worker from `spec/docs/implementation/IMPLEMENTATION_PLAN.md` are not started.

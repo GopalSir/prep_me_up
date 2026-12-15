@@ -1,97 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Verified GATE PYQ Question Record",
+  "title": "Concept-graph question record (pipeline/questions.json)",
+  "description": "One past-year question attached to one concept node at one difficulty level. Every node in pipeline/graph.json has exactly one easy, one medium and one hard record.",
   "type": "object",
-  "required": [
-    "node_id",
-    "source_exam",
-    "year",
-    "marks",
-    "gate_overflow_id",
-    "verification_status",
-    "question",
-    "options",
-    "answer_index",
-    "canonical_explanation"
-  ],
+  "required": ["node_id", "level", "source_exam", "year", "marks", "type", "question", "answer", "explanation", "source_url", "wording"],
   "properties": {
-    "node_id": {
-      "type": "string",
-      "minLength": 2
+    "node_id": { "type": "string", "minLength": 2, "description": "id of the node in graph.json" },
+    "level": { "enum": ["easy", "medium", "hard"] },
+    "source_exam": { "enum": ["GATE CSE", "GATE IT", "GATE DA", "ISRO CS"] },
+    "year": { "type": "integer", "minimum": 1987, "maximum": 2026 },
+    "paper_set": { "type": "string", "pattern": "^Set \\d$" },
+    "marks": { "type": ["integer", "null"], "enum": [1, 2, null] },
+    "type": { "enum": ["MCQ", "MSQ", "NAT"], "description": "MCQ: one answer; MSQ: select all that apply; NAT: numerical answer" },
+    "question": { "type": "string", "minLength": 15, "description": "Reworded stem; all data, code and statement lists kept" },
+    "options": {
+      "type": "array", "minItems": 2, "maxItems": 4,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Required for MCQ and MSQ, absent for NAT. Same options and order as the original paper."
     },
-    "source_exam": {
-      "type": "string",
-      "enum": [
-        "GATE CSE",
-        "GATE IT",
-        "GATE DA",
-        "ISRO CS"
+    "answer": {
+      "description": "MCQ: option index; MSQ: list of option indices; NAT: number",
+      "oneOf": [
+        { "type": "integer", "minimum": 0, "maximum": 3 },
+        { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 3 }, "minItems": 1, "uniqueItems": true },
+        { "type": "number" }
       ]
     },
-    "year": {
-      "type": "integer",
-      "minimum": 2007,
-      "maximum": 2026
-    },
-    "paper_set": {
-      "type": "string"
-    },
-    "marks": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "enum": [
-        1,
-        2,
-        null
-      ],
-      "description": "GATE marks for the question; null for ISRO papers, which carry uniform marks."
-    },
-    "gate_overflow_id": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "verification_status": {
-      "type": "string",
-      "const": "VERIFIED_OFFICIAL_KEY"
-    },
-    "question": {
-      "type": "string",
-      "minLength": 15
-    },
-    "options": {
-      "type": "array",
-      "minItems": 2,
-      "maxItems": 4,
-      "items": {
-        "type": "string",
-        "minLength": 1
-      }
-    },
-    "answer_index": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 3
-    },
-    "canonical_explanation": {
-      "type": "string",
-      "minLength": 15
-    },
-    "question_no": {
-      "type": "string",
-      "minLength": 1
-    },
-    "also_asked_as": {
-      "type": "string"
-    },
-    "wording": {
-      "type": "string",
-      "enum": [
-        "verbatim",
-        "paraphrased"
-      ],
-      "description": "paraphrased = same options and key, stem reworded; see the GATE Overflow page for the original."
-    }
+    "tolerance": { "type": "number", "minimum": 0, "description": "NAT only: accepted absolute error" },
+    "explanation": { "type": "string", "minLength": 15, "description": "Written for this project, not copied from the source" },
+    "source_url": { "type": "string", "pattern": "^https://(questions\\.examside\\.com|gateoverflow\\.in)/" },
+    "gate_overflow_id": { "type": "integer", "minimum": 1 },
+    "wording": { "enum": ["verbatim", "paraphrased"] }
   }
 }

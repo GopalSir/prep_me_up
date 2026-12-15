@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>GATE · Operating Systems Explorer</title>
+  <title>GATE · Operating Systems</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -18,114 +18,41 @@
     <div class="top-row">
       <h1 id="subject"></h1>
       <div class="top-actions">
-        <button id="btn-recall-top" class="pill-btn" title="3-Day Rolling Recall (R)">
-          <span class="dot"></span>
-          <span id="recall-top-label">Recall · 0 due</span>
-        </button>
-        <button id="btn-fit-top" class="icon-btn" aria-label="Fit graph to screen" title="Fit all (F)">Fit</button>
-        <button id="btn-mode-top" class="icon-btn" title="Toggle Live 1-on-1 Mode">Explore</button>
+        <button id="btn-recall" class="chip-btn" title="Recall questions from the last 48 hours (R)">Recall</button>
+        <button id="btn-fit" class="chip-btn" title="Fit the whole map (F)">Fit</button>
+        <button id="btn-mode" class="chip-btn" title="Switch between Explore and 1:1 Live mode">Explore</button>
       </div>
     </div>
     <nav id="crumbs" aria-label="Path"></nav>
   </header>
 
-  <main id="stage" tabindex="0" aria-label="Topic graph">
+  <main id="stage" tabindex="0" aria-label="Concept map">
     <div id="world">
       <svg id="edges" aria-hidden="true"></svg>
     </div>
-
-    <!-- Floating Mobile/Tablet Question Card when a concept with a verified check is focused -->
-    <section id="mobile-quiz" class="quiz-sheet" hidden aria-live="polite">
-      <div class="quiz-head">
-        <span id="mq-source" class="mono-badge"></span>
-        <span id="mq-status" class="status-tag"></span>
-        <button id="mq-toggle" class="mq-toggle" aria-expanded="false">Answer</button>
-        <button id="mq-close" class="close-x" aria-label="Hide check">×</button>
-      </div>
-      <p id="mq-stem" class="quiz-stem"></p>
-      <div id="mq-options" class="quiz-options"></div>
-      <div id="mq-why" class="quiz-why" hidden></div>
-    </section>
   </main>
 
-  <!-- Desktop: Inspector -->
-  <aside id="inspector">
-    <section class="ins-head">
-      <div class="head-split">
-        <div>
-          <div class="label">Subject</div>
-          <h2 id="ins-subject"></h2>
-        </div>
-        <button id="btn-fit-desk" class="mini-btn" title="Fit entire graph (F)">Fit all</button>
-      </div>
-      <div class="mode-switch" role="group" aria-label="Study mode">
-        <button id="mode-explore" class="active" data-mode="explore">Self-Test Map</button>
-        <button id="mode-live" data-mode="live">1:1 Guided</button>
-      </div>
-    </section>
-
-    <section class="recall-box">
-      <div class="head-split">
-        <div class="label" style="margin:0">3-Day Rolling Recall</div>
-        <span id="recall-window-tag" class="mono-dim">72h window</span>
-      </div>
-      <p id="recall-desc" class="muted-copy">2 active questions drawn from concepts studied in the last 3 days.</p>
-      <button id="btn-start-recall" class="primary-outline-btn">
-        <span id="recall-btn-text">Start 2-Question Pulse</span>
-        <kbd>R</kbd>
-      </button>
-    </section>
-
-    <!-- Active Node Objective Check (Desktop) -->
-    <section id="desk-quiz" hidden>
-      <div class="head-split" style="margin-bottom:8px">
-        <div class="label" style="margin:0">Verified Check</div>
-        <span id="dq-source" class="mono-badge"></span>
-      </div>
-      <p id="dq-stem" class="quiz-stem"></p>
-      <div id="dq-options" class="quiz-options"></div>
-      <div id="dq-why" class="quiz-why" hidden></div>
-    </section>
-
-    <section>
-      <div class="label">Mastery &amp; Coverage</div>
-      <dl class="stats">
-        <dt>Concepts explored</dt><dd id="st-seen">0/0</dd>
-        <dt>Verified checks passed</dt><dd id="st-passed">0/0</dd>
-        <dt>Needs review (weak)</dt><dd id="st-weak">0</dd>
-        <dt>Active 3-day pool</dt><dd id="st-pool">0</dd>
-      </dl>
-      <div class="meter"><span id="st-bar"></span></div>
-    </section>
-
-    <section>
-      <div class="label">Path</div>
-      <ol id="path"></ol>
-    </section>
-
-    <section class="keys">
-      <div class="label">Controls</div>
-      <dl>
-        <dt><kbd>↵</kbd></dt><dd>Expand / reveal / test</dd>
-        <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Answer objective check</dd>
-        <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Siblings; edge goes up</dd>
-        <dt><kbd>↑</kbd></dt><dd>Parent node</dd>
-        <dt><kbd>R</kbd></dt><dd>2-question rolling recall</dd>
-        <dt><kbd>F</kbd></dt><dd>Fit full graph</dd>
-      </dl>
-    </section>
+  <!-- one-time hint, shown on the first layer -->
+  <aside id="tab-hint" hidden role="status" aria-live="polite">
+    <div class="tab-hint-row">
+      <span class="label">Questions</span>
+      <button id="tab-hint-close" class="close-x" aria-label="Dismiss">×</button>
+    </div>
+    <p id="tab-hint-text"></p>
+    <div class="tab-hint-steps"><span>Easy</span><span>Medium</span><span>Hard</span><span>Hide</span></div>
   </aside>
 
-  <!-- Medium screens with keyboard: one-line status -->
+  <!-- keyboard: one-line status -->
   <footer id="status">
-    <span><kbd>↵</kbd> expand / test</span>
-    <span><kbd>1-4</kbd> answer</span>
-    <span><kbd>R</kbd> 3-day recall</span>
-    <span><kbd>F</kbd> fit all</span>
+    <span><kbd>↵</kbd> open</span>
+    <span><kbd>←</kbd><kbd>→</kbd> siblings</span>
+    <span><kbd>↑</kbd> parent</span>
+    <span><kbd>Tab</kbd> question</span>
+    <span><kbd>1</kbd>–<kbd>4</kbd> answer</span>
     <span class="push" id="status-progress"></span>
   </footer>
 
-  <!-- Phone: docked controls -->
+  <!-- touch: docked controls (swipes also work) -->
   <nav id="controls" aria-label="Navigation">
     <button id="btn-prev" aria-label="Previous sibling">
       <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
@@ -133,23 +60,27 @@
     <button id="btn-up" aria-label="Parent">
       <svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
     </button>
-    <button id="btn-go" class="primary">Expand</button>
+    <button id="btn-go" class="primary">Open</button>
+    <button id="btn-q" class="q-btn" aria-label="Show question">Q</button>
     <button id="btn-next" aria-label="Next sibling">
       <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
     </button>
   </nav>
 
-  <!-- 3-Day Rolling Window Modal (2 Questions from Last 3 Days of Prep) -->
-  <div id="recall-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rm-title">
-    <div class="modal-shell">
-      <div class="modal-top">
-        <div>
-          <div class="label" style="margin-bottom:2px">3-Day Rolling Window Recall</div>
-          <h2 id="rm-title">Daily 2-Question Retention Check</h2>
-        </div>
-        <button id="rm-close" class="close-x" aria-label="Close modal">×</button>
+  <!-- recall: 2 questions from the last 48 hours, before the map on a new day -->
+  <div id="recall" hidden role="dialog" aria-modal="true" aria-labelledby="recall-title">
+    <div class="recall-shell">
+      <div class="recall-head">
+        <span class="label">Recall</span>
+        <span id="recall-count" class="mono-dim"></span>
+        <button id="recall-close" class="close-x" aria-label="Close recall">×</button>
       </div>
-      <div id="rm-body" class="modal-body"></div>
+      <h2 id="recall-title"></h2>
+      <div id="recall-node" class="recall-node"></div>
+      <div id="recall-body"></div>
+      <div class="recall-actions">
+        <button id="recall-next" class="btn-solid" disabled>Next</button>
+      </div>
     </div>
   </div>
 

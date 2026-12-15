@@ -1,21 +1,27 @@
 # Contributing to GATE Concept Explorer
 
-We welcome contributions adding new GATE CSE / DA subjects (Computer Networks, DBMS, COA, TOC, Algorithms) and verified 1-mark conceptual PYQs.
+Contributions that add GATE CSE / DA subjects (Computer Networks, DBMS, COA, TOC, Algorithms) or improve the question bank are welcome.
 
-## Rules for Adding Questions
-1. **Source Provenance Required:** Every question must cite the exact GATE year, marks (`1M` or `2M`), and GATE Overflow ID (e.g., `GATE CSE 2020 · 1M`).
-2. **Concise Mobile-First Stems:** Favor 1-mark conceptual and edge-case trap questions that can be solved mentally in 15–30 seconds on a phone screen.
-3. **Run the Validator:**
-   ```bash
-   python3 pipeline/ingest_pyq.py <your_file.json>
-   ```
-   Then add the records to `pipeline/verified_pyqs.json` and regenerate the checks in `data.js`:
-   ```bash
-   python3 pipeline/sync_checks.py
-   ```
-   Pull requests with unverified questions or AI-generated stems without official keys will be closed automatically.
+## Adding or changing questions
 
-## Adding a New Subject
-1. Duplicate `data.js` into `subjects/<subject>.js` (e.g., `subjects/dbms.js`).
-2. Ensure every node has a unique `id` slug so `localStorage` mastery progress never collides across subjects.
-3. Verify keyboard (`Enter`, `Arrows`, `1-4`, `R`, `F`) and mobile viewport (`375x812`) ergonomics before opening a PR.
+1. **Real questions only.** Every record in `pipeline/questions.json` must be a real past-year question with a `source_url` pointing to its page on questions.examside.com or gateoverflow.in, plus `source_exam`, `year`, `paper_set` (if any) and `marks`. Never write or "generate" a question.
+2. **One per level.** Each node in `pipeline/graph.json` has exactly one `easy`, one `medium` and one `hard` record:
+   - Easy: one-step conceptual recall.
+   - Medium: a short calculation or a trap.
+   - Hard: a multi-step simulation or 2-mark reasoning.
+3. **Types.** `MCQ` (answer = option index), `MSQ` (answer = list of indices) or `NAT` (answer = number, with `tolerance`).
+4. **Wording.** Reword the stem in your own words but keep every number, code line and statement list. Keep the options, their order and the key exactly as in the paper. Write your own explanation; do not copy one.
+5. **Skip** questions whose key is disputed, depends on an unstated assumption, or needs a figure that cannot be written as text.
+6. **Verify and build:**
+   ```bash
+   python3 pipeline/ingest_pyq.py
+   python3 pipeline/verify_answers.py     # add a check here for any computable question
+   python3 pipeline/build_data.py
+   ```
+   Pull requests whose `data.js` is out of date (`build_data.py --check`) or whose questions lack a source will be closed.
+
+## Adding a new subject
+
+1. Create a concept tree like `pipeline/graph.json`, using a unique `id` on every node so saved progress never collides.
+2. Add three questions per node as above.
+3. Check keyboard (Enter, arrows, Tab, 1–4, R, F) and a 375×812 phone viewport before opening a PR.

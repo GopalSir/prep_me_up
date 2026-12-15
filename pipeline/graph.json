@@ -1,0 +1,201 @@
+{
+  "name": "GATE · Operating Systems",
+  "root": {
+    "id": "os-root",
+    "tag": "GATE CSE",
+    "term": "Operating Systems",
+    "note": "Manages the CPU, memory and storage, and gives programs a safe interface to the hardware.",
+    "q": "What are the three big jobs of an operating system?",
+    "a": [
+      {
+        "id": "proc-mgmt",
+        "tag": "Core 01",
+        "term": "Process Management",
+        "note": "Creating, scheduling and coordinating the programs that run.",
+        "q": "What does the OS need to run many processes correctly?",
+        "a": [
+          {
+            "id": "proc-threads",
+            "tag": "Execution",
+            "term": "Processes & Threads",
+            "note": "A process is a program in execution with its own address space. Threads are execution paths inside it.",
+            "q": "What makes up an execution context?",
+            "a": [
+              {
+                "id": "syscalls-fork",
+                "tag": "Kernel interface",
+                "term": "System Calls & fork()",
+                "note": "Programs enter the kernel through system calls. fork() clones the caller, so n forks in sequence give 2^n processes."
+              },
+              {
+                "id": "proc-states",
+                "tag": "Lifecycle",
+                "term": "Process States",
+                "note": "Ready → Running → Blocked → Ready … → Terminated. Only the dispatcher moves a process from Ready to Running."
+              },
+              {
+                "id": "threads",
+                "tag": "Lightweight",
+                "term": "Threads",
+                "note": "Threads share code, data, heap and open files. Each has its own program counter, registers and stack."
+              }
+            ]
+          },
+          {
+            "id": "cpu-sched",
+            "tag": "Scheduling",
+            "term": "CPU Scheduling",
+            "note": "Choosing which ready process runs next. Turnaround = completion − arrival; waiting = turnaround − burst.",
+            "q": "Which scheduling policies come up most in GATE?",
+            "a": [
+              {
+                "id": "sjf-srtf",
+                "tag": "Burst-based",
+                "term": "FCFS, SJF & SRTF",
+                "note": "FCFS runs in arrival order. SJF picks the shortest burst; SRTF is its preemptive form and minimises average waiting time."
+              },
+              {
+                "id": "round-robin",
+                "tag": "Time-sliced",
+                "term": "Round Robin",
+                "note": "Each ready process gets one quantum in turn. A huge quantum degenerates to FCFS; a tiny one drowns in context switches."
+              },
+              {
+                "id": "priority",
+                "tag": "Fairness",
+                "term": "Priority & Starvation",
+                "note": "The highest priority runs first, preemptively or not. Low-priority or long jobs can starve; aging fixes it."
+              }
+            ]
+          },
+          {
+            "id": "concurrency",
+            "tag": "Coordination",
+            "term": "Concurrency",
+            "note": "Processes that share data must coordinate, or they race, block each other, or deadlock.",
+            "q": "What can go wrong when processes share resources?",
+            "a": [
+              {
+                "id": "critical-section",
+                "tag": "Races",
+                "term": "Critical Sections",
+                "note": "A correct solution needs mutual exclusion, progress and bounded waiting. Strict alternation breaks progress."
+              },
+              {
+                "id": "semaphores",
+                "tag": "Primitive",
+                "term": "Semaphores",
+                "note": "An integer with atomic wait (P: decrement, may block) and signal (V: increment). The order of waits matters."
+              },
+              {
+                "id": "deadlock",
+                "tag": "Resource graph",
+                "term": "Deadlock",
+                "note": "Needs mutual exclusion, hold and wait, no preemption and circular wait. n processes needing up to k units each are safe with n(k − 1) + 1 units."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mem-mgmt",
+        "tag": "Core 02",
+        "term": "Memory Management",
+        "note": "Giving every process its own address space and mapping it onto physical memory.",
+        "q": "How does the OS place processes in memory?",
+        "a": [
+          {
+            "id": "contiguous",
+            "tag": "Partitions",
+            "term": "Contiguous Allocation",
+            "note": "Each process gets one block. First, best, worst and next fit choose the hole; leftovers cause external fragmentation."
+          },
+          {
+            "id": "paging",
+            "tag": "Translation",
+            "term": "Paging",
+            "note": "Fixed-size pages map to frames through a page table. No external fragmentation; table size = pages × entry size.",
+            "q": "What does address translation need?",
+            "a": [
+              {
+                "id": "page-tables",
+                "tag": "Structure",
+                "term": "Page Tables",
+                "note": "The essential content of an entry is the frame number. Multilevel tables page the table itself, so unused regions cost nothing."
+              },
+              {
+                "id": "tlb",
+                "tag": "Cache",
+                "term": "TLB",
+                "note": "Caches recent translations. EAT = h(t + m) + (1 − h)(t + 2m) for one-level paging; tag = page-number bits − set-index bits."
+              }
+            ]
+          },
+          {
+            "id": "virtual-memory",
+            "tag": "Demand paging",
+            "term": "Virtual Memory",
+            "note": "Only the pages in use stay in RAM. Touching a missing page causes a page fault that is serviced from disk.",
+            "q": "What happens when a page is not in memory?",
+            "a": [
+              {
+                "id": "demand-paging",
+                "tag": "Page faults",
+                "term": "Demand Paging",
+                "note": "EAT = (1 − p) × memory time + p × fault service time. Even tiny fault rates dominate."
+              },
+              {
+                "id": "page-replacement",
+                "tag": "Eviction",
+                "term": "Page Replacement",
+                "note": "FIFO, LRU and Optimal. LRU and Optimal are stack algorithms; FIFO can show Belady's anomaly."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "storage-io",
+        "tag": "Core 03",
+        "term": "Storage & I/O",
+        "note": "Laying files out on disk and moving data between devices and memory.",
+        "q": "What decides how large files can be and how fast they load?",
+        "a": [
+          {
+            "id": "file-allocation",
+            "tag": "Layout",
+            "term": "File Allocation",
+            "note": "Contiguous (fast, external fragmentation), linked (no fragmentation, slow random access), indexed (an index block of pointers)."
+          },
+          {
+            "id": "inodes",
+            "tag": "Unix",
+            "term": "Inodes & File Size",
+            "note": "Direct pointers plus single, double and triple indirect blocks. Pointers per block = block size ÷ address size."
+          },
+          {
+            "id": "disk",
+            "tag": "Hardware",
+            "term": "Disk",
+            "note": "Access time = seek + rotational latency + transfer. The scheduler orders requests to cut seeking.",
+            "q": "Where does disk time go?",
+            "a": [
+              {
+                "id": "disk-sched",
+                "tag": "Arm",
+                "term": "Disk Scheduling",
+                "note": "FCFS, SSTF (nearest first, can starve), SCAN/LOOK (sweep), C-SCAN/C-LOOK (one direction, then jump back)."
+              },
+              {
+                "id": "disk-time",
+                "tag": "Timing",
+                "term": "Disk Access Time",
+                "note": "Average rotational latency is half a rotation. Capacity = surfaces × tracks × sectors × sector size."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

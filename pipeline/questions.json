@@ -1,0 +1,1565 @@
+[
+  {
+    "node_id": "os-root",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2023,
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Which of these are guaranteed to switch the CPU from user mode to kernel mode?",
+    "options": [
+      "A function call",
+      "A call to malloc()",
+      "A page fault",
+      "A system call"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "A page fault traps into the kernel's fault handler and a system call is a deliberate trap. An ordinary function call stays in user mode, and malloc() often reuses free heap memory without entering the kernel.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-one-or-more-of-the-following-options-guarantee-that-gate-cse-theory-of-computation-finite-automata-and-regular-language-doqquiibd2ugn1li",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "os-root",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2021,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "MSQ",
+    "question": "In a single-threaded UNIX/Linux process, which of these C library functions always make a system call?",
+    "options": [
+      "strlen",
+      "malloc",
+      "exit",
+      "sleep"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "exit() must ask the kernel to end the process and sleep() must ask it to suspend the caller. strlen() only counts bytes, and malloc() calls brk/mmap only when the heap has to grow.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/which-of-the-following-standard-c-library-functions-will-alw-gate-cse-theory-of-computation-finite-automata-and-regular-language-hht6ih2msmmmk1uh",
+    "gate_overflow_id": 357438,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "os-root",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2024,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Process P is running. Which of these events always make the OS switch P out of the running state?",
+    "options": [
+      "P makes a blocking system call to read a disk block",
+      "P touches a page that is in swap space, causing a page fault",
+      "The disk interrupts to deliver data requested by another process",
+      "The hardware timer interrupts"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "In both A and B, P must wait for the disk, so it blocks. A disk interrupt for another process only wakes that process, and a timer tick need not end P's quantum or find anyone else ready.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-a-process-p-running-on-a-cpu-which-one-or-more-gate-cse-theory-of-computation-mc2disobvhsvrt6b",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-mgmt",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2024,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Which process state transitions are NOT possible?",
+    "options": [
+      "Running to Ready",
+      "Waiting to Running",
+      "Ready to Waiting",
+      "Running to Terminated"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "A waiting process must pass through Ready before the dispatcher runs it, and a process only starts waiting for something it asked for while running.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-process-state-transitions-isare-n-gate-cse-algorithms-ziuwkeamoodurf2c",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-mgmt",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2021,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Which statements about CPU scheduling are correct?",
+    "options": [
+      "Implementing preemptive scheduling needs hardware support",
+      "Turnaround time includes waiting time",
+      "Round robin works even when CPU burst times are not known in advance",
+      "The goal is only to maximise CPU utilisation and minimise throughput"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Preemption needs a timer interrupt, turnaround time is waiting plus running time, and round robin needs no burst estimates. Schedulers try to maximise throughput, not minimise it.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/which-of-the-following-statements-isare-correct-in-the-co-gate-cse-theory-of-computation-finite-automata-and-regular-language-q2muregsq1cpaeal",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-mgmt",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2025,
+    "paper_set": "Set 1",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Two processors M1 and M2 use non-preemptive priority scheduling. P1, P2, P3, P4 (CPU bursts 20, 16, 25, 10 ms) all arrive at t = 0. M1 ranks them P1 > P3 > P2 > P4; M2 ranks them P2 > P3 > P4 > P1. A free processor takes the waiting process it ranks highest. What is the average waiting time (ms)?",
+    "options": [
+      "9.00",
+      "8.75",
+      "6.50",
+      "7.50"
+    ],
+    "answer": 0,
+    "explanation": "t = 0: M1 takes P1 (done at 20) and M2 takes P2 (done at 16). At 16, M2 prefers P3 over P4, so P3 waits 16. At 20, M1 takes P4, which waits 20. Average = (0 + 0 + 16 + 20) / 4 = 9.00.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pa-computer-has-two-processors-m1-and-m2-four-proc-gate-cse-theory-of-computation-finite-automata-and-regular-language-rdkkwwlffcplhmpg",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-threads",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2011,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Let t1 be the time to switch between user and kernel mode, and t2 the time to switch between two processes. Which is true?",
+    "options": [
+      "t1 > t2",
+      "t1 = t2",
+      "t1 < t2",
+      "Nothing can be said about t1 and t2"
+    ],
+    "answer": 2,
+    "explanation": "A process switch includes mode switches plus saving and loading full contexts and changing the address space, so it always costs more than a mode switch.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/let-the-time-taken-to-switch-between-user-and-kernel-modes-o-gate-cse-2011-marks-1-z4erguesanc8sksm.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-threads",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2011,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Threads are called lightweight processes because the OS keeps less state per thread than per process. Which is true?",
+    "options": [
+      "Per thread, the OS keeps only the CPU register state",
+      "The OS does not keep a separate stack for each thread",
+      "Per thread, the OS does not keep virtual memory state",
+      "Per thread, the OS keeps only scheduling and accounting information"
+    ],
+    "answer": 2,
+    "explanation": "Virtual memory state belongs to the process and is shared by its threads. Each thread still has its own registers, stack and scheduling information.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-thread-is-usually-defined-as-a-light-weight-process-becaus-gate-cse-2011-marks-1-ia9bzx9yfd0kqvpo.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-threads",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Which statement is FALSE?",
+    "options": [
+      "User-level threads are not scheduled by the kernel",
+      "When a user-level thread blocks, all threads of its process block",
+      "Switching between user-level threads is faster than between kernel-level threads",
+      "Kernel-level threads cannot share the code segment"
+    ],
+    "answer": 3,
+    "explanation": "Kernel-level threads of one process share its code segment like any threads do. The other three are standard properties of user-level threads.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/which-one-of-the-following-is-false-gate-cse-2014-set-1-marks-1-nl9zflhbwunalgel.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "syscalls-fork",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2012,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "A process runs fork(); fork(); fork(); How many child processes are created?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "Each fork doubles the number of processes: 1 → 2 → 4 → 8. All except the original are children: 8 − 1 = 7.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-process-executes-the-code-fork-left-rightfork-left-rightfo-gate-cse-2012-marks-1-qtttjttydqd794so.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "syscalls-fork",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2019,
+    "marks": 1,
+    "type": "NAT",
+    "question": "This program runs on Unix/Linux. How many child processes does it create in total?\nfor (i = 0; i < 10; i++)\n  if (i % 2 == 0) fork();",
+    "answer": 31,
+    "explanation": "Every process calls fork at i = 0, 2, 4, 6 and 8: five doublings give 2^5 = 32 processes, of which 31 are children.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-following-c-program-is-executed-on-a-unixlinux-system-gate-cse-operating-systems-process-concepts-and-cpu-scheduling-efbhiiunhckk66i3",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "syscalls-fork",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2024,
+    "paper_set": "Set 1",
+    "marks": 2,
+    "type": "NAT",
+    "question": "Assume every call succeeds. How many times is printf executed in total?\nint x = 3;\nwhile (x > 0) {\n  fork();\n  printf(\"hello\");\n  wait(NULL);\n  x--;\n}",
+    "answer": 14,
+    "explanation": "Every process forks once per iteration and both copies print: 2, then 4, then 8 prints. wait() only orders them. 2 + 4 + 8 = 14.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-the-following-code-snippet-using-the-codefork-gate-cse-algorithms-he09cggfmghag9d6",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "proc-states",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2015,
+    "paper_set": "Set 3",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "On a computer with n CPUs, the maximum number of processes that can be in the Ready state is:",
+    "options": [
+      "n",
+      "n²",
+      "2n",
+      "Independent of n"
+    ],
+    "answer": 3,
+    "explanation": "n limits how many processes can be Running at once. The ready queue can hold any number of processes.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-maximum-number-of-processes-that-can-be-in-ready-sta-2015-set-3-marks-1-hkpy6u0m3zyv6sqa.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-states",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2020,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "With preemptive scheduling, which state transitions are possible?\nI. Running to Ready\nII. Ready to Running\nIII. Blocked to Running\nIV. Blocked to Ready",
+    "options": [
+      "I, II and III only",
+      "II and III only",
+      "I, II and IV only",
+      "I, II, III and IV"
+    ],
+    "answer": 2,
+    "explanation": "Preemption sends a running process back to Ready (I), the dispatcher moves Ready to Running (II), and an I/O completion moves Blocked to Ready (IV). A blocked process never jumps straight to Running.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-the-following-statements-about-process-state-transi-gate-cse-operating-systems-process-concepts-and-cpu-scheduling-niqxtmkbisxaebg0",
+    "gate_overflow_id": 333219,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "proc-states",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2025,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "NAT",
+    "question": "A process runs the code below. Each I/O call sends it to the I/O queue, and it re-enters the ready queue when that I/O completes. Not counting its first entry, how many times does it enter the ready queue?\nint x = 0, i;\nscanf(\"%d\", &x);\nfor (i = 0; i < 20; i++) {\n  x = x + 20;\n  printf(\"%d\\n\", x);\n}",
+    "answer": 21,
+    "explanation": "There is one I/O for scanf and twenty for printf. After each one completes, the process returns to the ready queue: 1 + 20 = 21.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/psuppose-in-a-multiprogramming-environment-the-following-gate-cse-theory-of-computation-finite-automata-and-regular-language-ba75whlzq1h0hmca",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "threads",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2017,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Threads of a process share:",
+    "options": [
+      "global variables but not the heap",
+      "the heap but not global variables",
+      "neither global variables nor the heap",
+      "both the heap and global variables"
+    ],
+    "answer": 3,
+    "explanation": "Globals and the heap live in the process's address space, which all its threads share. Only registers, the program counter and the stack are per thread.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pthreads-of-a-process-sharep-gate-cse-operating-systems-wduooab6oucupwgz",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "threads",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2017,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Which of these are shared by all threads of a process?\nI. Program counter\nII. Stack\nIII. Address space\nIV. Registers",
+    "options": [
+      "I and II only",
+      "III only",
+      "IV only",
+      "III and IV only"
+    ],
+    "answer": 1,
+    "explanation": "Each thread keeps its own program counter, registers and stack so it can run independently. The address space (code, data, heap) belongs to the process and is shared.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-isare-shared-by-all-the-threads-i-gate-cse-operating-systems-kiksc1jeqgqnkkxp",
+    "gate_overflow_id": 118240,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "threads",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2023,
+    "marks": 1,
+    "type": "MSQ",
+    "question": "On a context switch from thread T1 to thread T2 of the same process, what must be saved?",
+    "options": [
+      "Page table base register",
+      "Stack pointer",
+      "Program counter",
+      "General purpose registers"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Both threads use the same page table, so its base register does not change. Each thread has its own stack pointer, program counter and registers.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-one-or-more-of-the-following-need-to-be-saved-on-a-gate-cse-theory-of-computation-finite-automata-and-regular-language-wmw6plwgcuvoor1j",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "cpu-sched",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2026,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Which CPU scheduling algorithm cannot be preemptive?",
+    "options": [
+      "Shortest remaining time first (SRTF)",
+      "First come first serve (FCFS)",
+      "Round robin",
+      "Priority scheduling"
+    ],
+    "answer": 1,
+    "explanation": "FCFS runs each process to completion in arrival order. SRTF and round robin are preemptive by definition, and priority scheduling can be either.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-one-of-the-following-cpu-scheduling-algorithms-cann-gate-cse-theory-of-computation-finite-automata-and-regular-language-tvumvyka7theplvf",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "cpu-sched",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2015,
+    "paper_set": "Set 3",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Which scheme gives the lowest average turnaround time for these processes? (arrival, processing time)\nA (0, 3), B (1, 6), C (4, 4), D (6, 2)",
+    "options": [
+      "First come first serve",
+      "Non-preemptive shortest job first",
+      "Shortest remaining time",
+      "Round robin with quantum 2"
+    ],
+    "answer": 2,
+    "explanation": "Average turnaround: FCFS 7.25, non-preemptive SJF 6.75, shortest remaining time 6.25, round robin (q = 2) 8.25.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/for-the-processes-listed-in-the-following-table-which-of-th-2015-set-3-marks-2-xl2zqtbjgpuwrn6c.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "cpu-sched",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2024,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Processes are given as (arrival, burst): A (0, 10), B (2, 6), C (4, 3), D (6, 7). What are the average waiting times under preemptive SRTF and non-preemptive SJF?",
+    "options": [
+      "SRTF = 6, NP-SJF = 7",
+      "SRTF = 6, NP-SJF = 7.5",
+      "SRTF = 7, NP-SJF = 7.5",
+      "SRTF = 7, NP-SJF = 8.5"
+    ],
+    "answer": 1,
+    "explanation": "SRTF runs A 0–2, B 2–4, C 4–7, B 7–11, D 11–18, A 18–26: waits 16, 3, 0, 5, average 6. NP-SJF runs A 0–10, C 10–13, B 13–19, D 19–26: waits 0, 11, 6, 13, average 7.5.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-a-single-processor-system-with-four-processes-a-gate-cse-theory-of-computation-lrcle8sf5besud9i",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "sjf-srtf",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2016,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "CPU-bound processes with unequal burst lengths all arrive at the same time. Which policy minimises their average waiting time in the ready queue?",
+    "options": [
+      "Shortest remaining time first",
+      "Round robin with a quantum smaller than the shortest burst",
+      "Uniform random",
+      "Highest priority first, with priority proportional to burst length"
+    ],
+    "answer": 0,
+    "explanation": "With simultaneous arrival, SRTF runs the jobs shortest first, which is exactly SJF, and running shorter jobs first minimises average waiting time.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-an-arbitrary-set-of-cpu-bound-processes-with-un-2016-set-1-marks-1-mh7llwxbwrubc1ig.htm",
+    "gate_overflow_id": 39655,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "sjf-srtf",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2025,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "P1, P2, P3, P4 arrive at 0, 1, 2 and 8 ms with execution times 10, 13, 6 and 9 ms. Using SRTF and ignoring context switches, what is the average turnaround time (ms)?",
+    "options": [
+      "22",
+      "15",
+      "37",
+      "19"
+    ],
+    "answer": 3,
+    "explanation": "P1 runs 0–2, P3 2–8, P1 8–16, P4 16–25, P2 25–38. Turnarounds 16, 37, 6, 17, average 76 / 4 = 19.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pprocesses-p-1-p-2-p-3-p-4-arrive-in-that-order-at-ti-gate-cse-theory-of-computation-finite-automata-and-regular-language-mphv89yjtg9ufjck",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "sjf-srtf",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 3",
+    "marks": 2,
+    "type": "NAT",
+    "question": "Preemptive SRTF, with (arrival, burst) in ms: P1 (0, 12), P2 (2, 4), P3 (3, 6), P4 (8, 5). What is the average waiting time (ms)?",
+    "answer": 5.5,
+    "tolerance": 0.01,
+    "explanation": "P1 0–2, P2 2–6, P3 6–12, P4 12–17, P1 17–27. Waits 15, 0, 3, 4, so the average is 22 / 4 = 5.5.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/an-operating-system-uses-shortest-remaining-time-first-sched-gate-cse-2014-set-3-marks-2-rmcfdsl8nsk9jbbo.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "round-robin",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2013,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Priority grows with waiting time and every process starts at priority 0. The scheduler re-evaluates priorities every T time units. With no I/O and all processes arriving at time 0, this algorithm is equivalent to:",
+    "options": [
+      "First come first serve",
+      "Round robin",
+      "Shortest job first",
+      "Shortest remaining time first"
+    ],
+    "answer": 1,
+    "explanation": "The process that has waited longest always gets the next slice of length T, so processes take turns in a fixed cycle: round robin with quantum T.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-scheduling-algorithm-assigns-priority-proportional-to-the-gate-cse-2013-marks-1-rqaugmudus7nhafi.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "round-robin",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2012,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Processes (arrival, time needed): P1 (0, 5), P2 (1, 7), P3 (3, 4). What are the completion orders under FCFS and under round robin with a quantum of 2 (RR2)?",
+    "options": [
+      "FCFS: P1, P2, P3 · RR2: P1, P2, P3",
+      "FCFS: P1, P3, P2 · RR2: P1, P3, P2",
+      "FCFS: P1, P2, P3 · RR2: P1, P3, P2",
+      "FCFS: P1, P3, P2 · RR2: P1, P2, P3"
+    ],
+    "answer": 2,
+    "explanation": "FCFS finishes in arrival order. Under RR2, P1 finishes at 11, P3 at 13 and P2 at 16.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-the-3-processes-p1-p2-and-p3-shown-in-the-table-the-gate-cse-2012-marks-2-ngfmz8qrdg8inqtf.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "round-robin",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2022,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "P, Q, R and S arrive at t = 0 in that order and run round robin with a quantum of 4. There is exactly one context switch from S to Q, exactly one from R to Q, exactly two from Q to R, and none from S to P. Switching to a ready process after another one terminates also counts. Which set of CPU bursts is NOT possible?",
+    "options": [
+      "P = 4, Q = 10, R = 6, S = 2",
+      "P = 2, Q = 9, R = 5, S = 1",
+      "P = 4, Q = 12, R = 5, S = 4",
+      "P = 3, Q = 7, R = 7, S = 3"
+    ],
+    "answer": 3,
+    "explanation": "With P = 3, Q = 7, R = 7, S = 3 the run is P, Q, R, S, Q, R: there is no switch from R to Q, but exactly one is required. The other three sets produce exactly the stated switches.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-four-processes-p-q-r-and-s-scheduled-on-a-cpu-gate-cse-theory-of-computation-finite-automata-and-regular-language-i22ne6f9yb6xriea",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "priority",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2023,
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Which CPU scheduling algorithms can cause starvation?",
+    "options": [
+      "First-in first-out",
+      "Round robin",
+      "Priority scheduling",
+      "Shortest job first"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "A low-priority process can wait forever while higher-priority work keeps arriving, and a long job can be passed over forever by shorter ones. FIFO and round robin always reach every process.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-one-or-more-of-the-following-cpu-scheduling-algorit-gate-cse-theory-of-computation-finite-automata-and-regular-language-ezxr7sioysxmjqny",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "priority",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2010,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Which statements are true?\nI. SRTF scheduling may cause starvation\nII. Preemptive scheduling may cause starvation\nIII. Round robin has better response time than FCFS",
+    "options": [
+      "I only",
+      "I and III only",
+      "II and III only",
+      "I, II and III"
+    ],
+    "answer": 3,
+    "explanation": "SRTF can keep postponing a long job, so preemptive policies can starve. Round robin reaches every process within one round, giving better response time than FCFS.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/which-of-the-following-statements-are-truerm-i-shortest-rema-gate-cse-2010-marks-1-xhw3nvvktmqbfatj.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "priority",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2017,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "Preemptive priority scheduling, where 0 is the highest priority and there is no I/O. (arrival, burst, priority): P1 (0, 11, 2), P2 (5, 28, 0), P3 (12, 2, 3), P4 (2, 10, 1), P5 (9, 16, 4). What is the average waiting time (ms)?",
+    "answer": 29,
+    "tolerance": 0.01,
+    "explanation": "Completion times are P2 33, P4 40, P1 49, P3 51, P5 67, giving waits of 38, 0, 37, 28 and 42. Their average is 145 / 5 = 29.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-the-set-of-processes-with-arrival-time-in-milli-gate-cse-operating-systems-b8jxl1tomktbpj0h",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "concurrency",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2016,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "The shared variable turn starts at 0.\nProcess 0: while (turn == 1); [critical section] turn = 1;\nProcess 1: while (turn == 0); [critical section] turn = 0;\nWhich is true?",
+    "options": [
+      "It is a correct two-process solution",
+      "It violates mutual exclusion",
+      "It violates progress",
+      "It violates bounded waiting"
+    ],
+    "answer": 2,
+    "explanation": "The processes must strictly alternate. If one leaves and never wants to enter again, the other cannot re-enter even though the critical section is free.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-the-following-two-process-synchronization-soluti-gate-cse-operating-systems-kys0gxlwfzdypdcg",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "concurrency",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2013,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "X, Y and Z each do P on three binary semaphores (all initialised to 1) before their code and V on them after. X uses a, b, c; Y uses b, c, d; Z uses c, d, a. Which ordering of the P operations is deadlock-free?",
+    "options": [
+      "X: P(a) P(b) P(c) · Y: P(b) P(c) P(d) · Z: P(c) P(d) P(a)",
+      "X: P(b) P(a) P(c) · Y: P(b) P(c) P(d) · Z: P(a) P(c) P(d)",
+      "X: P(b) P(a) P(c) · Y: P(c) P(b) P(d) · Z: P(a) P(c) P(d)",
+      "X: P(a) P(b) P(c) · Y: P(c) P(b) P(d) · Z: P(c) P(d) P(a)"
+    ],
+    "answer": 1,
+    "explanation": "In the second ordering no cycle can form: Y needs b before anything else, so it never holds c while waiting for b, and Z can always complete with c and d. Each of the others allows a circular wait.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/three-concurrent-processes-x-y-and-z-execute-three-different-gate-cse-2013-marks-1-ctwoyckfjewrzfjh.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "concurrency",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2012,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Fetch_And_Add(X, i) atomically adds i to X and returns the old value. A busy-wait lock uses it, with L = 0 meaning free:\nAcquireLock(L) { while (Fetch_And_Add(L, 1)) L = 1; }\nReleaseLock(L) { L = 0; }\nThis implementation:",
+    "options": [
+      "fails because L can overflow",
+      "fails because L can be non-zero while the lock is actually free",
+      "works but may starve some processes",
+      "works correctly without starvation"
+    ],
+    "answer": 1,
+    "explanation": "A spinner can execute L = 1 just after the holder releases with L = 0. The lock is then free but L says it is taken, and every process can spin forever.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/fetchandadd-x-i-is-an-atomic-read-modify-write-instruction-t-gate-cse-2012-marks-2-03itz6n0axfwmqrr.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "critical-section",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2010,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "S1 and S2 are shared booleans with random initial values.\nP1: while (S1 == S2); [critical section] S1 = S2;\nP2: while (S1 != S2); [critical section] S2 = !S1;\nWhich properties hold?",
+    "options": [
+      "Mutual exclusion but not progress",
+      "Progress but not mutual exclusion",
+      "Neither mutual exclusion nor progress",
+      "Both mutual exclusion and progress"
+    ],
+    "answer": 0,
+    "explanation": "Only one of S1 == S2 and S1 != S2 can be true, so only one process can enter. Each exit hands the turn to the other process, forcing strict alternation and breaking progress.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-the-methods-used-by-processes-p1-and-p2-for-accessi-gate-cse-2010-marks-1-uiy2njg8u111aufx.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "critical-section",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2015,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "NAT",
+    "question": "P1 and P2 share B (initially 2) and run concurrently. How many distinct values can B have after both finish?\nP1: C = B - 1; B = 2 * C;\nP2: D = 2 * B; B = D - 1;",
+    "answer": 3,
+    "explanation": "Run serially, P1 then P2 gives 3 and P2 then P1 gives 4. If both read B = 2 before either writes, the last write wins and gives 2 or 3. So B ends as 2, 3 or 4.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-following-two-functions-p1-and-p2-that-share-a-variable-2015-set-1-marks-1-92bqsdxbrziteoec.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "critical-section",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2007,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "wants1 and wants2 start false.\nP1: while (true) { wants1 = true; while (wants2 == true); [critical section] wants1 = false; }\nP2: while (true) { wants2 = true; while (wants1 == true); [critical section] wants2 = false; }\nWhich is true?",
+    "options": [
+      "It does not ensure mutual exclusion",
+      "It does not ensure bounded waiting",
+      "It forces strict alternation",
+      "It does not prevent deadlocks, but ensures mutual exclusion"
+    ],
+    "answer": 3,
+    "explanation": "Mutual exclusion holds because each process sets its flag before checking the other's. But if both set their flags before either checks, both spin forever: deadlock.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/two-processes-p1-and-p2-need-to-access-a-critical-section-of-gate-cse-2007-marks-2-j7mgl4folny808ai.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "semaphores",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2022,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "Three threads loop forever on binary semaphores S1, S2, S3:\nT1: wait(S3); print(\"C\"); signal(S2);\nT2: wait(S1); print(\"B\"); signal(S3);\nT3: wait(S2); print(\"A\"); signal(S1);\nWhich initial values print BCABCABCA… ?",
+    "options": [
+      "S1 = 1, S2 = 1, S3 = 1",
+      "S1 = 1, S2 = 1, S3 = 0",
+      "S1 = 1, S2 = 0, S3 = 0",
+      "S1 = 0, S2 = 1, S3 = 1"
+    ],
+    "answer": 2,
+    "explanation": "Only T2 may start, so only S1 is 1. B then signals S3 (C runs), C signals S2 (A runs), and A signals S1 again.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-the-following-threads-tsub1sub-tsub2s-gate-cse-theory-of-computation-finite-automata-and-regular-language-gaizilr4xitjpkzw",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "semaphores",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2016,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "A non-negative counting semaphore S receives 20 P(S) and 12 V(S) operations in some order. What is the largest initial value of S for which at least one P(S) must stay blocked?",
+    "answer": 7,
+    "explanation": "All 20 P operations can complete only if S0 + 12 ≥ 20, that is S0 ≥ 8. So 7 is the largest value that leaves at least one P blocked.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-non-negative-counting-semaphore-s-the-operat-2016-set-2-marks-2-shmp5nbsu194iz5w.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "semaphores",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Producer–consumer with semaphore n = 0 and semaphore s = 1:\nproducer: produce(); wait(s); addToBuffer(); signal(s); signal(n);\nconsumer: wait(s); wait(n); removeFromBuffer(); signal(s); consume();\nWhich is true?",
+    "options": [
+      "The producer can add an item, but the consumer can never consume it",
+      "The consumer removes at most one item",
+      "Deadlock occurs if the consumer gets s while the buffer is empty",
+      "n must start at 1, not 0, for deadlock-free operation"
+    ],
+    "answer": 2,
+    "explanation": "A consumer holding s blocks on wait(n) when the buffer is empty, and the producer can never get s to add an item. Waiting on n before s would fix it.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-the-procedure-below-for-the-producer-consumer-probl-gate-cse-2014-set-2-marks-2-9kaczmgfhrixqyaq.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "deadlock",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2022,
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Which statements about deadlock are true?",
+    "options": [
+      "Circular wait is a necessary condition for deadlock",
+      "If every resource has more than one instance, a cycle in the wait-for graph means deadlock",
+      "If the current allocation leaves the system in an unsafe state, deadlock will necessarily occur",
+      "If every edge in the resource-allocation graph is an assignment edge, the system is not deadlocked"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Circular wait is one of the four necessary conditions. With multiple instances a cycle need not mean deadlock, and an unsafe state only makes deadlock possible. With no request edges, nobody is waiting.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-statements-isare-true-with-respec-gate-cse-theory-of-computation-finite-automata-and-regular-language-zxxrxitrxzxrtxkz",
+    "gate_overflow_id": 371920,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "deadlock",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 3",
+    "marks": 2,
+    "type": "NAT",
+    "question": "Three programs each need three tape units. What is the minimum number of tape units for which deadlock can never occur?",
+    "answer": 7,
+    "explanation": "With 6 units each program can hold 2 and wait for a third. With 7, one unit is always free for some program to finish: 3 × (3 − 1) + 1 = 7.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-system-contains-three-programs-and-each-requires-three-tap-gate-cse-2014-set-3-marks-2-zji0b92f8hsffmfw.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "deadlock",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2005,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "n processes share m identical units that are reserved and released one at a time. Process Pi needs at most si > 0 units. Which is a sufficient condition for no deadlock?",
+    "options": [
+      "si < m for all i",
+      "si < n for all i",
+      "Σ si < m + n",
+      "Σ si < m × n"
+    ],
+    "answer": 2,
+    "explanation": "In a deadlock every process holds fewer than si units and all m units are held, so Σ(si − 1) ≥ m, that is Σ si ≥ m + n. Σ si < m + n rules this out. The others fail for n = m = 3 with every si = 2.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/suppose-n-processes-p1-pn-share-m-identical-resource-units-w-gate-cse-2005-marks-2-slhhv5b8xodqivru.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "mem-mgmt",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2024,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MSQ",
+    "question": "With paging, which tasks are the memory management unit's (MMU's) responsibility?",
+    "options": [
+      "Allocate a new page table for a newly created process",
+      "Translate a virtual address to a physical address using the page table",
+      "Raise a trap when a virtual address is not found in the page table",
+      "Raise a trap when a process writes to a page marked read-only"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The MMU is hardware: it translates addresses and traps on missing or protected pages. Creating page tables is the operating system's job.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-tasks-isare-the-responsibilityre-gate-cse-theory-of-computation-oy5n72f2zgece4o5",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "mem-mgmt",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2021,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "MSQ",
+    "question": "Which statements about paging are correct?",
+    "options": [
+      "Paging incurs memory overheads",
+      "Paging helps solve external fragmentation",
+      "Page size has no impact on internal fragmentation",
+      "Multi-level paging is necessary to support pages of different sizes"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Page tables cost memory, and fixed-size pages remove external fragmentation. Larger pages waste more in the last page, and multi-level paging exists to shrink page tables, not to support mixed page sizes.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/in-the-context-operating-systems-which-of-the-following-sta-gate-cse-theory-of-computation-finite-automata-and-regular-language-94okr9vymb7owpft",
+    "gate_overflow_id": 357441,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "mem-mgmt",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2022,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Which statement is FALSE?",
+    "options": [
+      "The TLB searches all its valid entries in parallel using the page number of the incoming virtual address",
+      "If a virtual address hits in the TLB but the word misses in the cache, the word is always present in main memory",
+      "With a given inverted page table, memory access time is the same for every virtual address",
+      "With a hashed page table, two virtual addresses whose page numbers hash to the same value can have different access times"
+    ],
+    "answer": 2,
+    "explanation": "An inverted page table is searched for the matching entry, so the lookup time depends on where (or whether) the entry is found. The other three statements are true.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-one-of-the-following-statements-is-falsep-gate-cse-theory-of-computation-finite-automata-and-regular-language-qhi0rutor3cgppxx",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "contiguous",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2020,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "A new process must go into an existing hole, and no hole fits it exactly, so a smaller leftover hole is created. Which is true?",
+    "options": [
+      "The hole left by worst fit is always larger than the hole left by first fit",
+      "The hole left by best fit is never larger than the hole left by first fit",
+      "The hole left by first fit is always larger than the hole left by next fit",
+      "The hole left by next fit is never larger than the hole left by best fit"
+    ],
+    "answer": 1,
+    "explanation": "Best fit picks the smallest hole that fits, so its leftover is the smallest possible. Worst fit and first fit can pick the same hole, and first and next fit can go either way.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-allocation-of-memory-to-a-new-process-assume-that-gate-cse-operating-systems-memory-management-k0royqqxpzcuiskk",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "contiguous",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2015,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Partitions of 200, 400, 600, 500, 300 and 250 KB receive processes of 357, 210, 468 and 491 KB, in that order, by best fit. Which partitions stay unallocated?",
+    "options": [
+      "200 KB and 300 KB",
+      "200 KB and 250 KB",
+      "250 KB and 300 KB",
+      "300 KB and 400 KB"
+    ],
+    "answer": 0,
+    "explanation": "357 → 400, 210 → 250, 468 → 500 and 491 → 600. The 200 KB and 300 KB partitions are left.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-six-memory-partitions-of-sizes-200-kb-40-2015-set-2-marks-2-ohhqlgppor6gpuhd.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "contiguous",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2026,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "With variable partitioning, there are holes of 20, 4, 25, 18, 7, 9, 15 and 12 KB (no two adjacent). P1 (16 KB) and then P2 (9 KB) are placed by best fit. How many holes smaller than 8 KB are there afterwards?",
+    "answer": 3,
+    "explanation": "P1 takes the 18 KB hole, leaving 2 KB, and P2 fills the 9 KB hole exactly. The holes under 8 KB are then 4, 7 and 2 KB.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-contiguous-allocation-of-physical-memory-to-proc-gate-cse-theory-of-computation-finite-automata-and-regular-language-o0h17r3prtj66kx1",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "paging",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2009,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "A multilevel page table is preferred over a single-level one because:",
+    "options": [
+      "it reduces memory access time",
+      "it reduces the size of page table needed for a process's address space",
+      "the TLB requires it",
+      "it reduces the number of page faults"
+    ],
+    "answer": 1,
+    "explanation": "Only the parts of a multilevel table that map used regions need to exist. It adds memory accesses on a TLB miss and has no effect on page faults.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-multilevel-page-table-is-preferred-in-comparison-to-a-sing-gate-cse-2009-marks-2-nwqqrgfmtamapw7l.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "paging",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2015,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "NAT",
+    "question": "Byte-addressable memory, 32-bit logical addresses, 4 KB pages and 4-byte page table entries. What is the size of the page table in megabytes?",
+    "answer": 4,
+    "explanation": "There are 2^32 / 2^12 = 2^20 pages, so the table is 2^20 × 4 B = 4 MB.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-system-with-byte-addressable-memory-32-bit-logic-2015-set-1-marks-1-tjo6e4uowisiwjvx.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "paging",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2016,
+    "paper_set": "Set 1",
+    "marks": 2,
+    "type": "NAT",
+    "question": "40-bit virtual addresses, 16 KB pages, a one-level page table per process, and 48-bit page table entries. What is the size of the per-process page table in megabytes?",
+    "answer": 384,
+    "explanation": "There are 2^40 / 2^14 = 2^26 pages and each entry is 6 bytes: 2^26 × 6 B = 384 MB.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-computer-system-with-40-bit-virtual-addressin-2016-set-1-marks-2-jdbto9autxptzsza.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "page-tables",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2009,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "What is the essential content of each page table entry?",
+    "options": [
+      "Virtual page number",
+      "Page frame number",
+      "Both virtual page number and page frame number",
+      "Access right information"
+    ],
+    "answer": 1,
+    "explanation": "The virtual page number is the index into the table, so the entry only has to hold the frame number. Access bits are useful extras.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-essential-contents-in-each-entry-of-a-page-table-is-are-gate-cse-2009-marks-1-e5badoq83ln17mb9.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "page-tables",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2025,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "A 2^32-byte logical address space uses two-level paging with 4096-byte pages. An address splits into a b-bit index into the outer table, an index into the inner table, and the page offset. Inner-table entries are 8 bytes, and every page, including page-table pages, is the same size. What is b?",
+    "answer": 11,
+    "explanation": "The offset is 12 bits. One inner-table page holds 4096 / 8 = 2^9 entries, so the inner index is 9 bits. That leaves b = 32 − 12 − 9 = 11.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pa-computer-system-supports-a-logical-address-space-of-232-gate-cse-theory-of-computation-finite-automata-and-regular-language-svbs4e3cahbhbwxz",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "page-tables",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2021,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "A 39-bit virtual address is split 9 + 9 + 9 bits for a three-level page table plus a 12-bit offset (4 KB pages, 8-byte entries at every level). Process P uses 2 GB of virtual memory, all mapped. What is the minimum memory for P's page tables across all levels, in KB?",
+    "answer": 4108,
+    "explanation": "2 GB is 2^19 pages. Each level-3 table maps 2^9 pages, so 2^10 are needed. These need 2 level-2 tables, plus 1 level-1 table: 1027 tables of 4 KB each, 4108 KB.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-a-three-level-page-table-to-translate-a-39-bit-v-gate-cse-theory-of-computation-finite-automata-and-regular-language-l5asfloolw8j0cmp",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "tlb",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 3",
+    "marks": 2,
+    "type": "NAT",
+    "question": "Paging with a TLB, with the whole page table and all pages in memory. A TLB search takes 10 ms and a memory access 80 ms. With a TLB hit ratio of 0.6, what is the effective memory access time in ms?",
+    "answer": 122,
+    "tolerance": 0.01,
+    "explanation": "A hit costs 10 + 80 = 90 and a miss 10 + 80 + 80 = 170. 0.6 × 90 + 0.4 × 170 = 122.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-paging-hardware-with-a-tlb-assume-that-the-entire-gate-cse-2014-set-3-marks-2-j1sfwgwbklezkdyt.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "tlb",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2015,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "NAT",
+    "question": "40-bit virtual addresses, 8 KB pages and a 128-entry TLB organised as 32 sets of 4 ways, with no process id in the tag. What is the minimum TLB tag length in bits?",
+    "answer": 22,
+    "explanation": "The page number is 40 − 13 = 27 bits. 32 sets use 5 of those bits as the index, leaving a 22-bit tag.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-computer-system-implements-a-40-bit-virtual-address-p-2015-set-2-marks-1-qr7k2imizfkicbhc.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "tlb",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2026,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "A TLB has a reach (memory reachable through its entries) of 1 MB with 4 KB pages. The virtual address space is 64 GB and physical memory 1 GB. Each entry holds a 4-bit process id, the page number, the frame number and a 2-bit control field. What is the TLB size in bytes?",
+    "answer": 1536,
+    "explanation": "1 MB / 4 KB = 256 entries. Page number = 36 − 12 = 24 bits and frame number = 30 − 12 = 18 bits, so an entry is 4 + 24 + 18 + 2 = 48 bits = 6 bytes. 256 × 6 = 1536.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pa-system-has-a-translation-lookaside-buffer-tlb-that-ha-gate-cse-theory-of-computation-finite-automata-and-regular-language-2xfl5rjbqq1kjyzo",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "virtual-memory",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2004,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "The minimum number of page frames that must be allocated to a running process is determined by:",
+    "options": [
+      "the instruction set architecture",
+      "the page size",
+      "the physical memory size",
+      "the number of processes in memory"
+    ],
+    "answer": 0,
+    "explanation": "A single instruction must be able to complete, so the most pages one instruction can touch, which the ISA decides, sets the minimum.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-minimum-number-of-page-frames-that-must-be-allocated-to-gate-cse-2004-marks-1-w18fp4dgzywhghzq.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "virtual-memory",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2011,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "The page fault service time is 10 ms and memory access time is 20 ns. If one page fault occurs every 10^6 memory accesses, what is the effective access time?",
+    "options": [
+      "21 ns",
+      "30 ns",
+      "23 ns",
+      "35 ns"
+    ],
+    "answer": 1,
+    "explanation": "p = 10^−6, so the faults add 10^−6 × 10^7 ns = 10 ns to each access: 20 + 10 = 30 ns.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/plet-the-page-fault-service-time-be-10-ms-in-a-computer-wi-gate-cse-operating-systems-fyktokqk3s8fe2xx",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "virtual-memory",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Twenty frames hold pages 101–120. A program then accesses pages 1, 2, …, 100 in order and repeats the sequence three times. Which policy has the same number of page faults as optimal for this program?",
+    "options": [
+      "Least recently used",
+      "First in first out",
+      "Last in first out",
+      "Most recently used"
+    ],
+    "answer": 3,
+    "explanation": "Pages 101–120 are never used, so the first 20 faults just replace them. In a repeated scan the page just used is needed furthest in the future, so MRU matches optimal (260 faults each). LRU and FIFO fault on all 300 accesses.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-computer-has-twenty-physical-page-frames-which-contain-pag-gate-cse-2014-set-2-marks-2-yprc0sjpkeqalyzq.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "demand-paging",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2005,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "What is the swap space on disk used for?",
+    "options": [
+      "Saving temporary HTML pages",
+      "Saving process data",
+      "Storing the super-block",
+      "Storing device drivers"
+    ],
+    "answer": 1,
+    "explanation": "Swap space holds pages of process memory that have been moved out of RAM. The other items live in the file system.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/what-is-the-swap-space-in-the-disk-used-for-gate-cse-2005-marks-1-abklxfvshz6btmj3.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "demand-paging",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2018,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "With demand paging, an access takes M units on average when the page is in memory and D units when it causes a page fault. The measured average access time is X. What is the page fault rate?",
+    "options": [
+      "(D − M) / (X − M)",
+      "(X − M) / (D − M)",
+      "(D − X) / (D − M)",
+      "(X − M) / (D − X)"
+    ],
+    "answer": 1,
+    "explanation": "X = (1 − p)M + pD = M + p(D − M), so p = (X − M) / (D − M).",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-process-executing-on-an-operating-system-that-use-2018-marks-2-32tbxcrou4ijwzud.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "demand-paging",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2020,
+    "marks": 2,
+    "type": "NAT",
+    "question": "One-level page table in memory plus a TLB. A memory access takes 100 ns, a TLB lookup 20 ns, and a page transfer to or from disk 5000 ns. The TLB hit ratio is 95% and the page fault rate 10%. For 20% of faults, a dirty page must be written back before the new page is read. Ignoring TLB update time, what is the average memory access time in ns?",
+    "answer": 155.0,
+    "tolerance": 0.05,
+    "explanation": "Hit: 120. Miss without fault: 220. Fault: 5220, or 10220 if dirty, average 6220. Miss average = 0.9 × 220 + 0.1 × 6220 = 820. EMAT = 0.95 × 120 + 0.05 × 820 = 155.0.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-paging-system-that-uses-a-1-level-page-table-resi-gate-cse-operating-systems-memory-management-umgf3rglwagfxhjd",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "page-replacement",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2016,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "With which page replacement algorithm can the page fault rate increase even when more frames are allocated?",
+    "options": [
+      "LRU",
+      "Optimal",
+      "MRU",
+      "FIFO"
+    ],
+    "answer": 3,
+    "explanation": "LRU, Optimal and MRU are stack algorithms: the pages kept with k frames are a subset of those kept with k + 1. FIFO lacks this property, which is Belady's anomaly.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/in-which-one-of-the-following-page-replacement-algorithms-it-2016-set-2-marks-1-dfpdcsb4v9kun5oh.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "page-replacement",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 3",
+    "marks": 1,
+    "type": "NAT",
+    "question": "Three frames, initially empty, with LRU replacement. How many page faults does this reference string cause?\n4, 7, 6, 1, 7, 6, 1, 2, 7, 2",
+    "answer": 6,
+    "explanation": "Faults occur on 4, 7, 6, 1, 2 and 7. The hits are the second 7, 6 and 1 and the final 2.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-system-uses-3-page-frames-for-storing-process-pages-in-mai-gate-cse-2014-set-3-marks-1-wz1srimtwumb1nlm.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "page-replacement",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2012,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Three frames, initially empty. For the reference string 1, 2, 3, 2, 4, 1, 3, 2, 4, 1, let LRU, FIFO and OPTIMAL be the page fault counts. Then:",
+    "options": [
+      "OPTIMAL < LRU < FIFO",
+      "OPTIMAL < FIFO < LRU",
+      "OPTIMAL = LRU",
+      "OPTIMAL = FIFO"
+    ],
+    "answer": 1,
+    "explanation": "OPTIMAL gives 5 faults, FIFO 6 and LRU 9.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-the-virtual-page-reference-string-1232413241on-a-de-gate-cse-2012-marks-2-31zpyfft8ga1ee0p.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "storage-io",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2005,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "User programs are normally kept from doing I/O directly. With explicit I/O instructions, those instructions are privileged. With memory-mapped I/O there are no I/O instructions. For a CPU with memory-mapped I/O:",
+    "options": [
+      "I/O protection is ensured by operating system routines",
+      "I/O protection is ensured by a hardware trap",
+      "I/O protection is ensured during system configuration",
+      "I/O protection is not possible"
+    ],
+    "answer": 0,
+    "explanation": "Device registers look like memory, so the OS protects them like memory: it never maps those addresses into user processes.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/normally-user-programs-are-prevented-from-handling-rm-io-dir-gate-cse-2005-marks-1-wmdlpg0paj3hepyy.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "storage-io",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2008,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Which statement about synchronous and asynchronous I/O is NOT true?",
+    "options": [
+      "An ISR is invoked on completion of I/O in synchronous I/O but not in asynchronous I/O",
+      "In both synchronous and asynchronous I/O, an ISR is invoked after the I/O completes",
+      "A process making a synchronous I/O call waits until it completes; one making an asynchronous call does not",
+      "In synchronous I/O, the waiting process is woken up by the ISR invoked after the I/O completes"
+    ],
+    "answer": 0,
+    "explanation": "The device raises a completion interrupt either way. Asynchronous I/O differs only in that the caller is not blocked while it waits.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-statements-about-synchronous-and-a-gate-cse-operating-systems-oli7al8fmku1kvx8",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "storage-io",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2005,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "A disk has 16 surfaces, 512 tracks per surface, 512 sectors per track, 1 KB sectors and spins at 3000 rpm. It uses cycle-stealing DMA, moving one 4-byte word per DMA cycle, and a memory cycle takes 40 ns. What is the maximum percentage of time the CPU is blocked during DMA?",
+    "options": [
+      "10",
+      "25",
+      "40",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "One track (512 KB) passes the head every 20 ms, so a 4-byte word is ready about every 156 ns. Each word steals one 40 ns memory cycle: 40 / 156 ≈ 25%.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-disk-drive-with-the-following-specifications16-su-gate-cse-2005-marks-2-feu7raduuzdi1oiv.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "file-allocation",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2017,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "MCQ",
+    "question": "If no external fragmentation is allowed, which file allocation schemes can be used?\nI. Contiguous\nII. Linked\nIII. Indexed",
+    "options": [
+      "I and III only",
+      "II only",
+      "III only",
+      "II and III only"
+    ],
+    "answer": 3,
+    "explanation": "Linked and indexed allocation can use any free block anywhere. Contiguous allocation needs runs of adjacent free blocks, so it suffers from external fragmentation.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pin-a-file-allocation-system-which-of-the-following-alloc-gate-cse-operating-systems-6i0phc8hgd0xi2rr",
+    "gate_overflow_id": 118437,
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "file-allocation",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2008,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "The data blocks of a very large file in the Unix file system are allocated using:",
+    "options": [
+      "contiguous allocation",
+      "linked allocation",
+      "indexed allocation",
+      "an extension of indexed allocation"
+    ],
+    "answer": 3,
+    "explanation": "The inode's direct pointers are followed by single, double and triple indirect blocks: a multilevel extension of indexed allocation.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-data-blocks-of-a-very-large-file-in-the-unix-file-system-gate-cse-2008-marks-1-7vjbdl0envnfixuj.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "file-allocation",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 2",
+    "marks": 1,
+    "type": "NAT",
+    "question": "A FAT file system uses 4 bytes per FAT entry. The disk holds 100 × 10^6 bytes and blocks are 10^3 bytes. What is the maximum file size, in units of 10^6 bytes?",
+    "answer": 99.6,
+    "tolerance": 0.01,
+    "explanation": "There are 10^5 blocks, so the FAT takes 4 × 10^5 bytes = 0.4 × 10^6 on the same disk. The rest, 99.6 × 10^6 bytes, can hold one file.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-fat-file-allocation-table-based-file-system-is-being-used-gate-cse-2014-set-2-marks-1-4pdyr1y29ojcutgd.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "inodes",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2004,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "A Unix-style inode has 10 direct pointers and one single, one double and one triple indirect pointer. Blocks are 1 KB, block addresses are 32 bits and 48-bit integers are used. What is the maximum file size?",
+    "options": [
+      "2^24 bytes",
+      "2^32 bytes",
+      "2^34 bytes",
+      "2^48 bytes"
+    ],
+    "answer": 2,
+    "explanation": "A block holds 2^8 addresses, so the triple indirect pointer alone reaches 2^24 blocks of 2^10 bytes, about 2^34 bytes. The other terms are negligible.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pa-unix-style-i-node-has-10-direct-pointers-and-one-single-gate-cse-operating-systems-n54wfto3su00gsri",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "inodes",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2012,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "A 300 GB disk uses file descriptors with 8 direct block addresses, 1 indirect and 1 doubly indirect. Blocks are 128 bytes and block addresses 8 bytes. What is the maximum file size?",
+    "options": [
+      "3 KB",
+      "35 KB",
+      "280 KB",
+      "Depends on the disk size"
+    ],
+    "answer": 1,
+    "explanation": "A block holds 16 addresses: 8 + 16 + 256 = 280 blocks × 128 B = 35 KB. The descriptor, not the disk, sets the limit.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/a-file-system-with-300-g-byte-disk-uses-a-file-descriptor-wi-gate-cse-2012-marks-2-o5o0yclk9u5rmru4.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "inodes",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2019,
+    "marks": 2,
+    "type": "NAT",
+    "question": "An inode has 12 direct, one single-indirect and one double-indirect pointer. Blocks are 4 KB and block addresses 32 bits. What is the maximum file size in GB (to one decimal place)?",
+    "answer": 4.0,
+    "tolerance": 0.05,
+    "explanation": "A block holds 1024 addresses. The double-indirect pointer covers 2^20 blocks × 4 KB = 4 GB; the other 4 MB + 48 KB does not change the first decimal.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/the-index-node-inode-of-a-unix-like-file-system-has-12-dir-gate-cse-operating-systems-dkvvokeabmm5lo8g",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2008,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "On a magnetic disk, seek latency is not linearly proportional to seek distance because of:",
+    "options": [
+      "non-uniform distribution of requests",
+      "arm starting and stopping inertia",
+      "higher capacity of tracks on the periphery",
+      "unfair arm scheduling policies"
+    ],
+    "answer": 1,
+    "explanation": "The arm has to accelerate and settle, which costs a fixed overhead on every seek. Request patterns and policies change which seeks happen, not the cost of a given distance.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/for-a-magnetic-disk-with-concentric-circular-tracks-the-seek-gate-cse-2008-marks-2-ahx7oanklhtuhmh0.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2020,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "Requests (id, cylinder): (P, 155), (Q, 85), (R, 110), (S, 30), (T, 115). The head is at cylinder 100 and SSTF is used. Which statement is FALSE?",
+    "options": [
+      "The head reverses direction between servicing Q and P",
+      "T is serviced before P",
+      "R is serviced before P",
+      "Q is serviced after S, but before T"
+    ],
+    "answer": 3,
+    "explanation": "The order is R, T, Q, S, P. Q comes before S and after T, so the last statement is false.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-the-following-five-disk-access-requests-of-the-form-gate-cse-operating-systems-file-system-io-and-protection-clndsnbpy5dcdxet",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2009,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "A disk has 100 cylinders and the head is at 50. Requests arrive as 4, 34, 10, 7, 19, 73, 2, 15, 6, 20. Moving one cylinder takes 1 ms. With SSTF, how long does it take to serve all requests?",
+    "options": [
+      "95 ms",
+      "119 ms",
+      "233 ms",
+      "276 ms"
+    ],
+    "answer": 1,
+    "explanation": "SSTF visits 34, 20, 19, 15, 10, 7, 6, 4, 2 and then 73: a total of 119 cylinders, so 119 ms.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-disk-system-with-100-cylinders-the-requests-to-ac-gate-cse-2009-marks-2-az8psrjn2r1r5pyx.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk-sched",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2004,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "An OS runs only one sequential user process at a time and uses FCFS disk scheduling. The vendor switches to SSTF, claiming 50% better benchmark results. What improvement should user programs see in I/O performance?",
+    "options": [
+      "50%",
+      "40%",
+      "25%",
+      "0%"
+    ],
+    "answer": 3,
+    "explanation": "With one sequential process there is never more than one pending request, so SSTF has nothing to reorder.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-an-operating-system-capable-of-loading-and-executin-gate-cse-2004-marks-1-c9skr7o5nepkg2xm.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk-sched",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2014,
+    "paper_set": "Set 1",
+    "marks": 1,
+    "type": "NAT",
+    "question": "A disk has cylinders 0–200 and the arm is at 100. The queue holds requests for 30, 85, 90, 100, 105, 110, 135 and 145. With SSTF, after how many requests is the one for cylinder 90 served?",
+    "answer": 3,
+    "explanation": "SSTF serves 100, then 105, then 110 (each nearer than 90), and then 90 (20 away against 25 for 135).",
+    "source_url": "https://questions.examside.com/past-years/gate/question/suppose-a-disk-has-201-cylinders-numbered-from-0-to-200-at-s-gate-cse-2014-set-1-marks-1-zuvvyyvomo88ktpq.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "disk-sched",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2016,
+    "paper_set": "Set 1",
+    "marks": 2,
+    "type": "NAT",
+    "question": "Requests for cylinders 47, 38, 121, 191, 87, 11, 92, 10 on a disk with cylinders 0–199. C-LOOK is used and the head starts at 63 moving towards higher cylinders. What is the total head movement in cylinders?",
+    "answer": 346,
+    "explanation": "Up from 63 to 191 is 128, the jump back to 10 is 181, and from 10 up to 47 is 37: 128 + 181 + 37 = 346.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-disk-queue-with-requests-for-rm-io-to-blo-2016-set-1-marks-2-hppkj6oh54pg9nst.htm",
+    "wording": "paraphrased",
+    "tolerance": 0
+  },
+  {
+    "node_id": "disk-time",
+    "level": "easy",
+    "source_exam": "GATE CSE",
+    "year": 2007,
+    "marks": 1,
+    "type": "MCQ",
+    "question": "A disk pack has 16 surfaces, 128 tracks per surface and 256 sectors per track, with 512 bytes per sector. What are its capacity and the number of bits needed to address one sector?",
+    "options": [
+      "256 MB, 19 bits",
+      "256 MB, 28 bits",
+      "512 MB, 20 bits",
+      "64 GB, 28 bits"
+    ],
+    "answer": 0,
+    "explanation": "16 × 128 × 256 = 2^19 sectors, so addressing one takes 19 bits. 2^19 × 512 B = 2^28 B = 256 MB.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/consider-a-disk-pack-with-16-surfaces-128-tracks-per-surface-gate-cse-2007-marks-1-f29twwmf0gzp81qe.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk-time",
+    "level": "medium",
+    "source_exam": "GATE CSE",
+    "year": 2011,
+    "marks": 2,
+    "type": "MCQ",
+    "question": "An application loads 100 libraries, each needing one disk access at a random location. Seek time is 10 ms and the disk spins at 6000 rpm; ignore transfer time. How long does loading take?",
+    "options": [
+      "0.50 s",
+      "1.50 s",
+      "1.25 s",
+      "1.00 s"
+    ],
+    "answer": 1,
+    "explanation": "Average rotational latency is half of a 10 ms rotation: 5 ms. Each library costs 10 + 5 = 15 ms, so 100 take 1.50 s.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/an-application-loads-100-libraries-at-startup-loading-each-l-gate-cse-2011-marks-2-szqre54kb41ro8m3.htm",
+    "wording": "paraphrased"
+  },
+  {
+    "node_id": "disk-time",
+    "level": "hard",
+    "source_exam": "GATE CSE",
+    "year": 2024,
+    "paper_set": "Set 2",
+    "marks": 2,
+    "type": "NAT",
+    "question": "A disk spins at 6000 rpm, has an average seek time of 5 ms, 500 sectors per track and 512-byte sectors. A file occupies 3000 sectors at random locations. Assuming average rotational latency, how many seconds does reading the whole file take (to 2 decimal places)?",
+    "answer": 30.06,
+    "tolerance": 0.01,
+    "explanation": "Per sector: 5 ms seek + 5 ms average latency + 10 / 500 = 0.02 ms transfer = 10.02 ms. 3000 × 10.02 ms = 30.06 s.",
+    "source_url": "https://questions.examside.com/past-years/gate/question/pconsider-a-disk-with-the-following-specifications-rotati-gate-cse-theory-of-computation-g7rakxqbezy9bojz",
+    "wording": "paraphrased"
+  }
+]

@@ -1,19 +1,25 @@
 # CLAUDE.md — Project Engineering & Design Guardrails
 
-GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `app.js`, `data.js`) for GATE CSE concept refreshers, verified objective checks, a 3-day rolling recall pulse and a 1:1 live guided mode. Most students use it on phones.
+GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `app.js`, `data.js`). Students walk a concept graph of the GATE CSE Operating Systems syllabus and press **Tab** on any node to cycle its past-year question through Easy → Medium → Hard → hidden. Most students use it on phones.
 
-- `spec/` is the original requirements bundle (PRD, architecture, methodology, plan, plus the reference build it shipped with). Treat it as read-only. When the code and `spec/docs/` disagree, the spec wins unless the user says otherwise.
-- `pipeline/` holds the provenance schema and validators for questions.
+- **Interaction contract** (keep it): Enter opens a node or goes deeper; ←/→ move between siblings, and past either edge go up to the parent; ↑ goes up. Tab cycles the focused node's question; Shift+Tab goes back. Keys 1–4 answer (or toggle, for multi-select), Enter checks multi-select, digits type numerical answers. Moving focus closes the open question. On touch, the Q button in the dock does what Tab does.
+- **First-layer hint:** the first time a student reaches a depth-1 node, a popup explains Tab (Q on phones). It stays until the student uses Tab/Q or closes it once.
+- **Recall gate:** on a new calendar day, if any node was explored (focused) before today and within the last 48 hours, and recall has not been done today, 2 random questions from those nodes must be answered before the map is usable. `R` or the Recall button runs the same round on demand.
+- **No side pane:** the graph is the whole workspace. Do not reintroduce the inspector sidebar.
+- `spec/` is the original requirements bundle (PRD, architecture, methodology, reference build). It is read-only and partly superseded by the interaction contract above.
 - To preview locally, run `python3 -m http.server 8770`. Live mode is `?mode=live`.
-- Progress is stored in `localStorage` under `gate_explorer_progress_v1`. Seeing a node refreshes `studiedAt`, and only answering a check sets `lastReviewedAt`.
+- Progress is stored in `localStorage` under `gate_explorer_progress_v2`: per node `{ seen, studiedAt, q: { easy|medium|hard: { status, at } } }` plus `meta.lastRecall` and `meta.tabHintSeen`.
 
 ## 1. Zero-Hallucination Content Rule (Mandatory)
-- **Never invent or synthesize GATE questions from LLM memory.**
-- Every `check` object in `data.js` MUST originate from either:
-  1. An official IIT GATE Master Question Paper + Post-Challenge Final Answer Key (2007–2026), cross-referenced with a canonical **GATE Overflow** question ID, OR
-  2. A deterministic Python simulation script in `pipeline/` whose output is mathematically asserted.
-- Run `python3 pipeline/ingest_pyq.py` before committing any new question nodes.
-- `check` objects in `data.js` are generated from `pipeline/verified_pyqs.json` by `python3 pipeline/sync_checks.py`. Never hand-edit a check in `data.js`. Removed or unmatched checks are logged in `pipeline/unverified_checks.json`.
+- **Never invent or synthesize questions from LLM memory.** Every question is a real past-year question with a `source_url` to its page on examside (questions.examside.com) or GATE Overflow.
+- `data.js` is GENERATED. Concept tree: `pipeline/graph.json`. Questions: `pipeline/questions.json` (exactly one easy, one medium and one hard per node). Build with `python3 pipeline/build_data.py`; never hand-edit `data.js`.
+- Before committing question changes, run all three:
+  1. `python3 pipeline/ingest_pyq.py` (schema, coverage, answer shape)
+  2. `python3 pipeline/verify_answers.py` (recomputes every numerical/algorithmic answer by simulation; add a check for any new computable question)
+  3. `python3 pipeline/build_data.py --check`
+- Question stems are reworded in our own words with all data, code and statement lists kept; options, their order and the key follow the original paper. Explanations are written for this project, never copied from the source site.
+- Exclude questions whose key is disputed or depends on an unstated assumption (e.g. GATE 2015-2 Q on 6 resources, GATE 2015-1 SCAN distance, GATE 2004 two-level TLB timing), and questions whose data lives only in a figure we cannot reproduce in text.
+- Difficulty: Easy = one-step conceptual recall; Medium = a short calculation or a trap; Hard = multi-step simulation or 2-mark reasoning.
 - Concept text (`term`, `note`, and the `q` prompts on parent nodes) is refresher material, not a PYQ. Keep it textbook-accurate and never label it with an exam source.
 
 ## 2. UI/UX Design Rules (Anti-Slop)
@@ -46,8 +52,10 @@ Never use default AI SaaS aesthetics (purple/blue gradients, Inter-only typograp
 
 ### 2.6 How this project applies them
 - **System:** Utility Dark (Linear / Raycast / Geist).
-- **Palette:** base `--base: #111113`, surface `--surface: #1a1a1d`, signal accent `--accent: #ff6b3d`. The semantic `--pass`, `--warn` and `--fail` colors are allowed only as 1px hairlines and soft tints on tested states.
-- **Type:** `Geist` with `-0.02em` heading tracking, and `Geist Mono` for badges, stats, keys and timestamps. `tabular-nums` is set globally.
-- **Radii:** 3–4px for badges and buttons, 6px for graph nodes, 10px at most for modal and state shells.
-- **States:** the full-screen `#state` overlay handles loading, empty (a subject with no subtopics) and error (data.js missing or malformed, with the exact path to the bad field). The recall modal has its own empty state. Keep all of these when adding features.
-- **Zero external runtime dependencies:** keep the frontend 100% vanilla HTML/CSS/JS with no build step, so it deploys to any static host or to `public_html`.
+- **Tokens:** every value lives in the `:root` block at the top of `style.css` (colours, 4px spacing steps, radii, type scale, motion). Add a token before using a new value.
+- **Palette:** base `--base: #111113`, surface `--surface: #1a1a1d`, signal accent `--accent: #ff6b3d`. The semantic `--pass` and `--fail` colours appear only as 1px hairlines and soft tints on answered states (options, E/M/H pips, the explanation rule).
+- **Type:** `Geist` with `-0.02em` heading tracking, and `Geist Mono` for labels, pips, keys, sources and stats. `tabular-nums` is set globally.
+- **Radii:** 2–3px for pips, keys and options, 6px for graph nodes, 10px at most for the hint, recall and state shells.
+- **Layout:** the graph fills the screen. An open question widens its node card (up to 420px) instead of opening a panel. Keyboard devices get a one-line status bar; touch devices get the docked controls.
+- **States:** the full-screen `#state` overlay handles loading, empty (a subject with no subtopics) and error (data.js missing or malformed, with the exact path to the bad field). The recall dialog has its own empty state. Keep all of these when adding features.
+- **Zero external runtime dependencies:** keep the frontend 100% vanilla HTML/CSS/JS with no build step for the site itself, so it deploys to any static host or to `public_html`.
