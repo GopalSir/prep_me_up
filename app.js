@@ -172,7 +172,7 @@
   const questionTotal = allNodes.filter(n => n.questions).length * LEVELS.length;
   let focus = root;
   let levelY = [], levelH = [];
-  const cam = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 1, ts: 1 };
+  const cam = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 1, ts: 1, zoom: 1 }; // zoom = the student's pinch/wheel zoom
 
   function persistNode(n) {
     progress.nodes[n.slug] = { seen: n.seen, studiedAt: n.studiedAt, q: n.results };
@@ -402,9 +402,17 @@
     renderQuestion(n.qEl, n.questions[level], sessionFor(n, level), {
       level,
       onAnswered: correct => recordResult(n, level, correct),
-      rerender: () => { renderQPanel(n); refresh(); },
+      rerender: () => { renderQPanel(n); refresh(); revealWhy(n); },
       onTab: back => cycleQuestion(back),
     });
+  }
+
+  // When a capped question panel scrolls, bring the explanation into view after answering.
+  function revealWhy(n) {
+    const why = n.qEl && n.qEl.querySelector(".q-why");
+    if (!why || n.qEl.scrollHeight <= n.qEl.clientHeight) return;
+    const offset = (why.getBoundingClientRect().top - n.qEl.getBoundingClientRect().top) / (cam.s || 1);
+    n.qEl.scrollTo({ top: n.qEl.scrollTop + offset - 8, behavior: "smooth" });
   }
 
   function cycleQuestion(back = false) {
@@ -435,6 +443,7 @@
       n.el.classList.toggle("asked", n.expanded);
       n.el.classList.toggle("hidden", isHiddenInLiveMode(n));
     });
+    vis.forEach(n => { if (n.qLevel) capQuestionHeight(n); });
     vis.forEach(n => { n.h = n.el.offsetHeight; });
 
     (function width(n) {
@@ -459,29 +468,49 @@
     })(root, 0);
   }
 
+  // The part of the stage not covered by the top bar and the bottom dock/status bar.
+  function safeArea() {
+    const sr = stage.getBoundingClientRect();
+    let top = $("crumbs").getBoundingClientRect().bottom + 8;
+    let bottom = sr.bottom - 8;
+    for (const id of ["controls", "status"]) {
+      const el = $(id);
+      if (getComputedStyle(el).display !== "none") bottom = Math.min(bottom, el.getBoundingClientRect().top - 8);
+    }
+    return { top: top - sr.top, bottom: bottom - sr.top };
+  }
+  function anchorY() { return stage.clientHeight * (stage.clientWidth < 640 ? 0.4 : 0.44); }
+  // The focused card's on-screen scale (the focused, closed card grows 3%).
+  function cardScale(n) { return n.qLevel ? 1 : 1.03; }
+  // Camera scale: the student's zoom, but never so large that the focused card is wider than the screen.
+  function viewScale(n) {
+    return Math.min(cam.zoom, (stage.clientWidth - 16) / (n.cw * cardScale(n)));
+  }
+  // An open question that is taller than the free screen space scrolls inside its card.
+  function capQuestionHeight(n) {
+    if (!n.qEl) return;
+    n.qEl.style.maxHeight = "";
+    const safe = safeArea();
+    const avail = (safe.bottom - safe.top) / viewScale(n);
+    const over = n.el.offsetHeight - avail;
+    if (over > 0) n.qEl.style.maxHeight = Math.max(140, n.qEl.offsetHeight - over) + "px";
+  }
+
   function updateCameraTarget() {
+    const s = viewScale(focus);
+    cam.ts = s;
     cam.tx = focus.tx;
     let cy = focus.ty + focus.h / 2;
     if (!focus.qLevel && focus.expanded && focus.children.length && levelY[focus.depth + 1] != null) {
       const childMid = levelY[focus.depth + 1] + levelH[focus.depth + 1] / 2;
       cy += (childMid - cy) * 0.42;
     }
-    cam.ty = cy;
-  }
-
-  function fitAll() {
-    const vis = visibleNodes();
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const n of vis) {
-      minX = Math.min(minX, n.tx - n.cw / 2); maxX = Math.max(maxX, n.tx + n.cw / 2);
-      minY = Math.min(minY, n.ty); maxY = Math.max(maxY, n.ty + n.h);
-    }
-    const sx = (stage.clientWidth - 48) / Math.max(1, maxX - minX);
-    const sy = (stage.clientHeight - 150) / Math.max(1, maxY - minY);
-    cam.ts = Math.min(1.05, Math.max(0.32, Math.min(sx, sy)));
-    cam.tx = (minX + maxX) / 2;
-    cam.ty = (minY + maxY) / 2;
-    kick();
+    // Keep the whole focused card between the top bar and the dock; if it cannot fit, pin its top.
+    const safe = safeArea(), a = anchorY();
+    const h = focus.h * cardScale(focus);
+    const pinTop = focus.ty - (safe.top - a) / s;          // camera y that puts the card's top at safe.top
+    const pinBottom = focus.ty + h - (safe.bottom - a) / s; // camera y that puts the card's bottom at safe.bottom
+    cam.ty = h * s > safe.bottom - safe.top ? pinTop : Math.min(pinTop, Math.max(pinBottom, cy));
   }
 
   // =========================================================
@@ -532,8 +561,6 @@
     btnPrev.disabled = btnNext.disabled = !focus.parent;
     btnQ.textContent = focus.qLevel ? LEVEL_SHORT[focus.qLevel] : "Q";
     btnQ.disabled = !focus.questions;
-    $("btn-mode").textContent = appMode === "live" ? "1:1 Live" : "Explore";
-    $("btn-mode").classList.toggle("on", appMode === "live");
   }
 
   function renderStats() {
@@ -607,13 +634,6 @@
     void n.card.offsetWidth;
     n.card.classList.add("bump");
     if (isTouch && navigator.vibrate) navigator.vibrate(15);
-  }
-
-  function setMode(next) {
-    appMode = next;
-    document.documentElement.classList.toggle("live", appMode === "live");
-    if (appMode === "explore") allNodes.forEach(n => { if (n.expanded) n.liveRevealed = true; });
-    refresh();
   }
 
   // =========================================================
@@ -762,7 +782,7 @@
       const n = focus;
       const ctx = {
         level, onAnswered: c => recordResult(n, level, c),
-        rerender: () => { renderQPanel(n); refresh(); }, onTab: back => cycleQuestion(back),
+        rerender: () => { renderQPanel(n); refresh(); revealWhy(n); }, onTab: back => cycleQuestion(back),
       };
       const used = questionKey(e, q, st, ctx, n.qEl);
       if (used === "typed") return;
@@ -777,8 +797,6 @@
       case "ArrowLeft": sibling(-1); break;
       case "ArrowUp": up(); break;
       case "Home": setFocus(root); break;
-      case "f": case "F": fitAll(); break;
-      case "r": case "R": openRecall(false); break;
       case "Escape": dismissTabHint(); break;
       default: return;
     }
@@ -794,9 +812,6 @@
   btnUp.addEventListener("click", up);
   btnGo.addEventListener("click", enter);
   btnQ.addEventListener("click", () => cycleQuestion(false));
-  $("btn-fit").addEventListener("click", fitAll);
-  $("btn-mode").addEventListener("click", () => setMode(appMode === "explore" ? "live" : "explore"));
-  $("btn-recall").addEventListener("click", () => openRecall(false));
   $("tab-hint-close").addEventListener("click", dismissTabHint);
   $("recall-close").addEventListener("click", () => { if (!recall.gate) closeRecall(); });
   recallNextBtn.addEventListener("click", recallNext);
@@ -805,7 +820,7 @@
   let touchStart = null, pinch = null;
   stage.addEventListener("touchstart", e => {
     if (e.touches.length === 2) {
-      pinch = { d: touchDist(e.touches), s: cam.ts };
+      pinch = { d: touchDist(e.touches), s: cam.zoom };
       touchStart = null;
     } else if (e.touches.length === 1 && !pinch) {
       touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now() };
@@ -814,12 +829,13 @@
   stage.addEventListener("touchmove", e => {
     if (pinch && e.touches.length === 2) {
       e.preventDefault();
-      cam.ts = clampZoom(pinch.s * touchDist(e.touches) / pinch.d);
+      cam.zoom = clampZoom(pinch.s * touchDist(e.touches) / pinch.d);
+      updateCameraTarget();
       kick();
     }
   }, { passive: false });
   stage.addEventListener("touchend", e => {
-    if (pinch) { if (e.touches.length === 0) pinch = null; return; }
+    if (pinch) { if (e.touches.length === 0) { pinch = null; refresh(); } return; }
     if (!touchStart) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
@@ -831,12 +847,12 @@
     else up();
   });
   function touchDist(ts) { return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY); }
-  function clampZoom(s) { return Math.min(1.6, Math.max(0.32, s)); }
+  function clampZoom(s) { return Math.min(1.6, Math.max(0.6, s)); } // no zooming out until text is unreadable
 
   stage.addEventListener("wheel", e => {
     e.preventDefault();
-    cam.ts = clampZoom(cam.ts * Math.exp(-e.deltaY * 0.0012));
-    kick();
+    cam.zoom = clampZoom(cam.zoom * Math.exp(-e.deltaY * 0.0012));
+    refresh();
   }, { passive: false });
 
   let resizeTimer = 0;
@@ -889,9 +905,8 @@
     cam.s = ease(cam.s, cam.ts, dtFrame, 12);
     if (Math.abs(cam.s - cam.ts) > 0.0005) moving = true;
 
-    const vw = stage.clientWidth, vh = stage.clientHeight;
-    const biasY = vw < 640 ? 0.4 : 0.44;
-    world.style.transform = `translate(${vw / 2 - cam.x * cam.s}px, ${vh * biasY - cam.y * cam.s}px) scale(${cam.s})`;
+    const vw = stage.clientWidth;
+    world.style.transform = `translate(${vw / 2 - cam.x * cam.s}px, ${anchorY() - cam.y * cam.s}px) scale(${cam.s})`;
 
     for (const n of vis) {
       const sc = 0.84 + 0.16 * n.a + (n.qLevel ? 0 : 0.03 * n.f);
@@ -927,7 +942,7 @@
     layout();
     updateClasses();
     updateCameraTarget();
-    cam.x = cam.tx; cam.y = cam.ty;
+    cam.x = cam.tx; cam.y = cam.ty; cam.s = cam.ts;
     root.x = root.tx; root.y = root.ty;
     kick();
     stage.focus({ preventScroll: true });

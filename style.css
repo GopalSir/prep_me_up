@@ -132,22 +132,6 @@ kbd + kbd { margin-left: var(--sp-1); }
 .btn-solid:hover { background: var(--accent-press); }
 .btn-solid:disabled { background: transparent; border-color: var(--line); color: var(--ink-3); cursor: default; }
 
-.chip-btn {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  height: 26px;
-  padding: 0 var(--sp-2);
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.chip-btn:hover { color: var(--ink); border-color: var(--line-2); }
-.chip-btn.on { color: var(--accent); border-color: var(--accent); }
-
 /* =========================================================
    Stage
    ========================================================= */
@@ -274,6 +258,9 @@ kbd + kbd { margin-left: var(--sp-1); }
   border-top: 1px solid var(--line);
   cursor: default;
   user-select: text;
+  overflow-y: auto; /* scrolls when the question is taller than the screen (max-height set in app.js) */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 @keyframes qIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .qpanel { animation: qIn 0.22s ease both; }
@@ -399,7 +386,6 @@ kbd + kbd { margin-left: var(--sp-1); }
 }
 .top-row { display: flex; align-items: center; gap: var(--sp-3); }
 #subject { font-size: var(--fs-md); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.top-actions { margin-left: auto; display: flex; gap: 6px; pointer-events: auto; flex: none; }
 #crumbs {
   display: flex;
   align-items: center;

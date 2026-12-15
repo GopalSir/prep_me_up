@@ -4,7 +4,7 @@ GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `
 
 - **Interaction contract** (keep it): Enter opens a node or goes deeper; ←/→ move between siblings, and past either edge go up to the parent; ↑ goes up. Tab cycles the focused node's question; Shift+Tab goes back. Keys 1–4 answer (or toggle, for multi-select), Enter checks multi-select, digits type numerical answers. Moving focus closes the open question. On touch, the Q button in the dock does what Tab does.
 - **First-layer hint:** the first time a student reaches a depth-1 node, a popup explains Tab (Q on phones). It stays until the student uses Tab/Q or closes it once.
-- **Recall gate:** on a new calendar day, if any node was explored (focused) before today and within the last 48 hours, and recall has not been done today, 2 random questions from those nodes must be answered before the map is usable. `R` or the Recall button runs the same round on demand.
+- **Recall gate:** on a new calendar day, if any node was explored (focused) before today and within the last 48 hours, and recall has not been done today, 2 random questions from those nodes must be answered before the map is usable. It runs automatically; there is no manual Recall button.
 - **No side pane:** the graph is the whole workspace. Do not reintroduce the inspector sidebar.
 - **Cards show the topic name only.** No notes, tags, counts, pips or key hints on nodes by default; a question appears only after Tab/Q. The `q` prompt shows only in 1:1 live mode.
 - `spec/` is the original requirements bundle (PRD, architecture, methodology, reference build). It is read-only and partly superseded by the interaction contract above.

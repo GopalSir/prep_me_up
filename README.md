@@ -7,8 +7,8 @@ A zero-build, static study app for **GATE CSE Operating Systems**. Students walk
 - **Concept graph:** by default the map shows topic names only. 28 nodes cover the full GATE OS syllabus, from processes, threads and scheduling through synchronization, deadlock, memory, paging, virtual memory, file systems and disks. Enter opens a node, ←/→ move between siblings (past the edge goes up), ↑ goes to the parent, F fits the map.
 - **Tab questions:** every node has three real GATE CSE questions (Easy, Medium, Hard). Keys 1–4 answer single-answer questions and toggle multi-select ones (Enter checks); numerical questions take a typed answer. On phones, the **Q** button does what Tab does.
 - **First-layer hint:** the first time you reach a top-level topic, a popup explains Tab/Q.
-- **Recall gate:** on a new day, if you explored nodes in the last 48 hours (before today), you must answer 2 random questions from them before the map loads. Press `R` or use the Recall button to run a round any time.
-- **1:1 live mode** (`?mode=live` or the Explore/1:1 Live button): children appear as blank slots until revealed, for screen-shared tutoring.
+- **Recall gate:** on a new day, if you explored nodes in the last 48 hours (before today), you must answer 2 random questions from them before the map loads. It runs automatically; there is no manual Recall button.
+- **1:1 live mode** (open the page with `?mode=live`): children appear as blank slots until revealed, for screen-shared tutoring.
 
 ## Run it
 
