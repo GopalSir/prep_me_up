@@ -9,6 +9,8 @@ GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `
 - **Cards show the topic name only.** No notes, tags, counts, pips or key hints on nodes by default; a question appears only after Tab/Q. The `q` prompt shows only in 1:1 live mode.
 - `spec/` is the original requirements bundle (PRD, architecture, methodology, reference build). It is read-only and partly superseded by the interaction contract above.
 - To preview locally, run `python3 -m http.server 8770`. Live mode is `?mode=live`.
+- Before every push to `main`, follow `DEPLOY.md` (render check must report 0 problems).
+- The map shows only the focus's neighbourhood (path from the root, the focus's siblings when the row fits, the focus's children once open) so every card fits on screen; never draw a half-cut card or a card without its parent edge.
 - `index.html` loads `style.css`, `data.js` and `app.js` with a `?v=` version tag. Bump it on every release, or phones keep a cached old script that no longer matches the page.
 - Progress is stored in `localStorage` under `gate_explorer_progress_v2`: per node `{ seen, studiedAt, q: { easy|medium|hard: { status, at } } }` plus `meta.lastRecall` and `meta.tabHintSeen`.
 

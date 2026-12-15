@@ -24,4 +24,4 @@ Contributions that add GATE CSE / DA subjects (Computer Networks, DBMS, COA, TOC
 
 1. Create a concept tree like `pipeline/graph.json`, using a unique `id` on every node so saved progress never collides.
 2. Add three questions per node as above.
-3. Check keyboard (Enter, arrows, Tab, 1–4, R, F) and a 375×812 phone viewport before opening a PR.
+3. Check keyboard (Enter, arrows, Tab, 1–4) and run the render check in `DEPLOY.md` before opening a PR.

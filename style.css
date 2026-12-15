@@ -599,6 +599,9 @@ kbd + kbd { margin-left: var(--sp-1); }
 .touch #tab-hint { bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 @media (max-width: 640px) {
+  /* three cards fit across a phone: tighter padding so a word like "Management" fits */
+  .node:not(.qopen) .card { padding: 10px var(--sp-2); }
+  .node:not(.qopen) .title { font-size: var(--fs-base); }
   #topbar { padding: calc(var(--sp-2) + env(safe-area-inset-top)) var(--sp-3) var(--sp-4); }
   #subject { font-size: var(--fs-base); }
   #crumbs button { max-width: 150px; }

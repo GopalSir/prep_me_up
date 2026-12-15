@@ -161,7 +161,7 @@
       qLevel: null,                    // open question level, or null
       session: {},                     // per-level answer state for this visit
       el: null, card: null, qEl: null, path: null,
-      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, v: 1, h: 0, w: 0, cw: NODE_W,
+      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, shown: false, h: 0, w: 0, cw: NODE_W,
     };
     allNodes.push(n);
     n.children = (d.a || []).map((c, i) => buildTerm(c, n, i));
@@ -194,9 +194,20 @@
     persistNode(n);
   }
 
+  // The map shows the focus and its neighbourhood, never the whole explored tree, so every
+  // card fits on screen: the path from the root, the focus's siblings (when the row fits),
+  // and the focus's children once it is open. Other explored branches stay expanded in the
+  // data and reappear when the student walks back into them.
+  let showSiblings = true;
+  function shownKids(n) {
+    if (n === focus) return n.expanded ? n.children : [];
+    if (n === focus.parent) return showSiblings ? n.children : [focus];
+    if (isOnFocusPath(n)) { for (let c = focus; c; c = c.parent) if (c.parent === n) return [c]; }
+    return [];
+  }
   function visibleNodes() {
     const out = [];
-    (function walk(n) { out.push(n); if (n.expanded) n.children.forEach(walk); })(root);
+    (function walk(n) { out.push(n); shownKids(n).forEach(walk); })(root);
     return out;
   }
   function isOnFocusPath(n) {
@@ -438,21 +449,53 @@
   // Layout (tidy top-down tree, per-node widths)
   // =========================================================
   function layout() {
+    showSiblings = true;
+    layoutPass();
+    // Siblings next to an open focus (or an open question) can make the map wider than the
+    // screen; then show only the focus's own branch.
+    if (focus.parent && root.w > (stage.clientWidth - 16) / cam.zoom) {
+      showSiblings = false;
+      layoutPass();
+    }
+    syncShown();
+  }
+  // Show cards that entered the view (growing out of their parent) and hide ones that left it.
+  function syncShown() {
+    const vis = new Set(visibleNodes());
+    for (const n of allNodes) {
+      if (!n.el) continue;
+      const on = vis.has(n);
+      if (on && !n.shown) {
+        n.el.style.display = "";
+        if (n.path) n.path.style.display = "";
+        if (n.parent) { n.x = n.parent.x; n.y = n.parent.y + n.parent.h * 0.5; n.vx = n.vy = 0; }
+        n.a = 0;
+      } else if (!on) {
+        n.el.style.display = "none";
+        if (n.path) n.path.style.display = "none";
+      }
+      n.shown = on;
+    }
+  }
+  function layoutPass() {
     const vis = visibleNodes();
     vis.forEach(ensureEl);
+    vis.forEach(n => { if (!n.shown) { n.el.style.display = ""; } });
     vis.forEach(n => {
       n.cw = n.qLevel ? Q_W : NODE_W;
       n.el.style.width = n.cw + "px";
       n.el.classList.toggle("asked", n.expanded);
+      n.el.classList.toggle("qopen", !!n.qLevel);
       n.el.classList.toggle("hidden", isHiddenInLiveMode(n));
     });
     vis.forEach(n => { if (n.qLevel) capQuestionHeight(n); });
     vis.forEach(n => { n.h = n.el.offsetHeight; });
 
     (function width(n) {
-      if (!n.expanded || !n.children.length) return (n.w = n.cw);
+      const kids = shownKids(n);
+      if (!kids.length) return (n.w = n.cw);
       let s = 0;
-      n.children.forEach((c, i) => { s += width(c) + (i ? H_GAP : 0); });
+      kids.forEach((c, i) => { s += width(c) + (i ? H_GAP : 0); });
       return (n.w = Math.max(n.cw, s));
     })(root);
 
@@ -464,10 +507,11 @@
     (function place(n, cx) {
       n.tx = cx;
       n.ty = levelY[n.depth];
-      if (!n.expanded || !n.children.length) return;
-      const total = n.children.reduce((s, c, i) => s + c.w + (i ? H_GAP : 0), 0);
+      const kids = shownKids(n);
+      if (!kids.length) return;
+      const total = kids.reduce((s, c, i) => s + c.w + (i ? H_GAP : 0), 0);
       let x = cx - total / 2;
-      n.children.forEach(c => { place(c, x + c.w / 2); x += c.w + H_GAP; });
+      kids.forEach(c => { place(c, x + c.w / 2); x += c.w + H_GAP; });
     })(root, 0);
   }
 
@@ -507,7 +551,12 @@
   function updateCameraTarget() {
     const s = viewScale(focus);
     cam.ts = s;
-    cam.tx = focus.tx;
+    // Centre the visible neighbourhood when it fits across the screen, so siblings on both
+    // sides stay whole; otherwise centre the focused card.
+    let minX = Infinity, maxX = -Infinity;
+    for (const n of visibleNodes()) { minX = Math.min(minX, n.tx - n.cw / 2); maxX = Math.max(maxX, n.tx + n.cw / 2); }
+    const fits = (maxX - minX) * s <= stage.clientWidth - 16;
+    cam.tx = fits ? (minX + maxX) / 2 : focus.tx;
     let cy = focus.ty + focus.h / 2;
     if (!focus.qLevel && focus.expanded && focus.children.length && levelY[focus.depth + 1] != null) {
       const childMid = levelY[focus.depth + 1] + levelH[focus.depth + 1] / 2;
@@ -888,6 +937,9 @@
   function ease(cur, target, dt, rate) { return cur + (target - cur) * (1 - Math.exp(-dt * rate)); }
 
   function tick(now) {
+    // A frame's timestamp can be slightly earlier than the performance.now() taken in kick();
+    // skip such a frame instead of letting it stop the loop with nothing moved.
+    if (now <= last) { requestAnimationFrame(tick); return; }
     let frame = Math.min(0.05, (now - last) / 1000);
     const dtFrame = Math.max(frame, 1 / 240);
     last = now;
@@ -908,11 +960,6 @@
       const ft = n === focus ? 1 : 0;
       n.a = ease(n.a, 1, dtFrame, 9);
       n.f = ease(n.f, ft, dtFrame, 12);
-      // A card that would be cut by the screen edge fades out instead of showing half its text.
-      const half = (n.cw / 2) * cam.s, sx = stage.clientWidth / 2 + (n.x - cam.x) * cam.s;
-      const inside = n === focus || (sx - half >= 0 && sx + half <= stage.clientWidth);
-      n.v = ease(n.v, inside ? 1 : 0, dtFrame, 14);
-      if (Math.abs((inside ? 1 : 0) - n.v) > 0.002) moving = true;
       if (1 - n.a > 0.002 || Math.abs(ft - n.f) > 0.002) moving = true;
     }
     cam.s = ease(cam.s, cam.ts, dtFrame, 12);
@@ -924,8 +971,7 @@
     for (const n of vis) {
       const sc = 0.84 + 0.16 * n.a + (n.qLevel ? 0 : 0.03 * n.f);
       n.el.style.transform = `translate(${n.x - n.cw / 2}px, ${n.y}px) scale(${sc})`;
-      n.el.style.opacity = n.a * n.v;
-      n.el.style.pointerEvents = n.v < 0.5 ? "none" : "";
+      n.el.style.opacity = n.a;
       n.el.style.zIndex = n === focus ? 2 : 1;
       if (n.path) {
         const p = n.parent;
@@ -933,7 +979,7 @@
         const x2 = n.x, y2 = n.y;
         const my = (y1 + y2) / 2;
         n.path.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
-        n.path.style.opacity = n.a * Math.min(n.v, p.v);
+        n.path.style.opacity = n.a;
       }
     }
 

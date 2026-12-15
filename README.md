@@ -17,7 +17,7 @@ python3 -m http.server 8770
 # open http://localhost:8770   (live mode: http://localhost:8770/?mode=live)
 ```
 
-To deploy, upload `index.html`, `style.css`, `app.js` and `data.js` to any static host, for example Hostinger `public_html/`, GitHub Pages or Netlify.
+Before deploying, follow [DEPLOY.md](DEPLOY.md). To deploy, upload `index.html`, `style.css`, `app.js` and `data.js` to any static host, for example Hostinger `public_html/`, GitHub Pages or Netlify.
 
 ## Question bank
 
