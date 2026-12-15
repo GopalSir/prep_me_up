@@ -1,0 +1,47 @@
+{
+  "_note": "Checks removed from data.js on 2026-12-15 because no matching single-answer GATE (2007+) or ISRO question with an answer key could be found. Original text is preserved in spec/data.js. Each entry lists the closest real source found, if any.",
+  "removed": [
+    {
+      "node_id": "os-root",
+      "claimed_source": "GATE CSE 2021 · 1M",
+      "finding": "Real source is GATE CSE 2021 Set 1 Q14 (GO #357438), but it is a multiple-select question (exit and sleep). The zip's version swapped sleep for printf to make it single-answer.",
+      "lead": { "gate_overflow_id": 357438, "type": "MSQ" }
+    },
+    {
+      "node_id": "fcfs",
+      "claimed_source": "GATE CSE 2016 · 1M (GO #39543)",
+      "finding": "No GATE or ISRO question on the convoy effect found. GO #39543 could not be confirmed as this question.",
+      "lead": null
+    },
+    {
+      "node_id": "sync",
+      "claimed_source": "GATE CSE 2018 · 1M",
+      "finding": "No matching 2018 question found. Real critical-section PYQs are code-reading questions (e.g. GATE CSE 2016 Set 2 Q48, GO #39600, 2 marks).",
+      "lead": { "gate_overflow_id": 39600, "type": "MCQ, code" }
+    },
+    {
+      "node_id": "peterson",
+      "claimed_source": "GATE CSE 2019 · 1M",
+      "finding": "No 2019 Peterson question found. The real Peterson PYQ is GATE CSE 2001 Q2.22 (GO #740), which predates official answer keys.",
+      "lead": { "gate_overflow_id": 740, "type": "MCQ, pre-2007" }
+    },
+    {
+      "node_id": "deadlock",
+      "claimed_source": "GATE CSE 2016 · 1M",
+      "finding": "No 2016 safe/unsafe-state question found. GATE CSE 2022 Q16 (GO #371920) covers unsafe states but is multiple-select.",
+      "lead": { "gate_overflow_id": 371920, "type": "MSQ" }
+    },
+    {
+      "node_id": "mem-mgmt",
+      "claimed_source": "GATE CSE 2020 · 1M",
+      "finding": "No 2020 question found. GATE CSE 2021 Set 1 Q11 (GO #357441) covers paging and fragmentation but is multiple-select.",
+      "lead": { "gate_overflow_id": 357441, "type": "MSQ" }
+    },
+    {
+      "node_id": "disk-sched",
+      "claimed_source": "GATE CSE 2017 · 1M",
+      "finding": "No 2017 C-SCAN question found. GATE CSE 1999 Q1.10 (GO #1463) asks about uniform waiting time but predates official answer keys.",
+      "lead": { "gate_overflow_id": 1463, "type": "MCQ, pre-2007" }
+    }
+  ]
+}

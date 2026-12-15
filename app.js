@@ -170,9 +170,10 @@
       expanded: false,
       liveRevealed: false,
       seen: !!saved.seen,
-      status: saved.status || "untested", // "untested" | "passed" | "weak"
+      // "untested" | "passed" | "weak". A saved result only counts for the same question (matched by GO id).
+      status: d.check && saved.checkGo === (d.check.go ?? null) ? (saved.status || "untested") : "untested",
       studiedAt: saved.studiedAt || 0,
-      lastReviewedAt: saved.lastReviewedAt || 0,
+      lastReviewedAt: d.check && saved.checkGo === (d.check.go ?? null) ? (saved.lastReviewedAt || 0) : 0,
       selectedOption: null,
       el: null,
       card: null,
@@ -199,6 +200,7 @@
       ...(progress.nodes[n.slug] || {}),
       seen: true,
       status: n.status,
+      checkGo: n.check ? (n.check.go ?? null) : null,
       studiedAt: n.studiedAt,
       lastReviewedAt: n.lastReviewedAt || 0,
     };
@@ -218,6 +220,7 @@
     progress.nodes[n.slug] = {
       seen: true,
       status: n.status,
+      checkGo: n.check.go ?? null,
       studiedAt: n.studiedAt,
       lastReviewedAt: now,
     };
@@ -498,7 +501,7 @@
     if (node.selectedOption !== null) {
       const ok = node.selectedOption === chk.answer;
       whyEl.hidden = false;
-      whyEl.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong> ${escapeHtml(chk.why)}`;
+      whyEl.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong> ${escapeHtml(chk.why)}${sourceLink(chk)}`;
     } else {
       whyEl.hidden = true;
       whyEl.textContent = "";
@@ -525,6 +528,11 @@
     } else {
       mobileQuiz.hidden = true;
     }
+  }
+
+  function sourceLink(chk) {
+    if (!Number.isInteger(chk.go)) return "";
+    return `<a class="go-link" href="https://gateoverflow.in/${chk.go}" target="_blank" rel="noopener">Original on GATE Overflow #${chk.go}</a>`;
   }
 
   function escapeHtml(s) {
@@ -780,7 +788,7 @@
         });
         const ok = optIdx === chk.answer;
         whyBox.hidden = false;
-        whyBox.innerHTML = `<strong>${ok ? "Retained." : "Added to priority review."}</strong> ${escapeHtml(chk.why)}`;
+        whyBox.innerHTML = `<strong>${ok ? "Retained." : "Added to priority review."}</strong> ${escapeHtml(chk.why)}${sourceLink(chk)}`;
         nextBtn.hidden = false;
       });
       optsBox.appendChild(b);

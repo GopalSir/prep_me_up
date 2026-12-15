@@ -9,6 +9,10 @@ We welcome contributions adding new GATE CSE / DA subjects (Computer Networks, D
    ```bash
    python3 pipeline/ingest_pyq.py <your_file.json>
    ```
+   Then add the records to `pipeline/verified_pyqs.json` and regenerate the checks in `data.js`:
+   ```bash
+   python3 pipeline/sync_checks.py
+   ```
    Pull requests with unverified questions or AI-generated stems without official keys will be closed automatically.
 
 ## Adding a New Subject

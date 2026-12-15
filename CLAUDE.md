@@ -13,6 +13,7 @@ GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `
   1. An official IIT GATE Master Question Paper + Post-Challenge Final Answer Key (2007–2026), cross-referenced with a canonical **GATE Overflow** question ID, OR
   2. A deterministic Python simulation script in `pipeline/` whose output is mathematically asserted.
 - Run `python3 pipeline/ingest_pyq.py` before committing any new question nodes.
+- `check` objects in `data.js` are generated from `pipeline/verified_pyqs.json` by `python3 pipeline/sync_checks.py`. Never hand-edit a check in `data.js`. Removed or unmatched checks are logged in `pipeline/unverified_checks.json`.
 - Concept text (`term`, `note`, and the `q` prompts on parent nodes) is refresher material, not a PYQ. Keep it textbook-accurate and never label it with an exam source.
 
 ## 2. UI/UX Design Rules (Anti-Slop)

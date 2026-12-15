@@ -34,7 +34,8 @@ prep_me_up/
 ├── data.js               # GATE CSE Operating Systems graph, `q` prompts & checks
 ├── CLAUDE.md             # AI contributor guardrails (Anti-Slop + Zero Hallucination)
 ├── CONTRIBUTING.md       # How to add subjects & submit verified PYQs
-├── pipeline/             # Provenance schema, PYQ validator, deterministic trace generator
+├── pipeline/             # verified_pyqs.json (source of every check), validator, sync_checks.py,
+│                         # unverified_checks.json (removed checks + leads), trace generator
 └── spec/                 # Original requirements bundle, kept as delivered
     ├── docs/requirements/PRD.md
     ├── docs/architecture/{SYSTEM_ARCHITECTURE,UI_DESIGN_SYSTEM}.md
@@ -45,12 +46,17 @@ prep_me_up/
 
 ## Known Gaps
 
-- **Question provenance:** only 2 of the 15 `check` objects in `data.js` (`fcfs`, `semaphores`) have a record in `pipeline/sample_verified_pyqs.json` with a GATE Overflow ID. The other 13 carry a year/marks label but no verifiable record yet. Add a pipeline record for each, or remove it, before calling the bank "verified".
+- **Question coverage:** 8 of the 15 concept nodes have a verified check (see `pipeline/verified_pyqs.json`). The other 7 had checks in the original bundle that could not be matched to a real single-answer GATE (2007+) or ISRO question; they were removed and are logged with the closest real source in `pipeline/unverified_checks.json`. Three of those leads are multiple-select questions, which the app does not support yet.
+- **How checks were verified:** each record was matched to its GATE Overflow page and the accepted answer there, cross-checked against Testbook / GeeksforGeeks answer listings. The official answer-key PDFs were not opened. Stems are paraphrased (`"wording": "paraphrased"`); options and keys match the original.
 - **Phase 4 roadmap** (`spec/docs/implementation/IMPLEMENTATION_PLAN.md`) is not started: multi-subject registry, progress export/import, CI validation, offline service worker.
 
 ## Validating Questions Before Contributing
 
 ```bash
-python3 pipeline/ingest_pyq.py pipeline/sample_verified_pyqs.json
+python3 pipeline/ingest_pyq.py              # validate pipeline/verified_pyqs.json
+python3 pipeline/sync_checks.py             # write the verified checks into data.js
+python3 pipeline/sync_checks.py --check     # fail if data.js has drifted (for CI)
 python3 pipeline/generate_deterministic_traces.py
 ```
+
+`check` objects in `data.js` are generated. To add or fix a question, edit `pipeline/verified_pyqs.json` (one record per node `id`, with its GATE Overflow ID) and run `sync_checks.py`.

@@ -23,6 +23,7 @@
       "type": "string",
       "enum": [
         "GATE CSE",
+        "GATE IT",
         "GATE DA",
         "ISRO CS"
       ]
@@ -36,11 +37,16 @@
       "type": "string"
     },
     "marks": {
-      "type": "integer",
+      "type": [
+        "integer",
+        "null"
+      ],
       "enum": [
         1,
-        2
-      ]
+        2,
+        null
+      ],
+      "description": "GATE marks for the question; null for ISRO papers, which carry uniform marks."
     },
     "gate_overflow_id": {
       "type": "integer",
@@ -71,6 +77,21 @@
     "canonical_explanation": {
       "type": "string",
       "minLength": 15
+    },
+    "question_no": {
+      "type": "string",
+      "minLength": 1
+    },
+    "also_asked_as": {
+      "type": "string"
+    },
+    "wording": {
+      "type": "string",
+      "enum": [
+        "verbatim",
+        "paraphrased"
+      ],
+      "description": "paraphrased = same options and key, stem reworded; see the GATE Overflow page for the original."
     }
   }
 }

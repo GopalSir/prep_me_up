@@ -426,6 +426,7 @@ kbd + kbd { margin-left: 3px; }
   font-size: 13px;
   line-height: 1.5;
   color: var(--text);
+  white-space: pre-line; /* statement lists (I. II. III.) break onto their own lines */
 }
 .quiz-options {
   display: flex;
@@ -831,3 +832,16 @@ kbd + kbd { margin-left: 3px; }
   touch-action: manipulation;
 }
 .mq-toggle + .close-x { margin-left: 0; }
+
+/* source link under a check's explanation */
+.go-link {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.go-link:hover { color: var(--accent); }
