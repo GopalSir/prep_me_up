@@ -91,7 +91,7 @@
   const STORAGE_KEY = "gate_explorer_progress_v2";
   const RECALL_WINDOW_MS = 48 * 60 * 60 * 1000; // recall draws from the last 48 hours
   const RECALL_COUNT = 2;
-  const H_GAP_DESKTOP = 34, H_GAP_PHONE = 18;
+  const H_GAP_DESKTOP = 34, H_GAP_PHONE = 10;
   const V_GAP_DESKTOP = 78, V_GAP_PHONE = 56;
   const SPRING_K = 140;
   const SPRING_D = 2 * Math.sqrt(SPRING_K); // critically damped
@@ -161,7 +161,7 @@
       qLevel: null,                    // open question level, or null
       session: {},                     // per-level answer state for this visit
       el: null, card: null, qEl: null, path: null,
-      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, h: 0, w: 0, cw: NODE_W,
+      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, v: 1, h: 0, w: 0, cw: NODE_W,
     };
     allNodes.push(n);
     n.children = (d.a || []).map((c, i) => buildTerm(c, n, i));
@@ -213,7 +213,10 @@
   function applySizing() {
     const vw = stage.clientWidth;
     const phone = vw < 640;
-    NODE_W = Math.round(Math.max(150, Math.min(210, vw * 0.42)));
+    // On phones, three sibling cards (the most any node has) fit side by side; long titles wrap.
+    NODE_W = phone
+      ? Math.floor((vw - 16 - 2 * H_GAP_PHONE) / 3)
+      : Math.round(Math.max(150, Math.min(210, vw * 0.42)));
     Q_W = Math.round(Math.min(420, vw - 24));
     H_GAP = phone ? H_GAP_PHONE : H_GAP_DESKTOP;
     V_GAP = phone ? V_GAP_PHONE : V_GAP_DESKTOP;
@@ -484,7 +487,12 @@
   function cardScale(n) { return n.qLevel ? 1 : 1.03; }
   // Camera scale: the student's zoom, but never so large that the focused card is wider than the screen.
   function viewScale(n) {
-    return Math.min(cam.zoom, (stage.clientWidth - 16) / (n.cw * cardScale(n)));
+    let w = n.cw * cardScale(n);
+    // When the focused card is open, its whole row of children must fit across the screen too.
+    if (!n.qLevel && n.expanded && n.children.length) {
+      w = Math.max(w, n.children.reduce((sum, c, i) => sum + c.cw + (i ? H_GAP : 0), 0));
+    }
+    return Math.min(cam.zoom, (stage.clientWidth - 16) / w);
   }
   // An open question that is taller than the free screen space scrolls inside its card.
   function capQuestionHeight(n) {
@@ -900,6 +908,11 @@
       const ft = n === focus ? 1 : 0;
       n.a = ease(n.a, 1, dtFrame, 9);
       n.f = ease(n.f, ft, dtFrame, 12);
+      // A card that would be cut by the screen edge fades out instead of showing half its text.
+      const half = (n.cw / 2) * cam.s, sx = stage.clientWidth / 2 + (n.x - cam.x) * cam.s;
+      const inside = n === focus || (sx - half >= 0 && sx + half <= stage.clientWidth);
+      n.v = ease(n.v, inside ? 1 : 0, dtFrame, 14);
+      if (Math.abs((inside ? 1 : 0) - n.v) > 0.002) moving = true;
       if (1 - n.a > 0.002 || Math.abs(ft - n.f) > 0.002) moving = true;
     }
     cam.s = ease(cam.s, cam.ts, dtFrame, 12);
@@ -911,7 +924,8 @@
     for (const n of vis) {
       const sc = 0.84 + 0.16 * n.a + (n.qLevel ? 0 : 0.03 * n.f);
       n.el.style.transform = `translate(${n.x - n.cw / 2}px, ${n.y}px) scale(${sc})`;
-      n.el.style.opacity = n.a;
+      n.el.style.opacity = n.a * n.v;
+      n.el.style.pointerEvents = n.v < 0.5 ? "none" : "";
       n.el.style.zIndex = n === focus ? 2 : 1;
       if (n.path) {
         const p = n.parent;
@@ -919,7 +933,7 @@
         const x2 = n.x, y2 = n.y;
         const my = (y1 + y2) / 2;
         n.path.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
-        n.path.style.opacity = n.a;
+        n.path.style.opacity = n.a * Math.min(n.v, p.v);
       }
     }
 
