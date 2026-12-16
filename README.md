@@ -4,6 +4,8 @@ A zero-build, static study game for the nine core **GATE CSE** subjects. The who
 
 ## How it works
 
+The app opens on **Challenge**; the tabs are Challenge, Island, Solve and Recall.
+
 - **Island:** pan with one finger, pinch or scroll to zoom, and tap an island to fly in. Tapping a tile opens a sheet with three tiers:
   - **Concept Check** (easy): one-step recall. Clearing it lights the tile softly.
   - **Trap Check** (medium): the common mistake or a 15-second mental calculation. Clearing it gives a crisp mid-tone.

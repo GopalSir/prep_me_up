@@ -4,7 +4,7 @@ GATE Island: a zero-build static web app (`index.html`, `style.css`, `app.js`, g
 
 - **Interaction contract** (keep it):
   - Island: one-finger pan, pinch/wheel zoom, and a single Recenter button. Tapping a far-away island flies to it. Tapping a tile opens a bottom sheet (a right panel at ≥900px) with three tiers: Concept Check (easy), Trap Check (medium) and Past-year (hard, only where a real PYQ exists). Clearing a tier lights the tile: unvisited dark slate → soft lit → crisp mid-tone → raised with an orange glow.
-  - Tabs: Island, Solve (subjects × E/M/H, 5/10/20 questions), Recall (2 questions from answers 6–48 h old, wrong ones first, else the weakest tiles; once a day, with a dot on the tab when due), and Challenge (a link plus QR carrying the question ids; the friend sees only their own score; no backend).
+  - Tabs, in this order: Challenge (the app opens on it, unless the URL carries an incoming challenge, which opens its start screen), Island, Solve (subjects × E/M/H, 5/10/20 questions), and Recall (2 questions from answers 6–48 h old, wrong ones first, else the weakest tiles; once a day, with a dot on the tab when due). Challenge makes a link plus QR carrying the question ids; the friend sees only their own score; no backend.
 - **Every question is solvable in the head in 15–30 seconds.** No pen-and-paper numericals in Concept/Trap Checks.
 - Progress is stored in `localStorage` under `gate_island_v1`: `{ n: {nodeId: {c, t, p, r, w, at}}, q: {questionId: 1}, log, days, solve, chal, flags }`. Question ids are FNV-1a hashes of `node:concept`, `node:trap` and `node:pyq:level`, and challenge links depend on them, so never change the hashing.
 - `spec/` is the original requirements bundle. It is read-only and superseded by the contract above.

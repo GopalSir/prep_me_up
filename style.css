@@ -232,6 +232,10 @@ body.sheet-open .fab { display: none; }
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .panel-in { max-width: var(--panel-w); margin: 0 auto; padding: calc(var(--top-h) + var(--sp-2)) var(--sp-4) var(--sp-6); }
+.panel .sticky-go {
+  position: sticky; bottom: 0; margin: var(--sp-4) calc(-1 * var(--sp-4)) calc(-1 * var(--sp-6));
+  padding: var(--sp-3) var(--sp-4) var(--sp-4); background: linear-gradient(transparent, var(--base) 30%);
+}
 .panel h1 { margin: 0; font-size: var(--fs-lg); letter-spacing: var(--track-head); font-weight: 650; }
 .panel .sub { margin: var(--sp-1) 0 var(--sp-4); color: var(--ink-2); font-size: var(--fs-sm); line-height: var(--lh-body); }
 .label { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--ink-3); letter-spacing: var(--track-label); text-transform: uppercase; margin: var(--sp-4) 0 var(--sp-2); }

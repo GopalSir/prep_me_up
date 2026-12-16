@@ -714,6 +714,7 @@
   const sheet = $("sheet");
   let sheetNode = null;
   function openNode(n, tier) {
+    if (tab !== "island") setTab("island");
     selected = n.tile; sheetNode = n;
     sheet.hidden = false; document.body.classList.add("sheet-open");
     renderSheet(n, tier);
@@ -830,7 +831,7 @@
   function setTab(name) {
     tab = name;
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
-    if (name === "island") { panel.hidden = true; panel.replaceChildren(); draw(); return; }
+    if (name === "island") { panel.hidden = true; panel.replaceChildren(); draw(); islandHint(); return; }
     closeSheet();
     panel.hidden = false;
     panel.scrollTop = 0;
@@ -1064,7 +1065,7 @@
     name.placeholder = "Shown to your friend"; name.style.height = "40px";
     name.addEventListener("input", () => { cfg.by = name.value.trim(); save(); });
     inner.append(name);
-    const row = mk("div", "row");
+    const row = mk("div", "row sticky-go");
     const go = mk("button", "btn primary grow", "Create challenge"); go.type = "button";
     go.addEventListener("click", () => {
       const sel = {};
@@ -1137,11 +1138,13 @@
   Object.assign(cam, fitAll());
   updateStats();
   requestAnimationFrame(frame);
-  if (!incomingChallenge() && !S.flags.hint) {
+  function islandHint() { // first visit to the Island tab only
+    if (S.flags.hint) return;
     toast("Tap an island to zoom in, tap a tile to answer. Pinch or scroll to zoom.", 5000);
     canvas.addEventListener("pointerdown", () => { $("toast").hidden = true; }, { once: true });
     S.flags.hint = 1; save();
   }
+  if (!incomingChallenge()) setTab("challenge"); // the app opens on Challenge
   // Test hook for tools/render_check.js (read-only view of the layout).
   window.__island = { tiles, cam, proj: (t) => proj(t.x, t.y, t.h0), openNode: id => openNode(byId.get(id)), setTab, nodes, questions };
 })();
