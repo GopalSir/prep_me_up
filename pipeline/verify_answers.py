@@ -11,6 +11,7 @@ Usage:
 """
 import json
 import math
+import struct
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -353,6 +354,385 @@ def disk_numbers():
     expect_option("disk-time", "medium", f"{100 * (10 + 60_000 / 6000 / 2) / 1000:.2f} s")
     rot = 60_000 / 6000
     expect_value("disk-time", "hard", round(3000 * (5 + rot / 2 + rot / 500) / 1000, 2))
+
+
+# ---------------------------------------------------------------- digital logic
+def bexpr(text):
+    """Parse a Boolean expression in the notation our stems use: X' is NOT X, juxtaposition or ·
+    is AND, + is OR, ⊕ is XOR, ⊙ is XNOR, 0/1 are constants, names are a letter plus optional
+    digits (Q1, b3). Returns (function of a dict of variable values, sorted variable names)."""
+    toks, i = [], 0
+    while i < len(text):
+        c = text[i]
+        if c.isspace():
+            i += 1
+        elif c.isalpha():
+            j = i + 1
+            while j < len(text) and text[j].isdigit():
+                j += 1
+            toks.append(("v", text[i:j])); i = j
+        else:
+            toks.append((c, c)); i += 1
+    pos = 0
+
+    def peek():
+        return toks[pos][0] if pos < len(toks) else None
+
+    def take():
+        nonlocal pos
+        pos += 1
+        return toks[pos - 1]
+
+    def atom():
+        t = take()
+        if t[0] == "(":
+            f = orx()
+            assert take()[0] == ")", text
+        elif t[0] == "v":
+            f = (lambda name: lambda e: e[name])(t[1])
+        elif t[0] in "01":
+            f = (lambda k: lambda e: k)(int(t[0]))
+        else:
+            raise AssertionError(f"bad token {t} in {text!r}")
+        while peek() == "'":
+            take(); f = (lambda g: lambda e: 1 - g(e))(f)
+        return f
+
+    def andx():
+        f = atom()
+        while peek() in ("v", "(", "·", "0", "1"):
+            if peek() == "·":
+                take()
+            g = atom(); f = (lambda a, b: lambda e: a(e) & b(e))(f, g)
+        return f
+
+    def xorx():
+        f = andx()
+        while peek() in ("⊕", "⊙"):
+            op = take()[0]; g = andx()
+            f = (lambda a, b, x: lambda e: (a(e) ^ b(e)) ^ x)(f, g, op == "⊙")
+        return f
+
+    def orx():
+        f = xorx()
+        while peek() == "+":
+            take(); g = xorx(); f = (lambda a, b: lambda e: a(e) | b(e))(f, g)
+        return f
+
+    f = orx()
+    assert pos == len(toks), f"trailing tokens in {text!r}"
+    return f, sorted({t[1] for t in toks if t[0] == "v"})
+
+
+def table(text, names):
+    """Truth table of an expression as a tuple over all assignments of names (first name = MSB)."""
+    f, used = bexpr(text)
+    assert set(used) <= set(names), (text, used, names)
+    n = len(names)
+    return tuple(f({v: (i >> (n - 1 - k)) & 1 for k, v in enumerate(names)}) for i in range(2 ** n))
+
+
+def same(a, b, names):
+    return table(a, names) == table(b, names)
+
+
+def minterms(text, names):
+    return {i for i, bit in enumerate(table(text, names)) if bit}
+
+
+def only_true(node, level, holds):
+    """Assert the keyed options are exactly those for which holds(option_text) is True."""
+    r = key(node, level)
+    want = sorted(r["answer"]) if isinstance(r["answer"], list) else [r["answer"]]
+    got = [i for i, o in enumerate(r["options"]) if holds(o)]
+    assert got == want, f"{node}/{level}: computed {got}, key {want}"
+
+
+def tc(v, n):
+    return v & ((1 << n) - 1)
+
+
+def from_tc(p, n):
+    return p - (1 << n) if p >> (n - 1) else p
+
+
+def prime_implicants(ones, dc, n):
+    """Quine-McCluskey. Implicants are (value, mask) with mask bits = eliminated variables."""
+    cur = {(m, 0) for m in ones | dc}
+    primes = set()
+    while cur:
+        nxt, used = set(), set()
+        for a in cur:
+            for b in cur:
+                if a[1] == b[1] and bin(a[0] ^ b[0]).count("1") == 1:
+                    nxt.add((a[0] & b[0], a[1] | (a[0] ^ b[0]))); used |= {a, b}
+        primes |= cur - used
+        cur = nxt
+    return primes
+
+
+def covers(imp, m):
+    return (m & ~imp[1]) == (imp[0] & ~imp[1])
+
+
+def nor_min_gates(target, n, literals, limit):
+    """Fewest 2-input NOR gates whose last gate computes target (a truth-table bitmask over n
+    variables). Gate inputs are the given literals or outputs of earlier gates."""
+    full = (1 << 2 ** n) - 1
+
+    def search(avail, k):
+        if k == 0:
+            return False
+        for i, a in enumerate(avail):
+            for b in avail[i:]:
+                out = ~(a | b) & full
+                if k == 1 and out == target:
+                    return True
+                if k > 1 and out not in avail and search(avail + [out], k - 1):
+                    return True
+        return False
+
+    for k in range(1, limit + 1):
+        if search(list(literals), k):
+            return k
+    return None
+
+
+def lit_masks(n):
+    """Truth-table bitmasks of the n variables and their complements (variable 0 = MSB)."""
+    full = (1 << 2 ** n) - 1
+    out = []
+    for k in range(n):
+        m = sum(1 << i for i in range(2 ** n) if (i >> (n - 1 - k)) & 1)
+        out += [m, full & ~m]
+    return out
+
+
+def tt_mask(text, names):
+    return sum(1 << i for i, bit in enumerate(table(text, names)) if bit)
+
+
+@check
+def dl_numbers():
+    # n-bit 2's complement range, checked for n = 2..8 against each option read as a formula
+    def rng(o, n):
+        lo, hi = o.replace("^", "**").replace("+(", "(").split(" to ")
+        return eval(lo, {"n": n}), eval(hi, {"n": n})
+    only_true("digital-logic", "easy",
+              lambda o: all(rng(o, n) == (min(from_tc(p, n) for p in range(2 ** n)),
+                                          max(from_tc(p, n) for p in range(2 ** n))) for n in range(2, 9)))
+    # sign-magnitude X - Y: smallest width (sign + magnitude) that holds every result
+    def sm_bits_needed(n):
+        vals = range(-(2 ** (n - 1) - 1), 2 ** (n - 1))
+        big = max(abs(x - y) for x in vals for y in vals)
+        return 1 + big.bit_length()
+    only_true("digital-logic", "medium",
+              lambda o: all(eval(o.replace(" bits", ""), {"n": n}) == sm_bits_needed(n) for n in range(3, 8)))
+    # unsigned 5.3 fixed point
+    vals = {"i": Fraction("31.500"), "ii": Fraction("0.875"), "iii": Fraction("12.100"), "iv": Fraction("3.001")}
+    bad = [k for k, v in vals.items() if (v * 8).denominator != 1 or v > Fraction(255, 8)]
+    assert bad == ["iii", "iv"], bad
+    expect_option("digital-logic", "hard", "Only (iii) and (iv) cannot be exactly represented")
+    expect_option("dl-numbers", "easy", str(min(from_tc(p, 8) for p in range(256))))
+    x = len({from_tc(p, 16) for p in range(2 ** 16)})
+    y = len({(-1 if p >> 15 else 1) * (p & 0x7FFF) for p in range(2 ** 16)})
+    expect_value("dl-numbers", "medium", x - y)
+    # overflow rule: test every option against all 8-bit additions
+    def flags(a, b):
+        A, B = tc(a, 8), tc(b, 8)
+        s, c, carries = 0, 0, []
+        for i in range(8):
+            ai, bi = A >> i & 1, B >> i & 1
+            s |= (ai ^ bi ^ c) << i; c = (ai & bi) | (c & (ai ^ bi)); carries.append(c)
+        bits = {f"A{i}": A >> i & 1 for i in range(8)} | {f"B{i}": B >> i & 1 for i in range(8)} | {f"S{i}": s >> i & 1 for i in range(8)}
+        return bits, carries, not -128 <= a + b <= 127
+    cases = [flags(a, b) for a in range(-128, 128) for b in range(-128, 128)]
+    def rule(o):
+        if o == "When the carry bit C7 is 1":
+            return lambda bits, cs: cs[7] == 1
+        if o.startswith("When all the carry bits"):
+            return lambda bits, cs: all(cs)
+        f, _ = bexpr(o[len("When "):-len(" is 1")])
+        return lambda bits, cs: f(bits) == 1
+    only_true("dl-numbers", "hard", lambda o: all(rule(o)(b, cs) == ov for b, cs, ov in cases))
+
+
+@check
+def dl_bases():
+    expect_option("dl-base", "easy", format(int("210", 3), "X"))
+    v, digits = int("132", 4), ""
+    while v:
+        digits, v = str(v % 5) + digits, v // 5
+    expect_value("dl-base", "medium", int(digits))
+    sols = [(x, y) for x in range(5, 200) for y in range(8) if 4 * x + 3 == 8 * y + 3]
+    expect_value("dl-base", "hard", len(sols))
+    p = format(tc(-28, 16), "016b")
+    expect_option("dl-twos", "easy", " ".join(p[i:i + 4] for i in range(0, 16, 4)))
+    expect_value("dl-twos", "medium", from_tc(0b1111111111110101, 16))
+    p8 = 8 * from_tc(0xF87B, 16)
+    assert -2 ** 15 <= p8 < 2 ** 15
+    expect_option("dl-twos", "hard", f"{tc(p8, 16):04X} (hex)")
+
+
+def f32(h):
+    return struct.unpack(">f", bytes.fromhex(h))[0]
+
+
+@check
+def dl_float():
+    s, e, f = 1, 0b10000001, 0b11110000000000000000000
+    expect_value("dl-float", "easy", (-1) ** s * (1 + f / 2 ** 23) * 2 ** (e - 127))
+    X, Y, Z = f32("C1100000"), f32("40C00000"), f32("41400000")
+    only_true("dl-float", "medium", lambda o: eval(o.replace("4(", "4*(").replace("2Y", "2*Y").replace("4X", "4*X").replace("3Z", "3*Z").replace("= 0", "== 0"), {"X": X, "Y": Y, "Z": Z}))
+    prod = struct.unpack(">I", struct.pack(">f", f32("C1800000") * f32("3F5C2EF4")))[0]
+    expect_option("dl-float", "hard", f"0x{prod:08X}")
+
+
+@check
+def dl_adders():
+    def overflows(o):
+        a, b = (int(t.split("= ")[1], 2) for t in o.split(" and "))
+        return not -8 <= from_tc(a, 4) + from_tc(b, 4) <= 7
+    only_true("dl-adders", "easy", overflows)
+    def ripple(a, b):  # stages a carry crosses: A = 1 can only start one, at bit 0
+        A, B, c, stages = tc(a, 8), tc(b, 8), 0, 0
+        for i in range(8):
+            ai, bi = A >> i & 1, B >> i & 1
+            c = (ai & bi) | (c & (ai ^ bi))
+            if not c:
+                break
+            stages += 1
+        return stages
+    worst = max(range(-128, 128), key=lambda b: (ripple(1, b), -abs(b)))
+    assert [b for b in range(-128, 128) if ripple(1, b) == ripple(1, worst)] == [worst]
+    expect_value("dl-adders", "medium", worst)
+    q = [int(c) for c in reversed("1010010010101010")]
+    pairs = list(zip(q, [0] + q[:-1]))
+    expect_value("dl-adders", "hard", pairs.count((1, 0)) + pairs.count((0, 1)))
+
+
+@check
+def dl_boolean():
+    v3 = ["x", "y", "z"]
+    def identity(o):
+        if o.endswith(", if xy = 0"):
+            lhs, rhs = o[:-len(", if xy = 0")].split(" = ")
+            return all(a == b for a, b, c in zip(table(lhs, v3), table(rhs, v3), table("xy", v3)) if c == 0)
+        return same(*o.split(" = "), v3)
+    only_true("dl-boolean", "easy", lambda o: not identity(o))
+    expect_option("dl-boolean", "medium",
+                  " + ".join(f"m{m}" for m in sorted(minterms("PQ + QR' + PR'", ["P", "Q", "R"]))))
+    f = {0, 4, 5, 7, 8, 9, 13, 15}
+    stem = key("dl-boolean", "hard")["question"]
+    exprs = {line[1]: line[4:] for line in stem.split("\n") if line[:1] == "("}
+    bad = sorted(k for k, e in exprs.items() if minterms(e, ["w", "x", "y", "z"]) != f)
+    assert bad == ["S"], bad
+    expect_option("dl-boolean", "hard", "S only")
+    only_true("dl-xor", "easy", lambda o: not same(o, "(x ⊕ y)'", ["x", "y"]))
+    nand = lambda a, b: f"(({a})' + ({b})')"
+    s1 = same(nand(nand("P", "Q"), "R"), nand("P", nand("Q", "R")), ["P", "Q", "R"])
+    s2 = same(nand("Q", "R"), nand("R", "Q"), ["Q", "R"])
+    assert (s1, s2) == (False, True)
+    expect_option("dl-xor", "medium", "Only S2 is true")
+    only_true("dl-xor", "hard", lambda o: not same(*o.split(" = "), ["P", "Q"]))
+
+
+@check
+def dl_kmaps():
+    v = ["P", "Q", "R", "S"]
+    ones, dc = {0, 5, 10, 15}, {2, 7, 8, 13}
+    ok = lambda o: all(table(o, v)[m] == (m in ones) for m in range(16) if m not in dc)
+    lits = lambda o: sum(c.isalpha() for c in o)
+    fits = [o for o in key("dl-kmap", "easy")["options"] if ok(o)]
+    best = min(fits, key=lits)
+    assert [o for o in fits if lits(o) == lits(best)] == [best]
+    expect_option("dl-kmap", "easy", best)
+    expect_value("dl-kmap", "medium", len(prime_implicants({0, 2, 4, 5, 6, 10}, set(), 4)))
+    ones, dc = {0, 2, 5, 7, 9, 11}, {3, 8, 10, 12, 14}
+    pis = prime_implicants(ones, dc, 4)
+    essential = {p for p in pis if any([q for q in pis if covers(q, m)] == [p] for m in ones)}
+    expect_value("dl-kmap", "hard", len(essential))
+    # gate counts: brute force over all circuits of 2-input NOR gates
+    abc = ["A", "B", "C"]
+    target = tt_mask("AB + C", abc)
+    plain = lit_masks(3)[0::2]
+    assert nor_min_gates(target, 3, lit_masks(3), 3) == 3 == nor_min_gates(target, 3, plain, 3)
+    expect_option("dl-forms", "easy", "3")
+    v = ["w", "x", "y", "z"]
+    ones, dc = {0, 1, 2, 3, 7, 8, 10}, {5, 6, 11, 15}
+    only_true("dl-forms", "medium", lambda o: all(table(o[4:], v)[m] == (m in ones) for m in range(16) if m not in dc))
+    target = sum(1 << m for m in (0, 2, 5, 7, 8, 10, 13, 15))
+    expect_value("dl-forms", "hard", nor_min_gates(target, 4, lit_masks(4), 4))
+
+
+@check
+def dl_combinational():
+    expect_option("dl-comb", "easy", f"{2 ** 4} : 1 multiplexer")
+    expect_value("dl-mux", "medium", math.ceil(math.log2(32)))
+    def mux_conn(o):
+        conn = dict(reversed(part.split(" to ")) for part in o.split(", "))
+        return f"({conn['Z']})'({conn['X']}) + ({conn['Z']})({conn['Y']})"
+    only_true("dl-mux", "hard", lambda o: same(mux_conn(o), "T + R", ["R", "T"]))
+    m = 10
+    assert 2 ** m == 1024
+    expect_value("dl-decoders", "medium", m + 2 ** m)
+    expect_option("dl-decoders", "hard", str(64 // 8 + 1))
+
+
+@check
+def dl_sequential():
+    # counter + decoder: the outputs form a single 1 moving round k = 2^n lines (ring counter)
+    n = 3
+    outs = [tuple(int(c == i) for c in range(2 ** n)) for i in range(2 ** n)]
+    assert all(outs[(i + 1) % 8] == outs[i][-1:] + outs[i][:-1] for i in range(8))
+    expect_option("dl-seq", "easy", "k-bit ring counter")
+    rows = [l.split(" | ") for l in key("dl-seq", "medium")["question"].split("\n") if l[:1] in "01"]
+    fsm = {(a + b, x): (na + nb, out) for a, b, x, na, nb, out in rows}
+    frontier, depth = {"00"}, 0
+    while True:
+        depth += 1
+        hit = any(fsm[(s, b)] == ("01", "1") for s in frontier for b in "01")
+        if hit:
+            break
+        frontier = {fsm[(s, b)][0] for s in frontier for b in "01"}
+    expect_option("dl-seq", "medium", str(depth))
+    inp, out = "00100011000011100", "00000001000001100"
+    def run(o):
+        t, y = (part.split(" = ")[1] for part in o.split(", "))
+        ft, _ = bexpr(t); fy, _ = bexpr(y)
+        s, res = 0, ""
+        for c in inp:
+            e = {"s": s, "b": int(c)}
+            res += str(fy(e)); s = ft(e)
+        return res == out
+    only_true("dl-seq", "hard", run)
+    expect_option("dl-ff", "easy", str(math.ceil(math.log2(258))))
+    rows = [l.split(" | ") for l in key("dl-ff", "medium")["question"].split("\n") if l[:1] in "01"]
+    nxt = {(int(a), int(b)): (int(c), int(d)) for a, b, c, d in rows}
+    assert len(nxt) == 4
+    def tff(o):
+        t1, t0 = (part.split(" = ")[1] for part in o.split(", "))
+        return all((table(t1, ["Q1", "Q0"])[q1 * 2 + q0], table(t0, ["Q1", "Q0"])[q1 * 2 + q0]) == (q1 ^ a, q0 ^ b)
+                   for (q1, q0), (a, b) in nxt.items())
+    only_true("dl-ff", "medium", tff)
+    d, q, seq = 1, 0, [0]
+    for _ in range(8):
+        d, q = q, (1 - q if d else q)
+        seq.append(q)
+    seq_s = "".join(map(str, seq))
+    only_true("dl-ff", "hard", lambda o: seq_s.startswith(o.rstrip(".")))
+    expect_value("dl-counters", "easy", 16 / 64e-6 / 1000)
+    seq = [0, 0, 1, 1, 2, 2, 3, 3]
+    states = len({(seq[i], seq[(i + 1) % 8]) for i in range(8)})
+    expect_value("dl-counters", "medium", math.ceil(math.log2(states)))
+    rows = [l.split(" | ") for l in key("dl-counters", "hard")["question"].split("\n") if l[:1] in "01"]
+    want = {"".join(r[:3]): "".join(r[3:]) for r in rows}
+    names = ["P", "Q1", "Q0"]
+    def dff(o):
+        d1 = o.split(", ")[0].split(" = ")[1]; d0 = o.split(", ")[1].split(" = ")[1]
+        t1, t0 = table(d1, names), table(d0, names)
+        return all(f"{t1[int(k, 2)]}{t0[int(k, 2)]}" == v for k, v in want.items())
+    only_true("dl-counters", "hard", dff)
 
 
 if __name__ == "__main__":

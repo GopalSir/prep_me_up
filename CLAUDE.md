@@ -1,6 +1,6 @@
 # CLAUDE.md — Project Engineering & Design Guardrails
 
-GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `app.js`, `data.js`). Students walk a concept graph of the GATE CSE Operating Systems syllabus and press **Tab** on any node to cycle its past-year question through Easy → Medium → Hard → hidden. Most students use it on phones.
+GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `app.js`, `data.js`). Students walk a concept graph of the GATE CSE syllabus (root card GATE CSE 2026, one branch per core CS subject; no engineering maths or aptitude) and press **Tab** on any node to cycle its past-year question through Easy → Medium → Hard → hidden. Most students use it on phones.
 
 - **Interaction contract** (keep it): Enter opens a node or goes deeper; ←/→ move between siblings, and past either edge go up to the parent; ↑ goes up. Tab cycles the focused node's question; Shift+Tab goes back. Keys 1–4 answer (or toggle, for multi-select), Enter checks multi-select, digits type numerical answers. Moving focus closes the open question. On touch, the Q button in the dock does what Tab does.
 - **First-layer hint:** the first time a student reaches a depth-1 node, a popup explains Tab (Q on phones). It stays until the student uses Tab/Q or closes it once.
@@ -21,6 +21,7 @@ GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `
   1. `python3 pipeline/ingest_pyq.py` (schema, coverage, answer shape)
   2. `python3 pipeline/verify_answers.py` (recomputes every numerical/algorithmic answer by simulation; add a check for any new computable question)
   3. `python3 pipeline/build_data.py --check`
+- Tables in a stem are lines of `|`-separated cells (first line is the header, no `;(){}=` in rows); the app draws them as tables. Write NOT as a prime (`X'`).
 - Question stems are reworded in our own words with all data, code and statement lists kept; options, their order and the key follow the original paper. Explanations are written for this project, never copied from the source site.
 - Exclude questions whose key is disputed or depends on an unstated assumption (e.g. GATE 2015-2 Q on 6 resources, GATE 2015-1 SCAN distance, GATE 2004 two-level TLB timing), and questions whose data lives only in a figure we cannot reproduce in text.
 - Difficulty: Easy = one-step conceptual recall; Medium = a short calculation or a trap; Hard = multi-step simulation or 2-mark reasoning.

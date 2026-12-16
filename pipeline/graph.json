@@ -204,6 +204,117 @@
             ]
           }
         ]
+      },
+      {
+        "id": "digital-logic",
+        "tag": "GATE CSE",
+        "term": "Digital Logic",
+        "note": "How numbers are stored in bits, and how gates and flip-flops compute and remember them.",
+        "q": "What are the two kinds of digital circuit, and what separates them?",
+        "a": [
+          {
+            "id": "dl-numbers",
+            "tag": "Core 01",
+            "term": "Number Systems",
+            "note": "Fixed-width bit patterns for integers and reals: positional bases, signed forms and floating point.",
+            "q": "Why does an n-bit 2's complement range have one more negative value than positive?",
+            "a": [
+              {
+                "id": "dl-base",
+                "tag": "Radix",
+                "term": "Base Conversion",
+                "note": "A digit string d_k...d_0 in base r means Σ d_i·r^i. Convert to another base by repeated division, or by regrouping bits (3 per octal digit, 4 per hex digit)."
+              },
+              {
+                "id": "dl-twos",
+                "tag": "Signed",
+                "term": "Two's Complement",
+                "note": "Negate by inverting every bit and adding 1. Range is -2^(n-1) to 2^(n-1) - 1, with a single zero. Sign-extend by copying the top bit."
+              },
+              {
+                "id": "dl-float",
+                "tag": "IEEE 754",
+                "term": "Floating Point",
+                "note": "Single precision: 1 sign bit, 8 exponent bits with bias 127, 23 fraction bits. A normal value is (-1)^s × 1.f × 2^(e-127)."
+              },
+              {
+                "id": "dl-adders",
+                "tag": "Arithmetic",
+                "term": "Binary Arithmetic",
+                "note": "Overflow in 2's complement addition: both operands share a sign and the sum has the other one. A ripple-carry adder's delay grows with the carry chain."
+              }
+            ]
+          },
+          {
+            "id": "dl-boolean",
+            "tag": "Core 02",
+            "term": "Boolean Algebra",
+            "note": "Algebra of AND, OR and NOT on 0 and 1, used to describe and simplify logic functions.",
+            "q": "How do you check whether two Boolean expressions are equal?",
+            "a": [
+              {
+                "id": "dl-xor",
+                "tag": "Operators",
+                "term": "XOR & XNOR",
+                "note": "a ⊕ b = a'b + ab' and XNOR is its complement. XOR is associative and commutative; complementing one input complements the result."
+              },
+              {
+                "id": "dl-kmap",
+                "tag": "Minimisation",
+                "term": "K-Maps & Prime Implicants",
+                "note": "Group adjacent 1s (and don't-cares) in powers of 2. A prime implicant cannot grow further; it is essential if it alone covers some minterm."
+              },
+              {
+                "id": "dl-forms",
+                "tag": "Realisation",
+                "term": "SOP, POS & Gate Counts",
+                "note": "Sum of products groups the 1s; product of sums groups the 0s. NAND and NOR are each universal, so any function can be built from one of them."
+              }
+            ]
+          },
+          {
+            "id": "dl-comb",
+            "tag": "Core 03",
+            "term": "Combinational Circuits",
+            "note": "Circuits whose outputs depend only on the current inputs: no memory, no clock.",
+            "q": "What sets the delay of a combinational circuit?",
+            "a": [
+              {
+                "id": "dl-mux",
+                "tag": "Selectors",
+                "term": "Multiplexers",
+                "note": "A 2^n : 1 multiplexer routes one of 2^n data inputs to the output using n select lines. It can implement any function of its select variables."
+              },
+              {
+                "id": "dl-decoders",
+                "tag": "Address logic",
+                "term": "Decoders & Encoders",
+                "note": "A decoder turns an n-bit code into one of 2^n active lines. An encoder does the reverse; a priority encoder reports the highest active input."
+              }
+            ]
+          },
+          {
+            "id": "dl-seq",
+            "tag": "Core 04",
+            "term": "Sequential Circuits",
+            "note": "Circuits with memory: outputs depend on the inputs and the stored state, updated on clock edges.",
+            "q": "How does a Mealy machine differ from a Moore machine?",
+            "a": [
+              {
+                "id": "dl-ff",
+                "tag": "Storage",
+                "term": "Flip-Flops",
+                "note": "D: Q+ = D. T: Q+ = Q ⊕ T. JK: hold, reset, set or toggle. To drive a flip-flop from a next-state table, use its excitation table."
+              },
+              {
+                "id": "dl-counters",
+                "tag": "Counting",
+                "term": "Counters",
+                "note": "A mod-N counter needs ⌈log2 N⌉ flip-flops if each count is one state. A ripple counter divides the clock by 2 at every stage."
+              }
+            ]
+          }
+        ]
       }
     ]
   }

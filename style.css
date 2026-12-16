@@ -292,7 +292,28 @@ kbd + kbd { margin-left: var(--sp-1); }
   line-height: var(--lh-body);
   white-space: pre-line; /* statement lists and short code keep their lines */
 }
-.q-stem.code-ish { font-family: var(--font-mono); font-size: var(--fs-sm); }
+.q-stem .q-text { margin: 0; }
+.q-stem .q-text + .q-text,
+.q-stem .q-table-wrap + .q-text { margin-top: var(--sp-2); }
+.q-table-wrap {
+  margin-top: var(--sp-2);
+  overflow-x: auto; /* a wide table scrolls inside the card instead of widening it */
+  overscroll-behavior-x: contain;
+}
+.q-table {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+.q-table th,
+.q-table td {
+  padding: var(--sp-1) var(--sp-2);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.q-table th { color: var(--ink-2); font-weight: 500; border-bottom-color: var(--line-2); }
 
 .q-options { display: flex; flex-direction: column; gap: 6px; }
 .opt {

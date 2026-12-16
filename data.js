@@ -1367,6 +1367,755 @@ window.SUBJECT = {
             ]
           }
         ]
+      },
+      {
+        "id": "digital-logic",
+        "tag": "GATE CSE",
+        "term": "Digital Logic",
+        "note": "How numbers are stored in bits, and how gates and flip-flops compute and remember them.",
+        "q": "What are the two kinds of digital circuit, and what separates them?",
+        "questions": {
+          "easy": {
+            "type": "MCQ",
+            "source": "GATE CSE 2005 · 1M",
+            "url": "https://questions.examside.com/past-years/gate/question/pthe-range-of-integers-that-can-be-represented-by-an-n-b-gate-cse-digital-logic-ga1cajme8ola2tdp",
+            "q": "Which range of integers can an n-bit 2's complement number represent?",
+            "options": [
+              "-2^(n-1) to +(2^(n-1) - 1)",
+              "-(2^(n-1) - 1) to (2^(n-1) - 1)",
+              "-2^(n-1) to 2^(n-1)",
+              "-(2^(n-1) + 1) to (2^(n-1) - 1)"
+            ],
+            "answer": 0,
+            "why": "The most negative pattern is 100...0 = -2^(n-1) and the most positive is 011...1 = 2^(n-1) - 1. There is only one zero, so all 2^n patterns are used. The symmetric range in (B) belongs to sign-magnitude and 1's complement, which waste a pattern on -0."
+          },
+          "medium": {
+            "type": "MCQ",
+            "source": "GATE CSE 2019 · 1M",
+            "url": "https://questions.examside.com/past-years/gate/question/consider-z--x-y-where-x-y-and-z-are-all-in-sign-magnitu-gate-cse-digital-logic-number-systems-ihamaehurzzcaafv",
+            "q": "X, Y and Z are all in sign-magnitude form, and X and Y use n bits each. Z = X - Y. What is the fewest bits Z needs so that it never overflows?",
+            "options": [
+              "n + 1 bits",
+              "n - 1 bits",
+              "n + 2 bits",
+              "n bits"
+            ],
+            "answer": 0,
+            "why": "With n bits the largest magnitude is 2^(n-1) - 1. The worst case is a large positive X minus a large negative Y, giving magnitude 2(2^(n-1) - 1) = 2^n - 2. That needs n magnitude bits plus a sign bit: n + 1 bits."
+          },
+          "hard": {
+            "type": "MCQ",
+            "source": "GATE CSE 2018 · 2M",
+            "url": "https://questions.examside.com/past-years/gate/question/consider-the-unsigned-8-bit-fixed-point-binary-number-re-2018-marks-2-7ubceveqt0m6x5ut.htm",
+            "q": "An unsigned 8-bit fixed-point number b7 b6 b5 b4 b3 . b2 b1 b0 has its binary point between b3 and b2 (b7 is the most significant bit). Which of these decimal values can it NOT hold exactly?\n(i) 31.500  (ii) 0.875  (iii) 12.100  (iv) 3.001",
+            "options": [
+              "None of (i), (ii), (iii), (iv) can be exactly represented",
+              "Only (ii) cannot be exactly represented",
+              "Only (iii) and (iv) cannot be exactly represented",
+              "Only (i) and (ii) cannot be exactly represented"
+            ],
+            "answer": 2,
+            "why": "Five integer bits hold 0 to 31 and three fraction bits give steps of 1/8. A value fits exactly if it is at most 31.875 and is a multiple of 0.125. 31.5 = 252/8 and 0.875 = 7/8 fit. 12.1 x 8 = 96.8 and 3.001 x 8 = 24.008 are not whole numbers, so (iii) and (iv) cannot be stored exactly."
+          }
+        },
+        "a": [
+          {
+            "id": "dl-numbers",
+            "tag": "Core 01",
+            "term": "Number Systems",
+            "note": "Fixed-width bit patterns for integers and reals: positional bases, signed forms and floating point.",
+            "q": "Why does an n-bit 2's complement range have one more negative value than positive?",
+            "questions": {
+              "easy": {
+                "type": "MCQ",
+                "source": "GATE CSE 2013 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/the-smallest-integer-that-can-be-represented-by-an-8-bit-num-gate-cse-2013-marks-1-v0tcjwsozvea0dcd.htm",
+                "q": "What is the smallest integer an 8-bit 2's complement number can hold?",
+                "options": [
+                  "-256",
+                  "-128",
+                  "-127",
+                  "0"
+                ],
+                "answer": 1,
+                "why": "An 8-bit 2's complement number covers -2^7 to 2^7 - 1. The smallest value is -128, the pattern 1000 0000."
+              },
+              "medium": {
+                "type": "NAT",
+                "source": "GATE CSE 2016-2 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/let-x-be-the-number-of-distinct-16-bit-integers-in-2016-set-2-marks-1-8c2ivbxza1474pxc.htm",
+                "q": "X is the number of distinct integers that 16-bit 2's complement can represent, and Y is the number that 16-bit sign-magnitude can represent. Find X - Y.",
+                "answer": 1,
+                "tol": 0,
+                "why": "In 2's complement every one of the 2^16 patterns is a different integer, so X = 65536. Sign-magnitude has both +0 and -0, two patterns for one integer, so Y = 65535. X - Y = 1."
+              },
+              "hard": {
+                "type": "MCQ",
+                "source": "GATE CSE 2017-1 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/pwhen-two-8-bit-numbers-a7-cdots-a0-and-b7-cdot-gate-cse-digital-logic-ingr4shvddjjexmt",
+                "q": "Two 8-bit 2's complement numbers A7...A0 and B7...B0 (bit 0 least significant) are added with a ripple-carry adder, giving sum bits S7...S0 and carry bits C7...C0. When has overflow occurred? (X' means NOT X.)",
+                "options": [
+                  "When the carry bit C7 is 1",
+                  "When all the carry bits C7, ..., C0 are 1",
+                  "When A7·B7·S7' + A7'·B7'·S7 is 1",
+                  "When A0·B0·S0' + A0'·B0'·S0 is 1"
+                ],
+                "answer": 2,
+                "why": "Overflow happens only when both operands have the same sign and the sum has the other sign: two negatives give a non-negative result, or two non-negatives give a negative result. That is A7 B7 S7' + A7' B7' S7. A carry out alone is not overflow: -1 + 1 carries out and gives the correct 0."
+              }
+            },
+            "a": [
+              {
+                "id": "dl-base",
+                "tag": "Radix",
+                "term": "Base Conversion",
+                "note": "A digit string d_k...d_0 in base r means Σ d_i·r^i. Convert to another base by repeated division, or by regrouping bits (3 per octal digit, 4 per hex digit).",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2021-1 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/let-the-representation-of-a-number-in-base-3-be-210-what-is-gate-cse-theory-of-computation-finite-automata-and-regular-language-mel8gusk5smus1mz",
+                    "q": "A number is written as 210 in base 3. What is it in hexadecimal?",
+                    "options": [
+                      "21",
+                      "528",
+                      "D2",
+                      "15"
+                    ],
+                    "answer": 3,
+                    "why": "210 in base 3 is 2x9 + 1x3 + 0 = 21 in decimal. 21 = 1x16 + 5, so it is 15 in hexadecimal."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2023 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pa-particular-number-is-written-as-132-in-radix-4-represen-gate-cse-theory-of-computation-finite-automata-and-regular-language-vhbkzh04fyznqlgs",
+                    "q": "A number is 132 in radix 4. Write the same number in radix 5.",
+                    "answer": 110,
+                    "tol": 0,
+                    "why": "132 in radix 4 is 1x16 + 3x4 + 2 = 30. Dividing by 5 repeatedly: 30 = 6x5 + 0, 6 = 1x5 + 1, 1 = 0x5 + 1. Reading the remainders upward gives 110 in radix 5 (25 + 5 + 0 = 30)."
+                  },
+                  "hard": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2015-3 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/consider-the-equation-left-43-rightx-left-y-2015-set-3-marks-2-ecv2zv3vttrmmgd0.htm",
+                    "q": "(43) in base x equals (y3) in base 8, where x and y are unknown. How many solutions (x, y) are possible?",
+                    "answer": 5,
+                    "tol": 0,
+                    "why": "4x + 3 = 8y + 3 gives x = 2y. The digit 4 needs base x >= 5, and y is an octal digit from 0 to 7. So 2y >= 5 means y = 3, 4, 5, 6 or 7, with x = 6, 8, 10, 12, 14: five solutions."
+                  }
+                }
+              },
+              {
+                "id": "dl-twos",
+                "tag": "Signed",
+                "term": "Two's Complement",
+                "note": "Negate by inverting every bit and adding 1. Range is -2^(n-1) to 2^(n-1) - 1, with a single zero. Sign-extend by copying the top bit.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2019 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/in-16-bit-2s-complement-representation-the-decimal-number-gate-cse-digital-logic-number-systems-czmbtkhqgxyrjbmk",
+                    "q": "What is -28 in 16-bit 2's complement?",
+                    "options": [
+                      "1000 0000 1110 0100",
+                      "0000 0000 1110 0100",
+                      "1111 1111 1110 0100",
+                      "1111 1111 0001 1100"
+                    ],
+                    "answer": 2,
+                    "why": "+28 is 0000 0000 0001 1100. Invert every bit (1111 1111 1110 0011) and add 1: 1111 1111 1110 0100. Option (A) is sign-magnitude style, with only the top bit set."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2016-1 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/the-16-bit-2s-complement-representation-of-an-int-2016-set-1-marks-1-rfv14yvsbwlfieer.htm",
+                    "q": "The 16-bit 2's complement pattern of an integer is 1111 1111 1111 0101. What is the integer in decimal?",
+                    "answer": -11,
+                    "tol": 0,
+                    "why": "The top bit is 1, so it is negative. Invert (0000 0000 0000 1010) and add 1 to get 0000 0000 0000 1011 = 11. The integer is -11."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2010 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/p-is-a-16-bit-signed-integer-the-2s-complement-representtati-gate-cse-2010-marks-1-euyyxlna2pxx3ykz.htm",
+                    "q": "P is a 16-bit signed integer whose 2's complement form is F87B in hex. What is the 2's complement form of 8*P?",
+                    "options": [
+                      "C3D8 (hex)",
+                      "187B (hex)",
+                      "F878 (hex)",
+                      "987B (hex)"
+                    ],
+                    "answer": 0,
+                    "why": "Multiplying by 8 is a left shift by 3. F87B = 1111 1000 0111 1011; shifting left by 3 drops three leading 1s and appends 000: 1100 0011 1101 1000 = C3D8. No overflow: P = -1925, 8P = -15400 fits in 16 bits, and the result still starts with 1."
+                  }
+                }
+              },
+              {
+                "id": "dl-float",
+                "tag": "IEEE 754",
+                "term": "Floating Point",
+                "note": "Single precision: 1 sign bit, 8 exponent bits with bias 127, 23 fraction bits. A normal value is (-1)^s × 1.f × 2^(e-127).",
+                "questions": {
+                  "easy": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2021-1 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pconsider-the-following-representation-of-a-number-in-ieee-gate-cse-theory-of-computation-finite-automata-and-regular-language-boltrzqj72hhheyg",
+                    "q": "An IEEE 754 single-precision number (bias 127) has sign S = 1, exponent E = 10000001 and fraction F = 11110000000000000000000. What is its decimal value, to 2 decimal places?",
+                    "answer": -7.75,
+                    "tol": 0.01,
+                    "why": "E = 129, so the true exponent is 129 - 127 = 2. The significand is 1.1111 in binary = 1.9375. The value is -1.9375 x 2^2 = -7.75."
+                  },
+                  "medium": {
+                    "type": "MSQ",
+                    "source": "GATE CSE 2025-2 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pthree-floating-point-numbers-x-y-and-z-are-stored-i-gate-cse-theory-of-computation-finite-automata-and-regular-language-jwnvyekgwloyc849",
+                    "q": "Registers hold three IEEE 754 single-precision numbers, given in hex: X = 0xC1100000, Y = 0x40C00000, Z = 0x41400000. Which of these are correct?",
+                    "options": [
+                      "4(X + Y) + Z = 0",
+                      "2Y - Z = 0",
+                      "4X + 3Z = 0",
+                      "X + Y + Z = 0"
+                    ],
+                    "answer": [
+                      0,
+                      1,
+                      2
+                    ],
+                    "why": "Decode each: 0xC1100000 has sign 1, exponent 130 (2^3) and significand 1.001b = 1.125, so X = -9. 0x40C00000 has exponent 129 (2^2) and significand 1.1b = 1.5, so Y = 6. 0x41400000 has exponent 130 and significand 1.5, so Z = 12. Then 4(-3) + 12 = 0, 12 - 12 = 0 and -36 + 36 = 0, but -9 + 6 + 12 = 9."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2023 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pconsider-the-ieee-754-single-precision-floating-point-num-gate-cse-theory-of-computation-finite-automata-and-regular-language-iboynvomkn5bal3o",
+                    "q": "P = 0xC1800000 and Q = 0x3F5C2EF4 are IEEE 754 single-precision numbers. Which is P x Q in the same format?",
+                    "options": [
+                      "0x404C2EF4",
+                      "0x405C2EF4",
+                      "0xC15C2EF4",
+                      "0xC14C2EF4"
+                    ],
+                    "answer": 2,
+                    "why": "P has sign 1, exponent field 131 and fraction 0, so P = -16 = -2^4. Multiplying by -2^4 flips the sign and adds 4 to the exponent field without touching the fraction. Q's exponent field is 126 (Q is about 0.86), so the product's field is 130, its sign is 1 and its fraction is Q's: 0xC15C2EF4, about -13.76."
+                  }
+                }
+              },
+              {
+                "id": "dl-adders",
+                "tag": "Arithmetic",
+                "term": "Binary Arithmetic",
+                "note": "Overflow in 2's complement addition: both operands share a sign and the sum has the other one. A ripple-carry adder's delay grows with the carry chain.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2022 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/plet-r1-and-r2-be-two-4-bit-registers-that-store-numbers-i-gate-cse-theory-of-computation-finite-automata-and-regular-language-nn9jdlyiqi2rnsrm",
+                    "q": "R1 and R2 are 4-bit registers holding 2's complement numbers. For which pair does R1 + R2 overflow?",
+                    "options": [
+                      "R1 = 1011 and R2 = 1110",
+                      "R1 = 1100 and R2 = 1010",
+                      "R1 = 0011 and R2 = 0100",
+                      "R1 = 1001 and R2 = 1111"
+                    ],
+                    "answer": 1,
+                    "why": "Four bits hold -8 to +7. The sums are: (A) -5 + -2 = -7, (B) -4 + -6 = -10, (C) 3 + 4 = 7, (D) -7 + -1 = -8. Only -10 falls outside the range."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2016-2 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/consider-an-eight-bit-ripple-carry-adder-for-computing-the-s-2016-set-2-marks-1-tmjuvzfbjxoy0pfu.htm",
+                    "q": "An 8-bit ripple-carry adder adds A and B, both in 2's complement. A is 1. Which decimal value of B makes the sum take longest to settle?",
+                    "answer": -1,
+                    "tol": 0,
+                    "why": "A = 0000 0001, so a carry starts at bit 0 only if B0 = 1, and above that it keeps moving only while each Bi = 1. The carry crosses all eight stages when B = 1111 1111, which is -1."
+                  },
+                  "hard": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2025-2 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pthe-following-two-signed-2s-complement-numbers-multipli-gate-cse-theory-of-computation-finite-automata-and-regular-language-4i5guzqojijpqiac",
+                    "q": "Booth's algorithm multiplies two 16-bit 2's complement numbers: multiplicand M = 1100110111101101 and multiplier Q = 1010010010101010. How many additions and subtractions does it perform in total?",
+                    "answer": 13,
+                    "tol": 0,
+                    "why": "Booth's algorithm scans multiplier bit pairs (Qi, Qi-1) with Q-1 = 0: pair 10 subtracts M and pair 01 adds M. Q has alternating bits almost everywhere; counting from bit 0 gives 7 pairs of 10 and 6 pairs of 01, so 13 operations. Only the multiplier matters for the count."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dl-boolean",
+            "tag": "Core 02",
+            "term": "Boolean Algebra",
+            "note": "Algebra of AND, OR and NOT on 0 and 1, used to describe and simplify logic functions.",
+            "q": "How do you check whether two Boolean expressions are equal?",
+            "questions": {
+              "easy": {
+                "type": "MCQ",
+                "source": "GATE CSE 2019 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/which-one-of-the-following-is-not-a-valid-identity-gate-cse-digital-logic-boolean-algebra-txisvsitgjep2bts",
+                "q": "Which of these is NOT a valid identity? (x' means NOT x, + is OR, ⊕ is XOR.)",
+                "options": [
+                  "(x ⊕ y) ⊕ z = x ⊕ (y ⊕ z)",
+                  "(x + y) ⊕ z = x ⊕ (y + z)",
+                  "x ⊕ y = x + y, if xy = 0",
+                  "x ⊕ y = (xy + x'y')'"
+                ],
+                "answer": 1,
+                "why": "XOR is associative, so (A) holds. If xy = 0 the inputs are never both 1, the only case where XOR and OR differ, so (C) holds. (D) complements XNOR, which gives XOR. (B) fails at x = 1, y = 1, z = 0: the left side is 1 ⊕ 0 = 1 but the right side is 1 ⊕ 1 = 0."
+              },
+              "medium": {
+                "type": "MCQ",
+                "source": "GATE CSE 2010 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/the-minters-expansion-of-fleft-pqr-right-pq-qoverline-r-pove-gate-cse-2010-marks-1-8csdtpifqgpzq0ab.htm",
+                "q": "Expand f(P, Q, R) = PQ + QR' + PR' into minterms (P is the most significant bit of the index; R' means NOT R).",
+                "options": [
+                  "m2 + m4 + m6 + m7",
+                  "m0 + m1 + m3 + m5",
+                  "m0 + m1 + m6 + m7",
+                  "m2 + m3 + m4 + m5"
+                ],
+                "answer": 0,
+                "why": "List the cells each term covers as PQR: PQ gives 110 and 111 (m6, m7); QR' gives 010 and 110 (m2, m6); PR' gives 100 and 110 (m4, m6). The union is m2, m4, m6, m7."
+              },
+              "hard": {
+                "type": "MCQ",
+                "source": "GATE CSE 2007 · 2M",
+                "url": "https://questions.examside.com/past-years/gate/question/let-fleft-wxyz-right-sum-left-0457891315-right-which-of-the-gate-cse-2007-marks-2-plckml8ogu08khtd.htm",
+                "q": "f(w, x, y, z) = Σ(0, 4, 5, 7, 8, 9, 13, 15). Which of these expressions are NOT equivalent to f? (x' means NOT x.)\n(P) x'y'z' + w'xy' + wy'z + xz\n(Q) w'y'z' + wx'y' + xz\n(R) w'y'z' + wx'y' + xyz + xy'z\n(S) x'y'z' + wx'y' + w'y",
+                "options": [
+                  "P only",
+                  "Q and S",
+                  "R and S",
+                  "S only"
+                ],
+                "answer": 3,
+                "why": "Expand each term into minterms (w is the most significant bit). P covers {0,8}, {4,5}, {9,13}, {5,7,13,15}: exactly f. Q covers {0,4}, {8,9}, {5,7,13,15}: exactly f. R splits xz into xyz {7,15} and xy'z {5,13}: exactly f. S's term w'y covers {2,3,6,7}, which are not in f, and S never covers 4, 5, 13 or 15. Only S differs."
+              }
+            },
+            "a": [
+              {
+                "id": "dl-xor",
+                "tag": "Operators",
+                "term": "XOR & XNOR",
+                "note": "a ⊕ b = a'b + ab' and XNOR is its complement. XOR is associative and commutative; complementing one input complements the result.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2013 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/which-one-of-the-following-expressions-does-not-represent-ex-gate-cse-2013-marks-1-fp94uwxqtxcea0by.htm",
+                    "q": "Which expression is NOT the exclusive NOR of x and y? (x' means NOT x.)",
+                    "options": [
+                      "xy + x'y'",
+                      "x ⊕ y'",
+                      "x' ⊕ y",
+                      "x' ⊕ y'"
+                    ],
+                    "answer": 3,
+                    "why": "XNOR is 1 when the inputs are equal: xy + x'y'. Complementing one input of an XOR complements its output, so x ⊕ y' and x' ⊕ y are both XNOR. Complementing both inputs cancels out: x' ⊕ y' = x ⊕ y, which is XOR."
+                  },
+                  "medium": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2015-3 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/let-ne-be-a-binary-operator-defined-as-x-ne-y-x-2015-set-3-marks-1-nzdyg210b8sum3ut.htm",
+                    "q": "The operator # is defined by X # Y = X' + Y' for Boolean X and Y. Which statements hold for all Boolean P, Q, R?\n(S1) (P # Q) # R = P # (Q # R)\n(S2) Q # R = R # Q",
+                    "options": [
+                      "Only S1 is true",
+                      "Only S2 is true",
+                      "Both S1 and S2 are true",
+                      "Neither S1 nor S2 are true"
+                    ],
+                    "answer": 1,
+                    "why": "X' + Y' = (XY)', so # is NAND. It is commutative because AND is, so S2 holds. It is not associative: (P # Q) # R = PQ + R' while P # (Q # R) = P' + QR. At P = Q = 0, R = 1 the first is 0 and the second is 1, so S1 fails."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2018 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/let-oplus-and-odot-denote-the-exclusive-or-and-2018-marks-2-r8mqzn43rvqfurlr.htm",
+                    "q": "⊕ is exclusive OR and ⊙ is exclusive NOR. Which one is NOT correct? (X' means NOT X.)",
+                    "options": [
+                      "(P ⊕ Q)' = P ⊙ Q",
+                      "P' ⊕ Q = P ⊙ Q",
+                      "P' ⊕ Q' = P ⊕ Q",
+                      "(P ⊕ P') ⊕ Q = (P ⊙ P') ⊙ Q'"
+                    ],
+                    "answer": 3,
+                    "why": "(A) is the definition of XNOR. (B): complementing one XOR input complements the result, giving XNOR. (C): complementing both inputs leaves XOR unchanged. (D): P ⊕ P' = 1, so the left side is 1 ⊕ Q = Q'. P ⊙ P' = 0, and 0 ⊙ Q' is the complement of Q', which is Q. Q' is never equal to Q."
+                  }
+                }
+              },
+              {
+                "id": "dl-kmap",
+                "tag": "Minimisation",
+                "term": "K-Maps & Prime Implicants",
+                "note": "Group adjacent 1s (and don't-cares) in powers of 2. A prime implicant cannot grow further; it is essential if it alone covers some minterm.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2014-3 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/consider-the-following-interm-expression-of-f-fleft-pqrs-rig-gate-cse-2014-set-3-marks-1-bjlmmy7wcporpe04.htm",
+                    "q": "F(P, Q, R, S) = Σ(0, 2, 5, 7, 8, 10, 13, 15), where minterms 2, 7, 8 and 13 are don't-cares. What is the minimal sum-of-products form of F? (Q' means NOT Q.)",
+                    "options": [
+                      "QS' + Q'S",
+                      "Q'S' + QS",
+                      "Q'R'S' + Q'RS' + QR'S + QRS",
+                      "P'Q'S' + P'QS + PQS + PQ'S'"
+                    ],
+                    "answer": 1,
+                    "why": "The required 1s are 0, 5, 10 and 15. Using don't-cares 2 and 8, cells 0, 2, 8, 10 form the four corners: Q'S'. Using 7 and 13, cells 5, 7, 13, 15 form a quad: QS. Two 2-literal terms cover everything, so F = Q'S' + QS. (C) and (D) are correct but not minimal."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2015-3 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/the-total-number-of-prime-implicants-of-the-function-fle-2015-set-3-marks-2-6eakrxg74jnvowrz.htm",
+                    "q": "How many prime implicants does f(w, x, y, z) = Σ(0, 2, 4, 5, 6, 10) have?",
+                    "answer": 3,
+                    "tol": 0,
+                    "why": "Cells 0, 2, 4, 6 form the quad w'z'. Cell 5 can only pair with 4: w'xy'. Cell 10 can only pair with 2: x'yz'. Every other group, such as (0, 2) or (4, 6), lies inside w'z' and so is not prime. That gives 3 prime implicants."
+                  },
+                  "hard": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2018 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/consider-the-minterm-list-form-of-a-boolean-function-gi-2018-marks-2-owt9pnrkzrve3rc3.htm",
+                    "q": "F(P, Q, R, S) = Σm(0, 2, 5, 7, 9, 11) + d(3, 8, 10, 12, 14), where d marks don't-cares. How many essential prime implicants does F have?",
+                    "answer": 3,
+                    "tol": 0,
+                    "why": "Minterm 0 is covered only by the quad Q'S' (cells 0, 2, 8, 10). Minterm 5 is covered only by P'QS (5, 7). Minterm 9 is covered only by the quad PQ' (cells 8, 9, 10, 11). Each of these is the only prime implicant through some minterm, so all three are essential, and together they already cover 0, 2, 5, 7, 9, 11. Minterms 2, 7 and 11 each lie in more than one prime, so they add no more essential ones: 3."
+                  }
+                }
+              },
+              {
+                "id": "dl-forms",
+                "tag": "Realisation",
+                "term": "SOP, POS & Gate Counts",
+                "note": "Sum of products groups the 1s; product of sums groups the 0s. NAND and NOR are each universal, so any function can be built from one of them.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2009 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/what-is-the-minimum-number-of-gates-required-to-implement-th-gate-cse-2009-marks-1-1uvg2p1qewzkvm3o.htm",
+                    "q": "Using only 2-input NOR gates, what is the fewest gates needed to implement AB + C?",
+                    "options": [
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ],
+                    "answer": 1,
+                    "why": "AB + C = (A + C)(B + C). Two NOR gates give (A + C)' and (B + C)', and a third NOR of those gives (A + C)(B + C). Two gates are not enough: the output gate would see at most one inner gate and one plain input, and no such pair produces AB + C."
+                  },
+                  "medium": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2017-2 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pgiven-fw-x-y-z--summ-01237810--sumd-gate-cse-digital-logic-7dfltgc8k9mg4yye",
+                    "q": "f(w, x, y, z) = Σm(0, 1, 2, 3, 7, 8, 10) + Σd(5, 6, 11, 15), where d marks don't-cares. Which is a minimum product-of-sums form of f? (w' means NOT w.)",
+                    "options": [
+                      "f = (w' + z')(x' + z)",
+                      "f = (w' + z)(x + z)",
+                      "f = (w + z)(x' + z)",
+                      "f = (w + z')(x' + z)"
+                    ],
+                    "answer": 0,
+                    "why": "The 0s are 4, 9, 12, 13 and 14. With don't-cares, cells 4, 6, 12, 14 (x = 1, z = 0) give the sum term (x' + z), and cells 9, 11, 13, 15 (w = 1, z = 1) give (w' + z'). 4 and 9 cannot share a group, so two terms is the minimum. The other options are 0 at a required 1: (B) and (C) at minterm 0, (D) at minterm 1."
+                  },
+                  "hard": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2019 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/what-is-the-minimum-number-of-2-input-nor-gates-required-to-gate-cse-digital-logic-k-maps-z1snfufjjyp5lkt5",
+                    "q": "What is the minimum number of 2-input NOR gates needed for the 4-variable function f = Σ(0, 2, 5, 7, 8, 10, 13, 15)? All inputs and their complements are available.",
+                    "answer": 3,
+                    "tol": 0,
+                    "why": "Group the K-map: 0, 2, 8, 10 give x'z' and 5, 7, 13, 15 give xz (variables w x y z). So f = x'z' + xz, the XNOR of x and z, a function of just x and z. One NOR gate gives a product of two literals and cannot be XNOR. Three work: NOR(x, z') = x'z, NOR(x', z) = xz', and a NOR of those two is (x'z + xz')' = XNOR. A two-gate circuit can only make a sum of literals or a product involving one literal, neither of which is XNOR."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dl-comb",
+            "tag": "Core 03",
+            "term": "Combinational Circuits",
+            "note": "Circuits whose outputs depend only on the current inputs: no memory, no clock.",
+            "q": "What sets the delay of a combinational circuit?",
+            "questions": {
+              "easy": {
+                "type": "MCQ",
+                "source": "GATE CSE 1998 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/pa-multiplexer-with-a-4-bit-data-select-input-is-ap-gate-cse-digital-logic-9kgqgev8ozcb4yki",
+                "q": "A multiplexer has a 4-bit select input. What kind of multiplexer is it?",
+                "options": [
+                  "4 : 1 multiplexer",
+                  "2 : 1 multiplexer",
+                  "16 : 1 multiplexer",
+                  "8 : 1 multiplexer"
+                ],
+                "answer": 2,
+                "why": "n select bits choose one of 2^n data inputs. With 4 select bits that is 2^4 = 16 inputs: a 16 : 1 multiplexer."
+              },
+              "medium": {
+                "type": "MCQ",
+                "source": "GATE CSE 2016-1 · 2M",
+                "url": "https://questions.examside.com/past-years/gate/question/consider-a-carry-lookahead-adder-for-adding-two-n-bit-in-2016-set-1-marks-2-bwiznb5jgkyo7pbq.htm",
+                "q": "A carry lookahead adder adds two n-bit integers and is built from gates with fan-in of at most 2. How long does an addition take?",
+                "options": [
+                  "Θ(1)",
+                  "Θ(log(n))",
+                  "Θ(√n)",
+                  "Θ(n)"
+                ],
+                "answer": 1,
+                "why": "Carry lookahead combines generate and propagate signals in a tree, and with 2-input gates a tree over n bits has depth log n. It cannot be faster: the top carry depends on all 2n input bits, and fan-in-2 gates need depth at least log2(2n) to see them all. Θ(n) is ripple carry; Θ(1) needs unbounded fan-in."
+              },
+              "hard": {
+                "type": "MCQ",
+                "source": "GATE CSE 2007 · 2M",
+                "url": "https://questions.examside.com/past-years/gate/question/suppose-only-one-multiplexer-and-one-inverter-are-allowed-to-gate-cse-2007-marks-2-ka3z9aufoogjd4ub.htm",
+                "q": "You may use exactly one multiplexer and one inverter to implement any Boolean function of n variables. What is the smallest multiplexer that always works?",
+                "options": [
+                  "2^n line to 1 line",
+                  "2^(n+1) line to 1 line",
+                  "2^(n-1) line to 1 line",
+                  "2^(n-2) line to 1 line"
+                ],
+                "answer": 2,
+                "why": "Put n - 1 variables on the select lines of a 2^(n-1) : 1 multiplexer. For each select value the function of the remaining variable is 0, 1, that variable, or its complement, and the one inverter supplies the complement. With 2^(n-2) inputs each data line would need a function of two variables, such as an XOR, which an inverter cannot build."
+              }
+            },
+            "a": [
+              {
+                "id": "dl-mux",
+                "tag": "Selectors",
+                "term": "Multiplexers",
+                "note": "A 2^n : 1 multiplexer routes one of 2^n data inputs to the output using n select lines. It can implement any function of its select variables.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2014-3 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/consider-the-following-combinational-function-block-involvin-gate-cse-2014-set-3-marks-1-veji8yf5xwu9cwtq.htm",
+                    "q": "A block has inputs x, a, b and output y. It behaves as:\nif (x is 1) y = a;\nelse y = b;\nWhich logic block fits it best?",
+                    "options": [
+                      "Full adder",
+                      "Priority encoder",
+                      "Multiplexer",
+                      "Flip-flop"
+                    ],
+                    "answer": 2,
+                    "why": "The output copies a when x = 1 and b when x = 0. That is a 2 : 1 multiplexer with select line x. It holds no state, so it is not a flip-flop, and it does no arithmetic or encoding."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2020 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/a-multiplexer-is-placed-between-a-group-of-32-registers-and-gate-cse-digital-logic-combinational-circuits-aeeckvj3bxlj1fp5",
+                    "q": "A multiplexer sits between 32 registers and an accumulator, so that only one register's contents move to the accumulator at a time. What is the minimum number of select lines?",
+                    "answer": 5,
+                    "tol": 0,
+                    "why": "The select lines must name one of 32 registers. 2^5 = 32, so 5 select lines are enough and 4 (16 choices) are too few."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2004 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/consider-a-multiplexer-with-x-and-y-as-data-inputs-and-z-as-gate-cse-2004-marks-2-mcu1rs214ac8stpm.htm",
+                    "q": "A multiplexer has data inputs X and Y and control input Z: Z = 0 selects X and Z = 1 selects Y. Which connections make it compute f = T + R with no other hardware?",
+                    "options": [
+                      "R to X, 1 to Y, T to Z",
+                      "T to X, R to Y, T to Z",
+                      "T to X, R to Y, 0 to Z",
+                      "R to X, 0 to Y, T to Z"
+                    ],
+                    "answer": 0,
+                    "why": "The output is Z'X + ZY. With X = R, Y = 1, Z = T it is T'R + T = T + R. (B) gives T'T + TR = TR, (C) always passes X = T, and (D) gives T'R."
+                  }
+                }
+              },
+              {
+                "id": "dl-decoders",
+                "tag": "Address logic",
+                "term": "Decoders & Encoders",
+                "note": "A decoder turns an n-bit code into one of 2^n active lines. An encoder does the reverse; a priority encoder reports the highest active input.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2013 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/in-the-following-truth-table-v1-if-and-only-if-the-input-is-gate-cse-2013-marks-1-z0pz9x7squl3lcky.htm",
+                    "q": "In this truth table V = 1 exactly when the input is valid (x = don't care).\nD0 | D1 | D2 | D3 | X0 | X1 | V\n0 | 0 | 0 | 0 | x | x | 0\n1 | 0 | 0 | 0 | 0 | 0 | 1\nx | 1 | 0 | 0 | 0 | 1 | 1\nx | x | 1 | 0 | 1 | 0 | 1\nx | x | x | 1 | 1 | 1 | 1\nWhat circuit is it?",
+                    "options": [
+                      "Priority encoder",
+                      "Decoder",
+                      "Multiplexer",
+                      "Demultiplexer"
+                    ],
+                    "answer": 0,
+                    "why": "Four input lines are turned into a 2-bit code, and when several inputs are 1 the highest-numbered one wins (the lower ones are don't-cares). V flags that some input is active. That is a 4-to-2 priority encoder."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2020 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/if-there-are-m-input-lines-and-n-output-lines-for-a-decoder-gate-cse-digital-logic-combinational-circuits-3uopcgvk5ujozo0p",
+                    "q": "A decoder with m input lines and n output lines selects each byte of a byte-addressable 1 KB RAM uniquely. What is the minimum value of m + n?",
+                    "answer": 1034,
+                    "tol": 0,
+                    "why": "1 KB is 1024 = 2^10 bytes, so the decoder needs 10 address inputs and 1024 outputs, one per byte. m + n = 10 + 1024 = 1034."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2007 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/how-many-3-to-8-decodes-with-an-enable-input-are-needed-to-c-gate-cse-2007-marks-1-rqajrcmls2bhcr2p.htm",
+                    "q": "How many 3-to-8 line decoders with an enable input are needed to build a 6-to-64 line decoder, with no other gates?",
+                    "options": [
+                      "7",
+                      "8",
+                      "9",
+                      "10"
+                    ],
+                    "answer": 2,
+                    "why": "64 outputs need 8 decoders, each driven by the three low address bits. Exactly one must be on at a time, chosen by the three high bits: that is a 3-to-8 decoding too, done by a ninth decoder whose outputs drive the 8 enable inputs. Total 9."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dl-seq",
+            "tag": "Core 04",
+            "term": "Sequential Circuits",
+            "note": "Circuits with memory: outputs depend on the inputs and the stored state, updated on clock edges.",
+            "q": "How does a Mealy machine differ from a Moore machine?",
+            "questions": {
+              "easy": {
+                "type": "MCQ",
+                "source": "GATE CSE 2014-2 · 1M",
+                "url": "https://questions.examside.com/past-years/gate/question/let-k-2n-a-circuit-is-built-by-giving-the-output-of-an-n-bit-gate-cse-2014-set-2-marks-1-o8nwbhn2nx8jimia.htm",
+                "q": "Let k = 2^n. The output of an n-bit binary counter drives an n-to-2^n decoder. What is the whole circuit equivalent to?",
+                "options": [
+                  "k-bit binary up counter",
+                  "k-bit binary down counter",
+                  "k-bit ring counter",
+                  "k-bit Johnson counter"
+                ],
+                "answer": 2,
+                "why": "As the counter steps through 0 to k - 1, the decoder raises output 0, then 1, and so on: a single 1 moving across k lines and wrapping round. That is a k-bit ring counter. A Johnson counter would have 2k states."
+              },
+              "medium": {
+                "type": "MCQ",
+                "source": "GATE CSE 2009 · 2M",
+                "url": "https://questions.examside.com/past-years/gate/question/given-the-following-state-table-of-an-fsm-with-two-states-a-gate-cse-2009-marks-2-ikr84unphkyjkfxb.htm",
+                "q": "An FSM has state bits A and B, one input and one output:\nA | B | input | next A | next B | output\n0 | 0 | 0 | 0 | 0 | 1\n0 | 1 | 0 | 1 | 0 | 0\n1 | 0 | 0 | 0 | 1 | 0\n1 | 1 | 0 | 1 | 0 | 0\n0 | 0 | 1 | 0 | 1 | 0\n0 | 1 | 1 | 0 | 0 | 1\n1 | 0 | 1 | 0 | 1 | 1\n1 | 1 | 1 | 0 | 0 | 1\nIt starts in A = 0, B = 0. What is the shortest input string that takes it to A = 0, B = 1 with output 1?",
+                "options": [
+                  "3",
+                  "4",
+                  "5",
+                  "6"
+                ],
+                "answer": 0,
+                "why": "Reaching 01 with output 1 needs the step from 10 on input 1. State 10 is reached from 01 on input 0, and 01 from the start 00 on input 1. So 00 -1-> 01 -0-> 10 -1-> 01: the string 101, length 3. In one or two steps the machine cannot be in 10 first."
+              },
+              "hard": {
+                "type": "MCQ",
+                "source": "GATE CSE 2021-2 · 2M",
+                "url": "https://questions.examside.com/past-years/gate/question/psuppose-we-want-to-design-a-synchronous-circuit-that-proc-gate-cse-theory-of-computation-finite-automata-and-regular-language-4sdgcgqr3ivqewej",
+                "q": "A synchronous circuit reads a bit string and copies it, except that the first 1 of every run of consecutive 1s becomes 0. For example:\nInput : 00100011000011100\nOutput: 00000001000001100\nIt is a two-state Mealy machine (output depends on the present state and current input), starting in state 0. Let s be the present state, t the next state, b the incoming bit and y the output. Which expressions give t and y?",
+                "options": [
+                  "t = b, y = sb",
+                  "t = s + b, y = sb",
+                  "t = s + b, y = sb'",
+                  "t = b, y = sb'"
+                ],
+                "answer": 0,
+                "why": "The state only needs to remember whether the previous bit was 1, so t = b. A 1 is copied only if the previous bit was also 1, so y = s AND b. With t = s + b the state could never return to 0, and the second 1 of the next run would wrongly survive in place of the first."
+              }
+            },
+            "a": [
+              {
+                "id": "dl-ff",
+                "tag": "Storage",
+                "term": "Flip-Flops",
+                "note": "D: Q+ = D. T: Q+ = Q ⊕ T. JK: hold, reset, set or toggle. To drive a flip-flop from a next-state table, use its excitation table.",
+                "questions": {
+                  "easy": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2011 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pthe-minimum-number-of-d-flip-flops-needed-to-design-a-mod-gate-cse-digital-logic-sxd0ymnv37upicrb",
+                    "q": "What is the minimum number of D flip-flops needed for a mod-258 counter?",
+                    "options": [
+                      "9",
+                      "8",
+                      "512",
+                      "258"
+                    ],
+                    "answer": 0,
+                    "why": "A mod-258 counter needs 258 distinct states, and n flip-flops give 2^n states. 2^8 = 256 is too few, 2^9 = 512 is enough: 9 flip-flops."
+                  },
+                  "medium": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2017-2 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pthe-next-state-table-of-a-2-bit-saturating-up-counter-is-gate-cse-digital-logic-qrm1vvxqjyquqvmz",
+                    "q": "A 2-bit saturating up-counter has this next-state table:\nQ1 | Q0 | Q1+ | Q0+\n0 | 0 | 0 | 1\n0 | 1 | 1 | 0\n1 | 0 | 1 | 1\n1 | 1 | 1 | 1\nIt is built as a synchronous circuit with T flip-flops. What are T1 and T0? (Q' means NOT Q.)",
+                    "options": [
+                      "T1 = Q1Q0, T0 = Q1'Q0'",
+                      "T1 = Q1'Q0, T0 = Q1' + Q0'",
+                      "T1 = Q1 + Q0, T0 = Q1' + Q0'",
+                      "T1 = Q1'Q0, T0 = Q1 + Q0"
+                    ],
+                    "answer": 1,
+                    "why": "A T flip-flop must toggle exactly when the bit changes, so T = Q XOR Q+. Q1 changes only in state 01, giving T1 = Q1'Q0. Q0 changes in every state except 11, giving T0 = (Q1Q0)' = Q1' + Q0'."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2015-1 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/a-positive-edge-triggered-d-flip-flop-is-connected-to-a-posi-2015-set-1-marks-2-av7vbtzdg6debiam.htm",
+                    "q": "A positive edge-triggered D flip-flop feeds a positive edge-triggered JK flip-flop: the D flip-flop's Q drives both J and K, and the JK flip-flop's Q drives the D input. At the start the D flip-flop holds 1 and the JK flip-flop holds 0. J = K = 1 toggles and J = K = 0 holds; both flip-flops have non-zero delay and share a free-running clock. What bit sequence appears at the JK flip-flop's Q, starting with the initial value?",
+                    "options": [
+                      "0110110...",
+                      "0100100...",
+                      "011101110...",
+                      "011001100..."
+                    ],
+                    "answer": 0,
+                    "why": "At each edge both flip-flops use the values from before it: the new D is the old JK output, and the JK output toggles if the old D was 1. Starting from (D, Q) = (1, 0): D takes Q = 0 and Q toggles to 1, giving (0, 1); then D = 1 and Q holds at 1, giving (1, 1); then D = 1 and Q toggles to 0, giving (1, 0) again. So Q repeats 0, 1, 1: 0110110..."
+                  }
+                }
+              },
+              {
+                "id": "dl-counters",
+                "tag": "Counting",
+                "term": "Counters",
+                "note": "A mod-N counter needs ⌈log2 N⌉ flip-flops if each count is one state. A ripple counter divides the clock by 2 at every stage.",
+                "questions": {
+                  "easy": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2025-2 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pin-a-4-bit-ripple-counter-if-the-period-of-the-waveform-gate-cse-theory-of-computation-finite-automata-and-regular-language-pyb8yevy7fqem5qq",
+                    "q": "In a 4-bit ripple counter the waveform at the last flip-flop has a period of 64 microseconds. What is the counter's clock frequency in kHz?",
+                    "answer": 250,
+                    "tol": 0,
+                    "why": "Each stage halves the frequency, so the fourth stage runs at f/16. Its frequency is 1 / 64 µs = 15.625 kHz, and the clock is 16 x 15.625 = 250 kHz."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2015-2 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/the-minimum-number-of-jk-flip-flops-required-to-construc-2015-set-2-marks-1-9s1t1nueqjxuni6g.htm",
+                    "q": "What is the minimum number of JK flip-flops for a synchronous counter whose count sequence is 0, 0, 1, 1, 2, 2, 3, 3, 0, 0, ...?",
+                    "answer": 3,
+                    "tol": 0,
+                    "why": "The two 0s are followed by different values (0 then 1), so they must be different internal states, and the same goes for 1, 2 and 3. The counter needs 8 states, which takes 3 flip-flops: a mod-8 counter whose top two bits are the output."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2026-1 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pconsider-a-2-bit-saturating-updown-counter-that-performs-gate-cse-theory-of-computation-finite-automata-and-regular-language-ucovrdgefnizowx0",
+                    "q": "A 2-bit saturating counter counts up when input P = 0 and down when P = 1. It is built from D flip-flops with this next-state table:\nP | Q1 | Q0 | Q1+ | Q0+\n0 | 0 | 0 | 0 | 1\n0 | 0 | 1 | 1 | 0\n0 | 1 | 0 | 1 | 1\n0 | 1 | 1 | 1 | 1\n1 | 0 | 0 | 0 | 0\n1 | 0 | 1 | 0 | 0\n1 | 1 | 0 | 0 | 1\n1 | 1 | 1 | 1 | 0\nWhich expressions give D1 and D0? (X' means NOT X.)",
+                    "options": [
+                      "D1 = PQ1 + P'Q0 + Q1Q0, D0 = PQ0 + P'Q1 + Q1Q0'",
+                      "D1 = P'Q1 + P'Q0 + Q1Q0, D0 = P'Q0' + P'Q1 + Q1Q0'",
+                      "D1 = P'Q1' + P'Q0 + Q1Q0, D0 = P'Q0 + P'Q1 + Q1Q0'",
+                      "D1 = PQ1' + P'Q0 + Q1Q0, D0 = PQ0' + P'Q1 + Q1Q0'"
+                    ],
+                    "answer": 1,
+                    "why": "For D flip-flops D = Q+. With index PQ1Q0, D1 is 1 at 1, 2, 3 and 7: P'Q0 covers 1, 3; P'Q1 covers 2, 3; Q1Q0 covers 3, 7. D0 is 1 at 0, 2, 3 and 6: P'Q0' covers 0, 2; P'Q1 covers 2, 3; Q1Q0' covers 2, 6. Only (B) matches both."
+                  }
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   }

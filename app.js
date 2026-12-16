@@ -252,6 +252,32 @@
     return ans.map(i => "ABCD"[i]).join(", ");
   }
 
+  // A stem is plain text with kept line breaks. A run of lines with " | " and no code
+  // punctuation is a table: one cell per "|"-separated column, the first line being the header.
+  const TABLE_ROW = /^[^;{}()=|]*( \| [^;{}()=|]*)+$/;
+  function stemEl(text) {
+    const box = mk("div", "q-stem");
+    const lines = text.split("\n");
+    for (let i = 0; i < lines.length;) {
+      if (!TABLE_ROW.test(lines[i])) {
+        const run = [];
+        while (i < lines.length && !TABLE_ROW.test(lines[i])) run.push(lines[i++]);
+        box.append(mk("p", "q-text", run.join("\n")));
+        continue;
+      }
+      const wrap = mk("div", "q-table-wrap");
+      const table = mk("table", "q-table");
+      for (let r = 0; i < lines.length && TABLE_ROW.test(lines[i]); r++, i++) {
+        const tr = mk("tr");
+        for (const cell of lines[i].split("|")) tr.append(mk(r ? "td" : "th", null, cell.trim()));
+        table.append(tr);
+      }
+      wrap.append(table);
+      box.append(wrap);
+    }
+    return box;
+  }
+
   // ctx: { level, onAnswered(correct), rerender(), onTab(back) }
   function renderQuestion(container, q, st, ctx) {
     container.replaceChildren();
@@ -261,7 +287,7 @@
     src.href = q.url; src.target = "_blank"; src.rel = "noopener";
     src.title = "Open the original question";
     head.append(src);
-    container.append(head, mk("p", "q-stem", q.q));
+    container.append(head, stemEl(q.q));
 
     if (q.type === "NAT") {
       const row = mk("div", "q-nat");
