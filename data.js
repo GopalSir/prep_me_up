@@ -2322,6 +2322,7 @@ window.SUBJECT = {
                 "tag": "Operands",
                 "term": "Addressing Modes",
                 "note": "Immediate: operand in the instruction. Direct: its address. Indirect: address of the address. Register, indexed, base and PC-relative modes add a register to a field; PC-relative code is position-independent.",
+                "q": "Where does each addressing mode find its operand, and how many memory accesses does it need?",
                 "questions": {
                   "easy": {
                     "type": "MCQ",
@@ -2365,13 +2366,88 @@ window.SUBJECT = {
                     "answer": 2,
                     "why": "Based addressing adds a base register that the loader can change, and relative addressing is position-independent. Absolute addresses break when the program moves, and indirect addressing still reads an absolute address from memory."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-addressing-imm",
+                    "tag": "Addressing Modes",
+                    "term": "Immediate",
+                    "note": "The operand itself is a field of the instruction: ADD R1, #5. No memory access for the operand; its range is limited by the field width. Used for constants."
+                  },
+                  {
+                    "id": "coa-addressing-direct",
+                    "tag": "Addressing Modes",
+                    "term": "Direct",
+                    "note": "The instruction holds the operand's memory address: EA = A. One memory access for the operand. Also called absolute addressing; used for global/static variables."
+                  },
+                  {
+                    "id": "coa-addressing-indirect",
+                    "tag": "Addressing Modes",
+                    "term": "Indirect",
+                    "note": "The instruction holds the address of a word that holds the operand's address: EA = M[A]. Two memory accesses. Used for pointers."
+                  },
+                  {
+                    "id": "coa-addressing-reg",
+                    "tag": "Addressing Modes",
+                    "term": "Register",
+                    "note": "The operand is in a register named by the instruction: EA = R. No memory access and a short register field, so it is the fastest mode."
+                  },
+                  {
+                    "id": "coa-addressing-reg-ind",
+                    "tag": "Addressing Modes",
+                    "term": "Register Indirect",
+                    "note": "A register holds the operand's address: EA = [R]. One memory access. Used for pointers and for stepping through arrays."
+                  },
+                  {
+                    "id": "coa-addressing-indexed",
+                    "tag": "Addressing Modes",
+                    "term": "Indexed",
+                    "note": "EA = A + [Rindex]: the instruction holds an array's base address and an index register holds the offset. Used to reach array elements."
+                  },
+                  {
+                    "id": "coa-addressing-base",
+                    "tag": "Addressing Modes",
+                    "term": "Base Register",
+                    "note": "EA = [Rbase] + displacement: the base register holds a start address and the instruction a small offset. Supports relocation, since only the base changes when the program moves."
+                  },
+                  {
+                    "id": "coa-addressing-pc-rel",
+                    "tag": "Addressing Modes",
+                    "term": "PC-Relative",
+                    "note": "EA = PC + offset, where PC already points to the next instruction. Used for branches; the code works wherever it is loaded (position independent)."
+                  },
+                  {
+                    "id": "coa-addressing-auto-inc",
+                    "tag": "Addressing Modes",
+                    "term": "Auto Increment",
+                    "note": "Like register indirect, then the register is increased by the operand size: EA = [R]; R ← R + d. Steps through arrays; a pop from a stack."
+                  },
+                  {
+                    "id": "coa-addressing-auto-dec",
+                    "tag": "Addressing Modes",
+                    "term": "Auto Decrement",
+                    "note": "The register is first decreased by the operand size, then used as the address: R ← R − d; EA = [R]. Steps backward; a push onto a stack."
+                  },
+                  {
+                    "id": "coa-addressing-implied",
+                    "tag": "Addressing Modes",
+                    "term": "Implied",
+                    "note": "The operand is fixed by the opcode and not named, as in CMA (complement accumulator) or a stack instruction using the top of the stack."
+                  },
+                  {
+                    "id": "coa-addressing-displacement",
+                    "tag": "Addressing Modes",
+                    "term": "Displacement",
+                    "note": "The general form EA = A + [R]. Indexed, base-register and PC-relative are all displacement modes, differing in which register is used and what A means."
+                  }
+                ]
               },
               {
                 "id": "coa-formats",
                 "tag": "Encoding",
                 "term": "Instruction Formats",
                 "note": "Fields share the word: an opcode for 2^k instructions needs k bits, a register field ⌈log2 R⌉ bits. Expanding opcodes trade operand bits for more opcodes.",
+                "q": "How do opcode, register and address fields share an instruction word?",
                 "questions": {
                   "easy": {
                     "type": "NAT",
@@ -2400,13 +2476,90 @@ window.SUBJECT = {
                     "tol": 0,
                     "why": "Opcode: 4 bits (12 <= 16). Registers: 3 x 6 = 18 bits. Immediate: 12 bits. That is 34 bits, which rounds up to 5 bytes when byte-aligned. 100 x 5 = 500 bytes."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-formats-addr-count",
+                    "tag": "Instruction Formats",
+                    "term": "Address Count",
+                    "note": "Three-address: ADD A, B, C. Two-address: ADD A, B (A ← A + B). One-address: an accumulator is implied. Zero-address: a stack machine takes operands from the top of the stack."
+                  },
+                  {
+                    "id": "coa-formats-opcode-bits",
+                    "tag": "Instruction Formats",
+                    "term": "Opcode Width",
+                    "note": "An opcode of k bits distinguishes 2^k operations. The remaining bits of the word hold register numbers (⌈log2 R⌉ bits each), addresses or immediates."
+                  },
+                  {
+                    "id": "coa-formats-expanding",
+                    "tag": "Instruction Formats",
+                    "term": "Expanding Opcode",
+                    "note": "Unused patterns of a short opcode become prefixes for longer ones. If 2^k patterns exist and x are used as two-address instructions, the other 2^k − x each extend into 2^m one-address instructions."
+                  },
+                  {
+                    "id": "coa-formats-fixed-var",
+                    "tag": "Instruction Formats",
+                    "term": "Fixed vs Variable",
+                    "note": "Fixed-length instructions decode simply and pipeline well (RISC). Variable-length ones save space and allow rich modes, but decoding is slower (CISC)."
+                  },
+                  {
+                    "id": "coa-formats-mode-field",
+                    "tag": "Instruction Formats",
+                    "term": "Mode Field",
+                    "note": "A few bits per operand say which addressing mode is used; with m modes, each operand needs ⌈log2 m⌉ mode bits."
+                  }
+                ]
               },
               {
                 "id": "coa-exec",
                 "tag": "Execution",
                 "term": "Instruction Execution",
-                "note": "Count work per instruction: fetches, operand reads and writes, and cycles. Byte order matters for multi-byte values: little-endian stores the least significant byte at the lowest address."
+                "note": "Count work per instruction: fetches, operand reads and writes, and cycles. Byte order matters for multi-byte values: little-endian stores the least significant byte at the lowest address.",
+                "q": "What happens, step by step, when the CPU executes one instruction?",
+                "a": [
+                  {
+                    "id": "coa-exec-cycle",
+                    "tag": "Instruction Execution",
+                    "term": "Instruction Cycle",
+                    "note": "Fetch the instruction (MAR ← PC; MDR ← M[MAR]; IR ← MDR; PC ← PC + size), decode it, fetch operands, execute, write the result, then check for interrupts."
+                  },
+                  {
+                    "id": "coa-exec-cpi",
+                    "tag": "Instruction Execution",
+                    "term": "CPI & Time",
+                    "note": "CPU time = instruction count × CPI × clock period. Average CPI weights each instruction class's cycles by how often it runs."
+                  },
+                  {
+                    "id": "coa-exec-mem-refs",
+                    "tag": "Instruction Execution",
+                    "term": "Memory References",
+                    "note": "Count references per instruction: one per instruction word fetched, plus one per memory operand read or written, plus extra for each level of indirection."
+                  },
+                  {
+                    "id": "coa-exec-endian",
+                    "tag": "Instruction Execution",
+                    "term": "Endianness",
+                    "note": "Big-endian stores the most significant byte at the lowest address; little-endian stores the least significant byte there. It matters only for multi-byte values."
+                  },
+                  {
+                    "id": "coa-exec-alignment",
+                    "tag": "Instruction Execution",
+                    "term": "Alignment",
+                    "note": "A k-byte value is aligned if its address is a multiple of k. Misaligned accesses may take two memory cycles or be illegal."
+                  },
+                  {
+                    "id": "coa-exec-stack-ops",
+                    "tag": "Instruction Execution",
+                    "term": "Subroutine Calls",
+                    "note": "CALL pushes the return address (the PC after the call) and jumps; RET pops it into the PC. Nested calls therefore need a stack."
+                  },
+                  {
+                    "id": "coa-exec-flags",
+                    "tag": "Instruction Execution",
+                    "term": "Condition Codes",
+                    "note": "The ALU sets flags after an operation: zero, sign (negative), carry and overflow. Conditional branches test them."
+                  }
+                ]
               }
             ]
           },
@@ -2465,19 +2618,130 @@ window.SUBJECT = {
                 "id": "coa-datapath",
                 "tag": "Datapath",
                 "term": "Datapath & Buses",
-                "note": "Registers, the ALU and buses form the datapath. A single-bus datapath moves one value per step, so each micro-operation sequence must respect bus conflicts."
+                "note": "Registers, the ALU and buses form the datapath. A single-bus datapath moves one value per step, so each micro-operation sequence must respect bus conflicts.",
+                "q": "How do registers, the ALU and buses move data inside the CPU?",
+                "a": [
+                  {
+                    "id": "coa-datapath-regs",
+                    "tag": "Datapath & Buses",
+                    "term": "CPU Registers",
+                    "note": "PC holds the next instruction's address, IR the current instruction, MAR the address sent to memory, MDR the data to or from memory; general-purpose registers hold operands."
+                  },
+                  {
+                    "id": "coa-datapath-single-bus",
+                    "tag": "Datapath & Buses",
+                    "term": "Single Bus",
+                    "note": "One shared bus carries one value per clock step, so an ALU operation needs temporary registers (Y in, Z out) and takes several steps."
+                  },
+                  {
+                    "id": "coa-datapath-multi-bus",
+                    "tag": "Datapath & Buses",
+                    "term": "Two & Three Bus",
+                    "note": "With two or three buses, both ALU inputs and its output move in the same step, so an instruction needs fewer control steps."
+                  },
+                  {
+                    "id": "coa-datapath-micro-ops",
+                    "tag": "Datapath & Buses",
+                    "term": "Micro-ops",
+                    "note": "Register transfers such as R1 ← R2 + R3 or MAR ← PC that one control step performs. Count steps to find an instruction's cycle count."
+                  },
+                  {
+                    "id": "coa-datapath-alu",
+                    "tag": "Datapath & Buses",
+                    "term": "ALU",
+                    "note": "Performs arithmetic (add, subtract, increment) and logic (AND, OR, XOR, NOT, shifts) operations chosen by control signals, and sets the flags."
+                  },
+                  {
+                    "id": "coa-datapath-bus-arb",
+                    "tag": "Datapath & Buses",
+                    "term": "Bus Arbitration",
+                    "note": "Decides which master uses a shared bus: daisy chaining (priority by position, simple, can starve), polling, or independent request lines (fastest, most wires)."
+                  }
+                ]
               },
               {
                 "id": "coa-micro",
                 "tag": "Microcode",
                 "term": "Microcode",
-                "note": "A microprogrammed control unit reads control words from a control store. Horizontal microcode uses one bit per signal; vertical microcode encodes signals and decodes them, giving narrower words."
+                "note": "A microprogrammed control unit reads control words from a control store. Horizontal microcode uses one bit per signal; vertical microcode encodes signals and decodes them, giving narrower words.",
+                "q": "How does a microprogrammed control unit turn instructions into control signals?",
+                "a": [
+                  {
+                    "id": "coa-micro-hardwired",
+                    "tag": "Microcode",
+                    "term": "Hardwired",
+                    "note": "Control signals come from a fixed logic circuit driven by the opcode, a step counter and flags. Fast, but hard to change; typical of RISC."
+                  },
+                  {
+                    "id": "coa-micro-control-store",
+                    "tag": "Microcode",
+                    "term": "Control Store",
+                    "note": "A memory of microinstructions. Its size = number of microinstructions × width; the control address register (CAR) picks the next one."
+                  },
+                  {
+                    "id": "coa-micro-horizontal",
+                    "tag": "Microcode",
+                    "term": "Horizontal",
+                    "note": "One bit per control signal: wide words, many signals active at once, no decoding delay."
+                  },
+                  {
+                    "id": "coa-micro-vertical",
+                    "tag": "Microcode",
+                    "term": "Vertical",
+                    "note": "Signals are encoded into fields and decoded: a field controlling n mutually exclusive signals needs ⌈log2 (n + 1)⌉ bits (one pattern for none). Narrow words, slower."
+                  },
+                  {
+                    "id": "coa-micro-sequencing",
+                    "tag": "Microcode",
+                    "term": "Sequencing",
+                    "note": "The next microinstruction address comes from incrementing CAR, a branch field (on a condition), or mapping the opcode to its routine's start."
+                  },
+                  {
+                    "id": "coa-micro-word-size",
+                    "tag": "Microcode",
+                    "term": "Word Width",
+                    "note": "Microinstruction width = control field bits + condition select bits + next-address bits, where next-address bits = log2 (control store size)."
+                  }
+                ]
               },
               {
                 "id": "coa-risc",
                 "tag": "Design",
                 "term": "RISC vs CISC",
-                "note": "RISC: few simple fixed-length instructions, load-store, many registers, hardwired control, easy pipelining. CISC: many complex variable-length instructions and memory operands."
+                "note": "RISC: few simple fixed-length instructions, load-store, many registers, hardwired control, easy pipelining. CISC: many complex variable-length instructions and memory operands.",
+                "q": "What design choices separate RISC from CISC?",
+                "a": [
+                  {
+                    "id": "coa-risc-load-store",
+                    "tag": "RISC vs CISC",
+                    "term": "Load-Store",
+                    "note": "Only load and store instructions touch memory; arithmetic works on registers. Typical of RISC."
+                  },
+                  {
+                    "id": "coa-risc-regs",
+                    "tag": "RISC vs CISC",
+                    "term": "Register Count",
+                    "note": "RISC provides many registers (often 32) so operands stay out of memory; CISC has fewer and allows memory operands."
+                  },
+                  {
+                    "id": "coa-risc-fixed-length",
+                    "tag": "RISC vs CISC",
+                    "term": "Fixed Length",
+                    "note": "RISC instructions all have the same length and few formats, so fetching and decoding are simple and pipelining is easy."
+                  },
+                  {
+                    "id": "coa-risc-modes",
+                    "tag": "RISC vs CISC",
+                    "term": "Few Modes",
+                    "note": "RISC offers few simple addressing modes; CISC offers many, including memory-indirect and auto-increment."
+                  },
+                  {
+                    "id": "coa-risc-control",
+                    "tag": "RISC vs CISC",
+                    "term": "Control Type",
+                    "note": "RISC usually uses hardwired control and aims at one instruction per cycle; CISC often uses microprogrammed control and multi-cycle instructions."
+                  }
+                ]
               }
             ]
           },
@@ -2537,6 +2801,7 @@ window.SUBJECT = {
                 "tag": "Timing",
                 "term": "Pipeline Performance",
                 "note": "Cycle time = slowest stage + latch delay. n instructions on k stages take (k + n - 1) cycles. Stalls raise CPI above 1, and speedup = old time per instruction / new time.",
+                "q": "How do you calculate the time and speedup of a pipeline?",
                 "questions": {
                   "easy": {
                     "type": "NAT",
@@ -2565,13 +2830,52 @@ window.SUBJECT = {
                     "tol": 0.01,
                     "why": "Non-pipelined: 5 cycles / 2.5 GHz = 2 ns per instruction. Pipelined CPI = 1 + 0.3 x 0.05 x 50 + 0.1 x 0.5 x 2 = 1 + 0.75 + 0.1 = 1.85, so 1.85 / 2 GHz = 0.925 ns. Speedup = 2 / 0.925 = 2.16."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-pipe-perf-cycle-time",
+                    "tag": "Pipeline Performance",
+                    "term": "Cycle Time",
+                    "note": "Clock period = the slowest stage delay + the latch (buffer) delay. Unequal stages waste time in the fast ones."
+                  },
+                  {
+                    "id": "coa-pipe-perf-total-time",
+                    "tag": "Pipeline Performance",
+                    "term": "Total Time",
+                    "note": "n instructions on a k-stage pipeline take (k + n − 1) cycles with no stalls: k to fill, then one finishes per cycle."
+                  },
+                  {
+                    "id": "coa-pipe-perf-speedup",
+                    "tag": "Pipeline Performance",
+                    "term": "Speedup",
+                    "note": "Speedup = non-pipelined time ÷ pipelined time. For large n with equal stages and no stalls it approaches k."
+                  },
+                  {
+                    "id": "coa-pipe-perf-cpi-stalls",
+                    "tag": "Pipeline Performance",
+                    "term": "CPI with Stalls",
+                    "note": "Pipelined CPI = 1 + average stall cycles per instruction. Speedup = depth ÷ (1 + stalls per instruction) for balanced stages."
+                  },
+                  {
+                    "id": "coa-pipe-perf-throughput",
+                    "tag": "Pipeline Performance",
+                    "term": "Throughput",
+                    "note": "Instructions finished per unit time = 1 ÷ cycle time in the steady state. Efficiency = speedup ÷ k."
+                  },
+                  {
+                    "id": "coa-pipe-perf-non-pipelined",
+                    "tag": "Pipeline Performance",
+                    "term": "Unpipelined Time",
+                    "note": "Without a pipeline, each instruction takes the sum of all stage delays (no latch delays), so n instructions take n × Σ stages."
+                  }
+                ]
               },
               {
                 "id": "coa-hazards",
                 "tag": "Hazards",
                 "term": "Hazards & Stalls",
                 "note": "Structural (a busy unit), data (RAW; WAR and WAW when reordering) and control (branches). Forwarding, renaming and branch handling cut the stall cycles.",
+                "q": "Which hazards stall a pipeline, and how is each one removed?",
                 "questions": {
                   "easy": {
                     "type": "MCQ",
@@ -2605,7 +2909,57 @@ window.SUBJECT = {
                     "tol": 0,
                     "why": "MUL: IF 1, OF 2, PO 3-5, WB 6. DIV waits for the PO unit: PO 6-10, WB 11. ADD needs R6, forwarded as DIV finishes, so its PO is cycle 11 and WB 12. SUB needs R7 from ADD: PO 12, WB 13. Total 13 cycles."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-hazards-structural",
+                    "tag": "Hazards & Stalls",
+                    "term": "Structural",
+                    "note": "Two instructions need the same hardware in one cycle, such as one memory port for fetch and data. Fix: duplicate the resource (split I/D caches) or stall."
+                  },
+                  {
+                    "id": "coa-hazards-raw",
+                    "tag": "Hazards & Stalls",
+                    "term": "RAW",
+                    "note": "Read after write: an instruction reads a register before an earlier one writes it. The true data dependence; it occurs in every in-order pipeline."
+                  },
+                  {
+                    "id": "coa-hazards-war",
+                    "tag": "Hazards & Stalls",
+                    "term": "WAR",
+                    "note": "Write after read: a later instruction writes a register before an earlier one reads it. An anti-dependence; it matters only when instructions can be reordered."
+                  },
+                  {
+                    "id": "coa-hazards-waw",
+                    "tag": "Hazards & Stalls",
+                    "term": "WAW",
+                    "note": "Write after write: two writes to the same register finish out of order. An output dependence; fixed by register renaming."
+                  },
+                  {
+                    "id": "coa-hazards-forwarding",
+                    "tag": "Hazards & Stalls",
+                    "term": "Forwarding",
+                    "note": "Send an ALU result straight from a pipeline register to the next instruction's ALU input, removing most RAW stalls. A load followed by a use still needs one stall."
+                  },
+                  {
+                    "id": "coa-hazards-control",
+                    "tag": "Hazards & Stalls",
+                    "term": "Control",
+                    "note": "A branch's outcome is known only in a later stage, so the instructions fetched after it may be wrong. Penalty = cycles until the target is known."
+                  },
+                  {
+                    "id": "coa-hazards-branch-fix",
+                    "tag": "Hazards & Stalls",
+                    "term": "Branch Handling",
+                    "note": "Stall until resolved, predict not taken (flush on a taken branch), predict with a history table, or use delayed branch slots filled with useful instructions."
+                  },
+                  {
+                    "id": "coa-hazards-renaming",
+                    "tag": "Hazards & Stalls",
+                    "term": "Renaming",
+                    "note": "Map architectural registers to more physical registers so WAR and WAW (false) dependences disappear."
+                  }
+                ]
               }
             ]
           },
@@ -2654,13 +3008,53 @@ window.SUBJECT = {
                 "id": "coa-amat",
                 "tag": "Timing",
                 "term": "Access Time (AMAT)",
-                "note": "AMAT = hit time + miss rate x miss penalty, applied level by level for multi-level caches. Local miss rate counts misses per access to that level; global miss rate per CPU access."
+                "note": "AMAT = hit time + miss rate x miss penalty, applied level by level for multi-level caches. Local miss rate counts misses per access to that level; global miss rate per CPU access.",
+                "q": "How do you find the average memory access time of a hierarchy?",
+                "a": [
+                  {
+                    "id": "coa-amat-hit-ratio",
+                    "tag": "Access Time (AMAT)",
+                    "term": "Hit Ratio",
+                    "note": "h = hits ÷ accesses; miss rate = 1 − h. Hit time is the time to access the cache on a hit."
+                  },
+                  {
+                    "id": "coa-amat-amat",
+                    "tag": "Access Time (AMAT)",
+                    "term": "AMAT",
+                    "note": "AMAT = hit time + miss rate × miss penalty. With two levels: T1 + m1 × (T2 + m2 × Tmem)."
+                  },
+                  {
+                    "id": "coa-amat-simultaneous",
+                    "tag": "Access Time (AMAT)",
+                    "term": "Simultaneous",
+                    "note": "If all levels are searched in parallel, a miss costs only the lower level's time: Tavg = h·T1 + (1 − h)·T2."
+                  },
+                  {
+                    "id": "coa-amat-hierarchical",
+                    "tag": "Access Time (AMAT)",
+                    "term": "Hierarchical",
+                    "note": "If a miss goes to the lower level after the cache is checked: Tavg = h·T1 + (1 − h)(T1 + T2), which equals T1 + (1 − h)·T2."
+                  },
+                  {
+                    "id": "coa-amat-local-global",
+                    "tag": "Access Time (AMAT)",
+                    "term": "Local vs Global",
+                    "note": "Local miss rate = misses at a level ÷ accesses reaching that level. Global miss rate = misses at that level ÷ all CPU accesses."
+                  },
+                  {
+                    "id": "coa-amat-miss-penalty",
+                    "tag": "Access Time (AMAT)",
+                    "term": "Miss Penalty",
+                    "note": "Time to bring the block from the next level: often latency + (block size ÷ bus width) × transfer time per word."
+                  }
+                ]
               },
               {
                 "id": "coa-cache-map",
                 "tag": "Mapping",
                 "term": "Cache Mapping",
                 "note": "Address = tag | index | offset. Offset bits = log2 block size; index bits = log2 number of sets (lines ÷ ways); tag gets the rest. Fully associative caches have no index.",
+                "q": "How is a memory address split into tag, index and offset for each cache mapping?",
                 "questions": {
                   "easy": {
                     "type": "MCQ",
@@ -2704,13 +3098,52 @@ window.SUBJECT = {
                     "answer": 3,
                     "why": "The cache has 64 KB / 256 B = 256 blocks in 64 sets. The offset is the low 8 bits, and the set is the next 6, which are the low 6 bits of the second-lowest byte: C8, 68, 28 and 48 give sets 8, 40, 40 and 8. So A2 and A3 share set 40, and A1 and A4 share set 8."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-cache-map-direct",
+                    "tag": "Cache Mapping",
+                    "term": "Direct Mapped",
+                    "note": "Each block can go in exactly one line: line = block number mod number of lines. Address = tag | line | offset. Simple and fast, but suffers conflict misses."
+                  },
+                  {
+                    "id": "coa-cache-map-fully-assoc",
+                    "tag": "Cache Mapping",
+                    "term": "Fully Associative",
+                    "note": "A block can go in any line, so there is no index: address = tag | offset. Needs one comparator per line; no conflict misses."
+                  },
+                  {
+                    "id": "coa-cache-map-set-assoc",
+                    "tag": "Cache Mapping",
+                    "term": "Set Associative",
+                    "note": "Lines form sets of k ways; a block goes anywhere in set = block number mod number of sets. Address = tag | set | offset; k comparators."
+                  },
+                  {
+                    "id": "coa-cache-map-offset",
+                    "tag": "Cache Mapping",
+                    "term": "Offset Bits",
+                    "note": "Offset bits = log2 (block size in addressable units). They pick the word or byte inside a block."
+                  },
+                  {
+                    "id": "coa-cache-map-tag-bits",
+                    "tag": "Cache Mapping",
+                    "term": "Tag Bits",
+                    "note": "Tag bits = address bits − index bits − offset bits. Tag memory = lines × (tag + valid + dirty and replacement bits)."
+                  },
+                  {
+                    "id": "coa-cache-map-comparators",
+                    "tag": "Cache Mapping",
+                    "term": "Comparators",
+                    "note": "Direct mapped needs one comparator (and a multiplexer-free hit path); k-way needs k comparators of tag width; fully associative needs one per line."
+                  }
+                ]
               },
               {
                 "id": "coa-cache-sim",
                 "tag": "Behaviour",
                 "term": "Cache Behaviour",
                 "note": "Misses are compulsory (first touch), capacity or conflict (blocks fighting over a set). Trace accesses set by set; LRU evicts the block unused longest.",
+                "q": "How do you trace a sequence of accesses through a cache to count hits and misses?",
                 "questions": {
                   "easy": {
                     "type": "MCQ",
@@ -2753,19 +3186,97 @@ window.SUBJECT = {
                     ],
                     "why": "The cache has 32 lines; the line is address bits 6 to 10. P (0xA248) and S (0xA262) are in the same 64-byte block, line 9, so S always hits after P loads it and nothing else uses line 9. Q (0xC28A) and R (0xCA8A) both map to line 10 with different tags, so each evicts the other. At the end, P and S are cached too, so (C) is false."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-cache-sim-compulsory",
+                    "tag": "Cache Behaviour",
+                    "term": "Compulsory",
+                    "note": "The first access to a block always misses. Larger blocks reduce compulsory misses through spatial locality."
+                  },
+                  {
+                    "id": "coa-cache-sim-capacity",
+                    "tag": "Cache Behaviour",
+                    "term": "Capacity",
+                    "note": "Misses that occur because the program's working set is larger than the cache, even if it were fully associative."
+                  },
+                  {
+                    "id": "coa-cache-sim-conflict",
+                    "tag": "Cache Behaviour",
+                    "term": "Conflict",
+                    "note": "Misses from blocks that map to the same set evicting each other while other sets have room. More associativity reduces them."
+                  },
+                  {
+                    "id": "coa-cache-sim-lru",
+                    "tag": "Cache Behaviour",
+                    "term": "LRU",
+                    "note": "Replace the block in the set used least recently. Needs ⌈log2 k!⌉ bits or a counter per way; approximated in hardware."
+                  },
+                  {
+                    "id": "coa-cache-sim-fifo-repl",
+                    "tag": "Cache Behaviour",
+                    "term": "FIFO",
+                    "note": "Replace the block in the set that was loaded earliest, regardless of recent use."
+                  },
+                  {
+                    "id": "coa-cache-sim-locality",
+                    "tag": "Cache Behaviour",
+                    "term": "Locality",
+                    "note": "Temporal: a recently used item will likely be used again. Spatial: items near it will likely be used soon. Row-major array traversal exploits spatial locality."
+                  },
+                  {
+                    "id": "coa-cache-sim-array-loops",
+                    "tag": "Cache Behaviour",
+                    "term": "Array Traversal",
+                    "note": "For an array larger than the cache, count misses per block: row-major access with B words per block misses once per B elements; column-wise access can miss on every element."
+                  }
+                ]
               },
               {
                 "id": "coa-write-policy",
                 "tag": "Writes",
                 "term": "Write Policies",
-                "note": "Write-through updates memory on every write; write-back writes a block only when it is evicted, tracked by a dirty bit. Write-allocate loads the block on a write miss."
+                "note": "Write-through updates memory on every write; write-back writes a block only when it is evicted, tracked by a dirty bit. Write-allocate loads the block on a write miss.",
+                "q": "What happens to main memory when the CPU writes to a cached word?",
+                "a": [
+                  {
+                    "id": "coa-write-policy-write-through",
+                    "tag": "Write Policies",
+                    "term": "Write-Through",
+                    "note": "Every write updates both the cache and memory. Memory is always current; write buffers hide the delay."
+                  },
+                  {
+                    "id": "coa-write-policy-write-back",
+                    "tag": "Write Policies",
+                    "term": "Write-Back",
+                    "note": "Writes update only the cache; the block is written to memory when it is evicted. Needs a dirty bit per line."
+                  },
+                  {
+                    "id": "coa-write-policy-dirty",
+                    "tag": "Write Policies",
+                    "term": "Dirty Bit",
+                    "note": "Set when a line is modified. On eviction only dirty lines are written back, so the miss penalty grows by the write-back time for them."
+                  },
+                  {
+                    "id": "coa-write-policy-write-alloc",
+                    "tag": "Write Policies",
+                    "term": "Write Allocate",
+                    "note": "On a write miss, load the block into the cache and then write it. Usually paired with write-back."
+                  },
+                  {
+                    "id": "coa-write-policy-no-write-alloc",
+                    "tag": "Write Policies",
+                    "term": "No-Write Allocate",
+                    "note": "On a write miss, write straight to memory without loading the block. Usually paired with write-through."
+                  }
+                ]
               },
               {
                 "id": "coa-mem-chips",
                 "tag": "Hardware",
                 "term": "Memory Chips",
                 "note": "Chips side by side widen the word; banks of chips add words and need a decoder to pick one. DRAM refreshes a whole row per operation.",
+                "q": "How are memory chips combined to build a memory of a given size and width?",
                 "questions": {
                   "easy": {
                     "type": "MCQ",
@@ -2809,7 +3320,45 @@ window.SUBJECT = {
                     "answer": 1,
                     "why": "Two chips side by side make each 1K x 16 row, and 16 such rows give 16K. Choosing one of 16 rows needs a 4-to-16 decoder. From 2x4 decoders: one decodes the top 2 address bits and enables one of four second-level decoders, which decode the next 2 bits. That is 1 + 4 = 5."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-mem-chips-sram-dram",
+                    "tag": "Memory Chips",
+                    "term": "SRAM vs DRAM",
+                    "note": "SRAM stores a bit in a flip-flop (fast, no refresh, used for caches). DRAM stores it as charge in a capacitor (dense, cheaper, needs refresh, used for main memory)."
+                  },
+                  {
+                    "id": "coa-mem-chips-refresh",
+                    "tag": "Memory Chips",
+                    "term": "Refresh",
+                    "note": "Every DRAM row must be refreshed within the refresh period. Time spent = rows × row refresh time; the fraction lost = that ÷ the refresh period."
+                  },
+                  {
+                    "id": "coa-mem-chips-chip-count",
+                    "tag": "Memory Chips",
+                    "term": "Chip Count",
+                    "note": "Chips needed = (total words × word width) ÷ (words per chip × bits per chip). Chips side by side widen the word; rows of chips add words."
+                  },
+                  {
+                    "id": "coa-mem-chips-addr-decode",
+                    "tag": "Memory Chips",
+                    "term": "Address Decoding",
+                    "note": "With 2^m words per chip and 2^n words in all, the low m address bits go to every chip and the high n − m bits drive a decoder that selects one row of chips."
+                  },
+                  {
+                    "id": "coa-mem-chips-interleaving",
+                    "tag": "Memory Chips",
+                    "term": "Interleaving",
+                    "note": "Consecutive addresses go to different modules (low-order interleaving), so a block can be read from several modules in parallel."
+                  },
+                  {
+                    "id": "coa-mem-chips-rom-types",
+                    "tag": "Memory Chips",
+                    "term": "ROM Types",
+                    "note": "ROM is written at manufacture, PROM once by the user, EPROM erased by UV light, EEPROM and flash erased electrically."
+                  }
+                ]
               }
             ]
           },
@@ -2868,13 +3417,53 @@ window.SUBJECT = {
                 "id": "coa-io-modes",
                 "tag": "Modes",
                 "term": "I/O Modes",
-                "note": "Programmed I/O polls the device; interrupt-driven I/O lets the device signal; DMA moves blocks itself. Serial links add start, stop and parity bits to every character."
+                "note": "Programmed I/O polls the device; interrupt-driven I/O lets the device signal; DMA moves blocks itself. Serial links add start, stop and parity bits to every character.",
+                "q": "What are the ways the CPU can transfer data to and from devices?",
+                "a": [
+                  {
+                    "id": "coa-io-modes-programmed",
+                    "tag": "I/O Modes",
+                    "term": "Programmed I/O",
+                    "note": "The CPU polls the device status in a loop and moves each word itself. Simple, but the CPU is busy for the whole transfer."
+                  },
+                  {
+                    "id": "coa-io-modes-interrupt",
+                    "tag": "I/O Modes",
+                    "term": "Interrupt I/O",
+                    "note": "The CPU starts the device and continues other work; the device interrupts when ready and the CPU moves the data. Overhead per word or per block."
+                  },
+                  {
+                    "id": "coa-io-modes-dma-mode",
+                    "tag": "I/O Modes",
+                    "term": "DMA Mode",
+                    "note": "A DMA controller moves whole blocks directly between the device and memory; the CPU is involved only at the start and the end."
+                  },
+                  {
+                    "id": "coa-io-modes-polling-cost",
+                    "tag": "I/O Modes",
+                    "term": "Polling Cost",
+                    "note": "Fraction of CPU time spent polling = polls per second × cycles per poll ÷ clock rate. It is paid even when the device has no data."
+                  },
+                  {
+                    "id": "coa-io-modes-mapped",
+                    "tag": "I/O Modes",
+                    "term": "Memory-Mapped",
+                    "note": "Device registers share the memory address space and use ordinary load/store. Isolated I/O gives devices a separate address space and IN/OUT instructions."
+                  },
+                  {
+                    "id": "coa-io-modes-serial",
+                    "tag": "I/O Modes",
+                    "term": "Serial Transfer",
+                    "note": "Asynchronous serial frames each character with start and stop bits; useful rate = data bits ÷ total bits × baud rate."
+                  }
+                ]
               },
               {
                 "id": "coa-interrupts",
                 "tag": "Signals",
                 "term": "Interrupts",
                 "note": "The CPU checks for interrupts between instructions, saves the PC and jumps to a service routine. Vectored interrupts supply the routine's address; daisy chaining fixes priority by position.",
+                "q": "How does the CPU detect and service an interrupt?",
                 "questions": {
                   "easy": {
                     "type": "MCQ",
@@ -2918,13 +3507,52 @@ window.SUBJECT = {
                     "answer": 1,
                     "why": "A byte arrives about every 100 µs. Under program control the CPU waits the whole 100 µs for each byte; with interrupts it spends only the 4 µs overhead. The gain is 100 / 4 = 25."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-interrupts-check",
+                    "tag": "Interrupts",
+                    "term": "When Checked",
+                    "note": "The CPU tests for interrupts at the end of each instruction, so an instruction is never left half done (except long string instructions that save their state)."
+                  },
+                  {
+                    "id": "coa-interrupts-isr",
+                    "tag": "Interrupts",
+                    "term": "Service Routine",
+                    "note": "On an interrupt the CPU saves the PC and status, disables further interrupts if needed, jumps to the handler, and restores state on return."
+                  },
+                  {
+                    "id": "coa-interrupts-vectored",
+                    "tag": "Interrupts",
+                    "term": "Vectored",
+                    "note": "The device supplies a vector (or its number indexes a table) giving the handler's address directly, so no polling of devices is needed."
+                  },
+                  {
+                    "id": "coa-interrupts-priority",
+                    "tag": "Interrupts",
+                    "term": "Priority",
+                    "note": "When several devices interrupt, priority decides who is served first: daisy-chained acknowledgement or a priority encoder. Higher priority may interrupt a running handler."
+                  },
+                  {
+                    "id": "coa-interrupts-maskable",
+                    "tag": "Interrupts",
+                    "term": "Maskable",
+                    "note": "Maskable interrupts can be disabled by the CPU; non-maskable ones (NMI) cannot and are used for critical events such as power failure."
+                  },
+                  {
+                    "id": "coa-interrupts-traps",
+                    "tag": "Interrupts",
+                    "term": "Traps & Exceptions",
+                    "note": "Internal interrupts caused by the running instruction: divide by zero, page fault, illegal opcode or a system call. A page fault restarts the faulting instruction."
+                  }
+                ]
               },
               {
                 "id": "coa-dma",
                 "tag": "Bulk transfer",
                 "term": "DMA",
                 "note": "The DMA controller moves blocks between a device and memory itself. Burst mode holds the bus for a whole block; cycle stealing takes single cycles. The CPU only sets up and finishes each transfer.",
+                "q": "How does a DMA controller share the bus with the CPU?",
                 "questions": {
                   "easy": {
                     "type": "NAT",
@@ -2958,7 +3586,45 @@ window.SUBJECT = {
                     "tol": 0,
                     "why": "A 16-bit count allows at most 2^16 bytes = 64 KB per bus grant. 29154 / 64 = 455.5, so 456 grants."
                   }
-                }
+                },
+                "a": [
+                  {
+                    "id": "coa-dma-burst",
+                    "tag": "DMA",
+                    "term": "Burst Mode",
+                    "note": "The DMA controller holds the bus until the whole block is moved. Fastest transfer; the CPU cannot use the bus meanwhile."
+                  },
+                  {
+                    "id": "coa-dma-cycle-steal",
+                    "tag": "DMA",
+                    "term": "Cycle Stealing",
+                    "note": "The DMA controller takes the bus for one word at a time, between CPU bus cycles. The CPU slows only slightly."
+                  },
+                  {
+                    "id": "coa-dma-transparent",
+                    "tag": "DMA",
+                    "term": "Transparent",
+                    "note": "DMA uses the bus only when the CPU is not using it, so the CPU never waits; the transfer is the slowest."
+                  },
+                  {
+                    "id": "coa-dma-registers",
+                    "tag": "DMA",
+                    "term": "DMA Registers",
+                    "note": "The CPU loads the controller's address register, word count register and control register (direction, mode), then lets it run."
+                  },
+                  {
+                    "id": "coa-dma-cpu-share",
+                    "tag": "DMA",
+                    "term": "CPU Time Share",
+                    "note": "Fraction of time the CPU is blocked = DMA bus time ÷ total time; with cycle stealing, = time per word stolen ÷ time per word produced by the device."
+                  },
+                  {
+                    "id": "coa-dma-handshake",
+                    "tag": "DMA",
+                    "term": "Bus Handshake",
+                    "note": "The controller raises bus request (BR/HOLD); the CPU finishes its bus cycle and answers with bus grant (BG/HLDA)."
+                  }
+                ]
               }
             ]
           }
