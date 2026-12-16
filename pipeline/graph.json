@@ -32,19 +32,136 @@
                     "id": "syscalls-fork",
                     "tag": "Kernel interface",
                     "term": "System Calls & fork()",
-                    "note": "Programs enter the kernel through system calls. fork() clones the caller, so n forks in sequence give 2^n processes."
+                    "note": "Programs enter the kernel through system calls. fork() clones the caller, so n forks in sequence give 2^n processes.",
+                    "q": "How do programs ask the kernel for service, and what exactly does fork() copy?",
+                    "a": [
+                      {
+                        "id": "syscalls-fork-syscall",
+                        "tag": "System Calls & fork()",
+                        "term": "System Call",
+                        "note": "A program requests a kernel service through a trap instruction that switches to kernel mode; the kernel checks the arguments, does the work and returns to user mode."
+                      },
+                      {
+                        "id": "syscalls-fork-modes",
+                        "tag": "System Calls & fork()",
+                        "term": "User & Kernel",
+                        "note": "User mode cannot run privileged instructions (I/O, disabling interrupts, changing page tables); kernel mode can. A mode bit in the CPU records which applies."
+                      },
+                      {
+                        "id": "syscalls-fork-fork",
+                        "tag": "System Calls & fork()",
+                        "term": "fork()",
+                        "note": "Creates a child that is a copy of the caller. It returns 0 in the child and the child's PID in the parent (−1 on failure). Both continue after the call."
+                      },
+                      {
+                        "id": "syscalls-fork-fork-count",
+                        "tag": "System Calls & fork()",
+                        "term": "Fork Counting",
+                        "note": "n fork() calls in sequence produce 2^n processes in all (2^n − 1 children). Inside loops or conditions (fork() && fork()), trace which processes run each call."
+                      },
+                      {
+                        "id": "syscalls-fork-cow",
+                        "tag": "System Calls & fork()",
+                        "term": "Copy-on-Write",
+                        "note": "After fork, parent and child share pages marked read-only; a page is copied only when one of them writes to it."
+                      },
+                      {
+                        "id": "syscalls-fork-exec",
+                        "tag": "System Calls & fork()",
+                        "term": "exec()",
+                        "note": "Replaces the calling process's program with a new one; the PID stays the same and the call returns only on failure."
+                      },
+                      {
+                        "id": "syscalls-fork-wait",
+                        "tag": "System Calls & fork()",
+                        "term": "wait() & Zombies",
+                        "note": "wait() blocks the parent until a child exits. A child that has exited but not been waited for is a zombie; one whose parent died first is an orphan, adopted by init."
+                      }
+                    ]
                   },
                   {
                     "id": "proc-states",
                     "tag": "Lifecycle",
                     "term": "Process States",
-                    "note": "Ready → Running → Blocked → Ready … → Terminated. Only the dispatcher moves a process from Ready to Running."
+                    "note": "Ready → Running → Blocked → Ready … → Terminated. Only the dispatcher moves a process from Ready to Running.",
+                    "q": "Which states does a process move through, and what triggers each move?",
+                    "a": [
+                      {
+                        "id": "proc-states-states",
+                        "tag": "Process States",
+                        "term": "Five States",
+                        "note": "New → Ready → Running → (Blocked/Waiting → Ready) → Terminated. A process can be Running on only one CPU at a time."
+                      },
+                      {
+                        "id": "proc-states-transitions",
+                        "tag": "Process States",
+                        "term": "Transitions",
+                        "note": "Ready→Running: dispatch. Running→Ready: preemption or quantum end. Running→Blocked: waits for I/O or an event. Blocked→Ready: the event happens."
+                      },
+                      {
+                        "id": "proc-states-pcb",
+                        "tag": "Process States",
+                        "term": "PCB",
+                        "note": "The process control block holds the state, PC, registers, memory-management information, open files and scheduling data."
+                      },
+                      {
+                        "id": "proc-states-context-switch",
+                        "tag": "Process States",
+                        "term": "Context Switch",
+                        "note": "Saving one process's state into its PCB and loading another's. Pure overhead; it may also flush the TLB and caches."
+                      },
+                      {
+                        "id": "proc-states-suspend",
+                        "tag": "Process States",
+                        "term": "Suspended States",
+                        "note": "Ready-suspended and blocked-suspended processes are swapped out to disk by the medium-term scheduler."
+                      },
+                      {
+                        "id": "proc-states-schedulers",
+                        "tag": "Process States",
+                        "term": "Scheduler Types",
+                        "note": "Long-term picks jobs to admit (degree of multiprogramming), medium-term swaps processes out and in, short-term (dispatcher) picks the next to run."
+                      }
+                    ]
                   },
                   {
                     "id": "threads",
                     "tag": "Lightweight",
                     "term": "Threads",
-                    "note": "Threads share code, data, heap and open files. Each has its own program counter, registers and stack."
+                    "note": "Threads share code, data, heap and open files. Each has its own program counter, registers and stack.",
+                    "q": "What do threads of one process share, and how are threads implemented?",
+                    "a": [
+                      {
+                        "id": "threads-shared",
+                        "tag": "Threads",
+                        "term": "Shared State",
+                        "note": "Threads share code, global data, heap and open files. Each has its own PC, registers and stack."
+                      },
+                      {
+                        "id": "threads-user-level",
+                        "tag": "Threads",
+                        "term": "User-Level",
+                        "note": "Managed by a library without kernel knowledge: fast switches, but one blocking system call blocks every thread of the process."
+                      },
+                      {
+                        "id": "threads-kernel-level",
+                        "tag": "Threads",
+                        "term": "Kernel-Level",
+                        "note": "Managed by the kernel: a blocking call blocks only that thread and threads run on several CPUs, but switches cost a system call."
+                      },
+                      {
+                        "id": "threads-models",
+                        "tag": "Threads",
+                        "term": "Thread Models",
+                        "note": "Many-to-one maps user threads to one kernel thread; one-to-one maps each to its own; many-to-many multiplexes them."
+                      },
+                      {
+                        "id": "threads-benefits",
+                        "tag": "Threads",
+                        "term": "Benefits",
+                        "note": "Cheaper to create and switch than processes, share memory without IPC, and keep an application responsive while one thread waits."
+                      }
+                    ]
                   }
                 ]
               },
@@ -59,19 +176,136 @@
                     "id": "sjf-srtf",
                     "tag": "Burst-based",
                     "term": "FCFS, SJF & SRTF",
-                    "note": "FCFS runs in arrival order. SJF picks the shortest burst; SRTF is its preemptive form and minimises average waiting time."
+                    "note": "FCFS runs in arrival order. SJF picks the shortest burst; SRTF is its preemptive form and minimises average waiting time.",
+                    "q": "How do FCFS, SJF and SRTF choose the next process, and how are their times computed?",
+                    "a": [
+                      {
+                        "id": "sjf-srtf-times",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "Time Measures",
+                        "note": "Turnaround = completion − arrival. Waiting = turnaround − burst. Response = first run − arrival."
+                      },
+                      {
+                        "id": "sjf-srtf-fcfs",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "FCFS",
+                        "note": "Runs processes in arrival order, non-preemptive. A long job first makes the others wait (convoy effect)."
+                      },
+                      {
+                        "id": "sjf-srtf-sjf",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "SJF",
+                        "note": "Runs the shortest next burst among arrived processes, non-preemptive. Optimal average waiting time when all arrive together."
+                      },
+                      {
+                        "id": "sjf-srtf-srtf",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "SRTF",
+                        "note": "Preemptive SJF: a new arrival with a shorter burst than the running process's remaining time preempts it. Minimises average waiting time."
+                      },
+                      {
+                        "id": "sjf-srtf-gantt",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "Gantt Charts",
+                        "note": "Draw the timeline of which process runs when; read completion times off it to compute turnaround and waiting times."
+                      },
+                      {
+                        "id": "sjf-srtf-prediction",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "Burst Prediction",
+                        "note": "The next burst is estimated by exponential averaging: τ(n+1) = α·t(n) + (1 − α)·τ(n)."
+                      },
+                      {
+                        "id": "sjf-srtf-hrrn",
+                        "tag": "FCFS, SJF & SRTF",
+                        "term": "HRRN",
+                        "note": "Highest response ratio next: ratio = (waiting + burst) ÷ burst. Favours short jobs but ages long ones, so no starvation."
+                      }
+                    ]
                   },
                   {
                     "id": "round-robin",
                     "tag": "Time-sliced",
                     "term": "Round Robin",
-                    "note": "Each ready process gets one quantum in turn. A huge quantum degenerates to FCFS; a tiny one drowns in context switches."
+                    "note": "Each ready process gets one quantum in turn. A huge quantum degenerates to FCFS; a tiny one drowns in context switches.",
+                    "q": "How does Round Robin share the CPU, and how does the quantum affect it?",
+                    "a": [
+                      {
+                        "id": "round-robin-quantum",
+                        "tag": "Round Robin",
+                        "term": "Time Quantum",
+                        "note": "Each process runs for at most one quantum, then goes to the back of the ready queue."
+                      },
+                      {
+                        "id": "round-robin-queue-order",
+                        "tag": "Round Robin",
+                        "term": "Queue Order",
+                        "note": "A process arriving at the same moment another's quantum ends is usually queued before the preempted one; state the convention when tracing."
+                      },
+                      {
+                        "id": "round-robin-large-q",
+                        "tag": "Round Robin",
+                        "term": "Large Quantum",
+                        "note": "If the quantum exceeds every burst, RR behaves like FCFS."
+                      },
+                      {
+                        "id": "round-robin-small-q",
+                        "tag": "Round Robin",
+                        "term": "Small Quantum",
+                        "note": "A tiny quantum gives fast response but many context switches; the overhead can dominate."
+                      },
+                      {
+                        "id": "round-robin-response",
+                        "tag": "Round Robin",
+                        "term": "Response Bound",
+                        "note": "With n processes and quantum q, each waits at most (n − 1)·q before its next turn (plus switch overheads)."
+                      }
+                    ]
                   },
                   {
                     "id": "priority",
                     "tag": "Fairness",
                     "term": "Priority & Starvation",
-                    "note": "The highest priority runs first, preemptively or not. Low-priority or long jobs can starve; aging fixes it."
+                    "note": "The highest priority runs first, preemptively or not. Low-priority or long jobs can starve; aging fixes it.",
+                    "q": "How does priority scheduling work, and how is starvation prevented?",
+                    "a": [
+                      {
+                        "id": "priority-static",
+                        "tag": "Priority & Starvation",
+                        "term": "Priority Rule",
+                        "note": "The process with the highest priority runs; ties use FCFS. Priority can be preemptive or non-preemptive."
+                      },
+                      {
+                        "id": "priority-starvation",
+                        "tag": "Priority & Starvation",
+                        "term": "Starvation",
+                        "note": "A low-priority process may wait forever while higher ones keep arriving."
+                      },
+                      {
+                        "id": "priority-aging",
+                        "tag": "Priority & Starvation",
+                        "term": "Aging",
+                        "note": "Gradually raise the priority of waiting processes so every process eventually runs."
+                      },
+                      {
+                        "id": "priority-multilevel",
+                        "tag": "Priority & Starvation",
+                        "term": "Multilevel Queue",
+                        "note": "Separate queues for classes of processes (system, interactive, batch), each with its own algorithm, scheduled by fixed priority or time slices."
+                      },
+                      {
+                        "id": "priority-mlfq",
+                        "tag": "Priority & Starvation",
+                        "term": "Feedback Queue",
+                        "note": "A process that uses its whole quantum moves to a lower queue; one that waits long moves up. Favours short and I/O-bound jobs."
+                      },
+                      {
+                        "id": "priority-inversion",
+                        "tag": "Priority & Starvation",
+                        "term": "Priority Inversion",
+                        "note": "A high-priority process waits for a lock held by a low one, which a medium one preempts. Priority inheritance fixes it."
+                      }
+                    ]
                   }
                 ]
               },
@@ -86,19 +320,142 @@
                     "id": "critical-section",
                     "tag": "Races",
                     "term": "Critical Sections",
-                    "note": "A correct solution needs mutual exclusion, progress and bounded waiting. Strict alternation breaks progress."
+                    "note": "A correct solution needs mutual exclusion, progress and bounded waiting. Strict alternation breaks progress.",
+                    "q": "What must a critical-section solution guarantee, and which classic solutions work?",
+                    "a": [
+                      {
+                        "id": "critical-section-requirements",
+                        "tag": "Critical Sections",
+                        "term": "Requirements",
+                        "note": "Mutual exclusion (one inside at a time), progress (only those wanting to enter decide, in finite time), bounded waiting (a limit on how often others overtake)."
+                      },
+                      {
+                        "id": "critical-section-race",
+                        "tag": "Critical Sections",
+                        "term": "Race Condition",
+                        "note": "The result depends on the timing of interleaved accesses to shared data, as in two count++ operations losing an update."
+                      },
+                      {
+                        "id": "critical-section-strict-alt",
+                        "tag": "Critical Sections",
+                        "term": "Strict Alternation",
+                        "note": "A shared turn variable gives mutual exclusion but violates progress: a process cannot enter twice in a row if the other is not interested."
+                      },
+                      {
+                        "id": "critical-section-peterson",
+                        "tag": "Critical Sections",
+                        "term": "Peterson",
+                        "note": "flag[i] = true; turn = j; wait while flag[j] && turn == j. Satisfies all three requirements for two processes."
+                      },
+                      {
+                        "id": "critical-section-tsl",
+                        "tag": "Critical Sections",
+                        "term": "Test-and-Set",
+                        "note": "An atomic instruction that returns the old value and sets the lock. A spin loop on it gives mutual exclusion but not bounded waiting."
+                      },
+                      {
+                        "id": "critical-section-busy-wait",
+                        "tag": "Critical Sections",
+                        "term": "Busy Waiting",
+                        "note": "Spinning in a loop while waiting wastes CPU; spinlocks are worthwhile only for very short waits on multiprocessors."
+                      }
+                    ]
                   },
                   {
                     "id": "semaphores",
                     "tag": "Primitive",
                     "term": "Semaphores",
-                    "note": "An integer with atomic wait (P: decrement, may block) and signal (V: increment). The order of waits matters."
+                    "note": "An integer with atomic wait (P: decrement, may block) and signal (V: increment). The order of waits matters.",
+                    "q": "How do semaphores coordinate processes, and how do the classic problems use them?",
+                    "a": [
+                      {
+                        "id": "semaphores-ops",
+                        "tag": "Semaphores",
+                        "term": "P & V",
+                        "note": "wait (P): decrement; if the value becomes negative, block. signal (V): increment; if processes are blocked, wake one. Both are atomic."
+                      },
+                      {
+                        "id": "semaphores-binary",
+                        "tag": "Semaphores",
+                        "term": "Binary",
+                        "note": "Takes only 0 and 1; used as a mutex lock around a critical section."
+                      },
+                      {
+                        "id": "semaphores-counting",
+                        "tag": "Semaphores",
+                        "term": "Counting",
+                        "note": "Starts at the number of available resources. A negative value's magnitude counts the blocked processes."
+                      },
+                      {
+                        "id": "semaphores-final-value",
+                        "tag": "Semaphores",
+                        "term": "Value Tracing",
+                        "note": "After a sequence of P and V operations the value is initial − Ps + Vs (when no process is left blocked partway)."
+                      },
+                      {
+                        "id": "semaphores-prod-cons",
+                        "tag": "Semaphores",
+                        "term": "Producer-Consumer",
+                        "note": "Semaphores empty = N, full = 0 and mutex = 1. The producer does P(empty), P(mutex); swapping those two can deadlock."
+                      },
+                      {
+                        "id": "semaphores-rw",
+                        "tag": "Semaphores",
+                        "term": "Readers-Writers",
+                        "note": "Readers share access, writers need it alone. A read count protected by a mutex lets the first reader lock writers out; writers can starve."
+                      },
+                      {
+                        "id": "semaphores-philosophers",
+                        "tag": "Semaphores",
+                        "term": "Dining Philosophers",
+                        "note": "Five philosophers each need two forks. Everyone picking up the left fork first can deadlock; fix by ordering forks or letting at most four sit."
+                      },
+                      {
+                        "id": "semaphores-monitor",
+                        "tag": "Semaphores",
+                        "term": "Monitors",
+                        "note": "A language construct where only one process is active inside at a time; condition variables provide wait and signal."
+                      }
+                    ]
                   },
                   {
                     "id": "precedence-graph",
                     "tag": "Ordering",
                     "term": "Precedence Graphs",
-                    "note": "A precedence graph orders statements that may run concurrently. parbegin/parend and fork/join express it; semaphores enforce each edge with one signal and one wait."
+                    "note": "A precedence graph orders statements that may run concurrently. parbegin/parend and fork/join express it; semaphores enforce each edge with one signal and one wait.",
+                    "q": "How are precedence constraints between concurrent statements expressed and enforced?",
+                    "a": [
+                      {
+                        "id": "precedence-graph-graph",
+                        "tag": "Precedence Graphs",
+                        "term": "Graph",
+                        "note": "An edge Si → Sj means Si must finish before Sj starts. Statements with no path between them can run concurrently."
+                      },
+                      {
+                        "id": "precedence-graph-parbegin",
+                        "tag": "Precedence Graphs",
+                        "term": "Parbegin",
+                        "note": "Statements between parbegin and parend run concurrently; nested blocks express series-parallel graphs only."
+                      },
+                      {
+                        "id": "precedence-graph-fork-join",
+                        "tag": "Precedence Graphs",
+                        "term": "fork/join",
+                        "note": "fork L starts a concurrent branch at label L; join count waits until count branches have arrived. Expresses any precedence graph."
+                      },
+                      {
+                        "id": "precedence-graph-sem-edges",
+                        "tag": "Precedence Graphs",
+                        "term": "Semaphore Edges",
+                        "note": "Give each edge a semaphore initialised to 0: the source signals it after finishing, the target waits on it before starting."
+                      },
+                      {
+                        "id": "precedence-graph-bernstein",
+                        "tag": "Precedence Graphs",
+                        "term": "Bernstein",
+                        "note": "Two statements can run concurrently if neither writes what the other reads or writes: R1 ∩ W2, W1 ∩ R2 and W1 ∩ W2 are all empty."
+                      }
+                    ]
                   }
                 ]
               },
@@ -113,13 +470,97 @@
                     "id": "deadlock-handling",
                     "tag": "Strategies",
                     "term": "Prevention, Avoidance & Detection",
-                    "note": "Prevention breaks one of the four conditions (mutual exclusion, hold and wait, no preemption, circular wait). Avoidance grants a request only if the state stays safe. Detection lets deadlock happen, finds cycles, then recovers."
+                    "note": "Prevention breaks one of the four conditions (mutual exclusion, hold and wait, no preemption, circular wait). Avoidance grants a request only if the state stays safe. Detection lets deadlock happen, finds cycles, then recovers.",
+                    "q": "What are the four conditions for deadlock and the strategies to handle it?",
+                    "a": [
+                      {
+                        "id": "deadlock-handling-conditions",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Four Conditions",
+                        "note": "Mutual exclusion, hold and wait, no preemption, and circular wait must all hold for a deadlock."
+                      },
+                      {
+                        "id": "deadlock-handling-prevention",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Prevention",
+                        "note": "Break a condition: request everything at once (no hold and wait), allow preemption, or number resources and request them in increasing order (no circular wait)."
+                      },
+                      {
+                        "id": "deadlock-handling-avoidance",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Avoidance",
+                        "note": "Grant a request only if the system stays in a safe state, using advance knowledge of maximum needs (Banker's algorithm)."
+                      },
+                      {
+                        "id": "deadlock-handling-detection",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Detection",
+                        "note": "Let deadlocks happen; with single-instance resources look for a cycle in the wait-for graph, otherwise run a Banker-like detection algorithm."
+                      },
+                      {
+                        "id": "deadlock-handling-recovery",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Recovery",
+                        "note": "Abort deadlocked processes (all or one at a time) or preempt resources and roll back victims."
+                      },
+                      {
+                        "id": "deadlock-handling-rag",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "RAG",
+                        "note": "Resource allocation graph: request edges P → R and assignment edges R → P. With single instances, a cycle means deadlock; with multiple instances, a cycle is necessary but not sufficient."
+                      },
+                      {
+                        "id": "deadlock-handling-min-resources",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Minimum Resources",
+                        "note": "With n processes each needing at most k units, deadlock is impossible if the total is at least n(k − 1) + 1."
+                      },
+                      {
+                        "id": "deadlock-handling-ostrich",
+                        "tag": "Prevention, Avoidance & Detection",
+                        "term": "Ignore It",
+                        "note": "Many systems simply ignore deadlocks (the ostrich approach) when they are rare and prevention is costly."
+                      }
+                    ]
                   },
                   {
                     "id": "bankers",
                     "tag": "Avoidance",
                     "term": "Banker's Algorithm",
-                    "note": "Need = Max - Allocation. A state is safe if some order lets every process get its remaining need from Available and then release everything. Grant a request only if the resulting state is safe."
+                    "note": "Need = Max - Allocation. A state is safe if some order lets every process get its remaining need from Available and then release everything. Grant a request only if the resulting state is safe.",
+                    "q": "How does the Banker's algorithm decide whether a state is safe?",
+                    "a": [
+                      {
+                        "id": "bankers-need",
+                        "tag": "Banker's Algorithm",
+                        "term": "Need Matrix",
+                        "note": "Need = Max − Allocation for every process and resource."
+                      },
+                      {
+                        "id": "bankers-safety",
+                        "tag": "Banker's Algorithm",
+                        "term": "Safety Check",
+                        "note": "Work = Available. Repeatedly find a process with Need ≤ Work, add its Allocation to Work and mark it done. Safe if every process finishes."
+                      },
+                      {
+                        "id": "bankers-safe-seq",
+                        "tag": "Banker's Algorithm",
+                        "term": "Safe Sequence",
+                        "note": "The order in which the check finishes processes. Several safe sequences may exist; an unsafe state may not yet be deadlocked."
+                      },
+                      {
+                        "id": "bankers-request",
+                        "tag": "Banker's Algorithm",
+                        "term": "Request Check",
+                        "note": "Grant request R only if R ≤ Need and R ≤ Available, and the state after pretending to grant it is safe."
+                      },
+                      {
+                        "id": "bankers-complexity",
+                        "tag": "Banker's Algorithm",
+                        "term": "Cost",
+                        "note": "The safety algorithm takes O(m × n²) for n processes and m resource types."
+                      }
+                    ]
                   }
                 ]
               }
@@ -136,7 +577,58 @@
                 "id": "contiguous",
                 "tag": "Partitions",
                 "term": "Contiguous Allocation",
-                "note": "Each process gets one block. First, best, worst and next fit choose the hole; leftovers cause external fragmentation."
+                "note": "Each process gets one block. First, best, worst and next fit choose the hole; leftovers cause external fragmentation.",
+                "q": "How does contiguous allocation place processes, and what fragmentation does it cause?",
+                "a": [
+                  {
+                    "id": "contiguous-fixed",
+                    "tag": "Contiguous Allocation",
+                    "term": "Fixed Partitions",
+                    "note": "Memory is cut into fixed partitions; a process smaller than its partition wastes the rest (internal fragmentation)."
+                  },
+                  {
+                    "id": "contiguous-variable",
+                    "tag": "Contiguous Allocation",
+                    "term": "Variable Partitions",
+                    "note": "Each process gets exactly what it needs; free holes between processes form external fragmentation."
+                  },
+                  {
+                    "id": "contiguous-first-fit",
+                    "tag": "Contiguous Allocation",
+                    "term": "First Fit",
+                    "note": "Use the first hole that is big enough. Fast."
+                  },
+                  {
+                    "id": "contiguous-best-fit",
+                    "tag": "Contiguous Allocation",
+                    "term": "Best Fit",
+                    "note": "Use the smallest hole that is big enough. Leaves tiny useless holes."
+                  },
+                  {
+                    "id": "contiguous-worst-fit",
+                    "tag": "Contiguous Allocation",
+                    "term": "Worst Fit",
+                    "note": "Use the largest hole, leaving a big remainder."
+                  },
+                  {
+                    "id": "contiguous-next-fit",
+                    "tag": "Contiguous Allocation",
+                    "term": "Next Fit",
+                    "note": "Like first fit, but start searching where the last search stopped."
+                  },
+                  {
+                    "id": "contiguous-compaction",
+                    "tag": "Contiguous Allocation",
+                    "term": "Compaction",
+                    "note": "Move processes together to merge holes; requires dynamic relocation."
+                  },
+                  {
+                    "id": "contiguous-relocation",
+                    "tag": "Contiguous Allocation",
+                    "term": "Base & Limit",
+                    "note": "Each address is checked against a limit register and added to a base register, giving protection and relocation."
+                  }
+                ]
               },
               {
                 "id": "paging",
@@ -149,19 +641,130 @@
                     "id": "page-tables",
                     "tag": "Structure",
                     "term": "Page Tables",
-                    "note": "The essential content of an entry is the frame number. Multilevel tables page the table itself, so unused regions cost nothing."
+                    "note": "The essential content of an entry is the frame number. Multilevel tables page the table itself, so unused regions cost nothing.",
+                    "q": "How is a logical address translated through a page table?",
+                    "a": [
+                      {
+                        "id": "page-tables-split",
+                        "tag": "Page Tables",
+                        "term": "Address Split",
+                        "note": "Logical address = page number | offset. Offset bits = log2 page size; page number bits = logical address bits − offset bits."
+                      },
+                      {
+                        "id": "page-tables-entry",
+                        "tag": "Page Tables",
+                        "term": "Page Table Entry",
+                        "note": "Holds the frame number plus valid, dirty, referenced and protection bits."
+                      },
+                      {
+                        "id": "page-tables-size",
+                        "tag": "Page Tables",
+                        "term": "Table Size",
+                        "note": "Page table size = number of pages × entry size. Frame number bits = physical address bits − offset bits."
+                      },
+                      {
+                        "id": "page-tables-inverted",
+                        "tag": "Page Tables",
+                        "term": "Inverted Table",
+                        "note": "One entry per physical frame holding (process, page); smaller tables but slower, hashed lookups."
+                      },
+                      {
+                        "id": "page-tables-hashed",
+                        "tag": "Page Tables",
+                        "term": "Hashed Table",
+                        "note": "The page number is hashed to a bucket of entries; used for large, sparse address spaces."
+                      },
+                      {
+                        "id": "page-tables-internal-frag",
+                        "tag": "Page Tables",
+                        "term": "Last-Page Waste",
+                        "note": "Paging has no external fragmentation, but on average half of each process's last page is wasted."
+                      },
+                      {
+                        "id": "page-tables-segmentation",
+                        "tag": "Page Tables",
+                        "term": "Segmentation",
+                        "note": "Memory is divided into variable-size logical segments (code, stack, data) with a base and limit each. Causes external fragmentation; segmented paging pages each segment."
+                      }
+                    ]
                   },
                   {
                     "id": "tlb",
                     "tag": "Cache",
                     "term": "TLB",
-                    "note": "Caches recent translations. EAT = h(t + m) + (1 − h)(t + 2m) for one-level paging; tag = page-number bits − set-index bits."
+                    "note": "Caches recent translations. EAT = h(t + m) + (1 − h)(t + 2m) for one-level paging; tag = page-number bits − set-index bits.",
+                    "q": "How does the TLB speed up address translation, and how is its effect measured?",
+                    "a": [
+                      {
+                        "id": "tlb-what",
+                        "tag": "TLB",
+                        "term": "Purpose",
+                        "note": "A small fully associative cache of recent page-number → frame translations, searched in parallel."
+                      },
+                      {
+                        "id": "tlb-eat",
+                        "tag": "TLB",
+                        "term": "EAT",
+                        "note": "With one-level paging: EAT = h(t + m) + (1 − h)(t + 2m), where t is the TLB time, m the memory time and h the hit ratio."
+                      },
+                      {
+                        "id": "tlb-multilevel-eat",
+                        "tag": "TLB",
+                        "term": "Miss Cost",
+                        "note": "With k-level paging a TLB miss costs k memory accesses for the walk plus one for the data."
+                      },
+                      {
+                        "id": "tlb-flush",
+                        "tag": "TLB",
+                        "term": "Flush & ASID",
+                        "note": "On a context switch the TLB is flushed unless entries carry address-space identifiers."
+                      },
+                      {
+                        "id": "tlb-reach",
+                        "tag": "TLB",
+                        "term": "TLB Reach",
+                        "note": "TLB reach = entries × page size; larger pages increase it."
+                      }
+                    ]
                   },
                   {
                     "id": "multilevel-paging",
                     "tag": "Hierarchy",
                     "term": "Multilevel Paging",
-                    "note": "Split the page number into one index per level so only used parts of the table exist. Each level adds a memory access on a TLB miss; each table usually fits in one page."
+                    "note": "Split the page number into one index per level so only used parts of the table exist. Each level adds a memory access on a TLB miss; each table usually fits in one page.",
+                    "q": "How does multilevel paging split the page number and what does it cost?",
+                    "a": [
+                      {
+                        "id": "multilevel-paging-why",
+                        "tag": "Multilevel Paging",
+                        "term": "Why",
+                        "note": "A single page table for a large address space is huge; paging the table itself keeps only the used parts in memory."
+                      },
+                      {
+                        "id": "multilevel-paging-split",
+                        "tag": "Multilevel Paging",
+                        "term": "Index Split",
+                        "note": "The page number is split into one index per level. Each table usually fits in one page: entries per page = page size ÷ entry size."
+                      },
+                      {
+                        "id": "multilevel-paging-levels",
+                        "tag": "Multilevel Paging",
+                        "term": "Level Count",
+                        "note": "Levels = ⌈page number bits ÷ log2 (entries per page)⌉."
+                      },
+                      {
+                        "id": "multilevel-paging-cost",
+                        "tag": "Multilevel Paging",
+                        "term": "Access Cost",
+                        "note": "Without a TLB, each level adds one memory access: a k-level walk takes k + 1 accesses."
+                      },
+                      {
+                        "id": "multilevel-paging-space",
+                        "tag": "Multilevel Paging",
+                        "term": "Space Use",
+                        "note": "Memory used = the outer table plus only the inner tables for regions the process actually uses."
+                      }
+                    ]
                   }
                 ]
               },
@@ -176,13 +779,103 @@
                     "id": "demand-paging",
                     "tag": "Page faults",
                     "term": "Demand Paging",
-                    "note": "EAT = (1 − p) × memory time + p × fault service time. Even tiny fault rates dominate."
+                    "note": "EAT = (1 − p) × memory time + p × fault service time. Even tiny fault rates dominate.",
+                    "q": "How does demand paging load pages and what does a page fault cost?",
+                    "a": [
+                      {
+                        "id": "demand-paging-lazy",
+                        "tag": "Demand Paging",
+                        "term": "Lazy Loading",
+                        "note": "Pages are loaded only when first touched; the valid bit marks pages in memory."
+                      },
+                      {
+                        "id": "demand-paging-fault",
+                        "tag": "Demand Paging",
+                        "term": "Page Fault",
+                        "note": "A trap on accessing an invalid page: find a free frame (evicting if needed), read the page from disk, update the table and restart the instruction."
+                      },
+                      {
+                        "id": "demand-paging-eat",
+                        "tag": "Demand Paging",
+                        "term": "EAT",
+                        "note": "EAT = (1 − p) × memory time + p × fault service time. Even p = 0.001 slows memory by a large factor because the fault time is in milliseconds."
+                      },
+                      {
+                        "id": "demand-paging-dirty",
+                        "tag": "Demand Paging",
+                        "term": "Dirty Pages",
+                        "note": "Evicting a modified page needs a write to disk first, roughly doubling the service time for those faults."
+                      },
+                      {
+                        "id": "demand-paging-thrashing",
+                        "tag": "Demand Paging",
+                        "term": "Thrashing",
+                        "note": "When processes have too few frames for their working sets they fault constantly and CPU utilisation collapses."
+                      },
+                      {
+                        "id": "demand-paging-working-set",
+                        "tag": "Demand Paging",
+                        "term": "Working Set",
+                        "note": "The pages used in the last Δ references. Giving each process its working set prevents thrashing."
+                      },
+                      {
+                        "id": "demand-paging-frames",
+                        "tag": "Demand Paging",
+                        "term": "Frame Allocation",
+                        "note": "Equal or proportional allocation; local replacement takes only from the faulting process, global from any."
+                      }
+                    ]
                   },
                   {
                     "id": "page-replacement",
                     "tag": "Eviction",
                     "term": "Page Replacement",
-                    "note": "FIFO, LRU and Optimal. LRU and Optimal are stack algorithms; FIFO can show Belady's anomaly."
+                    "note": "FIFO, LRU and Optimal. LRU and Optimal are stack algorithms; FIFO can show Belady's anomaly.",
+                    "q": "Which page does each replacement algorithm evict, and how do they compare?",
+                    "a": [
+                      {
+                        "id": "page-replacement-fifo",
+                        "tag": "Page Replacement",
+                        "term": "FIFO",
+                        "note": "Evict the page loaded earliest. Simple but may evict heavily used pages."
+                      },
+                      {
+                        "id": "page-replacement-optimal",
+                        "tag": "Page Replacement",
+                        "term": "Optimal",
+                        "note": "Evict the page used farthest in the future. Fewest faults possible; used as a benchmark since it needs the future."
+                      },
+                      {
+                        "id": "page-replacement-lru",
+                        "tag": "Page Replacement",
+                        "term": "LRU",
+                        "note": "Evict the page used least recently. Implemented with counters or a stack; approximated in practice."
+                      },
+                      {
+                        "id": "page-replacement-belady",
+                        "tag": "Page Replacement",
+                        "term": "Belady's Anomaly",
+                        "note": "With FIFO, more frames can cause more faults (e.g. 1 2 3 4 1 2 5 1 2 3 4 5: 9 faults with 3 frames, 10 with 4)."
+                      },
+                      {
+                        "id": "page-replacement-stack-alg",
+                        "tag": "Page Replacement",
+                        "term": "Stack Algorithms",
+                        "note": "LRU and Optimal keep the pages of k frames a subset of those of k + 1 frames, so they never show Belady's anomaly."
+                      },
+                      {
+                        "id": "page-replacement-clock",
+                        "tag": "Page Replacement",
+                        "term": "Clock",
+                        "note": "Second chance: a pointer sweeps the frames; a page with its reference bit set gets it cleared and is skipped once."
+                      },
+                      {
+                        "id": "page-replacement-lfu-mfu",
+                        "tag": "Page Replacement",
+                        "term": "LFU & MFU",
+                        "note": "Evict the least (or most) frequently used page, by reference counts."
+                      }
+                    ]
                   }
                 ]
               }
@@ -199,13 +892,91 @@
                 "id": "file-allocation",
                 "tag": "Layout",
                 "term": "File Allocation",
-                "note": "Contiguous (fast, external fragmentation), linked (no fragmentation, slow random access), indexed (an index block of pointers)."
+                "note": "Contiguous (fast, external fragmentation), linked (no fragmentation, slow random access), indexed (an index block of pointers).",
+                "q": "How do contiguous, linked and indexed allocation store a file's blocks?",
+                "a": [
+                  {
+                    "id": "file-allocation-contig",
+                    "tag": "File Allocation",
+                    "term": "Contiguous",
+                    "note": "A file takes consecutive blocks: fast sequential and random access, but external fragmentation and hard to grow."
+                  },
+                  {
+                    "id": "file-allocation-linked",
+                    "tag": "File Allocation",
+                    "term": "Linked",
+                    "note": "Each block points to the next: no external fragmentation, but random access needs walking the chain and one bad pointer loses the rest."
+                  },
+                  {
+                    "id": "file-allocation-fat",
+                    "tag": "File Allocation",
+                    "term": "FAT",
+                    "note": "The next-block pointers move to a table in memory, so random access follows the table instead of reading each block."
+                  },
+                  {
+                    "id": "file-allocation-indexed",
+                    "tag": "File Allocation",
+                    "term": "Indexed",
+                    "note": "An index block lists all the file's blocks: random access without fragmentation; large files need linked or multilevel index blocks."
+                  },
+                  {
+                    "id": "file-allocation-free-space",
+                    "tag": "File Allocation",
+                    "term": "Free Space",
+                    "note": "Tracked by a bit vector (one bit per block), a linked free list, grouping or counting."
+                  },
+                  {
+                    "id": "file-allocation-directory",
+                    "tag": "File Allocation",
+                    "term": "Directories",
+                    "note": "Single-level, two-level, tree-structured or acyclic-graph directories; hard links share an inode, soft links store a path."
+                  }
+                ]
               },
               {
                 "id": "inodes",
                 "tag": "Unix",
                 "term": "Inodes & File Size",
-                "note": "Direct pointers plus single, double and triple indirect blocks. Pointers per block = block size ÷ address size."
+                "note": "Direct pointers plus single, double and triple indirect blocks. Pointers per block = block size ÷ address size.",
+                "q": "How do inode pointers determine the maximum file size?",
+                "a": [
+                  {
+                    "id": "inodes-direct",
+                    "tag": "Inodes & File Size",
+                    "term": "Direct Pointers",
+                    "note": "Each points to one data block: covers direct count × block size bytes."
+                  },
+                  {
+                    "id": "inodes-single",
+                    "tag": "Inodes & File Size",
+                    "term": "Single Indirect",
+                    "note": "Points to a block of pointers: adds (block size ÷ pointer size) data blocks."
+                  },
+                  {
+                    "id": "inodes-double",
+                    "tag": "Inodes & File Size",
+                    "term": "Double Indirect",
+                    "note": "Points to a block of single-indirect blocks: adds (block size ÷ pointer size)² data blocks."
+                  },
+                  {
+                    "id": "inodes-triple",
+                    "tag": "Inodes & File Size",
+                    "term": "Triple Indirect",
+                    "note": "Adds (block size ÷ pointer size)³ data blocks."
+                  },
+                  {
+                    "id": "inodes-max-size",
+                    "tag": "Inodes & File Size",
+                    "term": "Max File Size",
+                    "note": "Max size = (direct + p + p² + p³) × block size, where p = block size ÷ pointer size; also limited by the disk address size."
+                  },
+                  {
+                    "id": "inodes-contents",
+                    "tag": "Inodes & File Size",
+                    "term": "Inode Contents",
+                    "note": "Owner, permissions, size, timestamps, link count and block pointers; the file name is stored in the directory, not the inode."
+                  }
+                ]
               },
               {
                 "id": "disk",
@@ -218,13 +989,97 @@
                     "id": "disk-sched",
                     "tag": "Arm",
                     "term": "Disk Scheduling",
-                    "note": "FCFS, SSTF (nearest first, can starve), SCAN/LOOK (sweep), C-SCAN/C-LOOK (one direction, then jump back)."
+                    "note": "FCFS, SSTF (nearest first, can starve), SCAN/LOOK (sweep), C-SCAN/C-LOOK (one direction, then jump back).",
+                    "q": "In what order does each disk scheduling algorithm serve requests?",
+                    "a": [
+                      {
+                        "id": "disk-sched-fcfs",
+                        "tag": "Disk Scheduling",
+                        "term": "FCFS",
+                        "note": "Serve requests in arrival order. Fair, but the head may swing back and forth."
+                      },
+                      {
+                        "id": "disk-sched-sstf",
+                        "tag": "Disk Scheduling",
+                        "term": "SSTF",
+                        "note": "Serve the nearest request next. Low seek time but can starve far requests."
+                      },
+                      {
+                        "id": "disk-sched-scan",
+                        "tag": "Disk Scheduling",
+                        "term": "SCAN",
+                        "note": "The head sweeps to the end of the disk serving requests, then reverses (the elevator)."
+                      },
+                      {
+                        "id": "disk-sched-look",
+                        "tag": "Disk Scheduling",
+                        "term": "LOOK",
+                        "note": "Like SCAN but reverses at the last request in each direction instead of the disk's end."
+                      },
+                      {
+                        "id": "disk-sched-cscan",
+                        "tag": "Disk Scheduling",
+                        "term": "C-SCAN",
+                        "note": "Serve in one direction only; at the end, jump back to the start without serving. Gives more uniform waits."
+                      },
+                      {
+                        "id": "disk-sched-clook",
+                        "tag": "Disk Scheduling",
+                        "term": "C-LOOK",
+                        "note": "Like C-SCAN but goes only as far as the last request and jumps to the lowest pending request."
+                      },
+                      {
+                        "id": "disk-sched-head-movement",
+                        "tag": "Disk Scheduling",
+                        "term": "Head Movement",
+                        "note": "Total head movement = sum of |differences| between consecutive cylinder positions in the service order (count the jump back if the question does)."
+                      }
+                    ]
                   },
                   {
                     "id": "disk-time",
                     "tag": "Timing",
                     "term": "Disk Access Time",
-                    "note": "Average rotational latency is half a rotation. Capacity = surfaces × tracks × sectors × sector size."
+                    "note": "Average rotational latency is half a rotation. Capacity = surfaces × tracks × sectors × sector size.",
+                    "q": "How do you calculate disk capacity and access time?",
+                    "a": [
+                      {
+                        "id": "disk-time-geometry",
+                        "tag": "Disk Access Time",
+                        "term": "Geometry",
+                        "note": "Capacity = surfaces × tracks per surface × sectors per track × bytes per sector. A cylinder is the set of tracks at one arm position."
+                      },
+                      {
+                        "id": "disk-time-seek",
+                        "tag": "Disk Access Time",
+                        "term": "Seek Time",
+                        "note": "Time to move the arm to the track; often given as an average."
+                      },
+                      {
+                        "id": "disk-time-rotational",
+                        "tag": "Disk Access Time",
+                        "term": "Rotational Latency",
+                        "note": "Average = half a rotation = 0.5 × 60 ÷ RPM seconds."
+                      },
+                      {
+                        "id": "disk-time-transfer",
+                        "tag": "Disk Access Time",
+                        "term": "Transfer Time",
+                        "note": "Time for the sector to pass under the head = rotation time × (bytes ÷ bytes per track)."
+                      },
+                      {
+                        "id": "disk-time-access",
+                        "tag": "Disk Access Time",
+                        "term": "Access Time",
+                        "note": "Access time = seek + rotational latency + transfer time (+ controller overhead)."
+                      },
+                      {
+                        "id": "disk-time-addressing",
+                        "tag": "Disk Access Time",
+                        "term": "Sector Address",
+                        "note": "A sector number maps to ⟨cylinder, surface, sector⟩ in that order: sector index = (c × surfaces + h) × sectors per track + s."
+                      }
+                    ]
                   }
                 ]
               },
@@ -232,13 +1087,91 @@
                 "id": "os-io",
                 "tag": "Devices",
                 "term": "I/O Handling & Interrupts",
-                "note": "Programmed I/O busy-waits, interrupt-driven I/O lets the CPU work until the device signals, and DMA moves whole blocks. The kernel's interrupt handler saves state, services the device and returns."
+                "note": "Programmed I/O busy-waits, interrupt-driven I/O lets the CPU work until the device signals, and DMA moves whole blocks. The kernel's interrupt handler saves state, services the device and returns.",
+                "q": "How does the OS manage devices and I/O transfers?",
+                "a": [
+                  {
+                    "id": "os-io-pio",
+                    "tag": "I/O Handling & Interrupts",
+                    "term": "Programmed I/O",
+                    "note": "The CPU polls the device and moves every byte itself, wasting cycles while it waits."
+                  },
+                  {
+                    "id": "os-io-interrupt",
+                    "tag": "I/O Handling & Interrupts",
+                    "term": "Interrupt-Driven",
+                    "note": "The device interrupts the CPU when ready; the handler saves state, services the device and returns."
+                  },
+                  {
+                    "id": "os-io-dma",
+                    "tag": "I/O Handling & Interrupts",
+                    "term": "DMA",
+                    "note": "A controller copies whole blocks to memory and interrupts once at the end."
+                  },
+                  {
+                    "id": "os-io-buffering",
+                    "tag": "I/O Handling & Interrupts",
+                    "term": "Buffering",
+                    "note": "A buffer holds data in transit to absorb speed differences; double buffering fills one while the other is used."
+                  },
+                  {
+                    "id": "os-io-spooling",
+                    "tag": "I/O Handling & Interrupts",
+                    "term": "Spooling",
+                    "note": "Output for a non-shareable device (like a printer) is queued on disk so many processes can use it."
+                  },
+                  {
+                    "id": "os-io-drivers",
+                    "tag": "I/O Handling & Interrupts",
+                    "term": "Device Drivers",
+                    "note": "Device-specific kernel code behind a uniform interface; layers go user I/O → device-independent software → driver → handler → hardware."
+                  }
+                ]
               },
               {
                 "id": "os-protection",
                 "tag": "Security",
                 "term": "Protection",
-                "note": "User mode cannot run privileged instructions; a trap or system call switches to kernel mode. Access matrices, access lists and capabilities record which domain may do what to each object."
+                "note": "User mode cannot run privileged instructions; a trap or system call switches to kernel mode. Access matrices, access lists and capabilities record which domain may do what to each object.",
+                "q": "How does an OS control which processes may access which objects?",
+                "a": [
+                  {
+                    "id": "os-protection-dual-mode",
+                    "tag": "Protection",
+                    "term": "Dual Mode",
+                    "note": "Privileged instructions run only in kernel mode; user programs enter it only through traps and system calls."
+                  },
+                  {
+                    "id": "os-protection-matrix",
+                    "tag": "Protection",
+                    "term": "Access Matrix",
+                    "note": "Rows are domains, columns objects; each cell lists the allowed rights (read, write, execute, owner)."
+                  },
+                  {
+                    "id": "os-protection-acl",
+                    "tag": "Protection",
+                    "term": "Access Lists",
+                    "note": "Store the matrix by column: each object keeps a list of domains and their rights."
+                  },
+                  {
+                    "id": "os-protection-capability",
+                    "tag": "Protection",
+                    "term": "Capabilities",
+                    "note": "Store it by row: each domain holds unforgeable tokens naming objects and rights."
+                  },
+                  {
+                    "id": "os-protection-timer",
+                    "tag": "Protection",
+                    "term": "Timer",
+                    "note": "A timer interrupt returns control to the OS so a user program cannot hold the CPU forever."
+                  },
+                  {
+                    "id": "os-protection-security",
+                    "tag": "Protection",
+                    "term": "Security Threats",
+                    "note": "Trojan horses, trap doors, buffer overflows, viruses and worms; authentication and encryption defend against them."
+                  }
+                ]
               }
             ]
           }
@@ -262,37 +1195,271 @@
                 "id": "dl-base",
                 "tag": "Radix",
                 "term": "Base Conversion",
-                "note": "A digit string d_k...d_0 in base r means Σ d_i·r^i. Convert to another base by repeated division, or by regrouping bits (3 per octal digit, 4 per hex digit)."
+                "note": "A digit string d_k...d_0 in base r means Σ d_i·r^i. Convert to another base by repeated division, or by regrouping bits (3 per octal digit, 4 per hex digit).",
+                "q": "How do you convert a number between bases 2, 8, 10 and 16?",
+                "a": [
+                  {
+                    "id": "dl-base-positional",
+                    "tag": "Base Conversion",
+                    "term": "Positional Value",
+                    "note": "A digit string d_k…d_0.d_-1… in base r means Σ d_i·r^i. Each digit must be less than r."
+                  },
+                  {
+                    "id": "dl-base-div-method",
+                    "tag": "Base Conversion",
+                    "term": "Division Method",
+                    "note": "To convert an integer from decimal to base r, divide by r repeatedly; the remainders, read from last to first, are the digits."
+                  },
+                  {
+                    "id": "dl-base-mul-method",
+                    "tag": "Base Conversion",
+                    "term": "Fraction Method",
+                    "note": "To convert a fraction to base r, multiply by r repeatedly; the integer parts, in order, are the digits. Many decimal fractions (like 0.1) never end in binary."
+                  },
+                  {
+                    "id": "dl-base-grouping",
+                    "tag": "Base Conversion",
+                    "term": "Bit Grouping",
+                    "note": "Binary to octal: group bits in threes from the point; to hexadecimal: in fours. Reverse by expanding each digit into 3 or 4 bits."
+                  },
+                  {
+                    "id": "dl-base-unknown-base",
+                    "tag": "Base Conversion",
+                    "term": "Unknown Base",
+                    "note": "To find a base r from an equation such as (123)_r = (38)_10, expand both sides as polynomials in r and solve, keeping r greater than every digit."
+                  },
+                  {
+                    "id": "dl-base-bcd",
+                    "tag": "Base Conversion",
+                    "term": "BCD",
+                    "note": "Binary-coded decimal stores each decimal digit in 4 bits (8421). Patterns 1010–1111 are invalid; BCD addition adds 6 when a digit sum exceeds 9."
+                  },
+                  {
+                    "id": "dl-base-gray",
+                    "tag": "Base Conversion",
+                    "term": "Gray Code",
+                    "note": "Consecutive values differ in one bit. Binary to Gray: g_i = b_i ⊕ b_(i+1), with the top bit copied. Gray to binary: b_i = b_(i+1) ⊕ g_i."
+                  },
+                  {
+                    "id": "dl-base-excess3",
+                    "tag": "Base Conversion",
+                    "term": "Excess-3",
+                    "note": "Each decimal digit is stored as its value plus 3 in 4 bits. It is self-complementing: inverting the bits gives the 9's complement."
+                  }
+                ]
               },
               {
                 "id": "dl-twos",
                 "tag": "Signed",
                 "term": "Two's Complement",
-                "note": "Negate by inverting every bit and adding 1. Range is -2^(n-1) to 2^(n-1) - 1, with a single zero. Sign-extend by copying the top bit."
+                "note": "Negate by inverting every bit and adding 1. Range is -2^(n-1) to 2^(n-1) - 1, with a single zero. Sign-extend by copying the top bit.",
+                "q": "How are signed integers represented in binary?",
+                "a": [
+                  {
+                    "id": "dl-twos-sign-mag",
+                    "tag": "Two's Complement",
+                    "term": "Sign Magnitude",
+                    "note": "The top bit is the sign, the rest the magnitude. Range ±(2^(n−1) − 1), with two zeros (+0 and −0)."
+                  },
+                  {
+                    "id": "dl-twos-ones",
+                    "tag": "Two's Complement",
+                    "term": "1's Complement",
+                    "note": "Negate by inverting every bit. Range ±(2^(n−1) − 1), two zeros; addition needs an end-around carry."
+                  },
+                  {
+                    "id": "dl-twos-twos",
+                    "tag": "Two's Complement",
+                    "term": "2's Complement",
+                    "note": "Negate by inverting every bit and adding 1 (or 2^n − x). Range −2^(n−1) to 2^(n−1) − 1, one zero; the most negative value has no positive partner."
+                  },
+                  {
+                    "id": "dl-twos-sign-ext",
+                    "tag": "Two's Complement",
+                    "term": "Sign Extension",
+                    "note": "To widen a 2's complement number, copy its sign bit into the new high bits. The value is unchanged."
+                  },
+                  {
+                    "id": "dl-twos-radix-comp",
+                    "tag": "Two's Complement",
+                    "term": "r's Complement",
+                    "note": "In base r with n digits, the r's complement of x is r^n − x and the (r−1)'s complement is r^n − 1 − x. Subtraction becomes addition of the complement."
+                  },
+                  {
+                    "id": "dl-twos-range",
+                    "tag": "Two's Complement",
+                    "term": "Range Checks",
+                    "note": "With n bits: unsigned 0 to 2^n − 1; 2's complement −2^(n−1) to 2^(n−1) − 1. A value outside the range cannot be stored."
+                  }
+                ]
               },
               {
                 "id": "dl-float",
                 "tag": "IEEE 754",
                 "term": "Floating Point",
-                "note": "Single precision: 1 sign bit, 8 exponent bits with bias 127, 23 fraction bits. A normal value is (-1)^s × 1.f × 2^(e-127)."
+                "note": "Single precision: 1 sign bit, 8 exponent bits with bias 127, 23 fraction bits. A normal value is (-1)^s × 1.f × 2^(e-127).",
+                "q": "How does IEEE 754 encode a real number in bits?",
+                "a": [
+                  {
+                    "id": "dl-float-fields",
+                    "tag": "Floating Point",
+                    "term": "Fields",
+                    "note": "Single precision: 1 sign, 8 exponent, 23 fraction bits. Double: 1, 11, 52. Value = (−1)^s × 1.f × 2^(e − bias) for normal numbers."
+                  },
+                  {
+                    "id": "dl-float-bias",
+                    "tag": "Floating Point",
+                    "term": "Exponent Bias",
+                    "note": "Bias = 2^(k−1) − 1: 127 for single, 1023 for double. Stored exponents 1 to 254 are normal in single precision."
+                  },
+                  {
+                    "id": "dl-float-normalised",
+                    "tag": "Floating Point",
+                    "term": "Normalised",
+                    "note": "The significand is shifted so its leading bit is 1, which is then not stored (the hidden bit). This gives one extra bit of precision."
+                  },
+                  {
+                    "id": "dl-float-denormal",
+                    "tag": "Floating Point",
+                    "term": "Denormals",
+                    "note": "Exponent field 0 with a non-zero fraction: value = (−1)^s × 0.f × 2^(1 − bias). Fills the gap near zero; exponent 0 with fraction 0 is ±0."
+                  },
+                  {
+                    "id": "dl-float-special",
+                    "tag": "Floating Point",
+                    "term": "Inf & NaN",
+                    "note": "Exponent field all 1s: fraction 0 means ±infinity, any other fraction means NaN (not a number)."
+                  },
+                  {
+                    "id": "dl-float-encode",
+                    "tag": "Floating Point",
+                    "term": "Encoding Steps",
+                    "note": "Write the number in binary, normalise to 1.f × 2^E, store E + bias in the exponent field and f in the fraction, padding with zeros."
+                  },
+                  {
+                    "id": "dl-float-precision",
+                    "tag": "Floating Point",
+                    "term": "Precision",
+                    "note": "The gap between adjacent floats grows with the exponent: with p fraction bits, it is 2^(E − p) near 2^E. Large integers lose exactness above 2^24 in single precision."
+                  }
+                ]
               },
               {
                 "id": "dl-fixed",
                 "tag": "Fixed point",
                 "term": "Fixed Point",
-                "note": "A fixed-point format puts the binary point at a set position: with f fraction bits, a value is stored exactly only if it is a multiple of 2^-f and within range."
+                "note": "A fixed-point format puts the binary point at a set position: with f fraction bits, a value is stored exactly only if it is a multiple of 2^-f and within range.",
+                "q": "How does a fixed-point format store a fraction?",
+                "a": [
+                  {
+                    "id": "dl-fixed-format",
+                    "tag": "Fixed Point",
+                    "term": "Q Format",
+                    "note": "With i integer bits and f fraction bits, a stored integer N means N × 2^-f."
+                  },
+                  {
+                    "id": "dl-fixed-resolution",
+                    "tag": "Fixed Point",
+                    "term": "Resolution",
+                    "note": "The smallest step is 2^-f; only multiples of it are exact. For example, 0.1 cannot be stored exactly in binary."
+                  },
+                  {
+                    "id": "dl-fixed-range",
+                    "tag": "Fixed Point",
+                    "term": "Range",
+                    "note": "Signed with 2's complement: −2^(i−1) to 2^(i−1) − 2^-f. Unsigned: 0 to 2^i − 2^-f."
+                  },
+                  {
+                    "id": "dl-fixed-vs-float",
+                    "tag": "Fixed Point",
+                    "term": "vs Floating",
+                    "note": "Fixed point has constant absolute precision; floating point has constant relative precision over a much wider range."
+                  }
+                ]
               },
               {
                 "id": "dl-adders",
                 "tag": "Arithmetic",
                 "term": "Binary Arithmetic",
-                "note": "Overflow in 2's complement addition: both operands share a sign and the sum has the other one. A ripple-carry adder's delay grows with the carry chain."
+                "note": "Overflow in 2's complement addition: both operands share a sign and the sum has the other one. A ripple-carry adder's delay grows with the carry chain.",
+                "q": "How do you add and subtract binary numbers and detect overflow?",
+                "a": [
+                  {
+                    "id": "dl-adders-add",
+                    "tag": "Binary Arithmetic",
+                    "term": "Binary Addition",
+                    "note": "Add bit by bit with carries: 1 + 1 = 10 and 1 + 1 + 1 = 11 in binary."
+                  },
+                  {
+                    "id": "dl-adders-subtract",
+                    "tag": "Binary Arithmetic",
+                    "term": "Subtraction",
+                    "note": "A − B = A + (2's complement of B). In hardware: invert B and set the carry-in to 1."
+                  },
+                  {
+                    "id": "dl-adders-overflow",
+                    "tag": "Binary Arithmetic",
+                    "term": "Signed Overflow",
+                    "note": "Adding two numbers of the same sign gives a result of the other sign. Equivalently, the carry into the sign bit differs from the carry out of it."
+                  },
+                  {
+                    "id": "dl-adders-carry",
+                    "tag": "Binary Arithmetic",
+                    "term": "Unsigned Carry",
+                    "note": "For unsigned numbers, a carry out of the top bit means the sum is too big. For subtraction, no carry out means a borrow."
+                  },
+                  {
+                    "id": "dl-adders-multiply",
+                    "tag": "Binary Arithmetic",
+                    "term": "Shift & Add",
+                    "note": "Unsigned multiplication adds shifted copies of the multiplicand for each 1 bit of the multiplier. An n × n product needs 2n bits."
+                  },
+                  {
+                    "id": "dl-adders-shifts",
+                    "tag": "Binary Arithmetic",
+                    "term": "Shifts",
+                    "note": "A logical left shift multiplies by 2; an arithmetic right shift (copying the sign bit) divides a 2's complement number by 2, rounding toward −∞."
+                  }
+                ]
               },
               {
                 "id": "dl-booth",
                 "tag": "Multiplication",
                 "term": "Booth's Algorithm",
-                "note": "Scan multiplier bit pairs (Q_i, Q_i-1) with Q_-1 = 0: 10 subtracts the multiplicand, 01 adds it, 00 and 11 just shift. Alternating bits are the worst case."
+                "note": "Scan multiplier bit pairs (Q_i, Q_i-1) with Q_-1 = 0: 10 subtracts the multiplicand, 01 adds it, 00 and 11 just shift. Alternating bits are the worst case.",
+                "q": "How does Booth's algorithm multiply signed numbers?",
+                "a": [
+                  {
+                    "id": "dl-booth-pairs",
+                    "tag": "Booth's Algorithm",
+                    "term": "Bit Pairs",
+                    "note": "Scan (Q_i, Q_(i−1)) from the right with Q_(−1) = 0: 10 subtract the multiplicand, 01 add it, 00 and 11 do nothing; then arithmetic right shift."
+                  },
+                  {
+                    "id": "dl-booth-recoding",
+                    "tag": "Booth's Algorithm",
+                    "term": "Recoding",
+                    "note": "Booth recoding writes the multiplier in digits −1, 0, +1: a run of 1s from bit i to j becomes +2^(j+1) − 2^i."
+                  },
+                  {
+                    "id": "dl-booth-ops-count",
+                    "tag": "Booth's Algorithm",
+                    "term": "Operation Count",
+                    "note": "The number of additions and subtractions equals the number of 01 and 10 pairs: the count of transitions in the multiplier with a 0 appended."
+                  },
+                  {
+                    "id": "dl-booth-worst",
+                    "tag": "Booth's Algorithm",
+                    "term": "Worst Case",
+                    "note": "Alternating bits (0101…) need an add or subtract at every step, worse than plain shift-and-add. Long runs of 1s are the best case."
+                  },
+                  {
+                    "id": "dl-booth-array-mult",
+                    "tag": "Booth's Algorithm",
+                    "term": "Array Multiplier",
+                    "note": "An n × n array multiplier uses n² AND gates for partial products and about n(n − 2) full adders plus n half adders to sum them."
+                  }
+                ]
               }
             ]
           },
@@ -307,37 +1474,265 @@
                 "id": "dl-xor",
                 "tag": "Operators",
                 "term": "XOR & XNOR",
-                "note": "a ⊕ b = a'b + ab' and XNOR is its complement. XOR is associative and commutative; complementing one input complements the result."
+                "note": "a ⊕ b = a'b + ab' and XNOR is its complement. XOR is associative and commutative; complementing one input complements the result.",
+                "q": "What makes XOR and XNOR special among the gates?",
+                "a": [
+                  {
+                    "id": "dl-xor-def",
+                    "tag": "XOR & XNOR",
+                    "term": "Definition",
+                    "note": "a ⊕ b = a'b + ab' is 1 when the inputs differ; XNOR a ⊙ b = ab + a'b' is 1 when they are equal."
+                  },
+                  {
+                    "id": "dl-xor-props",
+                    "tag": "XOR & XNOR",
+                    "term": "Properties",
+                    "note": "XOR is commutative and associative; a ⊕ 0 = a, a ⊕ 1 = a', a ⊕ a = 0, a ⊕ a' = 1."
+                  },
+                  {
+                    "id": "dl-xor-parity",
+                    "tag": "XOR & XNOR",
+                    "term": "Parity",
+                    "note": "A chain of XORs is 1 when an odd number of inputs are 1, so it generates and checks parity bits."
+                  },
+                  {
+                    "id": "dl-xor-complement",
+                    "tag": "XOR & XNOR",
+                    "term": "Inverted Input",
+                    "note": "Complementing one input complements the output: a' ⊕ b = (a ⊕ b)'. Complementing two inputs leaves it unchanged."
+                  },
+                  {
+                    "id": "dl-xor-xor-xnor",
+                    "tag": "XOR & XNOR",
+                    "term": "XOR vs XNOR",
+                    "note": "For two variables XNOR = (XOR)'. For an odd number of variables the multi-input XNOR equals XOR; for an even number it is its complement."
+                  }
+                ]
               },
               {
                 "id": "dl-canonical",
                 "tag": "Canonical",
                 "term": "Canonical Forms & Duals",
-                "note": "A minterm is a product with every variable once; a maxterm is such a sum. Any function is a sum of its minterms or a product of its maxterms. The dual swaps AND with OR and 0 with 1."
+                "note": "A minterm is a product with every variable once; a maxterm is such a sum. Any function is a sum of its minterms or a product of its maxterms. The dual swaps AND with OR and 0 with 1.",
+                "q": "What are minterms, maxterms and dual functions?",
+                "a": [
+                  {
+                    "id": "dl-canonical-minterm",
+                    "tag": "Canonical Forms & Duals",
+                    "term": "Minterms",
+                    "note": "A product containing every variable once, true or complemented: m_i is 1 for exactly one input row i. Any function is the sum of its 1-rows' minterms (Σm)."
+                  },
+                  {
+                    "id": "dl-canonical-maxterm",
+                    "tag": "Canonical Forms & Duals",
+                    "term": "Maxterms",
+                    "note": "A sum containing every variable once: M_i is 0 for exactly one row. Any function is the product of its 0-rows' maxterms (ΠM). M_i = (m_i)'."
+                  },
+                  {
+                    "id": "dl-canonical-conversion",
+                    "tag": "Canonical Forms & Duals",
+                    "term": "Σ to Π",
+                    "note": "The maxterm list of f is the set of row numbers missing from its minterm list. f' has the missing minterms."
+                  },
+                  {
+                    "id": "dl-canonical-dual",
+                    "tag": "Canonical Forms & Duals",
+                    "term": "Duals",
+                    "note": "Swap AND with OR and 0 with 1, keeping variables as they are. Every identity's dual is also an identity."
+                  },
+                  {
+                    "id": "dl-canonical-self-dual",
+                    "tag": "Canonical Forms & Duals",
+                    "term": "Self-Dual",
+                    "note": "A function equal to its dual: f(x) = f'(x'). There are 2^(2^(n−1)) self-dual functions of n variables."
+                  },
+                  {
+                    "id": "dl-canonical-count",
+                    "tag": "Canonical Forms & Duals",
+                    "term": "Function Count",
+                    "note": "There are 2^(2^n) distinct Boolean functions of n variables, since each of the 2^n rows can be 0 or 1."
+                  }
+                ]
               },
               {
                 "id": "dl-kmap",
                 "tag": "Minimisation",
                 "term": "K-Maps & Prime Implicants",
-                "note": "Group adjacent 1s (and don't-cares) in powers of 2. A prime implicant cannot grow further; it is essential if it alone covers some minterm."
+                "note": "Group adjacent 1s (and don't-cares) in powers of 2. A prime implicant cannot grow further; it is essential if it alone covers some minterm.",
+                "q": "How do you simplify a function with a Karnaugh map?",
+                "a": [
+                  {
+                    "id": "dl-kmap-layout",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "Gray Layout",
+                    "note": "Rows and columns are ordered 00, 01, 11, 10 so adjacent cells differ in one variable; the edges wrap around."
+                  },
+                  {
+                    "id": "dl-kmap-groups",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "Grouping",
+                    "note": "Circle rectangles of 1, 2, 4, 8… adjacent 1s. A group of 2^k cells eliminates k variables. Make groups as large and as few as possible."
+                  },
+                  {
+                    "id": "dl-kmap-pi",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "Prime Implicants",
+                    "note": "A group that cannot be enlarged. Every minimal SOP uses only prime implicants."
+                  },
+                  {
+                    "id": "dl-kmap-epi",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "Essential PIs",
+                    "note": "A prime implicant that alone covers some 1. Every minimal expression must contain it."
+                  },
+                  {
+                    "id": "dl-kmap-dont-care",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "Don't Cares",
+                    "note": "Inputs that never occur (X). Use them as 1 when they enlarge a group and ignore them otherwise; they need not be covered."
+                  },
+                  {
+                    "id": "dl-kmap-pos",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "POS from K-map",
+                    "note": "Group the 0s instead to get the product of sums: each group gives a sum term with variables complemented where they are 1."
+                  },
+                  {
+                    "id": "dl-kmap-qm",
+                    "tag": "K-Maps & Prime Implicants",
+                    "term": "Quine-McCluskey",
+                    "note": "A tabular method: combine minterms differing in one bit repeatedly to find all prime implicants, then choose a cover. Works for any number of variables."
+                  }
+                ]
               },
               {
                 "id": "dl-forms",
                 "tag": "Realisation",
                 "term": "SOP, POS & Gate Counts",
-                "note": "Sum of products groups the 1s; product of sums groups the 0s. NAND and NOR are each universal, so any function can be built from one of them."
+                "note": "Sum of products groups the 1s; product of sums groups the 0s. NAND and NOR are each universal, so any function can be built from one of them.",
+                "q": "How do SOP and POS forms translate into gates?",
+                "a": [
+                  {
+                    "id": "dl-forms-sop",
+                    "tag": "SOP, POS & Gate Counts",
+                    "term": "SOP",
+                    "note": "A sum of products: an OR of AND terms. Implement with an AND-OR circuit, or equivalently NAND-NAND."
+                  },
+                  {
+                    "id": "dl-forms-pos",
+                    "tag": "SOP, POS & Gate Counts",
+                    "term": "POS",
+                    "note": "A product of sums: an AND of OR terms. Implement with an OR-AND circuit, or equivalently NOR-NOR."
+                  },
+                  {
+                    "id": "dl-forms-nand",
+                    "tag": "SOP, POS & Gate Counts",
+                    "term": "NAND Only",
+                    "note": "NAND is universal: NOT a = (aa)', AND = NAND then NOT, OR = NAND of the inverted inputs. Two-level SOP maps directly onto NAND-NAND."
+                  },
+                  {
+                    "id": "dl-forms-nor",
+                    "tag": "SOP, POS & Gate Counts",
+                    "term": "NOR Only",
+                    "note": "NOR is universal: NOT a = (a + a)', OR = NOR then NOT, AND = NOR of the inverted inputs. Two-level POS maps onto NOR-NOR."
+                  },
+                  {
+                    "id": "dl-forms-min-gates",
+                    "tag": "SOP, POS & Gate Counts",
+                    "term": "Gate Counts",
+                    "note": "To count the minimum gates, simplify first, then count each product or sum term as a gate; single literals need no gate (or an inverter if complemented)."
+                  },
+                  {
+                    "id": "dl-forms-literals",
+                    "tag": "SOP, POS & Gate Counts",
+                    "term": "Literal Count",
+                    "note": "The cost of an expression is often measured by its number of literals; minimal SOP and minimal POS can have different costs."
+                  }
+                ]
               },
               {
                 "id": "dl-complete",
                 "tag": "Universality",
                 "term": "Functional Completeness",
-                "note": "A set of gates is complete if it can build NOT and either AND or OR. NAND alone and NOR alone are complete; {AND, OR} is not, since it cannot make NOT."
+                "note": "A set of gates is complete if it can build NOT and either AND or OR. NAND alone and NOR alone are complete; {AND, OR} is not, since it cannot make NOT.",
+                "q": "When can a set of gates build every Boolean function?",
+                "a": [
+                  {
+                    "id": "dl-complete-def",
+                    "tag": "Functional Completeness",
+                    "term": "Definition",
+                    "note": "A set is functionally complete if it can express NOT together with AND or OR, since {AND, NOT} and {OR, NOT} are complete."
+                  },
+                  {
+                    "id": "dl-complete-universal",
+                    "tag": "Functional Completeness",
+                    "term": "Universal Gates",
+                    "note": "NAND alone and NOR alone are complete. {AND, OR} is not: it cannot make NOT."
+                  },
+                  {
+                    "id": "dl-complete-post",
+                    "tag": "Functional Completeness",
+                    "term": "Post's Criteria",
+                    "note": "A set is complete if and only if it is not entirely within any of five classes: 0-preserving, 1-preserving, self-dual, monotone, linear."
+                  },
+                  {
+                    "id": "dl-complete-with-const",
+                    "tag": "Functional Completeness",
+                    "term": "With Constants",
+                    "note": "Constants can help: {XOR, AND, 1} is complete (a ⊕ 1 = a'), and so is a 2:1 multiplexer with constants 0 and 1."
+                  },
+                  {
+                    "id": "dl-complete-implication",
+                    "tag": "Functional Completeness",
+                    "term": "Implication",
+                    "note": "{→} with the constant 0 is complete: a → 0 = a', and a' → b = a + b."
+                  }
+                ]
               },
               {
                 "id": "dl-identities",
                 "tag": "Laws",
                 "term": "Boolean Identities",
-                "note": "Absorption x + xy = x, consensus xy + x'z + yz = xy + x'z, and De Morgan (x + y)' = x'y'. Check a claimed identity on all inputs or simplify both sides."
+                "note": "Absorption x + xy = x, consensus xy + x'z + yz = xy + x'z, and De Morgan (x + y)' = x'y'. Check a claimed identity on all inputs or simplify both sides.",
+                "q": "Which Boolean identities simplify expressions?",
+                "a": [
+                  {
+                    "id": "dl-identities-basic",
+                    "tag": "Boolean Identities",
+                    "term": "Basic Laws",
+                    "note": "x + 0 = x, x·1 = x, x + 1 = 1, x·0 = 0, x + x = x, x·x = x, x + x' = 1, x·x' = 0, (x')' = x."
+                  },
+                  {
+                    "id": "dl-identities-demorgan",
+                    "tag": "Boolean Identities",
+                    "term": "De Morgan",
+                    "note": "(x + y)' = x'y' and (xy)' = x' + y'. Generalises to any number of variables."
+                  },
+                  {
+                    "id": "dl-identities-absorption",
+                    "tag": "Boolean Identities",
+                    "term": "Absorption",
+                    "note": "x + xy = x, x(x + y) = x, and x + x'y = x + y."
+                  },
+                  {
+                    "id": "dl-identities-consensus",
+                    "tag": "Boolean Identities",
+                    "term": "Consensus",
+                    "note": "xy + x'z + yz = xy + x'z: the term yz is redundant. Its dual: (x + y)(x' + z)(y + z) = (x + y)(x' + z)."
+                  },
+                  {
+                    "id": "dl-identities-distributive",
+                    "tag": "Boolean Identities",
+                    "term": "Distributive",
+                    "note": "x(y + z) = xy + xz, and also x + yz = (x + y)(x + z), which has no counterpart in ordinary algebra."
+                  },
+                  {
+                    "id": "dl-identities-checking",
+                    "tag": "Boolean Identities",
+                    "term": "Checking Claims",
+                    "note": "To test a claimed identity, compare both sides on all input rows, or try a few rows to find a counterexample quickly."
+                  }
+                ]
               }
             ]
           },
@@ -352,31 +1747,202 @@
                 "id": "dl-mux",
                 "tag": "Selectors",
                 "term": "Multiplexers",
-                "note": "A 2^n : 1 multiplexer routes one of 2^n data inputs to the output using n select lines. It can implement any function of its select variables."
+                "note": "A 2^n : 1 multiplexer routes one of 2^n data inputs to the output using n select lines. It can implement any function of its select variables.",
+                "q": "How does a multiplexer select an input, and how can it implement any function?",
+                "a": [
+                  {
+                    "id": "dl-mux-basic",
+                    "tag": "Multiplexers",
+                    "term": "Selection",
+                    "note": "A 2^n:1 mux uses n select lines to route one of 2^n data inputs to the output: Y = Σ m_i·D_i over the select minterms."
+                  },
+                  {
+                    "id": "dl-mux-as-function",
+                    "tag": "Multiplexers",
+                    "term": "As a Function",
+                    "note": "Connect the n variables to the selects and put each row's output (0 or 1) on the data inputs to realise any n-variable function."
+                  },
+                  {
+                    "id": "dl-mux-n-minus-1",
+                    "tag": "Multiplexers",
+                    "term": "n−1 Selects",
+                    "note": "A 2^(n−1):1 mux realises any n-variable function: use n−1 variables as selects and feed each data input 0, 1, x or x'."
+                  },
+                  {
+                    "id": "dl-mux-tree",
+                    "tag": "Multiplexers",
+                    "term": "Mux Trees",
+                    "note": "Build a large mux from smaller ones: a 16:1 from five 4:1 muxes (four, then one). Count levels for the delay."
+                  },
+                  {
+                    "id": "dl-mux-demux",
+                    "tag": "Multiplexers",
+                    "term": "Demux",
+                    "note": "Routes one input to one of 2^n outputs chosen by n select lines. A decoder with an enable input is a demultiplexer."
+                  }
+                ]
               },
               {
                 "id": "dl-decoders",
                 "tag": "Address logic",
                 "term": "Decoders & Encoders",
-                "note": "A decoder turns an n-bit code into one of 2^n active lines. An encoder does the reverse; a priority encoder reports the highest active input."
+                "note": "A decoder turns an n-bit code into one of 2^n active lines. An encoder does the reverse; a priority encoder reports the highest active input.",
+                "q": "What do decoders, encoders and priority encoders do?",
+                "a": [
+                  {
+                    "id": "dl-decoders-decoder",
+                    "tag": "Decoders & Encoders",
+                    "term": "Decoder",
+                    "note": "An n-to-2^n decoder activates the one output whose number is on the inputs: output i is minterm m_i."
+                  },
+                  {
+                    "id": "dl-decoders-dec-func",
+                    "tag": "Decoders & Encoders",
+                    "term": "Decoder + OR",
+                    "note": "Any n-variable function is a decoder with an OR gate collecting the outputs of its minterms."
+                  },
+                  {
+                    "id": "dl-decoders-enable",
+                    "tag": "Decoders & Encoders",
+                    "term": "Enable & Expansion",
+                    "note": "An enable input lets decoders combine: two 3-to-8 decoders with enables, driven by the top bit, form a 4-to-16 decoder."
+                  },
+                  {
+                    "id": "dl-decoders-encoder",
+                    "tag": "Decoders & Encoders",
+                    "term": "Encoder",
+                    "note": "The reverse of a decoder: 2^n inputs, one active, give its n-bit number. Wrong if two inputs are active."
+                  },
+                  {
+                    "id": "dl-decoders-priority",
+                    "tag": "Decoders & Encoders",
+                    "term": "Priority Encoder",
+                    "note": "When several inputs are active, outputs the number of the highest-priority one, with a valid bit for none active."
+                  },
+                  {
+                    "id": "dl-decoders-comparator",
+                    "tag": "Decoders & Encoders",
+                    "term": "Comparator",
+                    "note": "A magnitude comparator outputs A > B, A = B, A < B. Equality is the AND of XNORs of matching bits."
+                  }
+                ]
               },
               {
                 "id": "dl-adder-circuits",
                 "tag": "Arithmetic",
                 "term": "Adders & Carry Lookahead",
-                "note": "A full adder gives S = a ⊕ b ⊕ c and carry ab + c(a ⊕ b). Ripple carry takes time linear in n; carry lookahead uses Gi = ai bi and Pi = ai ⊕ bi to compute carries in logarithmic depth."
+                "note": "A full adder gives S = a ⊕ b ⊕ c and carry ab + c(a ⊕ b). Ripple carry takes time linear in n; carry lookahead uses Gi = ai bi and Pi = ai ⊕ bi to compute carries in logarithmic depth.",
+                "q": "How are adders built and how fast are they?",
+                "a": [
+                  {
+                    "id": "dl-adder-circuits-half",
+                    "tag": "Adders & Carry Lookahead",
+                    "term": "Half Adder",
+                    "note": "Adds two bits: sum = a ⊕ b, carry = ab. One XOR and one AND."
+                  },
+                  {
+                    "id": "dl-adder-circuits-full",
+                    "tag": "Adders & Carry Lookahead",
+                    "term": "Full Adder",
+                    "note": "Adds three bits: S = a ⊕ b ⊕ c, carry = ab + c(a ⊕ b). Built from two half adders and an OR gate."
+                  },
+                  {
+                    "id": "dl-adder-circuits-ripple",
+                    "tag": "Adders & Carry Lookahead",
+                    "term": "Ripple Carry",
+                    "note": "n full adders in a chain; each waits for the previous carry, so the delay grows linearly with n (about 2n gate delays for the carries)."
+                  },
+                  {
+                    "id": "dl-adder-circuits-cla",
+                    "tag": "Adders & Carry Lookahead",
+                    "term": "Carry Lookahead",
+                    "note": "Generate g_i = a_i b_i, propagate p_i = a_i ⊕ b_i, and c_(i+1) = g_i + p_i c_i expanded so every carry comes from two levels of logic. Fast, but needs many gates."
+                  },
+                  {
+                    "id": "dl-adder-circuits-subtractor",
+                    "tag": "Adders & Carry Lookahead",
+                    "term": "Adder-Subtractor",
+                    "note": "XOR each B bit with a control M and feed M as the carry-in: M = 0 adds, M = 1 subtracts."
+                  },
+                  {
+                    "id": "dl-adder-circuits-bcd-adder",
+                    "tag": "Adders & Carry Lookahead",
+                    "term": "BCD Adder",
+                    "note": "A binary adder plus a correction that adds 6 when the sum exceeds 9 or produces a carry."
+                  }
+                ]
               },
               {
                 "id": "dl-rom",
                 "tag": "Memory",
                 "term": "ROM & Memory Chips",
-                "note": "A ROM with n address lines and m outputs stores any n-input, m-output truth table in 2^n x m bits. Larger memories combine chips in parallel for width and with decoders for depth."
+                "note": "A ROM with n address lines and m outputs stores any n-input, m-output truth table in 2^n x m bits. Larger memories combine chips in parallel for width and with decoders for depth.",
+                "q": "How big must a ROM or memory be, and how are chips combined?",
+                "a": [
+                  {
+                    "id": "dl-rom-rom-size",
+                    "tag": "ROM & Memory Chips",
+                    "term": "ROM Size",
+                    "note": "A ROM with n address lines and m data outputs holds 2^n × m bits and implements any n-input, m-output function."
+                  },
+                  {
+                    "id": "dl-rom-pla",
+                    "tag": "ROM & Memory Chips",
+                    "term": "PLA & PAL",
+                    "note": "A PLA has programmable AND and OR arrays; a PAL has a programmable AND array and a fixed OR array. Size is counted in product terms."
+                  },
+                  {
+                    "id": "dl-rom-expansion",
+                    "tag": "ROM & Memory Chips",
+                    "term": "Chip Expansion",
+                    "note": "Put chips side by side to widen the data word; stack them with a decoder to add words. Chips = total bits ÷ bits per chip."
+                  },
+                  {
+                    "id": "dl-rom-addr-lines",
+                    "tag": "ROM & Memory Chips",
+                    "term": "Address Lines",
+                    "note": "A memory of W words needs log2 W address lines; a decoder for k chip rows uses log2 k of them."
+                  }
+                ]
               },
               {
                 "id": "dl-circuits",
                 "tag": "Analysis",
                 "term": "Circuit Analysis",
-                "note": "To find what a gate network computes, write each gate's output in terms of its inputs and simplify. Glitches (static hazards) appear when a change moves between two product terms without a covering term."
+                "note": "To find what a gate network computes, write each gate's output in terms of its inputs and simplify. Glitches (static hazards) appear when a change moves between two product terms without a covering term.",
+                "q": "How do you work out what a gate network computes?",
+                "a": [
+                  {
+                    "id": "dl-circuits-trace",
+                    "tag": "Circuit Analysis",
+                    "term": "Tracing",
+                    "note": "Label every gate output with an expression of its inputs, working from inputs to outputs, then simplify the final expression."
+                  },
+                  {
+                    "id": "dl-circuits-prop-delay",
+                    "tag": "Circuit Analysis",
+                    "term": "Propagation Delay",
+                    "note": "The circuit's delay is the longest path of gate delays from any input to any output (the critical path)."
+                  },
+                  {
+                    "id": "dl-circuits-hazards",
+                    "tag": "Circuit Analysis",
+                    "term": "Static Hazards",
+                    "note": "A momentary glitch when one input changes and the output should stay constant. Adding the consensus term removes a static-1 hazard."
+                  },
+                  {
+                    "id": "dl-circuits-feedback",
+                    "tag": "Circuit Analysis",
+                    "term": "Feedback Loops",
+                    "note": "A loop from an output back to an input makes the circuit sequential: it can store a value or oscillate (an odd number of inverters in a ring oscillates)."
+                  },
+                  {
+                    "id": "dl-circuits-tristate",
+                    "tag": "Circuit Analysis",
+                    "term": "Tri-State",
+                    "note": "A tri-state buffer outputs 0, 1 or high impedance (disconnected), letting several drivers share one bus line."
+                  }
+                ]
               }
             ]
           },
@@ -391,25 +1957,193 @@
                 "id": "dl-ff",
                 "tag": "Storage",
                 "term": "Flip-Flops",
-                "note": "D: Q+ = D. T: Q+ = Q ⊕ T. JK: hold, reset, set or toggle. To drive a flip-flop from a next-state table, use its excitation table."
+                "note": "D: Q+ = D. T: Q+ = Q ⊕ T. JK: hold, reset, set or toggle. To drive a flip-flop from a next-state table, use its excitation table.",
+                "q": "How does each kind of flip-flop change state?",
+                "a": [
+                  {
+                    "id": "dl-ff-sr",
+                    "tag": "Flip-Flops",
+                    "term": "SR Latch",
+                    "note": "Set makes Q = 1, reset makes Q = 0; S = R = 1 is forbidden in a NOR latch (both outputs 0, then a race when released)."
+                  },
+                  {
+                    "id": "dl-ff-d",
+                    "tag": "Flip-Flops",
+                    "term": "D Flip-Flop",
+                    "note": "Q+ = D on the clock edge. Used for registers. Characteristic equation Q+ = D."
+                  },
+                  {
+                    "id": "dl-ff-jk",
+                    "tag": "Flip-Flops",
+                    "term": "JK Flip-Flop",
+                    "note": "J = K = 0 holds, J = 1 K = 0 sets, J = 0 K = 1 resets, J = K = 1 toggles. Q+ = JQ' + K'Q."
+                  },
+                  {
+                    "id": "dl-ff-t",
+                    "tag": "Flip-Flops",
+                    "term": "T Flip-Flop",
+                    "note": "T = 0 holds, T = 1 toggles: Q+ = T ⊕ Q. Used in counters."
+                  },
+                  {
+                    "id": "dl-ff-excitation",
+                    "tag": "Flip-Flops",
+                    "term": "Excitation Table",
+                    "note": "Gives the inputs needed for each transition Q → Q+. For JK: 0→0 needs J = 0, 0→1 needs J = 1, 1→0 needs K = 1, 1→1 needs K = 0 (the rest don't care)."
+                  },
+                  {
+                    "id": "dl-ff-edge-level",
+                    "tag": "Flip-Flops",
+                    "term": "Edge vs Level",
+                    "note": "A latch is transparent while its enable is active; a flip-flop samples only at the clock edge. Master-slave JK avoids the race of a level-triggered JK with J = K = 1."
+                  },
+                  {
+                    "id": "dl-ff-timing",
+                    "tag": "Flip-Flops",
+                    "term": "Setup & Hold",
+                    "note": "Input must be stable for the setup time before and the hold time after the edge. Max clock frequency = 1 ÷ (clock-to-Q + logic delay + setup)."
+                  }
+                ]
               },
               {
                 "id": "dl-counters",
                 "tag": "Counting",
                 "term": "Counters",
-                "note": "A mod-N counter needs ⌈log2 N⌉ flip-flops if each count is one state. A ripple counter divides the clock by 2 at every stage."
+                "note": "A mod-N counter needs ⌈log2 N⌉ flip-flops if each count is one state. A ripple counter divides the clock by 2 at every stage.",
+                "q": "How are counters built and how many states do they pass through?",
+                "a": [
+                  {
+                    "id": "dl-counters-ripple",
+                    "tag": "Counters",
+                    "term": "Ripple Counter",
+                    "note": "Each flip-flop is clocked by the previous one's output, so it divides the frequency by 2 per stage. Delay accumulates stage by stage."
+                  },
+                  {
+                    "id": "dl-counters-sync",
+                    "tag": "Counters",
+                    "term": "Synchronous",
+                    "note": "All flip-flops share the clock; each toggles when all lower bits are 1. No accumulated delay."
+                  },
+                  {
+                    "id": "dl-counters-mod-n",
+                    "tag": "Counters",
+                    "term": "Mod-N Counter",
+                    "note": "Counts N states and needs ⌈log2 N⌉ flip-flops. Reset to 0 when the count reaches N (detect N with a gate)."
+                  },
+                  {
+                    "id": "dl-counters-ring",
+                    "tag": "Counters",
+                    "term": "Ring Counter",
+                    "note": "A shift register with its last output fed back to the first: n flip-flops give n states with a single 1 circulating."
+                  },
+                  {
+                    "id": "dl-counters-johnson",
+                    "tag": "Counters",
+                    "term": "Johnson Counter",
+                    "note": "A shift register with the complemented last output fed back: n flip-flops give 2n states."
+                  },
+                  {
+                    "id": "dl-counters-sequence",
+                    "tag": "Counters",
+                    "term": "Sequence Tracing",
+                    "note": "To find a counter's sequence, compute each flip-flop's next state from its inputs for the current state, row by row, until it repeats."
+                  },
+                  {
+                    "id": "dl-counters-up-down",
+                    "tag": "Counters",
+                    "term": "Up/Down",
+                    "note": "An up counter toggles a bit when all lower bits are 1; a down counter when all lower bits are 0."
+                  }
+                ]
               },
               {
                 "id": "dl-shift",
                 "tag": "Registers",
                 "term": "Shift Registers",
-                "note": "A shift register moves its contents one position per clock. Feeding the last output back gives a ring counter (n states) or, inverted, a Johnson counter (2n states)."
+                "note": "A shift register moves its contents one position per clock. Feeding the last output back gives a ring counter (n states) or, inverted, a Johnson counter (2n states).",
+                "q": "How does a shift register move and store data?",
+                "a": [
+                  {
+                    "id": "dl-shift-siso",
+                    "tag": "Shift Registers",
+                    "term": "SISO",
+                    "note": "Serial in, serial out: a bit enters each clock and leaves after n clocks. Used as a delay line."
+                  },
+                  {
+                    "id": "dl-shift-sipo",
+                    "tag": "Shift Registers",
+                    "term": "SIPO",
+                    "note": "Serial in, parallel out: after n clocks all n bits are readable at once. Converts serial data to parallel."
+                  },
+                  {
+                    "id": "dl-shift-piso",
+                    "tag": "Shift Registers",
+                    "term": "PISO",
+                    "note": "Parallel in, serial out: load n bits at once, then shift them out one per clock."
+                  },
+                  {
+                    "id": "dl-shift-pipo",
+                    "tag": "Shift Registers",
+                    "term": "PIPO",
+                    "note": "Parallel in, parallel out: a plain register loading all bits on one clock."
+                  },
+                  {
+                    "id": "dl-shift-bidir",
+                    "tag": "Shift Registers",
+                    "term": "Two-Way Shift",
+                    "note": "A control input chooses left or right shifts; a universal shift register also loads in parallel and holds."
+                  },
+                  {
+                    "id": "dl-shift-lfsr",
+                    "tag": "Shift Registers",
+                    "term": "LFSR",
+                    "note": "A shift register whose input is an XOR of some of its bits. With the right taps it cycles through 2^n − 1 non-zero states."
+                  }
+                ]
               },
               {
                 "id": "dl-fsm",
                 "tag": "Machines",
                 "term": "Finite State Machines",
-                "note": "A synchronous circuit changes state only on clock edges; an asynchronous one reacts to input changes directly. Mealy outputs depend on state and input, Moore outputs on state alone."
+                "note": "A synchronous circuit changes state only on clock edges; an asynchronous one reacts to input changes directly. Mealy outputs depend on state and input, Moore outputs on state alone.",
+                "q": "How are finite state machines designed in hardware?",
+                "a": [
+                  {
+                    "id": "dl-fsm-moore",
+                    "tag": "Finite State Machines",
+                    "term": "Moore",
+                    "note": "Outputs depend only on the current state, so they change only after a clock edge. Often needs one more state than Mealy."
+                  },
+                  {
+                    "id": "dl-fsm-mealy",
+                    "tag": "Finite State Machines",
+                    "term": "Mealy",
+                    "note": "Outputs depend on the state and the current input, so they react within the same cycle."
+                  },
+                  {
+                    "id": "dl-fsm-state-table",
+                    "tag": "Finite State Machines",
+                    "term": "State Table",
+                    "note": "Lists the next state and output for every state and input. Derive flip-flop inputs from it with excitation tables."
+                  },
+                  {
+                    "id": "dl-fsm-seq-detect",
+                    "tag": "Finite State Machines",
+                    "term": "Sequence Detector",
+                    "note": "A machine that outputs 1 when the input stream ends in a pattern. Overlapping detection reuses the longest suffix that is still a prefix."
+                  },
+                  {
+                    "id": "dl-fsm-state-count",
+                    "tag": "Finite State Machines",
+                    "term": "State Count",
+                    "note": "A machine with S states needs ⌈log2 S⌉ flip-flops with binary encoding, or S with one-hot encoding."
+                  },
+                  {
+                    "id": "dl-fsm-async",
+                    "tag": "Finite State Machines",
+                    "term": "Asynchronous",
+                    "note": "Changes state on input changes without a clock. Races and hazards must be avoided by careful state assignment."
+                  }
+                ]
               }
             ]
           }
@@ -1249,43 +2983,334 @@
                 "id": "pds-pointers",
                 "tag": "Pointers",
                 "term": "Pointers",
-                "note": "A pointer holds an address; *p reads what it points to. p + 1 moves by sizeof(*p). a[i] is *(a + i), and two names for one object are aliases."
+                "note": "A pointer holds an address; *p reads what it points to. p + 1 moves by sizeof(*p). a[i] is *(a + i), and two names for one object are aliases.",
+                "q": "How do pointers, addresses and pointer arithmetic work in C?",
+                "a": [
+                  {
+                    "id": "pds-pointers-deref",
+                    "tag": "Pointers",
+                    "term": "& and *",
+                    "note": "&x gives x's address; *p reads or writes the object p points to. int *p = &x; *p = 5 changes x."
+                  },
+                  {
+                    "id": "pds-pointers-arith",
+                    "tag": "Pointers",
+                    "term": "Arithmetic",
+                    "note": "p + i points i elements ahead, moving i × sizeof(*p) bytes. Subtracting two pointers into one array gives the element count between them."
+                  },
+                  {
+                    "id": "pds-pointers-ptr-ptr",
+                    "tag": "Pointers",
+                    "term": "Double Pointers",
+                    "note": "int **q holds the address of an int *. Passing &p lets a function change the caller's pointer."
+                  },
+                  {
+                    "id": "pds-pointers-null-dangling",
+                    "tag": "Pointers",
+                    "term": "NULL & Dangling",
+                    "note": "Dereferencing NULL, a freed pointer or a pointer to a dead local is undefined behaviour. A leak is allocated memory with no pointer left to free it."
+                  },
+                  {
+                    "id": "pds-pointers-func-ptr",
+                    "tag": "Pointers",
+                    "term": "Function Pointers",
+                    "note": "int (*f)(int) points to a function taking and returning int; call it as f(3) or (*f)(3)."
+                  },
+                  {
+                    "id": "pds-pointers-declarations",
+                    "tag": "Pointers",
+                    "term": "Declarations",
+                    "note": "Read declarations from the name outward: int *a[5] is an array of 5 pointers; int (*a)[5] is a pointer to an array of 5 ints."
+                  },
+                  {
+                    "id": "pds-pointers-const",
+                    "tag": "Pointers",
+                    "term": "const Pointers",
+                    "note": "const int *p: the pointed-to value is read-only. int *const p: the pointer itself cannot change."
+                  }
+                ]
               },
               {
                 "id": "pds-arrays",
                 "tag": "Arrays",
                 "term": "Arrays & Strings",
-                "note": "An array name decays to a pointer to its first element. Strings end with '\\0'; strlen excludes it. A 2-D array is stored row by row in C."
+                "note": "An array name decays to a pointer to its first element. Strings end with '\\0'; strlen excludes it. A 2-D array is stored row by row in C.",
+                "q": "How are arrays and strings laid out and accessed in C?",
+                "a": [
+                  {
+                    "id": "pds-arrays-decay",
+                    "tag": "Arrays & Strings",
+                    "term": "Decay",
+                    "note": "In most expressions an array name becomes a pointer to its first element; sizeof and & are the exceptions."
+                  },
+                  {
+                    "id": "pds-arrays-indexing",
+                    "tag": "Arrays & Strings",
+                    "term": "Indexing",
+                    "note": "a[i] is *(a + i), so i[a] means the same. No bounds checking is done."
+                  },
+                  {
+                    "id": "pds-arrays-strings",
+                    "tag": "Arrays & Strings",
+                    "term": "Strings",
+                    "note": "A string is a char array ending with '\\0'. strlen counts characters before it; sizeof a char array includes it."
+                  },
+                  {
+                    "id": "pds-arrays-literals",
+                    "tag": "Arrays & Strings",
+                    "term": "String Literals",
+                    "note": "char *s = \"abc\" points to read-only storage; char s[] = \"abc\" makes a modifiable 4-byte array."
+                  },
+                  {
+                    "id": "pds-arrays-two-d",
+                    "tag": "Arrays & Strings",
+                    "term": "2-D Arrays",
+                    "note": "int a[m][n] is stored row by row. a[i] is the i-th row (an int[n]); a + 1 moves one whole row ahead."
+                  },
+                  {
+                    "id": "pds-arrays-params",
+                    "tag": "Arrays & Strings",
+                    "term": "Array Parameters",
+                    "note": "A function parameter int a[] is really int *a, so sizeof(a) inside the function is the pointer's size."
+                  }
+                ]
               },
               {
                 "id": "pds-functions",
                 "tag": "Calls",
                 "term": "Functions & Parameter Passing",
-                "note": "C passes arguments by value; passing an address lets the callee change the caller's variable. Other languages offer call by reference, value-result and name."
+                "note": "C passes arguments by value; passing an address lets the callee change the caller's variable. Other languages offer call by reference, value-result and name.",
+                "q": "How are arguments passed to functions in C and other languages?",
+                "a": [
+                  {
+                    "id": "pds-functions-by-value",
+                    "tag": "Functions & Parameter Passing",
+                    "term": "Call by Value",
+                    "note": "C copies each argument; changing a parameter does not change the caller's variable."
+                  },
+                  {
+                    "id": "pds-functions-by-address",
+                    "tag": "Functions & Parameter Passing",
+                    "term": "By Address",
+                    "note": "Passing &x lets the function change x through *p; swap needs pointers in C."
+                  },
+                  {
+                    "id": "pds-functions-by-reference",
+                    "tag": "Functions & Parameter Passing",
+                    "term": "By Reference",
+                    "note": "The parameter is an alias for the argument (C++ int &x): changes are seen by the caller."
+                  },
+                  {
+                    "id": "pds-functions-value-result",
+                    "tag": "Functions & Parameter Passing",
+                    "term": "Value-Result",
+                    "note": "Copy in at the call and copy back at the return; differs from reference when the same variable is passed twice or a global is aliased."
+                  },
+                  {
+                    "id": "pds-functions-by-name",
+                    "tag": "Functions & Parameter Passing",
+                    "term": "Call by Name",
+                    "note": "The argument expression is re-evaluated at every use of the parameter, in the caller's environment."
+                  },
+                  {
+                    "id": "pds-functions-eval-order",
+                    "tag": "Functions & Parameter Passing",
+                    "term": "Evaluation Order",
+                    "note": "C does not specify the order in which arguments are evaluated; f(i++, i++) is undefined."
+                  }
+                ]
               },
               {
                 "id": "pds-recursion",
                 "tag": "Recursion",
                 "term": "Recursion",
-                "note": "Each call gets its own locals on the stack. Trace small inputs by hand, and write a recurrence for the result or the number of calls."
+                "note": "Each call gets its own locals on the stack. Trace small inputs by hand, and write a recurrence for the result or the number of calls.",
+                "q": "How do you trace a recursive function and find what it returns?",
+                "a": [
+                  {
+                    "id": "pds-recursion-base",
+                    "tag": "Recursion",
+                    "term": "Base Case",
+                    "note": "Every recursion needs a case that returns without recursing, and every call must move toward it."
+                  },
+                  {
+                    "id": "pds-recursion-stack",
+                    "tag": "Recursion",
+                    "term": "Call Stack",
+                    "note": "Each call has its own frame of parameters and locals; depth of recursion = maximum frames alive at once."
+                  },
+                  {
+                    "id": "pds-recursion-trace",
+                    "tag": "Recursion",
+                    "term": "Tracing",
+                    "note": "Expand calls as a tree for small inputs; statements after the recursive call run as the calls return (in reverse)."
+                  },
+                  {
+                    "id": "pds-recursion-recurrence",
+                    "tag": "Recursion",
+                    "term": "Recurrences",
+                    "note": "Write the return value or the number of calls as a recurrence, such as C(n) = C(n−1) + C(n−2) + 1, and solve it."
+                  },
+                  {
+                    "id": "pds-recursion-tail",
+                    "tag": "Recursion",
+                    "term": "Tail Recursion",
+                    "note": "The recursive call is the last action, so a compiler can reuse the frame and turn it into a loop."
+                  },
+                  {
+                    "id": "pds-recursion-static-in-rec",
+                    "tag": "Recursion",
+                    "term": "Static in Recursion",
+                    "note": "A static local is shared by all calls, so each call sees the changes of earlier ones."
+                  }
+                ]
               },
               {
                 "id": "pds-scope",
                 "tag": "Storage",
                 "term": "Scope & Storage Classes",
-                "note": "A static local keeps its value between calls and is initialised once. Globals live for the whole run; an inner declaration hides an outer one of the same name."
+                "note": "A static local keeps its value between calls and is initialised once. Globals live for the whole run; an inner declaration hides an outer one of the same name.",
+                "q": "How do scope, lifetime and storage class affect a C variable?",
+                "a": [
+                  {
+                    "id": "pds-scope-auto",
+                    "tag": "Scope & Storage Classes",
+                    "term": "auto",
+                    "note": "The default for locals: created on each entry to the block, uninitialised, destroyed on exit."
+                  },
+                  {
+                    "id": "pds-scope-static-local",
+                    "tag": "Scope & Storage Classes",
+                    "term": "static Local",
+                    "note": "Initialised once, keeps its value between calls, lives for the whole run but is visible only in its block."
+                  },
+                  {
+                    "id": "pds-scope-static-global",
+                    "tag": "Scope & Storage Classes",
+                    "term": "static Global",
+                    "note": "A static global or function is visible only in its own source file (internal linkage)."
+                  },
+                  {
+                    "id": "pds-scope-extern",
+                    "tag": "Scope & Storage Classes",
+                    "term": "extern",
+                    "note": "Declares a variable defined elsewhere, usually in another file, without allocating it."
+                  },
+                  {
+                    "id": "pds-scope-register",
+                    "tag": "Scope & Storage Classes",
+                    "term": "register",
+                    "note": "A hint to keep the variable in a register; its address cannot be taken."
+                  },
+                  {
+                    "id": "pds-scope-shadowing",
+                    "tag": "Scope & Storage Classes",
+                    "term": "Shadowing",
+                    "note": "An inner declaration hides an outer one of the same name inside its block."
+                  },
+                  {
+                    "id": "pds-scope-init",
+                    "tag": "Scope & Storage Classes",
+                    "term": "Default Values",
+                    "note": "Globals and statics are zero-initialised; automatic locals hold garbage until assigned."
+                  }
+                ]
               },
               {
                 "id": "pds-structs",
                 "tag": "Records",
                 "term": "Structures & Unions",
-                "note": "A struct holds all its members, so its size is at least their total (with padding). A union overlaps them, so its size is that of the largest member."
+                "note": "A struct holds all its members, so its size is at least their total (with padding). A union overlaps them, so its size is that of the largest member.",
+                "q": "How are structures and unions stored, and how do you access their members?",
+                "a": [
+                  {
+                    "id": "pds-structs-struct-size",
+                    "tag": "Structures & Unions",
+                    "term": "Struct Size",
+                    "note": "At least the sum of member sizes; padding aligns each member and rounds the total up to the largest alignment."
+                  },
+                  {
+                    "id": "pds-structs-union-size",
+                    "tag": "Structures & Unions",
+                    "term": "Union Size",
+                    "note": "All members share the same storage, so the size is the largest member (plus padding). Only the last written member is meaningful."
+                  },
+                  {
+                    "id": "pds-structs-access",
+                    "tag": "Structures & Unions",
+                    "term": "Member Access",
+                    "note": "s.m for a structure, p->m (same as (*p).m) for a pointer to one."
+                  },
+                  {
+                    "id": "pds-structs-self-ref",
+                    "tag": "Structures & Unions",
+                    "term": "Self-Referential",
+                    "note": "A struct can contain a pointer to its own type (struct node *next) but not a member of its own type."
+                  },
+                  {
+                    "id": "pds-structs-typedef",
+                    "tag": "Structures & Unions",
+                    "term": "typedef",
+                    "note": "Gives a type a new name; typedef struct node Node; lets you write Node *p."
+                  },
+                  {
+                    "id": "pds-structs-bitfields",
+                    "tag": "Structures & Unions",
+                    "term": "Bit-Fields",
+                    "note": "unsigned x : 3 packs a member into 3 bits; its address cannot be taken."
+                  }
+                ]
               },
               {
                 "id": "pds-control",
                 "tag": "Flow",
                 "term": "Control Flow & Tracing",
-                "note": "Trace loops with a table of variable values. A loop invariant holds before and after every iteration. switch falls through without break."
+                "note": "Trace loops with a table of variable values. A loop invariant holds before and after every iteration. switch falls through without break.",
+                "q": "How do you trace loops, switch statements and tricky C operators?",
+                "a": [
+                  {
+                    "id": "pds-control-loops",
+                    "tag": "Control Flow & Tracing",
+                    "term": "Loop Tracing",
+                    "note": "Keep a table of every variable at each iteration; count iterations from the update rule (doubling gives log n)."
+                  },
+                  {
+                    "id": "pds-control-switch",
+                    "tag": "Control Flow & Tracing",
+                    "term": "switch Fall-Through",
+                    "note": "Execution continues into the next case until a break; default runs if no case matches."
+                  },
+                  {
+                    "id": "pds-control-short-circuit",
+                    "tag": "Control Flow & Tracing",
+                    "term": "Short Circuit",
+                    "note": "&& stops at the first false operand and || at the first true one, so side effects on the right may not happen."
+                  },
+                  {
+                    "id": "pds-control-inc-dec",
+                    "tag": "Control Flow & Tracing",
+                    "term": "++ and −−",
+                    "note": "x++ yields the old value then increments; ++x increments first. Modifying a variable twice in one expression is undefined."
+                  },
+                  {
+                    "id": "pds-control-operators",
+                    "tag": "Control Flow & Tracing",
+                    "term": "Precedence",
+                    "note": "Unary operators bind tighter than *, /, %, which bind tighter than + and −; then shifts, comparisons, bitwise &, ^, |, then &&, ||, ?:, assignment, comma."
+                  },
+                  {
+                    "id": "pds-control-int-div",
+                    "tag": "Control Flow & Tracing",
+                    "term": "Integer Division",
+                    "note": "Integer / truncates toward zero; % has the sign of the dividend in C99. Mixed int and float promotes to float."
+                  },
+                  {
+                    "id": "pds-control-macros",
+                    "tag": "Control Flow & Tracing",
+                    "term": "Macros",
+                    "note": "#define does text substitution before compiling; parenthesise arguments, since SQ(x) x*x gives SQ(a+1) = a+1*a+1."
+                  }
+                ]
               }
             ]
           },
@@ -1300,31 +3325,232 @@
                 "id": "pds-array-ds",
                 "tag": "Layout",
                 "term": "Array Addressing",
-                "note": "Row-major: address of A[i][j] = base + (i x columns + j) x size. Column-major swaps the roles of rows and columns. Lower bounds other than 0 shift i and j."
+                "note": "Row-major: address of A[i][j] = base + (i x columns + j) x size. Column-major swaps the roles of rows and columns. Lower bounds other than 0 shift i and j.",
+                "q": "How do you compute the address of an array element?",
+                "a": [
+                  {
+                    "id": "pds-array-ds-one-d",
+                    "tag": "Array Addressing",
+                    "term": "1-D Address",
+                    "note": "Address of A[i] = base + (i − lower bound) × element size."
+                  },
+                  {
+                    "id": "pds-array-ds-row-major",
+                    "tag": "Array Addressing",
+                    "term": "Row-Major",
+                    "note": "A[i][j] in an m × n array: base + ((i − lr) × n + (j − lc)) × size. C stores arrays this way."
+                  },
+                  {
+                    "id": "pds-array-ds-col-major",
+                    "tag": "Array Addressing",
+                    "term": "Column-Major",
+                    "note": "A[i][j]: base + ((j − lc) × m + (i − lr)) × size. Fortran stores arrays this way."
+                  },
+                  {
+                    "id": "pds-array-ds-three-d",
+                    "tag": "Array Addressing",
+                    "term": "3-D Arrays",
+                    "note": "A[i][j][k] in an l × m × n array, row-major: base + ((i × m + j) × n + k) × size."
+                  },
+                  {
+                    "id": "pds-array-ds-triangular",
+                    "tag": "Array Addressing",
+                    "term": "Triangular",
+                    "note": "A lower-triangular n × n matrix stored row by row puts A[i][j] (j ≤ i, from 0) at offset i(i + 1)/2 + j."
+                  },
+                  {
+                    "id": "pds-array-ds-sparse",
+                    "tag": "Array Addressing",
+                    "term": "Sparse Matrices",
+                    "note": "Store only non-zero entries as (row, column, value) triples or in compressed row form."
+                  }
+                ]
               },
               {
                 "id": "pds-linked-list",
                 "tag": "Lists",
                 "term": "Linked Lists",
-                "note": "Insertion and deletion at a known node take O(1); finding a node takes O(n). A doubly linked list can delete a given node in O(1). Use two pointers to find the middle or a cycle."
+                "note": "Insertion and deletion at a known node take O(1); finding a node takes O(n). A doubly linked list can delete a given node in O(1). Use two pointers to find the middle or a cycle.",
+                "q": "How do linked list operations work and what do they cost?",
+                "a": [
+                  {
+                    "id": "pds-linked-list-singly",
+                    "tag": "Linked Lists",
+                    "term": "Singly Linked",
+                    "note": "Each node points to the next. Insert after a known node in O(1); find a node or the predecessor in O(n)."
+                  },
+                  {
+                    "id": "pds-linked-list-doubly",
+                    "tag": "Linked Lists",
+                    "term": "Doubly Linked",
+                    "note": "Each node points both ways, so a known node can be deleted in O(1); costs an extra pointer per node."
+                  },
+                  {
+                    "id": "pds-linked-list-circular",
+                    "tag": "Linked Lists",
+                    "term": "Circular",
+                    "note": "The last node points back to the first; keeping a tail pointer gives O(1) insertion at both ends."
+                  },
+                  {
+                    "id": "pds-linked-list-reverse",
+                    "tag": "Linked Lists",
+                    "term": "Reversal",
+                    "note": "Walk the list, pointing each node back at its predecessor with three pointers (prev, cur, next): O(n) time, O(1) space."
+                  },
+                  {
+                    "id": "pds-linked-list-two-pointer",
+                    "tag": "Linked Lists",
+                    "term": "Slow & Fast",
+                    "note": "Two pointers moving one and two steps find the middle, detect a cycle (Floyd), or find the k-th from the end."
+                  },
+                  {
+                    "id": "pds-linked-list-vs-array",
+                    "tag": "Linked Lists",
+                    "term": "vs Arrays",
+                    "note": "Lists grow freely and insert cheaply but lose O(1) indexing and cache locality."
+                  },
+                  {
+                    "id": "pds-linked-list-tracing",
+                    "tag": "Linked Lists",
+                    "term": "Code Tracing",
+                    "note": "Draw the boxes and arrows and update them statement by statement; order matters when relinking nodes."
+                  }
+                ]
               },
               {
                 "id": "pds-stack",
                 "tag": "LIFO",
                 "term": "Stacks",
-                "note": "Push and pop at one end. Stacks check balanced brackets and run recursion. For n distinct pushes, the number of valid pop orders is the Catalan number."
+                "note": "Push and pop at one end. Stacks check balanced brackets and run recursion. For n distinct pushes, the number of valid pop orders is the Catalan number.",
+                "q": "How does a stack work and what problems does it solve?",
+                "a": [
+                  {
+                    "id": "pds-stack-ops",
+                    "tag": "Stacks",
+                    "term": "Push & Pop",
+                    "note": "LIFO: push and pop at the top in O(1). Pop on empty underflows; push on a full array overflows."
+                  },
+                  {
+                    "id": "pds-stack-brackets",
+                    "tag": "Stacks",
+                    "term": "Balanced Brackets",
+                    "note": "Push each opener; on a closer, pop and check it matches. Balanced if the stack ends empty."
+                  },
+                  {
+                    "id": "pds-stack-perm",
+                    "tag": "Stacks",
+                    "term": "Stack Permutations",
+                    "note": "Pushing 1…n in order and popping at any time gives the C(2n, n)/(n + 1) (Catalan) output orders."
+                  },
+                  {
+                    "id": "pds-stack-recursion",
+                    "tag": "Stacks",
+                    "term": "Recursion",
+                    "note": "Function calls use a stack of frames; any recursion can be turned into a loop with an explicit stack."
+                  },
+                  {
+                    "id": "pds-stack-two-stacks",
+                    "tag": "Stacks",
+                    "term": "Two in One Array",
+                    "note": "Grow one stack from each end; overflow happens only when the tops meet."
+                  },
+                  {
+                    "id": "pds-stack-queue-stacks",
+                    "tag": "Stacks",
+                    "term": "Queue via Stacks",
+                    "note": "Two stacks make a queue: push to one, pop from the other, refilling it when empty. Amortised O(1)."
+                  }
+                ]
               },
               {
                 "id": "pds-infix",
                 "tag": "Expressions",
                 "term": "Infix, Prefix & Postfix",
-                "note": "Convert infix to postfix with an operator stack by precedence and associativity. Evaluate postfix with an operand stack: pop two operands on each operator."
+                "note": "Convert infix to postfix with an operator stack by precedence and associativity. Evaluate postfix with an operand stack: pop two operands on each operator.",
+                "q": "How do you convert and evaluate infix, prefix and postfix expressions?",
+                "a": [
+                  {
+                    "id": "pds-infix-forms",
+                    "tag": "Infix, Prefix & Postfix",
+                    "term": "Notations",
+                    "note": "Infix a + b, prefix + a b, postfix a b +. Prefix and postfix need no parentheses."
+                  },
+                  {
+                    "id": "pds-infix-to-postfix",
+                    "tag": "Infix, Prefix & Postfix",
+                    "term": "To Postfix",
+                    "note": "Scan left to right: output operands; push operators, first popping those of higher (or equal, for left-associative) precedence; '(' waits for ')'."
+                  },
+                  {
+                    "id": "pds-infix-eval-postfix",
+                    "tag": "Infix, Prefix & Postfix",
+                    "term": "Eval Postfix",
+                    "note": "Push operands; on an operator pop the top two (second popped is the left operand), apply it, push the result."
+                  },
+                  {
+                    "id": "pds-infix-eval-prefix",
+                    "tag": "Infix, Prefix & Postfix",
+                    "term": "Eval Prefix",
+                    "note": "Scan right to left with an operand stack; the first popped is the left operand."
+                  },
+                  {
+                    "id": "pds-infix-assoc",
+                    "tag": "Infix, Prefix & Postfix",
+                    "term": "Associative",
+                    "note": "^ is right-associative: a ^ b ^ c is a ^ (b ^ c), so equal-precedence ^ is not popped. − and / are left-associative."
+                  },
+                  {
+                    "id": "pds-infix-stack-size",
+                    "tag": "Infix, Prefix & Postfix",
+                    "term": "Stack Depth",
+                    "note": "The maximum stack size during conversion or evaluation is a common question: trace the stack at every step."
+                  }
+                ]
               },
               {
                 "id": "pds-queue",
                 "tag": "FIFO",
                 "term": "Queues",
-                "note": "Enqueue at the rear, dequeue at the front. A circular array of size n is full when (rear + 1) mod n = front. A queue can be built from two stacks."
+                "note": "Enqueue at the rear, dequeue at the front. A circular array of size n is full when (rear + 1) mod n = front. A queue can be built from two stacks.",
+                "q": "How are queues implemented and what variants exist?",
+                "a": [
+                  {
+                    "id": "pds-queue-ops",
+                    "tag": "Queues",
+                    "term": "FIFO",
+                    "note": "Enqueue at the rear and dequeue at the front, both O(1)."
+                  },
+                  {
+                    "id": "pds-queue-circular",
+                    "tag": "Queues",
+                    "term": "Circular Array",
+                    "note": "Indices wrap modulo n. With one slot kept empty: empty when front = rear, full when (rear + 1) mod n = front."
+                  },
+                  {
+                    "id": "pds-queue-deque",
+                    "tag": "Queues",
+                    "term": "Deque",
+                    "note": "Insert and delete at both ends. Input-restricted and output-restricted deques limit one end."
+                  },
+                  {
+                    "id": "pds-queue-priority",
+                    "tag": "Queues",
+                    "term": "Priority Queue",
+                    "note": "Removes the highest-priority item first; a heap gives O(log n) insert and delete."
+                  },
+                  {
+                    "id": "pds-queue-linked",
+                    "tag": "Queues",
+                    "term": "Linked Queue",
+                    "note": "Keep front and rear pointers; enqueue at the rear and dequeue at the front in O(1)."
+                  },
+                  {
+                    "id": "pds-queue-stack-queues",
+                    "tag": "Queues",
+                    "term": "Stack via Queues",
+                    "note": "Two queues make a stack by moving n − 1 elements on each pop (or push)."
+                  }
+                ]
               }
             ]
           },
@@ -1339,31 +3565,244 @@
                 "id": "pds-binary-tree",
                 "tag": "Counting",
                 "term": "Binary Tree Properties",
-                "note": "A binary tree with n0 leaves has n0 - 1 nodes of degree 2. Height h holds at most 2^(h+1) - 1 nodes. There are Catalan(n) binary tree shapes on n nodes."
+                "note": "A binary tree with n0 leaves has n0 - 1 nodes of degree 2. Height h holds at most 2^(h+1) - 1 nodes. There are Catalan(n) binary tree shapes on n nodes.",
+                "q": "What counting properties do binary trees have?",
+                "a": [
+                  {
+                    "id": "pds-binary-tree-leaves",
+                    "tag": "Binary Tree Properties",
+                    "term": "Leaves",
+                    "note": "In any binary tree, n0 = n2 + 1: leaves outnumber two-child nodes by one."
+                  },
+                  {
+                    "id": "pds-binary-tree-max-nodes",
+                    "tag": "Binary Tree Properties",
+                    "term": "Max Nodes",
+                    "note": "Level i holds at most 2^i nodes; height h holds at most 2^(h+1) − 1 (root at level 0)."
+                  },
+                  {
+                    "id": "pds-binary-tree-min-height",
+                    "tag": "Binary Tree Properties",
+                    "term": "Min Height",
+                    "note": "n nodes need height at least ⌈log2 (n + 1)⌉ − 1."
+                  },
+                  {
+                    "id": "pds-binary-tree-full-complete",
+                    "tag": "Binary Tree Properties",
+                    "term": "Full & Complete",
+                    "note": "Full: every node has 0 or 2 children. Complete: all levels full except the last, filled from the left. Perfect: all leaves at the same depth."
+                  },
+                  {
+                    "id": "pds-binary-tree-count-trees",
+                    "tag": "Binary Tree Properties",
+                    "term": "Tree Counts",
+                    "note": "There are C(2n, n)/(n + 1) binary tree shapes with n nodes (the Catalan number)."
+                  },
+                  {
+                    "id": "pds-binary-tree-null-links",
+                    "tag": "Binary Tree Properties",
+                    "term": "Null Pointers",
+                    "note": "A binary tree with n nodes has n + 1 null child pointers; threaded trees reuse them."
+                  },
+                  {
+                    "id": "pds-binary-tree-k-ary",
+                    "tag": "Binary Tree Properties",
+                    "term": "k-ary Trees",
+                    "note": "In a full k-ary tree with i internal nodes there are (k − 1)i + 1 leaves."
+                  }
+                ]
               },
               {
                 "id": "pds-traversal",
                 "tag": "Traversal",
                 "term": "Tree Traversals",
-                "note": "Preorder: root, left, right. Inorder: left, root, right. Postorder: left, right, root. Inorder plus preorder or postorder fixes a binary tree uniquely."
+                "note": "Preorder: root, left, right. Inorder: left, root, right. Postorder: left, right, root. Inorder plus preorder or postorder fixes a binary tree uniquely.",
+                "q": "How do the tree traversals order nodes, and which pairs fix a tree?",
+                "a": [
+                  {
+                    "id": "pds-traversal-preorder",
+                    "tag": "Tree Traversals",
+                    "term": "Preorder",
+                    "note": "Root, left subtree, right subtree. The first node is the root."
+                  },
+                  {
+                    "id": "pds-traversal-inorder",
+                    "tag": "Tree Traversals",
+                    "term": "Inorder",
+                    "note": "Left subtree, root, right subtree. Gives sorted order for a BST."
+                  },
+                  {
+                    "id": "pds-traversal-postorder",
+                    "tag": "Tree Traversals",
+                    "term": "Postorder",
+                    "note": "Left subtree, right subtree, root. The last node is the root; used to delete trees and evaluate expressions."
+                  },
+                  {
+                    "id": "pds-traversal-level",
+                    "tag": "Tree Traversals",
+                    "term": "Level Order",
+                    "note": "Visit level by level from the left, using a queue (BFS)."
+                  },
+                  {
+                    "id": "pds-traversal-reconstruct",
+                    "tag": "Tree Traversals",
+                    "term": "Rebuild Tree",
+                    "note": "Inorder plus preorder (or postorder) fixes a binary tree. Preorder plus postorder does not, unless the tree is full."
+                  },
+                  {
+                    "id": "pds-traversal-expr-tree",
+                    "tag": "Tree Traversals",
+                    "term": "Expression Trees",
+                    "note": "Operators are internal nodes and operands leaves; preorder, inorder and postorder give prefix, infix and postfix."
+                  }
+                ]
               },
               {
                 "id": "pds-bst",
                 "tag": "Search trees",
                 "term": "Binary Search Trees",
-                "note": "Inorder traversal of a BST is sorted. Search, insert and delete take O(height): O(log n) if balanced, O(n) in the worst case. Deleting a node with two children uses its inorder successor."
+                "note": "Inorder traversal of a BST is sorted. Search, insert and delete take O(height): O(log n) if balanced, O(n) in the worst case. Deleting a node with two children uses its inorder successor.",
+                "q": "How do insertion, search and deletion work in a binary search tree?",
+                "a": [
+                  {
+                    "id": "pds-bst-property",
+                    "tag": "Binary Search Trees",
+                    "term": "BST Property",
+                    "note": "Every key in the left subtree is smaller and every key in the right subtree larger than the node's key."
+                  },
+                  {
+                    "id": "pds-bst-search",
+                    "tag": "Binary Search Trees",
+                    "term": "Search & Insert",
+                    "note": "Go left or right by comparison; insert at the null link where the search ends. O(height)."
+                  },
+                  {
+                    "id": "pds-bst-delete",
+                    "tag": "Binary Search Trees",
+                    "term": "Deletion",
+                    "note": "A leaf is removed; a node with one child is replaced by it; a node with two children takes its inorder successor (or predecessor) value."
+                  },
+                  {
+                    "id": "pds-bst-height",
+                    "tag": "Binary Search Trees",
+                    "term": "Height",
+                    "note": "Random inserts give O(log n) expected height; sorted inserts give a chain of height n − 1."
+                  },
+                  {
+                    "id": "pds-bst-count-bsts",
+                    "tag": "Binary Search Trees",
+                    "term": "BST Count",
+                    "note": "n distinct keys form C(2n, n)/(n + 1) different BSTs."
+                  },
+                  {
+                    "id": "pds-bst-from-preorder",
+                    "tag": "Binary Search Trees",
+                    "term": "From Preorder",
+                    "note": "A BST is fixed by its preorder alone, since the inorder is the sorted keys."
+                  },
+                  {
+                    "id": "pds-bst-succ-pred",
+                    "tag": "Binary Search Trees",
+                    "term": "Successor",
+                    "note": "The inorder successor is the leftmost node of the right subtree, or else the nearest ancestor whose left subtree holds the node."
+                  }
+                ]
               },
               {
                 "id": "pds-avl",
                 "tag": "Balance",
                 "term": "AVL Trees",
-                "note": "Every node's subtree heights differ by at most 1, restored with single or double rotations. The minimum nodes in an AVL tree of height h is N(h) = N(h-1) + N(h-2) + 1."
+                "note": "Every node's subtree heights differ by at most 1, restored with single or double rotations. The minimum nodes in an AVL tree of height h is N(h) = N(h-1) + N(h-2) + 1.",
+                "q": "How does an AVL tree stay balanced?",
+                "a": [
+                  {
+                    "id": "pds-avl-balance",
+                    "tag": "AVL Trees",
+                    "term": "Balance Factor",
+                    "note": "height(left) − height(right) must be −1, 0 or 1 at every node."
+                  },
+                  {
+                    "id": "pds-avl-ll-rr",
+                    "tag": "AVL Trees",
+                    "term": "Single Rotation",
+                    "note": "LL imbalance (insert into left child's left subtree) is fixed by a right rotation; RR by a left rotation."
+                  },
+                  {
+                    "id": "pds-avl-lr-rl",
+                    "tag": "AVL Trees",
+                    "term": "Double Rotation",
+                    "note": "LR (left child's right subtree) needs a left rotation of the child then a right rotation; RL is the mirror."
+                  },
+                  {
+                    "id": "pds-avl-min-nodes",
+                    "tag": "AVL Trees",
+                    "term": "Min Nodes",
+                    "note": "N(h) = N(h − 1) + N(h − 2) + 1 with N(0) = 1, N(1) = 2: a Fibonacci-like growth, so height is O(log n)."
+                  },
+                  {
+                    "id": "pds-avl-max-height",
+                    "tag": "AVL Trees",
+                    "term": "Max Height",
+                    "note": "With n nodes the height is less than about 1.44 log2 n."
+                  },
+                  {
+                    "id": "pds-avl-cost",
+                    "tag": "AVL Trees",
+                    "term": "Operation Cost",
+                    "note": "Search, insert and delete are O(log n). Insert needs at most one (single or double) rotation; delete may need O(log n)."
+                  }
+                ]
               },
               {
                 "id": "pds-heap",
                 "tag": "Heaps",
                 "term": "Binary Heaps",
-                "note": "A complete binary tree stored in an array: children of i are 2i + 1 and 2i + 2. Insert and delete-min take O(log n); build-heap takes O(n). Heaps implement priority queues."
+                "note": "A complete binary tree stored in an array: children of i are 2i + 1 and 2i + 2. Insert and delete-min take O(log n); build-heap takes O(n). Heaps implement priority queues.",
+                "q": "How does a binary heap support priority queue operations?",
+                "a": [
+                  {
+                    "id": "pds-heap-array",
+                    "tag": "Binary Heaps",
+                    "term": "Array Layout",
+                    "note": "With index 0 at the root, children of i are 2i + 1 and 2i + 2 and the parent is ⌊(i − 1)/2⌋ (with 1-based: 2i, 2i + 1, ⌊i/2⌋)."
+                  },
+                  {
+                    "id": "pds-heap-insert",
+                    "tag": "Binary Heaps",
+                    "term": "Insert",
+                    "note": "Add at the end and swap up while larger than the parent (max-heap): O(log n)."
+                  },
+                  {
+                    "id": "pds-heap-delete",
+                    "tag": "Binary Heaps",
+                    "term": "Delete Max",
+                    "note": "Move the last element to the root and swap it down with its larger child: O(log n)."
+                  },
+                  {
+                    "id": "pds-heap-build",
+                    "tag": "Binary Heaps",
+                    "term": "Build Heap",
+                    "note": "Heapify bottom-up from the last internal node: O(n) in total, not O(n log n)."
+                  },
+                  {
+                    "id": "pds-heap-min-in-max",
+                    "tag": "Binary Heaps",
+                    "term": "Min in Max-Heap",
+                    "note": "The minimum of a max-heap is among the leaves (the last ⌈n/2⌉ positions), so finding it takes O(n)."
+                  },
+                  {
+                    "id": "pds-heap-kth",
+                    "tag": "Binary Heaps",
+                    "term": "k-th Largest",
+                    "note": "In a max-heap the k-th largest lies within the top k levels; extracting k times costs O(k log n)."
+                  },
+                  {
+                    "id": "pds-heap-d-ary",
+                    "tag": "Binary Heaps",
+                    "term": "d-ary Heap",
+                    "note": "Each node has d children: children of i (0-based) are d·i + 1 … d·i + d; height log_d n."
+                  }
+                ]
               }
             ]
           },
@@ -1371,7 +3810,58 @@
             "id": "pds-hashing",
             "tag": "Core 04",
             "term": "Hashing",
-            "note": "Hashing maps keys to table slots. Chaining keeps a list per slot; open addressing probes for a free slot: linear (h + i), quadratic, or double hashing (h1 + i·h2). Load factor α = n/m sets the expected probes."
+            "note": "Hashing maps keys to table slots. Chaining keeps a list per slot; open addressing probes for a free slot: linear (h + i), quadratic, or double hashing (h1 + i·h2). Load factor α = n/m sets the expected probes.",
+            "q": "How do hash tables store keys and resolve collisions?",
+            "a": [
+              {
+                "id": "pds-hashing-functions",
+                "tag": "Hashing",
+                "term": "Hash Functions",
+                "note": "Division h(k) = k mod m (choose m prime), multiplication, mid-square and folding spread keys over m slots."
+              },
+              {
+                "id": "pds-hashing-chaining",
+                "tag": "Hashing",
+                "term": "Chaining",
+                "note": "Each slot holds a linked list; expected search cost is 1 + α, where α = n / m is the load factor."
+              },
+              {
+                "id": "pds-hashing-linear",
+                "tag": "Hashing",
+                "term": "Linear Probing",
+                "note": "Try h(k), h(k) + 1, … mod m. Simple but causes primary clustering."
+              },
+              {
+                "id": "pds-hashing-quadratic",
+                "tag": "Hashing",
+                "term": "Quadratic Probing",
+                "note": "Try h(k) + i² for i = 0, 1, 2, …. Avoids primary clustering but has secondary clustering and may miss free slots."
+              },
+              {
+                "id": "pds-hashing-double",
+                "tag": "Hashing",
+                "term": "Double Hashing",
+                "note": "Try h1(k) + i·h2(k). Different keys follow different probe sequences; h2(k) must never be 0."
+              },
+              {
+                "id": "pds-hashing-expected",
+                "tag": "Hashing",
+                "term": "Expected Probes",
+                "note": "With uniform hashing, an unsuccessful search in open addressing takes about 1/(1 − α) probes."
+              },
+              {
+                "id": "pds-hashing-deletion",
+                "tag": "Hashing",
+                "term": "Deletion",
+                "note": "In open addressing, deleted slots are marked (tombstones) so that later searches do not stop early."
+              },
+              {
+                "id": "pds-hashing-collisions",
+                "tag": "Hashing",
+                "term": "Collision Counts",
+                "note": "Questions on k keys in m slots: expected empty slots = m(1 − 1/m)^k; the chance that all keys land in distinct slots is m(m−1)…(m−k+1)/m^k."
+              }
+            ]
           }
         ]
       },
