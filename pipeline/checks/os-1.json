@@ -1,0 +1,2342 @@
+[
+ {
+  "node_id": "os-root",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which part of the operating system runs in privileged (kernel) mode and manages the CPU, memory and devices?",
+  "options": [
+   "The kernel",
+   "The shell",
+   "The compiler",
+   "The loader library"
+  ],
+  "answer": 0,
+  "explanation": "The kernel is the core of the OS that runs in kernel mode and manages processes, memory, files and devices. The shell and libraries are user-mode programs."
+ },
+ {
+  "node_id": "os-root",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are core responsibilities of an operating system? (Select all that apply)",
+  "options": [
+   "Providing a file system abstraction",
+   "Allocating CPU time among processes",
+   "Managing main memory for processes",
+   "Optimising the source code of user programs"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Process scheduling, memory management and file systems are classic OS functions. Optimising source code is the compiler's job, not the OS's."
+ },
+ {
+  "node_id": "proc-mgmt",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In process management, which OS component decides which ready process gets the CPU next?",
+  "options": [
+   "The long-term scheduler",
+   "The page replacement policy",
+   "The short-term (CPU) scheduler",
+   "The file system manager"
+  ],
+  "answer": 2,
+  "explanation": "The short-term scheduler picks the next ready process to run; the dispatcher then gives it the CPU. The long-term scheduler only admits jobs into memory."
+ },
+ {
+  "node_id": "proc-mgmt",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A process and a program differ because a process is:",
+  "options": [
+   "A program stored on disk as an executable file",
+   "A library of functions shared by several programs",
+   "A compiled program that has not been loaded yet",
+   "A program in execution, with its own state and resources"
+  ],
+  "answer": 3,
+  "explanation": "A program is a passive file; a process is an active program in execution with a PC, registers, stack and address space. One program can have several processes."
+ },
+ {
+  "node_id": "proc-threads",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of the following does each thread of a process have its own copy of?",
+  "options": [
+   "Stack",
+   "Global variables",
+   "Heap",
+   "Open file table"
+  ],
+  "answer": 0,
+  "explanation": "Threads of one process share code, globals, heap and open files, but each has its own stack, program counter and registers."
+ },
+ {
+  "node_id": "proc-threads",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two processes created by fork() and two threads of one process both run concurrently. What do the two threads share that the two processes do not?",
+  "options": [
+   "The program counter",
+   "The same address space (globals and heap)",
+   "The register set",
+   "The same stack"
+  ],
+  "answer": 1,
+  "explanation": "Forked processes get separate address spaces; threads share one address space. Each thread still has its own PC, registers and stack."
+ },
+ {
+  "node_id": "syscalls-fork",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A program executes fork() three times in sequence (no conditions, no loops). How many processes exist in total, including the original?",
+  "options": [
+   "3",
+   "6",
+   "8",
+   "7"
+  ],
+  "answer": 2,
+  "explanation": "Each fork doubles the number of processes: 2^3 = 8 processes in all, of which 7 are new children."
+ },
+ {
+  "node_id": "syscalls-fork",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does a user program typically request a kernel service such as reading a file?",
+  "options": [
+   "By calling a kernel function directly like a normal subroutine",
+   "By disabling interrupts and writing to the device itself",
+   "By sending a signal to the init process",
+   "By executing a trap (system call) instruction that switches to kernel mode"
+  ],
+  "answer": 3,
+  "explanation": "A system call executes a trap instruction that switches to kernel mode at a fixed entry point. User code cannot jump into kernel code directly or run privileged instructions."
+ },
+ {
+  "node_id": "syscalls-fork-syscall",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What happens to the CPU mode when a user program makes a system call?",
+  "options": [
+   "It switches to kernel mode, and back to user mode on return",
+   "It stays in user mode throughout",
+   "It switches to kernel mode permanently",
+   "It switches to a special I/O mode"
+  ],
+  "answer": 0,
+  "explanation": "The trap switches the CPU to kernel mode so the kernel can do privileged work; on return the mode bit is set back to user mode."
+ },
+ {
+  "node_id": "syscalls-fork-syscall",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which of these is a library function that may run entirely in user mode without making any system call?",
+  "options": [
+   "read()",
+   "strlen()",
+   "fork()",
+   "write()"
+  ],
+  "answer": 1,
+  "explanation": "strlen() just scans a string in the process's own memory, so no kernel service is needed. read(), write() and fork() are system calls that enter the kernel."
+ },
+ {
+  "node_id": "syscalls-fork-modes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which instruction should be allowed only in kernel mode?",
+  "options": [
+   "Adding two registers",
+   "Reading the program's own variables",
+   "Disabling interrupts",
+   "Calling a user-defined function"
+  ],
+  "answer": 2,
+  "explanation": "Disabling interrupts is privileged: a user program could otherwise monopolise the CPU. Arithmetic, memory reads and function calls are safe in user mode."
+ },
+ {
+  "node_id": "syscalls-fork-modes",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these must be privileged (kernel-mode only) instructions? (Select all that apply)",
+  "options": [
+   "Issuing a trap / system call instruction",
+   "Starting a direct I/O operation on a device",
+   "Setting the timer interrupt",
+   "Modifying the page table base register"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Changing page tables, direct I/O and setting the timer are privileged. The trap instruction must be usable in user mode, since it is how user programs enter the kernel."
+ },
+ {
+  "node_id": "syscalls-fork-fork",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does fork() return in the child process when it succeeds?",
+  "options": [
+   "0",
+   "The child's PID",
+   "The parent's PID",
+   "−1"
+  ],
+  "answer": 0,
+  "explanation": "fork() returns 0 in the child and the child's PID in the parent. It returns −1 in the parent if no child could be created."
+ },
+ {
+  "node_id": "syscalls-fork-fork",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Right after a successful fork(), a global variable x = 5 is set to 10 by the child. What value does the parent then see in x?",
+  "options": [
+   "10, because globals are shared",
+   "5, because the child has its own copy",
+   "0, because fork resets globals",
+   "Undefined, a race condition"
+  ],
+  "answer": 1,
+  "explanation": "fork() gives the child its own copy of the address space. Changes in the child are invisible to the parent, unlike threads, which share globals."
+ },
+ {
+  "node_id": "syscalls-fork-fork-count",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A program runs fork() four times in sequence, with no conditions. How many child processes are created (not counting the original)?",
+  "answer": 15,
+  "explanation": "Four forks in sequence give 2^4 = 16 processes in total. Excluding the original, 16 − 1 = 15 are children."
+ },
+ {
+  "node_id": "syscalls-fork-fork-count",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "for (i = 0; i < 3; i++) fork(); How many times in total is fork() called successfully across all processes?",
+  "options": [
+   "3",
+   "8",
+   "7",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "The total ends at 2^3 = 8 processes, so 7 new processes were created, and each successful fork() call creates exactly one. So 7 calls, not 3 or 8."
+ },
+ {
+  "node_id": "syscalls-fork-cow",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With copy-on-write fork(), when is a page actually duplicated?",
+  "options": [
+   "Immediately when fork() is called",
+   "When the child calls exit()",
+   "When either process reads that page",
+   "When either process first writes to that page"
+  ],
+  "answer": 3,
+  "explanation": "Parent and child share pages marked read-only after fork. A write causes a protection fault, and only then does the kernel copy that page."
+ },
+ {
+  "node_id": "syscalls-fork-cow",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does copy-on-write make fork() followed immediately by exec() cheap?",
+  "options": [
+   "Few or no pages are copied before exec() discards the address space",
+   "exec() reuses the parent's copied pages",
+   "exec() runs in the parent instead of the child",
+   "The child shares the parent's PID, so no PCB is created"
+  ],
+  "answer": 0,
+  "explanation": "With COW, fork copies only page tables. exec() then replaces the whole address space, so pages that would have been copied are never touched. A new PCB and PID are still created."
+ },
+ {
+  "node_id": "syscalls-fork-exec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is true after a successful exec() call?",
+  "options": [
+   "A new process with a new PID runs the new program",
+   "The calling process runs the new program with the same PID",
+   "The caller continues after exec() with a copy of the new program",
+   "The parent process is replaced, not the caller"
+  ],
+  "answer": 1,
+  "explanation": "exec() replaces the caller's program image in place; the PID stays the same. It does not create a process; fork() does that."
+ },
+ {
+  "node_id": "syscalls-fork-exec",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "printf(\"A\"); execl(\"/bin/ls\", \"ls\", NULL); printf(\"B\"); When is \"B\" printed (assume output is flushed)?",
+  "options": [
+   "Always, after ls finishes",
+   "Never, whether exec succeeds or fails",
+   "Only if execl() fails",
+   "Before ls starts running"
+  ],
+  "answer": 2,
+  "explanation": "A successful exec never returns: the old code, including the second printf, is gone. Code after exec runs only when exec fails and returns −1."
+ },
+ {
+  "node_id": "syscalls-fork-wait",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A child process has exited, but its parent has not yet called wait(). The child is now a:",
+  "options": [
+   "Orphan process",
+   "Daemon process",
+   "Blocked process",
+   "Zombie process"
+  ],
+  "answer": 3,
+  "explanation": "An exited child whose exit status has not been collected by wait() is a zombie: its PCB entry stays until the parent reaps it."
+ },
+ {
+  "node_id": "syscalls-fork-wait",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about zombie and orphan processes are true? (Select all that apply)",
+  "options": [
+   "A zombie has exited but its parent has not yet reaped it with wait()",
+   "An orphan is adopted by init (or a designated reaper)",
+   "A zombie keeps consuming CPU time until reaped",
+   "An orphan's parent terminated before it did"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A zombie is just a leftover process-table entry holding the exit status; it uses no CPU. An orphan is a still-running child whose parent died first."
+ },
+ {
+  "node_id": "proc-states",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which transition is caused by the dispatcher?",
+  "options": [
+   "Running → Blocked",
+   "Ready → Running",
+   "Blocked → Ready",
+   "Running → Terminated"
+  ],
+  "answer": 1,
+  "explanation": "The dispatcher gives the CPU to the process chosen by the short-term scheduler, moving it from Ready to Running."
+ },
+ {
+  "node_id": "proc-states",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which transition does NOT exist in the standard five-state process model?",
+  "options": [
+   "Running → Ready",
+   "Blocked → Ready",
+   "Blocked → Running",
+   "Ready → Running"
+  ],
+  "answer": 2,
+  "explanation": "A blocked process whose event occurs goes to Ready, not directly to Running; it must be dispatched like any ready process."
+ },
+ {
+  "node_id": "proc-states-states",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A process waiting for a disk read to complete is in which state?",
+  "options": [
+   "Ready",
+   "Running",
+   "New",
+   "Blocked (Waiting)"
+  ],
+  "answer": 3,
+  "explanation": "A process waiting for I/O or an event is Blocked; it cannot use the CPU until the event occurs and it moves back to Ready."
+ },
+ {
+  "node_id": "proc-states-states",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On a single-CPU system with 6 processes, what is the maximum number of processes that can be in the Running state at once?",
+  "options": [
+   "1",
+   "6",
+   "0",
+   "5"
+  ],
+  "answer": 0,
+  "explanation": "One CPU executes one process at a time, so at most 1 is Running. The others can be Ready or Blocked in any numbers."
+ },
+ {
+  "node_id": "proc-states-transitions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A running process's time quantum expires. Which transition occurs?",
+  "options": [
+   "Running → Blocked",
+   "Running → Ready",
+   "Running → Terminated",
+   "Ready → Blocked"
+  ],
+  "answer": 1,
+  "explanation": "Quantum expiry is a preemption: the process is still able to run, so it goes back to the Ready queue, not to Blocked."
+ },
+ {
+  "node_id": "proc-states-transitions",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which events move a process from Running to Ready? (Select all that apply)",
+  "options": [
+   "A higher-priority process becomes ready under preemptive scheduling",
+   "It calls wait() for a child still running",
+   "Its time quantum expires",
+   "It issues a disk read"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Quantum expiry and preemption by a higher-priority process send it to Ready. Waiting for I/O or a child moves it to Blocked, since it cannot run until the event occurs."
+ },
+ {
+  "node_id": "proc-states-pcb",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is stored in a process control block (PCB)?",
+  "options": [
+   "The program's source code",
+   "The compiler's symbol table",
+   "The contents of the process's heap",
+   "The saved program counter and registers"
+  ],
+  "answer": 3,
+  "explanation": "The PCB holds the process state, saved PC and registers, scheduling info, memory-management info and open files. Code and heap live in the address space, not in the PCB."
+ },
+ {
+  "node_id": "proc-states-pcb",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are kept in a process's PCB? (Select all that apply)",
+  "options": [
+   "Process state",
+   "Saved program counter and registers",
+   "Local variables of the current function",
+   "List of open files"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The PCB holds state, saved CPU context, scheduling and memory info, and open files. Local variables live on the process's stack, not in the PCB."
+ },
+ {
+  "node_id": "proc-states-context-switch",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "During a context switch from process A to process B, the kernel:",
+  "options": [
+   "Copies A's address space into B's",
+   "Saves A's state in A's PCB and loads B's state from B's PCB",
+   "Terminates A and creates B",
+   "Saves B's state in A's PCB"
+  ],
+  "answer": 1,
+  "explanation": "A context switch saves the running process's CPU state into its PCB and restores the next process's state from its PCB."
+ },
+ {
+  "node_id": "proc-states-context-switch",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is a context switch between two threads of the same process usually cheaper than one between two processes?",
+  "options": [
+   "Threads need no saved registers",
+   "Threads never enter the kernel",
+   "The address space stays the same, so no page table or TLB change is needed",
+   "Threads share a single program counter"
+  ],
+  "answer": 2,
+  "explanation": "Threads share the address space, so the page tables stay and the TLB need not be flushed. Registers and the PC are still saved per thread."
+ },
+ {
+  "node_id": "proc-states-suspend",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which scheduler moves processes into a suspended state by swapping them out to disk?",
+  "options": [
+   "Long-term scheduler",
+   "Short-term scheduler",
+   "Disk scheduler",
+   "Medium-term scheduler"
+  ],
+  "answer": 3,
+  "explanation": "The medium-term scheduler swaps processes out to reduce the degree of multiprogramming and swaps them back in later."
+ },
+ {
+  "node_id": "proc-states-suspend",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A blocked-suspended process's I/O event occurs. Where does it go next?",
+  "options": [
+   "Ready-suspended",
+   "Running",
+   "Ready (in memory)",
+   "Terminated"
+  ],
+  "answer": 0,
+  "explanation": "The event makes it ready, but it is still swapped out, so it moves to Ready-suspended. It returns to Ready only when swapped back in."
+ },
+ {
+  "node_id": "proc-states-schedulers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which scheduler controls the degree of multiprogramming by deciding which jobs to admit into the system?",
+  "options": [
+   "Short-term scheduler",
+   "Long-term scheduler",
+   "Medium-term scheduler",
+   "Dispatcher"
+  ],
+  "answer": 1,
+  "explanation": "The long-term (job) scheduler admits jobs into memory, setting how many processes compete. The short-term scheduler picks among those already admitted."
+ },
+ {
+  "node_id": "proc-states-schedulers",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which scheduler runs most frequently and must therefore be the fastest?",
+  "options": [
+   "Long-term scheduler",
+   "Medium-term scheduler",
+   "Short-term scheduler",
+   "All run equally often"
+  ],
+  "answer": 2,
+  "explanation": "The short-term scheduler runs at every quantum expiry, I/O completion or block, often every few milliseconds. The long-term one may run only every few minutes."
+ },
+ {
+  "node_id": "threads",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is a key advantage of threads over processes for concurrent tasks in one application?",
+  "options": [
+   "Each thread gets its own protected address space",
+   "Threads cannot interfere with each other's data",
+   "Threads never need synchronisation",
+   "Threads share memory, so they communicate without IPC"
+  ],
+  "answer": 3,
+  "explanation": "Threads share the process's address space, so they exchange data through shared memory. That sharing is also why they need synchronisation."
+ },
+ {
+  "node_id": "threads",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A thread in a multithreaded process dereferences an invalid pointer and the process gets a fatal segmentation fault. What normally happens?",
+  "options": [
+   "The whole process, with all its threads, is terminated",
+   "Only that thread is terminated",
+   "The other threads are moved to a new process",
+   "Only the main thread survives"
+  ],
+  "answer": 0,
+  "explanation": "Threads share one address space and process, so a fatal fault kills the whole process. That is the price of the lack of isolation between threads."
+ },
+ {
+  "node_id": "threads-shared",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of the following is private to each thread of a process?",
+  "options": [
+   "Heap memory",
+   "Program counter",
+   "Global variables",
+   "Open file descriptors"
+  ],
+  "answer": 1,
+  "explanation": "Each thread has its own PC, registers and stack. Heap, globals and open files belong to the process and are shared."
+ },
+ {
+  "node_id": "threads-shared",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Two threads of one process run the same function. Which of these are shared between them? (Select all that apply)",
+  "options": [
+   "An object allocated with malloc whose pointer both hold",
+   "The file descriptor table",
+   "A static variable declared inside the function",
+   "A local (automatic) variable of the function"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Static variables live in the data segment and malloc'd memory in the heap, both shared, as is the fd table. Automatic locals live on each thread's own stack."
+ },
+ {
+  "node_id": "threads-user-level",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "User-level threads are managed:",
+  "options": [
+   "By the kernel, with one PCB per thread",
+   "By the hardware scheduler",
+   "By the long-term scheduler",
+   "By a thread library in user space, without kernel knowledge"
+  ],
+  "answer": 3,
+  "explanation": "User-level threads are created and scheduled by a user-space library; the kernel sees only the single process."
+ },
+ {
+  "node_id": "threads-user-level",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a pure user-level thread package (many-to-one), one thread makes a blocking read() system call. What happens?",
+  "options": [
+   "The entire process, all its threads, blocks",
+   "Only that thread blocks",
+   "The library moves the call to another CPU",
+   "The other threads run on a second kernel thread"
+  ],
+  "answer": 0,
+  "explanation": "The kernel sees one schedulable entity, so a blocking call blocks the whole process. This is the main drawback of user-level threads."
+ },
+ {
+  "node_id": "threads-kernel-level",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is an advantage of kernel-level threads over user-level threads?",
+  "options": [
+   "Thread switches need no kernel involvement",
+   "Threads of one process can run in parallel on different CPUs",
+   "They can be implemented on any OS without kernel support",
+   "They have no per-thread kernel data structures"
+  ],
+  "answer": 1,
+  "explanation": "The kernel schedules each kernel thread separately, so threads of one process can run on several CPUs, and one blocking call does not block the rest."
+ },
+ {
+  "node_id": "threads-kernel-level",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compared with user-level threads, which are true of kernel-level threads? (Select all that apply)",
+  "options": [
+   "Thread switches are cheaper than user-level switches",
+   "The kernel is unaware the threads exist",
+   "A blocking system call blocks only the calling thread",
+   "Threads of one process can run on different CPUs"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "The kernel schedules each kernel thread, so a blocking call affects only that thread and threads can run in parallel. The price is slower, kernel-mediated switches."
+ },
+ {
+  "node_id": "threads-models",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In which threading model is each user thread mapped to its own kernel thread?",
+  "options": [
+   "Many-to-one",
+   "Many-to-many",
+   "One-to-many",
+   "One-to-one"
+  ],
+  "answer": 3,
+  "explanation": "One-to-one maps every user thread to a distinct kernel thread (Linux and Windows use this). Many-to-one maps all of them to a single kernel thread."
+ },
+ {
+  "node_id": "threads-models",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which threading models let the threads of one process run in parallel on several CPUs? (Select all that apply)",
+  "options": [
+   "One-to-one",
+   "Many-to-many",
+   "Many-to-one",
+   "Pure user-level threads"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Parallelism needs several kernel threads per process. Many-to-one and pure user-level threads give the kernel a single schedulable entity."
+ },
+ {
+  "node_id": "threads-benefits",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why is creating a thread usually cheaper than creating a process?",
+  "options": [
+   "A thread needs no stack",
+   "A thread shares the existing address space and resources instead of copying them",
+   "A thread runs only in user mode",
+   "A thread does not need a program counter"
+  ],
+  "answer": 1,
+  "explanation": "A new thread needs only a stack, registers and a small control block; a new process needs a new address space and resource tables."
+ },
+ {
+  "node_id": "threads-benefits",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which is NOT a benefit of multithreading within a process?",
+  "options": [
+   "Responsiveness while one thread waits on I/O",
+   "Easy data sharing through common memory",
+   "Protection of each thread's data from the others",
+   "Use of multiple CPUs by one application"
+  ],
+  "answer": 2,
+  "explanation": "Threads share memory, so there is no protection between them; any thread can corrupt another's data. The other three are genuine benefits."
+ },
+ {
+  "node_id": "cpu-sched",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A process arrives at time 2, needs 4 units of CPU, does no I/O and completes at time 12. What is its waiting time?",
+  "answer": 6,
+  "explanation": "Turnaround = completion − arrival = 12 − 2 = 10. Waiting = turnaround − burst = 10 − 4 = 6."
+ },
+ {
+  "node_id": "cpu-sched",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Under NON-preemptive scheduling, in which situations does the scheduler get to pick a new process? (Select all that apply)",
+  "options": [
+   "The running process terminates",
+   "A blocked process becomes ready",
+   "A timer interrupt arrives",
+   "The running process blocks for I/O"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Non-preemptive scheduling switches only when the running process gives up the CPU: by blocking or terminating. Reacting to a new ready process or a timer is preemption."
+ },
+ {
+  "node_id": "sjf-srtf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which algorithm gives the minimum average waiting time for any set of arrivals, assuming burst lengths are known exactly?",
+  "options": [
+   "SRTF",
+   "FCFS",
+   "Non-preemptive SJF",
+   "Round Robin"
+  ],
+  "answer": 0,
+  "explanation": "SRTF (preemptive SJF) is optimal for average waiting time even with staggered arrivals. Non-preemptive SJF is optimal only when all jobs arrive together."
+ },
+ {
+  "node_id": "sjf-srtf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the main practical obstacle to implementing SJF in a real CPU scheduler?",
+  "options": [
+   "It cannot be made preemptive",
+   "The length of the next CPU burst is not known in advance",
+   "It always has a higher average waiting time than FCFS",
+   "It needs a separate queue for each process"
+  ],
+  "answer": 1,
+  "explanation": "SJF needs the next burst length, which the OS cannot know; it must predict it, e.g. by exponential averaging. SJF can be preemptive (SRTF)."
+ },
+ {
+  "node_id": "sjf-srtf-times",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Response time of a process is defined as:",
+  "options": [
+   "Completion time − arrival time",
+   "Turnaround time − burst time",
+   "Time it first gets the CPU − arrival time",
+   "Completion time − first run time"
+  ],
+  "answer": 2,
+  "explanation": "Response time measures how long until the process first runs. Completion − arrival is turnaround; turnaround − burst is waiting time."
+ },
+ {
+  "node_id": "sjf-srtf-times",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Under non-preemptive scheduling, each process has one CPU burst and no I/O. Which two measures are always equal for every process?",
+  "options": [
+   "Turnaround time and burst time",
+   "Response time and turnaround time",
+   "Waiting time and turnaround time",
+   "Waiting time and response time"
+  ],
+  "answer": 3,
+  "explanation": "Once started, the process runs to completion, so all its waiting happens before its first run: waiting = first run − arrival = response time."
+ },
+ {
+  "node_id": "sjf-srtf-fcfs",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In FCFS scheduling, short processes stuck behind one long CPU-bound process all wait a long time. This is called the:",
+  "options": [
+   "Convoy effect",
+   "Thrashing effect",
+   "Belady anomaly",
+   "Starvation effect"
+  ],
+  "answer": 0,
+  "explanation": "The convoy effect: many short jobs queue behind one long job, lowering utilisation and raising average waiting time. FCFS does not starve processes."
+ },
+ {
+  "node_id": "sjf-srtf-fcfs",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "Under FCFS, P1 (burst 10), P2 (burst 1) and P3 (burst 1) all arrive at time 0 in that order. What is the average waiting time?",
+  "answer": 7,
+  "explanation": "Waits are 0, 10 and 11, so the average is 21 ÷ 3 = 7. Had the short jobs gone first the average would be 1: FCFS is sensitive to arrival order (convoy effect)."
+ },
+ {
+  "node_id": "sjf-srtf-sjf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Non-preemptive SJF is provably optimal for average waiting time when:",
+  "options": [
+   "Processes arrive at different times",
+   "All processes arrive at the same time",
+   "The quantum is very small",
+   "All bursts are equal"
+  ],
+  "answer": 1,
+  "explanation": "With simultaneous arrivals, running shorter jobs first minimises total waiting. With staggered arrivals, a long job may start before a short one arrives, so only SRTF is optimal."
+ },
+ {
+  "node_id": "sjf-srtf-sjf",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "Non-preemptive SJF: P1 (burst 8) arrives at time 0 and P2 (burst 2) arrives at time 1. At what time does P2 start running?",
+  "answer": 8,
+  "explanation": "P1 is the only process at time 0, so it starts. Non-preemptive SJF cannot interrupt it, so P2 starts only when P1 finishes at time 8."
+ },
+ {
+  "node_id": "sjf-srtf-srtf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Under SRTF, when does a newly arriving process preempt the running one?",
+  "options": [
+   "Whenever any new process arrives",
+   "When its burst is shorter than the running process's original burst",
+   "When its burst is shorter than the running process's remaining time",
+   "Only when the running process's quantum expires"
+  ],
+  "answer": 2,
+  "explanation": "SRTF compares the new burst with the running process's remaining time, and preempts only if the new one is strictly shorter."
+ },
+ {
+  "node_id": "sjf-srtf-srtf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "SRTF: P1 (burst 10) arrives at time 0; P2 (burst 7) arrives at time 4. What happens at time 4?",
+  "options": [
+   "P2 preempts P1, since 7 < 10",
+   "Both share the CPU in turns",
+   "P2 preempts P1, since it arrived later",
+   "P1 continues, since its remaining 6 < 7"
+  ],
+  "answer": 3,
+  "explanation": "At time 4, P1 has 10 − 4 = 6 units left, which is less than P2's 7. SRTF compares with remaining time, not the original burst, so P1 keeps running."
+ },
+ {
+  "node_id": "sjf-srtf-gantt",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "FCFS: P1 arrives at 0 with burst 4; P2 arrives at 1 with burst 3. What is P2's turnaround time?",
+  "answer": 6,
+  "explanation": "P1 runs 0–4, P2 runs 4–7. P2's turnaround = completion − arrival = 7 − 1 = 6."
+ },
+ {
+  "node_id": "sjf-srtf-gantt",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "FCFS: P1 arrives at 0 with burst 2; P2 arrives at 5 with burst 3. At what time does P2 complete?",
+  "answer": 8,
+  "explanation": "P1 runs 0–2, then the CPU is idle 2–5 because P2 has not arrived. P2 runs 5–8. Forgetting the idle gap gives the wrong answer 5."
+ },
+ {
+  "node_id": "sjf-srtf-prediction",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Exponential averaging with α = 0.5: the last actual burst was 10 and the last prediction was 6. What is the next predicted burst?",
+  "answer": 8,
+  "explanation": "τ(n+1) = α·t(n) + (1 − α)·τ(n) = 0.5·10 + 0.5·6 = 5 + 3 = 8."
+ },
+ {
+  "node_id": "sjf-srtf-prediction",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In exponential averaging τ(n+1) = α·t(n) + (1 − α)·τ(n), what does α = 0 mean?",
+  "options": [
+   "Recent history has no effect; the prediction never changes",
+   "Only the most recent burst counts",
+   "All past bursts count equally",
+   "The prediction is always 0"
+  ],
+  "answer": 0,
+  "explanation": "With α = 0, τ(n+1) = τ(n): the actual burst is ignored and the initial guess stays forever. α = 1 is the case where only the last burst counts."
+ },
+ {
+  "node_id": "sjf-srtf-hrrn",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Under HRRN, a process has waited 10 units and has a burst of 5. What is its response ratio?",
+  "answer": 3,
+  "explanation": "Response ratio = (waiting + burst) ÷ burst = (10 + 5) ÷ 5 = 3."
+ },
+ {
+  "node_id": "sjf-srtf-hrrn",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about HRRN scheduling are true? (Select all that apply)",
+  "options": [
+   "A job's response ratio is always at least 1",
+   "It is non-preemptive",
+   "A long job's ratio grows as it waits, so it cannot starve",
+   "It preempts the running job when a higher ratio appears"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "HRRN is non-preemptive. Ratio = (waiting + burst) ÷ burst ≥ 1, and it grows with waiting, so long jobs eventually get picked."
+ },
+ {
+  "node_id": "round-robin",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Round Robin scheduling is best described as:",
+  "options": [
+   "Non-preemptive FCFS",
+   "Shortest job first with a timer",
+   "FCFS with preemption after a fixed time quantum",
+   "Priority scheduling with aging"
+  ],
+  "answer": 2,
+  "explanation": "RR serves the ready queue in FIFO order but preempts each process after one quantum and sends it to the back of the queue."
+ },
+ {
+  "node_id": "round-robin",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Compared with SJF on the same workload, Round Robin typically has:",
+  "options": [
+   "Lower average waiting time and worse response time",
+   "Lower average turnaround time and better response time",
+   "The same waiting time but more context switches",
+   "Higher average turnaround time but better response time"
+  ],
+  "answer": 3,
+  "explanation": "RR trades average turnaround/waiting time for fast response: every process gets the CPU soon, but jobs finish later than under SJF."
+ },
+ {
+  "node_id": "round-robin-quantum",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Round Robin with quantum 3: how many times must a process with a CPU burst of 7 be dispatched to finish (if it never blocks)?",
+  "answer": 3,
+  "explanation": "It runs 3, then 3, then the last 1: three dispatches. The last one uses only 1 unit of its quantum."
+ },
+ {
+  "node_id": "round-robin-quantum",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Round Robin, quantum 4: the running process finishes its burst after 1 unit. What happens next?",
+  "options": [
+   "The next process is dispatched at once and gets a full quantum of 4",
+   "The CPU idles for the remaining 3 units",
+   "The next process gets only the remaining 3 units",
+   "The finished process is re-queued"
+  ],
+  "answer": 0,
+  "explanation": "A process that finishes or blocks releases the CPU immediately. The next process starts at once with a fresh full quantum; leftover time is not carried over."
+ },
+ {
+  "node_id": "round-robin-queue-order",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Round Robin: process P2 arrives while P1 is midway through its quantum. What happens to P2?",
+  "options": [
+   "It preempts P1 immediately",
+   "It joins the tail of the ready queue",
+   "It goes to the head of the ready queue",
+   "It waits until P1 finishes its whole burst"
+  ],
+  "answer": 1,
+  "explanation": "RR does not preempt on arrival; new processes join the tail of the ready queue and wait their turn. P1 runs until its quantum ends or it blocks."
+ },
+ {
+  "node_id": "round-robin-queue-order",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "RR, convention: a new arrival is queued before a process preempted at the same instant. Queue empty; P1's quantum ends at t = 4 exactly as P2 arrives. Who runs at t = 4?",
+  "options": [
+   "P1 continues without a switch",
+   "Whichever has the shorter burst",
+   "P2",
+   "Neither; the CPU idles one unit"
+  ],
+  "answer": 2,
+  "explanation": "By the stated convention P2 enters the queue first and P1 goes behind it, so P2 is dispatched at t = 4. The opposite convention would give P1; always check which one is used."
+ },
+ {
+  "node_id": "round-robin-large-q",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "If the time quantum in Round Robin is larger than every process's CPU burst, RR behaves like:",
+  "options": [
+   "SJF",
+   "SRTF",
+   "Priority scheduling",
+   "FCFS"
+  ],
+  "answer": 3,
+  "explanation": "No process is ever preempted, so each runs to completion in queue order: exactly FCFS."
+ },
+ {
+  "node_id": "round-robin-large-q",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "As the Round Robin quantum grows larger than every burst, which statements hold? (Select all that apply)",
+  "options": [
+   "RR behaves like FCFS",
+   "The number of context switches decreases",
+   "RR behaves like SJF",
+   "Short jobs can get stuck behind long ones (convoy effect)"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "With no preemption, RR runs jobs in queue order: FCFS, with fewer switches and the convoy effect. It never becomes SJF, which reorders by burst length."
+ },
+ {
+  "node_id": "round-robin-small-q",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Round Robin: every process uses its full 4 ms quantum and each context switch costs 1 ms. What percentage of CPU time does useful work?",
+  "answer": 80,
+  "explanation": "Each cycle is 4 ms of work plus 1 ms of switching: 4 ÷ 5 = 80%. Shrinking the quantum toward the switch time drives this toward 50% and below."
+ },
+ {
+  "node_id": "round-robin-small-q",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the expected effect of making the Round Robin quantum very small?",
+  "options": [
+   "Average turnaround time is guaranteed to fall",
+   "More context switches and more overhead",
+   "RR starts to behave like FCFS",
+   "Throughput rises sharply"
+  ],
+  "answer": 1,
+  "explanation": "A tiny quantum multiplies context switches, so overhead grows and throughput falls. Average turnaround does not necessarily improve; FCFS behaviour comes from a huge quantum."
+ },
+ {
+  "node_id": "round-robin-response",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Round Robin with 5 processes always ready and quantum 10 ms. Ignoring context-switch time, what is the longest a process waits between two of its turns (in ms)?",
+  "answer": 40,
+  "explanation": "Between its turns, each of the other n − 1 = 4 processes may use a full quantum: 4 × 10 = 40 ms."
+ },
+ {
+  "node_id": "round-robin-response",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Round Robin with n processes, no switch overhead. To ensure no process waits more than T between its turns, the quantum q must satisfy:",
+  "options": [
+   "q ≤ T ÷ n",
+   "q ≤ T ÷ (n + 1)",
+   "q ≤ T ÷ (n − 1)",
+   "q ≥ T ÷ (n − 1)"
+  ],
+  "answer": 2,
+  "explanation": "While a process waits, the other n − 1 run one quantum each: (n − 1)·q ≤ T, so q ≤ T ÷ (n − 1). Using n counts the waiting process itself."
+ },
+ {
+  "node_id": "priority",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which statement about priority scheduling is correct?",
+  "options": [
+   "It is always preemptive",
+   "It cannot cause starvation",
+   "It ignores process priorities on ties",
+   "It can be preemptive or non-preemptive"
+  ],
+  "answer": 3,
+  "explanation": "Priority scheduling exists in both forms. Low-priority processes can starve; ties are usually broken FCFS."
+ },
+ {
+  "node_id": "priority",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "SJF can be viewed as a special case of priority scheduling in which:",
+  "options": [
+   "Priority is higher for a shorter predicted next CPU burst",
+   "Priority equals arrival time",
+   "Priority is higher for a longer burst",
+   "All processes have equal priority"
+  ],
+  "answer": 0,
+  "explanation": "In SJF the priority is the inverse of the predicted next burst: the shorter the burst, the higher the priority. Equal priorities with FCFS ties gives FCFS."
+ },
+ {
+  "node_id": "priority-static",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Convention: a lower number means higher priority. Under preemptive priority, P1 (priority 3) is running when P2 (priority 1) arrives. What happens?",
+  "options": [
+   "P1 continues to completion",
+   "P2 preempts P1 and runs",
+   "P2 joins the tail of the queue",
+   "Both run alternately"
+  ],
+  "answer": 1,
+  "explanation": "Priority 1 is higher than 3 by the stated convention, and the scheduling is preemptive, so P2 takes the CPU at once."
+ },
+ {
+  "node_id": "priority-static",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Convention: a lower number means higher priority. Under NON-preemptive priority, P1 (priority 3) runs when P2 (priority 1) arrives. When does P2 run?",
+  "options": [
+   "Immediately, preempting P1",
+   "Only after all other ready processes",
+   "After P1 finishes its burst or blocks",
+   "After P1's quantum expires"
+  ],
+  "answer": 2,
+  "explanation": "Non-preemptive scheduling never interrupts the running process. P2 goes to the front of the queue by priority and runs once P1 releases the CPU."
+ },
+ {
+  "node_id": "priority-starvation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which scheduling algorithm is most prone to starvation of some processes?",
+  "options": [
+   "FCFS",
+   "Round Robin",
+   "Round Robin with a large quantum",
+   "Preemptive priority without aging"
+  ],
+  "answer": 3,
+  "explanation": "A low-priority process can wait forever if higher-priority ones keep arriving. FCFS and RR serve every process in turn."
+ },
+ {
+  "node_id": "priority-starvation",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Assuming every CPU burst is finite, which of these algorithms can cause starvation? (Select all that apply)",
+  "options": [
+   "SJF",
+   "SRTF",
+   "FCFS",
+   "Round Robin"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "SJF and SRTF can keep postponing a long job if short ones keep arriving. FCFS and RR serve processes in queue order, so each eventually runs."
+ },
+ {
+  "node_id": "priority-aging",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Aging in priority scheduling means:",
+  "options": [
+   "Lowering the priority of processes that have run a long time",
+   "Gradually raising the priority of processes that have waited a long time",
+   "Removing old processes from the system",
+   "Running the oldest process first"
+  ],
+  "answer": 1,
+  "explanation": "Aging increases a process's priority as it waits, so even a low-priority process eventually reaches the top and runs."
+ },
+ {
+  "node_id": "priority-aging",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which problem does aging solve?",
+  "options": [
+   "Deadlock",
+   "Priority inversion",
+   "Starvation",
+   "Convoy effect"
+  ],
+  "answer": 2,
+  "explanation": "Aging prevents indefinite postponement (starvation). Priority inversion is fixed by priority inheritance, and deadlock needs prevention, avoidance or detection."
+ },
+ {
+  "node_id": "priority-multilevel",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a multilevel queue scheduler, processes are typically:",
+  "options": [
+   "Moved between queues based on CPU usage",
+   "Placed in a random queue on each dispatch",
+   "Kept in a single shared queue",
+   "Permanently assigned to one queue by process type"
+  ],
+  "answer": 3,
+  "explanation": "A plain multilevel queue assigns each process to a fixed queue (system, interactive, batch). Moving between queues is what a multilevel feedback queue adds."
+ },
+ {
+  "node_id": "priority-multilevel",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Multilevel queue with fixed priority between queues: the system queue always has work. What happens to the batch queue below it?",
+  "options": [
+   "It may starve",
+   "It gets a fixed share of CPU anyway",
+   "It is merged into the system queue",
+   "Its processes are promoted automatically"
+  ],
+  "answer": 0,
+  "explanation": "With strict priority between queues, a lower queue runs only when all higher ones are empty, so it can starve. Time-slicing between queues avoids that."
+ },
+ {
+  "node_id": "priority-mlfq",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a multilevel feedback queue, a process that uses its whole quantum without blocking is typically:",
+  "options": [
+   "Moved to a higher-priority queue",
+   "Moved to a lower-priority queue",
+   "Terminated",
+   "Kept at the same level forever"
+  ],
+  "answer": 1,
+  "explanation": "Using the full quantum suggests a CPU-bound job, so it is demoted. Processes that block early (I/O-bound) stay high, giving them fast service."
+ },
+ {
+  "node_id": "priority-mlfq",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a typical multilevel feedback queue, how do the time quanta of lower-priority queues compare with those of higher ones?",
+  "options": [
+   "Smaller, to punish CPU-bound jobs",
+   "Exactly the same at every level",
+   "Larger (or FCFS at the bottom), since those jobs are CPU-bound",
+   "Zero, since lower queues never run"
+  ],
+  "answer": 2,
+  "explanation": "Lower queues hold CPU-bound jobs, so they get longer quanta (e.g. 8, 16, then FCFS) to cut context switches. They run only when higher queues are empty."
+ },
+ {
+  "node_id": "priority-inversion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the standard fix for priority inversion?",
+  "options": [
+   "Aging",
+   "Increasing the time quantum",
+   "Banker's algorithm",
+   "Priority inheritance"
+  ],
+  "answer": 3,
+  "explanation": "Under priority inheritance, the low-priority lock holder temporarily inherits the waiting high-priority process's priority, so medium-priority work cannot preempt it."
+ },
+ {
+  "node_id": "priority-inversion",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With priority inheritance, high-priority H waits for a lock held by low-priority L while medium M is ready. Whose priority is raised?",
+  "options": [
+   "L's, up to H's priority",
+   "H's",
+   "M's",
+   "Nobody's; M is suspended"
+  ],
+  "answer": 0,
+  "explanation": "The lock holder L inherits H's priority until it releases the lock, so M cannot preempt L. H then gets the lock and L drops back."
+ },
+ {
+  "node_id": "concurrency",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two processes update a shared counter without synchronisation and the final value depends on how their instructions interleave. This is a:",
+  "options": [
+   "Deadlock",
+   "Race condition",
+   "Livelock",
+   "Convoy effect"
+  ],
+  "answer": 1,
+  "explanation": "When the outcome depends on the timing of interleaved accesses to shared data, it is a race condition. Synchronisation around the shared data removes it."
+ },
+ {
+  "node_id": "concurrency",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does starvation differ from deadlock?",
+  "options": [
+   "They are the same thing",
+   "Starvation needs a cycle in the resource graph; deadlock does not",
+   "Starvation: one waits forever while others run; deadlock: a set all wait on each other",
+   "Deadlock can be fixed by aging; starvation cannot"
+  ],
+  "answer": 2,
+  "explanation": "Deadlock is a set of processes each waiting for one held by another in the set, so none progresses. Starvation is one process postponed forever while others run; aging fixes starvation."
+ },
+ {
+  "node_id": "critical-section",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which three requirements must a correct critical-section solution satisfy?",
+  "options": [
+   "Mutual exclusion, preemption, aging",
+   "Atomicity, consistency, durability",
+   "Progress, fairness, priority",
+   "Mutual exclusion, progress, bounded waiting"
+  ],
+  "answer": 3,
+  "explanation": "A correct solution needs mutual exclusion, progress (no needless blocking of entry) and bounded waiting (a limit on how many times others go first)."
+ },
+ {
+  "node_id": "critical-section",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does disabling interrupts fail as a critical-section solution on a multiprocessor?",
+  "options": [
+   "It stops preemption only on the local CPU; other CPUs can still enter",
+   "Disabling interrupts is not allowed in kernel mode",
+   "It causes the convoy effect",
+   "It violates only bounded waiting"
+  ],
+  "answer": 0,
+  "explanation": "Disabling interrupts keeps the local CPU from switching, but processes on other CPUs keep running and can enter the same section. It is also privileged, so unsafe for user code."
+ },
+ {
+  "node_id": "critical-section-requirements",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Bounded waiting requires that:",
+  "options": [
+   "Only one process is inside the critical section at a time",
+   "After a process requests entry, there is a limit on how many times others may enter first",
+   "Only processes wanting to enter take part in deciding who enters next",
+   "Every critical section finishes within a fixed time"
+  ],
+  "answer": 1,
+  "explanation": "Bounded waiting limits how often others can overtake a waiting process. 'one process inside at a time' is mutual exclusion, and 'only those wanting to enter decide' is progress."
+ },
+ {
+  "node_id": "critical-section-requirements",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A lock guarantees mutual exclusion and progress. Which requirement can it still violate?",
+  "options": [
+   "None; those two imply the third",
+   "Atomicity",
+   "Bounded waiting",
+   "Mutual exclusion under preemption"
+  ],
+  "answer": 2,
+  "explanation": "Progress only ensures that someone enters; one unlucky process may lose every race. A simple test-and-set spinlock has exactly this flaw."
+ },
+ {
+  "node_id": "critical-section-race",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A race condition occurs when:",
+  "options": [
+   "Two processes run at the same priority",
+   "A process waits for an event that never happens",
+   "Processes compete for the CPU in Round Robin",
+   "The result depends on the order in which concurrent accesses to shared data are interleaved"
+  ],
+  "answer": 3,
+  "explanation": "A race condition is timing-dependent behaviour on shared data. The cure is making the accesses mutually exclusive."
+ },
+ {
+  "node_id": "critical-section-race",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "count = 5. Two threads each run count++ once (load, add 1, store) with no lock. Which final values of count are possible? (Select all that apply)",
+  "options": [
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Serial runs give 7. If both load 5 before either stores, both store 6 and one update is lost. Each store writes at least 6, so 5 is impossible, and 8 needs three increments."
+ },
+ {
+  "node_id": "critical-section-strict-alt",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Strict alternation with a shared turn variable fails which critical-section requirement?",
+  "options": [
+   "Mutual exclusion",
+   "Progress",
+   "Atomicity",
+   "Both mutual exclusion and progress"
+  ],
+  "answer": 1,
+  "explanation": "turn guarantees only one process is inside, but a process cannot enter twice in a row: if the other process is not interested, it blocks entry, violating progress."
+ },
+ {
+  "node_id": "critical-section-strict-alt",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which requirements does strict alternation (two processes, shared turn variable) satisfy? (Select all that apply)",
+  "options": [
+   "Bounded waiting",
+   "Lets a process enter twice in a row if the other is idle",
+   "Mutual exclusion",
+   "Progress"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Only the process whose turn it is can enter, so mutual exclusion holds, and a waiting process enters after at most one turn of the other, so waiting is bounded. Progress fails."
+ },
+ {
+  "node_id": "critical-section-peterson",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In Peterson's solution, process i signals interest by setting flag[i] = true and then sets turn to:",
+  "options": [
+   "i, to claim the turn",
+   "0 always",
+   "Whichever process ran last",
+   "j, the other process"
+  ],
+  "answer": 3,
+  "explanation": "Process i sets turn = j, politely giving priority to the other. It then waits while flag[j] && turn == j."
+ },
+ {
+  "node_id": "critical-section-peterson",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Peterson: both processes set their flags; P0 then sets turn = 1, and afterwards P1 sets turn = 0. Who enters the critical section first?",
+  "options": [
+   "P0",
+   "P1, since it wrote turn last",
+   "Both enter together",
+   "Neither; they deadlock"
+  ],
+  "answer": 0,
+  "explanation": "turn ends as 0. P1 waits while flag[0] && turn == 0, which holds; P0 waits while flag[1] && turn == 1, which fails, so P0 enters. The last writer of turn waits."
+ },
+ {
+  "node_id": "critical-section-tsl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does an atomic TestAndSet(&lock) instruction do?",
+  "options": [
+   "Sets lock to false and returns true",
+   "Returns the old value of lock and sets lock to true, atomically",
+   "Blocks the caller until lock is false",
+   "Returns true only if no other process is waiting"
+  ],
+  "answer": 1,
+  "explanation": "TestAndSet atomically reads the old value and writes true. A caller that gets false back has acquired the lock."
+ },
+ {
+  "node_id": "critical-section-tsl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A spinlock: while (TestAndSet(&lock)); /* CS */ lock = false; Which requirement does it NOT guarantee?",
+  "options": [
+   "Mutual exclusion",
+   "Progress",
+   "Bounded waiting",
+   "Atomic acquisition"
+  ],
+  "answer": 2,
+  "explanation": "Atomicity of TestAndSet gives mutual exclusion and progress, but whoever's test happens first wins, so one process may lose forever: no bounded waiting."
+ },
+ {
+  "node_id": "critical-section-busy-wait",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the main drawback of busy waiting?",
+  "options": [
+   "It cannot provide mutual exclusion",
+   "It always causes deadlock",
+   "It requires a context switch per check",
+   "It wastes CPU cycles while the process waits"
+  ],
+  "answer": 3,
+  "explanation": "A busy-waiting process repeatedly tests a condition and burns CPU time that another process could use."
+ },
+ {
+  "node_id": "critical-section-busy-wait",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When is a spinlock (busy waiting) a reasonable choice?",
+  "options": [
+   "On a multiprocessor, when the lock is held only very briefly",
+   "On a uniprocessor, for long waits",
+   "Whenever the critical section does I/O",
+   "Never; blocking is always better"
+  ],
+  "answer": 0,
+  "explanation": "On a multiprocessor, the holder runs on another CPU and frees the lock soon, so spinning beats two context switches. On a uniprocessor, spinning only delays the holder."
+ },
+ {
+  "node_id": "semaphores",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What property must the semaphore operations wait (P) and signal (V) have?",
+  "options": [
+   "They must be preemptible midway",
+   "They must be atomic",
+   "They must run only in user mode",
+   "They must never block"
+  ],
+  "answer": 1,
+  "explanation": "wait and signal must execute atomically; if two could interleave on the same semaphore, its value could be corrupted, like any race condition."
+ },
+ {
+  "node_id": "semaphores",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "S = Q = 1. P1 does wait(S); wait(Q). P2 does wait(Q); wait(S). Each then signals both. What can happen?",
+  "options": [
+   "Nothing bad; semaphores prevent all problems",
+   "Only starvation of P2",
+   "Deadlock, if each takes its first semaphore before the other's second wait",
+   "A race on S and Q's values"
+  ],
+  "answer": 2,
+  "explanation": "If P1 holds S and P2 holds Q, each waits for the other forever. Semaphores used in inconsistent orders can deadlock; a fixed acquisition order prevents it."
+ },
+ {
+  "node_id": "semaphores-ops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Semaphore S = 1. Process A does wait(S), then process B does wait(S) before A signals. What happens to B?",
+  "options": [
+   "B enters as well",
+   "B gets an error",
+   "S becomes 2",
+   "B blocks until A signals S"
+  ],
+  "answer": 3,
+  "explanation": "A's wait decrements S to 0 and A proceeds. B's wait finds no unit available, so B blocks until A's signal releases it."
+ },
+ {
+  "node_id": "semaphores-ops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "signal(S) is called on a semaphore when no process is waiting on it. What happens?",
+  "options": [
+   "S's value is incremented, so a later wait(S) does not block",
+   "The signal is lost, like a condition-variable signal",
+   "The caller blocks until someone waits",
+   "S is reset to 0"
+  ],
+  "answer": 0,
+  "explanation": "A semaphore remembers signals in its count. A monitor's condition-variable signal with no waiter has no effect; that difference is a classic trap."
+ },
+ {
+  "node_id": "semaphores-binary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A binary semaphore used as a mutex around a critical section should be initialised to:",
+  "options": [
+   "0",
+   "1",
+   "−1",
+   "The number of processes"
+  ],
+  "answer": 1,
+  "explanation": "Initial value 1 lets exactly one process pass wait() and enter; others block until it signals on exit."
+ },
+ {
+  "node_id": "semaphores-binary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Every process does wait(m); CS; signal(m). If the mutex m is mistakenly initialised to 0 and nothing else signals it, what happens?",
+  "options": [
+   "Two processes can enter at once",
+   "The first process enters and the rest block",
+   "No process ever enters; all block on wait(m)",
+   "It works the same as initialising to 1"
+  ],
+  "answer": 2,
+  "explanation": "With 0, the very first wait(m) blocks, and the only signals come after the critical section, which nobody reaches. Initial 0 suits ordering, not mutual exclusion."
+ },
+ {
+  "node_id": "semaphores-counting",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A counting semaphore guards a pool of 5 identical printers. What should its initial value be?",
+  "options": [
+   "0",
+   "1",
+   "4",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "A counting semaphore starts at the number of available resource units; each wait takes one and each signal returns one."
+ },
+ {
+  "node_id": "semaphores-counting",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the implementation where a semaphore's value may go negative on wait, what does a value of −3 mean?",
+  "options": [
+   "3 processes are blocked on the semaphore",
+   "3 units are free",
+   "The semaphore is corrupted",
+   "3 processes are in the critical section"
+  ],
+  "answer": 0,
+  "explanation": "In that implementation, wait decrements before checking, so a negative value's magnitude equals the number of processes blocked on it."
+ },
+ {
+  "node_id": "semaphores-final-value",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A counting semaphore starts at 10. Then 6 wait (P) and 4 signal (V) operations complete, with no process left blocked. What is its final value?",
+  "answer": 8,
+  "explanation": "Final value = initial − Ps + Vs = 10 − 6 + 4 = 8."
+ },
+ {
+  "node_id": "semaphores-final-value",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "A counting semaphore starts at 7. Then 20 P and 15 V operations complete in some interleaved order, and no process is left blocked. What is the final value?",
+  "answer": 2,
+  "explanation": "The order affects who blocks along the way, but not the final count: 7 − 20 + 15 = 2."
+ },
+ {
+  "node_id": "semaphores-prod-cons",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the bounded-buffer producer-consumer solution with buffer size N, what are the initial values of empty, full and mutex?",
+  "options": [
+   "empty = 0, full = N, mutex = 1",
+   "empty = N, full = 0, mutex = 1",
+   "empty = N, full = N, mutex = 0",
+   "empty = 1, full = 0, mutex = N"
+  ],
+  "answer": 1,
+  "explanation": "Initially all N slots are empty and none is full; mutex = 1 protects the buffer itself."
+ },
+ {
+  "node_id": "semaphores-prod-cons",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A producer is changed to do wait(mutex) BEFORE wait(empty). What can go wrong?",
+  "options": [
+   "Nothing; the order does not matter",
+   "Items may be consumed twice",
+   "Deadlock: with the buffer full it blocks on empty while holding mutex, so no consumer can enter",
+   "The buffer may overflow"
+  ],
+  "answer": 2,
+  "explanation": "Holding mutex while blocked on empty locks out every consumer, and only a consumer can signal empty. The producer must wait(empty) first, then wait(mutex)."
+ },
+ {
+  "node_id": "semaphores-rw",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the readers-writers problem, which accesses may run at the same time?",
+  "options": [
+   "A reader and a writer",
+   "Several writers",
+   "A writer and any number of readers",
+   "Several readers"
+  ],
+  "answer": 3,
+  "explanation": "Readers do not modify data, so they can share access. A writer needs exclusive access, excluding readers and other writers."
+ },
+ {
+  "node_id": "semaphores-rw",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the classic first readers-writers solution (readers take priority via a read count), who can starve?",
+  "options": [
+   "Writers",
+   "Readers",
+   "Both equally",
+   "Neither"
+  ],
+  "answer": 0,
+  "explanation": "While at least one reader is inside, new readers keep entering, so a continuous stream of readers can keep a writer waiting forever."
+ },
+ {
+  "node_id": "semaphores-philosophers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the dining philosophers problem, when can every philosopher picking up the left fork first lead to deadlock?",
+  "options": [
+   "Only if forks are not semaphores",
+   "When all five pick up their left fork at the same time",
+   "Only when one philosopher eats twice",
+   "Never; this order is safe"
+  ],
+  "answer": 1,
+  "explanation": "If all five grab their left fork together, each waits for the right fork held by a neighbour: a circular wait with no way out."
+ },
+ {
+  "node_id": "semaphores-philosophers",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which changes prevent deadlock in the five dining philosophers problem? (Select all that apply)",
+  "options": [
+   "Have each philosopher pick up the left fork, then the right",
+   "Pick up both forks only when both are free, as one atomic step",
+   "Allow at most four philosophers at the table at once",
+   "Make one philosopher pick up the right fork first"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Four seats, an asymmetric order or atomic pickup each break the circular wait. Left-then-right for everyone is the original deadlocking protocol."
+ },
+ {
+  "node_id": "semaphores-monitor",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does a monitor guarantee about its procedures?",
+  "options": [
+   "They run with interrupts disabled",
+   "Each runs on its own CPU",
+   "They never need condition variables",
+   "At most one process is active inside the monitor at a time"
+  ],
+  "answer": 3,
+  "explanation": "Monitors provide mutual exclusion automatically: only one process executes inside at a time. Condition variables let processes wait inside for some condition."
+ },
+ {
+  "node_id": "semaphores-monitor",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A monitor process calls x.signal() on a condition variable when no process is waiting on x. What happens?",
+  "options": [
+   "Nothing; the signal has no effect",
+   "The signal is stored and the next x.wait() returns at once",
+   "The caller blocks",
+   "x is incremented like a semaphore"
+  ],
+  "answer": 0,
+  "explanation": "Condition-variable signals are not remembered: with no waiter, signal does nothing. A semaphore's signal, by contrast, increments its count."
+ },
+ {
+  "node_id": "precedence-graph",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a precedence graph of program statements, what does an edge Si → Sj mean?",
+  "options": [
+   "Si and Sj can run concurrently",
+   "Si must complete before Sj starts",
+   "Sj must complete before Si starts",
+   "Si and Sj share a variable"
+  ],
+  "answer": 1,
+  "explanation": "An edge is an ordering constraint: Sj may start only after Si finishes. Statements with no path between them may run concurrently."
+ },
+ {
+  "node_id": "precedence-graph",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which property must a precedence graph have for every statement to be able to run?",
+  "options": [
+   "It must be a tree",
+   "It must be fully connected",
+   "It must be acyclic",
+   "Each node must have at most one predecessor"
+  ],
+  "answer": 2,
+  "explanation": "A cycle would require each statement in it to finish before itself starts, so none could ever run. Nodes may have several predecessors, so it need not be a tree."
+ },
+ {
+  "node_id": "precedence-graph-graph",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Edges: S1 → S2, S1 → S3, S2 → S4, S3 → S4. Which pair can run concurrently?",
+  "options": [
+   "S1 and S2",
+   "S3 and S4",
+   "S1 and S4",
+   "S2 and S3"
+  ],
+  "answer": 3,
+  "explanation": "S2 and S3 both depend only on S1 and have no path between them. Every other pair is ordered by a path."
+ },
+ {
+  "node_id": "precedence-graph-graph",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Edges: S1 → S2 and S2 → S3 only. Can S1 and S3 run concurrently?",
+  "options": [
+   "No, since the path S1 → S2 → S3 orders them",
+   "Yes, since there is no direct edge between them",
+   "Yes, if S2 is skipped",
+   "Only on a multiprocessor"
+  ],
+  "answer": 0,
+  "explanation": "Ordering is transitive: S3 waits for S2, which waits for S1. Concurrency needs no path at all, not just no direct edge."
+ },
+ {
+  "node_id": "precedence-graph-parbegin",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "S1; parbegin S2; S3 parend; S4. Which statement correctly describes the execution?",
+  "options": [
+   "S1 to S4 all run concurrently",
+   "S2 and S3 run concurrently after S1; S4 starts after both finish",
+   "S2 runs before S3, then S4",
+   "S4 may start as soon as S2 finishes"
+  ],
+  "answer": 1,
+  "explanation": "Statements inside parbegin/parend run concurrently; the block starts after S1 and ends only when all its statements finish, so S4 waits for both S2 and S3."
+ },
+ {
+  "node_id": "precedence-graph-parbegin",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Edges: S1 → S3, S1 → S4, S2 → S4 (S1, S2 start together). Can plain nested parbegin/parend express exactly this graph?",
+  "options": [
+   "Yes, always",
+   "Yes, with S3 and S4 in one parbegin block",
+   "No; it is not series-parallel, so it needs fork/join or semaphores",
+   "No, because it has a cycle"
+  ],
+  "answer": 2,
+  "explanation": "parbegin/parend only builds series-parallel graphs. Here S3 depends on S1 alone but S4 on both S1 and S2, which no nesting gives exactly. The graph is acyclic."
+ },
+ {
+  "node_id": "precedence-graph-fork-join",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does join count do in the fork/join construct?",
+  "options": [
+   "Starts count new branches",
+   "Waits for count seconds",
+   "Increments count and always continues",
+   "Decrements count; the arriving branch continues only if count reaches 0, otherwise it ends"
+  ],
+  "answer": 3,
+  "explanation": "join merges branches: each arrival decrements count, and only the last one (count = 0) proceeds past the join; earlier arrivals terminate."
+ },
+ {
+  "node_id": "precedence-graph-fork-join",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two branches reach join count before S3, but count was initialised to 3. What happens?",
+  "options": [
+   "S3 never runs, since count only reaches 1",
+   "S3 runs after the first branch arrives",
+   "S3 runs after both arrive",
+   "S3 runs twice"
+  ],
+  "answer": 0,
+  "explanation": "Two decrements take count from 3 to 1, never to 0, so no branch continues past the join. count must equal the number of branches being joined."
+ },
+ {
+  "node_id": "precedence-graph-sem-edges",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When each precedence edge is enforced by its own semaphore, what is that semaphore's initial value?",
+  "options": [
+   "1",
+   "0",
+   "The number of edges",
+   "The number of statements"
+  ],
+  "answer": 1,
+  "explanation": "Starting at 0 makes the target block on wait until the source signals after it finishes, which is exactly the edge's ordering."
+ },
+ {
+  "node_id": "precedence-graph-sem-edges",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "S3 has two incoming edges, S1 → S3 and S2 → S3. Using one semaphore per edge, what must S3 do before it starts?",
+  "options": [
+   "wait on either semaphore",
+   "signal both semaphores",
+   "wait on both semaphores",
+   "Nothing; S1 and S2 signal it"
+  ],
+  "answer": 2,
+  "explanation": "S3 must wait for each predecessor, so it does one wait per incoming edge. Waiting on just one would let it start after only S1 or only S2."
+ },
+ {
+  "node_id": "precedence-graph-bernstein",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "S1: a = b + c;  S2: d = a + 1. Can S1 and S2 run concurrently by Bernstein's conditions?",
+  "options": [
+   "Yes, since they write different variables",
+   "Yes, since both read only one variable",
+   "No, since both read b",
+   "No, since S1 writes a and S2 reads a"
+  ],
+  "answer": 3,
+  "explanation": "W1 ∩ R2 = {a} is non-empty: S2's result depends on whether S1 has run. Bernstein requires R1 ∩ W2, W1 ∩ R2 and W1 ∩ W2 all to be empty."
+ },
+ {
+  "node_id": "precedence-graph-bernstein",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "S1: x = y + 1;  S2: z = y * 2. By Bernstein's conditions, can they run concurrently?",
+  "options": [
+   "Yes; sharing reads is allowed, and no write meets the other's reads or writes",
+   "No, since both read y",
+   "No, since S1 and S2 both write",
+   "Only if y is a constant"
+  ],
+  "answer": 0,
+  "explanation": "R1 ∩ R2 = {y} is not one of the conditions. W1 = {x}, W2 = {z} and R = {y}, so R1 ∩ W2, W1 ∩ R2 and W1 ∩ W2 are all empty."
+ },
+ {
+  "node_id": "deadlock",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT one of the four necessary conditions for deadlock?",
+  "options": [
+   "Mutual exclusion",
+   "Preemption of resources",
+   "Hold and wait",
+   "Circular wait"
+  ],
+  "answer": 1,
+  "explanation": "The four conditions are mutual exclusion, hold and wait, NO preemption, and circular wait. Allowing preemption actually breaks one of them."
+ },
+ {
+  "node_id": "deadlock",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about safe, unsafe and deadlocked states is correct?",
+  "options": [
+   "Every unsafe state is a deadlock",
+   "Safe and unsafe states can both be deadlocked",
+   "Every deadlocked state is unsafe, but an unsafe state need not be deadlocked",
+   "An unsafe state becomes safe once any process finishes"
+  ],
+  "answer": 2,
+  "explanation": "Deadlocks lie inside the unsafe region. An unsafe state only means the OS cannot guarantee completion; processes may release resources early and avoid deadlock."
+ },
+ {
+  "node_id": "deadlock-handling-conditions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Process P1 holds a printer and is waiting to acquire a scanner. Which deadlock condition does this illustrate?",
+  "options": [
+   "Mutual exclusion",
+   "No preemption",
+   "Circular wait",
+   "Hold and wait"
+  ],
+  "answer": 3,
+  "explanation": "Holding one resource while waiting for another is hold and wait. Circular wait needs a closed chain of such waits."
+ },
+ {
+  "node_id": "deadlock-handling-conditions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about the four deadlock conditions is correct?",
+  "options": [
+   "All four must hold at the same time for deadlock to occur",
+   "Any one of them is enough to cause deadlock",
+   "Circular wait alone is necessary; the others are optional",
+   "Mutual exclusion alone guarantees deadlock"
+  ],
+  "answer": 0,
+  "explanation": "They are jointly necessary: deadlock needs all four together. So making any single one impossible prevents deadlock."
+ },
+ {
+  "node_id": "deadlock-handling-prevention",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Numbering all resource types and requiring each process to request them in increasing order prevents deadlock by breaking:",
+  "options": [
+   "Mutual exclusion",
+   "Circular wait",
+   "Hold and wait",
+   "No preemption"
+  ],
+  "answer": 1,
+  "explanation": "With a global order, a cycle of waits would need some process to wait for a lower-numbered resource while holding a higher one, which the rule forbids."
+ },
+ {
+  "node_id": "deadlock-handling-prevention",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which deadlock condition is generally impractical to deny for prevention?",
+  "options": [
+   "Hold and wait",
+   "No preemption",
+   "Mutual exclusion",
+   "Circular wait"
+  ],
+  "answer": 2,
+  "explanation": "Some resources, such as printers and mutex locks, are inherently non-sharable, so mutual exclusion must stay. The other three can be broken by protocol."
+ },
+ {
+  "node_id": "deadlock-handling-avoidance",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What information does deadlock avoidance require in advance from each process?",
+  "options": [
+   "Its CPU burst length",
+   "Its priority",
+   "Its exact sequence of instructions",
+   "Its maximum resource needs"
+  ],
+  "answer": 3,
+  "explanation": "Avoidance, as in the Banker's algorithm, needs each process's maximum claim to decide whether granting a request keeps the system safe."
+ },
+ {
+  "node_id": "deadlock-handling-avoidance",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With a single instance of every resource type, which avoidance method is used, and when is a request refused?",
+  "options": [
+   "RAG with claim edges; when the assignment edge would form a cycle",
+   "Banker's only; when Available is 0",
+   "Wait-for graph; when a cycle already exists",
+   "Resource ordering; when a lower number is asked for"
+  ],
+  "answer": 0,
+  "explanation": "The resource-allocation-graph algorithm adds claim edges; a request is granted only if turning it into an assignment edge creates no cycle. Wait-for graphs are for detection."
+ },
+ {
+  "node_id": "deadlock-handling-detection",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With a single instance of each resource type, a deadlock is detected by:",
+  "options": [
+   "Running the Banker's safety check on maximum claims",
+   "Finding a cycle in the wait-for graph",
+   "Counting blocked processes",
+   "Checking that Available is zero"
+  ],
+  "answer": 1,
+  "explanation": "With single instances, a cycle in the wait-for graph means deadlock and vice versa. The graph is built from the RAG by removing resource nodes."
+ },
+ {
+  "node_id": "deadlock-handling-detection",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With several instances of each resource type, how should deadlock be detected?",
+  "options": [
+   "Any cycle in the wait-for graph means deadlock",
+   "It cannot be detected",
+   "A Banker-like algorithm using current requests instead of maximum needs",
+   "By checking whether the state is unsafe"
+  ],
+  "answer": 2,
+  "explanation": "With multiple instances a cycle is not sufficient, so the detection algorithm simulates completion using current requests. Unsafe is not the same as deadlocked."
+ },
+ {
+  "node_id": "deadlock-handling-recovery",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is a standard way to recover from a detected deadlock?",
+  "options": [
+   "Increase the time quantum",
+   "Apply aging to all processes",
+   "Switch to FCFS scheduling",
+   "Abort one or more deadlocked processes"
+  ],
+  "answer": 3,
+  "explanation": "Recovery either aborts processes (all deadlocked, or one at a time until the cycle breaks) or preempts resources from some processes and rolls them back."
+ },
+ {
+  "node_id": "deadlock-handling-recovery",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When recovering by preempting resources, what extra problem must the victim-selection policy guard against?",
+  "options": [
+   "The same process being chosen as victim again and again (starvation)",
+   "Belady's anomaly",
+   "Priority inversion",
+   "Thrashing"
+  ],
+  "answer": 0,
+  "explanation": "If cost alone picks the victim, the same process may always be rolled back and never finish. Counting past rollbacks in the cost prevents this starvation."
+ },
+ {
+  "node_id": "deadlock-handling-rag",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a resource allocation graph where every resource has exactly one instance, a cycle means:",
+  "options": [
+   "Deadlock may or may not exist",
+   "Deadlock exists",
+   "The state is safe",
+   "A process has terminated"
+  ],
+  "answer": 1,
+  "explanation": "With single instances, a cycle is both necessary and sufficient for deadlock. With multiple instances it is only necessary."
+ },
+ {
+  "node_id": "deadlock-handling-rag",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about resource allocation graphs are correct? (Select all that apply)",
+  "options": [
+   "With only single-instance resources, a cycle means deadlock",
+   "Deadlock can exist even when the graph has no cycle",
+   "If the graph has no cycle, there is no deadlock",
+   "With multiple instances, any cycle means deadlock"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "No cycle always means no deadlock. A cycle guarantees deadlock only with single instances; with multiple instances another instance may free up and break it."
+ },
+ {
+  "node_id": "deadlock-handling-min-resources",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "3 processes share identical units of one resource type, each needing at most 4 units. What is the minimum total number of units that guarantees deadlock freedom?",
+  "answer": 10,
+  "explanation": "Worst case: each holds k − 1 = 3 units, 9 in all, and waits for one more. One extra unit lets someone finish: n(k − 1) + 1 = 3·3 + 1 = 10."
+ },
+ {
+  "node_id": "deadlock-handling-min-resources",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "A system has 10 identical units of one resource. Each process needs at most 3 units. What is the maximum number of processes that guarantees deadlock freedom?",
+  "answer": 4,
+  "explanation": "Need n(3 − 1) + 1 ≤ 10, so 2n ≤ 9 and n ≤ 4. With 5 processes, each could hold 2 units, using all 10, and all would wait forever."
+ },
+ {
+  "node_id": "deadlock-handling-ostrich",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The ostrich approach to deadlocks means:",
+  "options": [
+   "Preventing deadlock by resource ordering",
+   "Detecting deadlocks every few seconds",
+   "Aborting all processes periodically",
+   "Ignoring deadlocks and assuming they never occur"
+  ],
+  "answer": 3,
+  "explanation": "The ostrich approach simply ignores the problem, leaving the user or operator to restart stuck processes."
+ },
+ {
+  "node_id": "deadlock-handling-ostrich",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why do many general-purpose operating systems use the ostrich approach?",
+  "options": [
+   "Deadlocks are rare and prevention or avoidance would cost too much performance",
+   "Deadlock is impossible on modern hardware",
+   "The Banker's algorithm is incorrect",
+   "Users cannot create deadlocks"
+  ],
+  "answer": 0,
+  "explanation": "Deadlocks can still happen, but they are rare enough that constant prevention or avoidance overhead is judged worse than an occasional manual restart."
+ },
+ {
+  "node_id": "bankers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Under the Banker's algorithm, a resource request is granted only if:",
+  "options": [
+   "Resources are currently available",
+   "The state after granting it is safe",
+   "The process has the highest priority",
+   "No other process is waiting"
+  ],
+  "answer": 1,
+  "explanation": "Availability is not enough: the OS pretends to grant the request and runs the safety check, granting it only if the resulting state is safe."
+ },
+ {
+  "node_id": "bankers",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The Banker's algorithm is an example of deadlock:",
+  "options": [
+   "Prevention",
+   "Detection",
+   "Avoidance",
+   "Recovery"
+  ],
+  "answer": 2,
+  "explanation": "It does not break any of the four conditions (prevention) nor wait for deadlock to appear (detection); it steers clear of unsafe states, which is avoidance."
+ },
+ {
+  "node_id": "bankers-need",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "For one resource type, a process has Max = 7 and Allocation = 3. What is its Need?",
+  "answer": 4,
+  "explanation": "Need = Max − Allocation = 7 − 3 = 4."
+ },
+ {
+  "node_id": "bankers-need",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A process has Max = (7, 5, 3) and Allocation = (0, 1, 0). What is its Need vector?",
+  "options": [
+   "(7, 6, 3)",
+   "(0, 1, 0)",
+   "(−7, −4, −3)",
+   "(7, 4, 3)"
+  ],
+  "answer": 3,
+  "explanation": "Need = Max − Allocation, element by element: (7 − 0, 5 − 1, 3 − 0) = (7, 4, 3). Adding instead of subtracting gives (7, 6, 3)."
+ },
+ {
+  "node_id": "bankers-safety",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the Banker's safety algorithm, what is the vector Work initialised to?",
+  "options": [
+   "Available",
+   "Max",
+   "Need",
+   "Allocation"
+  ],
+  "answer": 0,
+  "explanation": "Work starts as Available; it grows as simulated processes finish and release what they hold."
+ },
+ {
+  "node_id": "bankers-safety",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the safety algorithm, when a process Pi with Need ≤ Work is marked as finished, Work is updated to:",
+  "options": [
+   "Work − Need(i)",
+   "Work + Allocation(i)",
+   "Work + Max(i)",
+   "Work + Need(i)"
+  ],
+  "answer": 1,
+  "explanation": "Pi is assumed to get its remaining need, run to completion and release everything it holds: its Allocation plus the need it just used, which nets to + Allocation(i)."
+ },
+ {
+  "node_id": "bankers-safe-seq",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A safe sequence is:",
+  "options": [
+   "An order in which processes requested resources",
+   "The order processes arrived in",
+   "An order in which every process can get its remaining needs and finish",
+   "An order guaranteed to cause no context switches"
+  ],
+  "answer": 2,
+  "explanation": "A state is safe if some ordering lets each process, in turn, obtain its remaining need from what is free plus what earlier ones released, and finish."
+ },
+ {
+  "node_id": "bankers-safe-seq",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "One resource type, Available = 2. Remaining needs: P1 = 1, P2 = 2, P3 = 4. Holdings: P1 = 1, P2 = 2, P3 = 3. Which are safe sequences? (Select all that apply)",
+  "options": [
+   "P2, P1, P3",
+   "P3, P1, P2",
+   "P1, P3, P2",
+   "P1, P2, P3"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "P1 first: work 2 → 3, P2 → 5, P3 → 8. P2 first: 2 → 4, P1 → 5, P3 → 8. P3 can never go first (4 > 2), and after only P1 work is 3 < 4. A state can have several safe sequences."
+ },
+ {
+  "node_id": "bankers-request",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the Banker's resource-request algorithm, what happens if Request(i) ≤ Need(i) but Request(i) > Available?",
+  "options": [
+   "The process must wait",
+   "Error: the process exceeded its maximum claim",
+   "The request is granted at once",
+   "The process is aborted"
+  ],
+  "answer": 0,
+  "explanation": "There are not enough free resources, so Pi waits. Only Request > Need is an error, since the process asked beyond its declared maximum."
+ },
+ {
+  "node_id": "bankers-request",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A process's request exceeds its current Need. What does the Banker's algorithm do?",
+  "options": [
+   "Makes the process wait",
+   "Raises an error: the process exceeded its maximum claim",
+   "Grants it if Available suffices",
+   "Runs the safety check first"
+  ],
+  "answer": 1,
+  "explanation": "Need is the most the process declared it could still ask for, so a larger request breaks its contract: an error, not a wait."
+ },
+ {
+  "node_id": "bankers-complexity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the time complexity of the Banker's safety algorithm for n processes and m resource types?",
+  "options": [
+   "O(m × n)",
+   "O(n³)",
+   "O(m × n²)",
+   "O(m² × n)"
+  ],
+  "answer": 2,
+  "explanation": "Up to n passes, each scanning up to n processes and comparing m-element vectors: O(m × n²)."
+ },
+ {
+  "node_id": "bankers-complexity",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "The safety algorithm runs in O(m × n²). If the number of processes doubles and the number of resource types stays the same, by roughly what factor does its worst-case time grow?",
+  "answer": 4,
+  "explanation": "Time is quadratic in n: (2n)² = 4n², so about 4 times longer. It is linear in m only."
+ },
+ {
+  "node_id": "deadlock-handling",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which deadlock-handling strategy lets deadlocks occur and then finds and resolves them?",
+  "options": [
+   "Prevention",
+   "Avoidance",
+   "Resource ordering",
+   "Detection and recovery"
+  ],
+  "answer": 3,
+  "explanation": "Detection lets the system enter deadlock, finds it (cycle search or a detection algorithm) and recovers by aborting processes or preempting resources."
+ },
+ {
+  "node_id": "deadlock-handling",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are deadlock PREVENTION techniques (not avoidance or detection)? (Select all that apply)",
+  "options": [
+   "Requiring each process to request all its resources at once",
+   "Running the Banker's algorithm on every request",
+   "Requesting resources only in increasing numbered order",
+   "Searching the wait-for graph for cycles"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "All-at-once requests break hold and wait; ordered requests break circular wait. Banker's is avoidance, and searching for cycles is detection."
+ }
+]

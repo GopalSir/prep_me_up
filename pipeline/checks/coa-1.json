@@ -1,0 +1,1909 @@
+[
+ {
+  "node_id": "coa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is an organizational detail rather than an architectural (programmer-visible) one?",
+  "options": [
+   "Whether multiply uses a dedicated unit or repeated addition",
+   "Whether the ISA has a multiply instruction",
+   "How many general-purpose registers exist",
+   "Which addressing modes are offered"
+  ],
+  "answer": 0,
+  "explanation": "Architecture is what the programmer sees: the instruction set, registers and addressing modes. Organization is how it is built: whether a multiply instruction is done by a hardware multiplier or by repeated addition is invisible to the program."
+ },
+ {
+  "node_id": "coa",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Program P compiles to fewer instructions on machine A than on machine B. What can you conclude?",
+  "options": [
+   "A runs P faster",
+   "Nothing about speed without CPI and clock rate",
+   "B runs P faster",
+   "A has the higher clock rate"
+  ],
+  "answer": 1,
+  "explanation": "CPU time = instruction count × CPI × clock period. Fewer instructions can be offset by a higher CPI or a slower clock, so instruction count alone does not decide which machine is faster."
+ },
+ {
+  "node_id": "coa-isa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The instruction set architecture (ISA) is best described as:",
+  "options": [
+   "The internal layout of the pipeline stages",
+   "The list of operating system calls",
+   "The hardware-software interface: instructions, registers, modes",
+   "The design of the cache hierarchy"
+  ],
+  "answer": 2,
+  "explanation": "The ISA is the contract between hardware and the lowest-level software: the instructions, their encodings, the programmer-visible registers and the addressing modes. Pipelines and caches are implementation choices beneath it."
+ },
+ {
+  "node_id": "coa-isa",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are part of the ISA, i.e. visible to a machine-language programmer?",
+  "options": [
+   "Addressing modes supported",
+   "Number of pipeline stages",
+   "Number of programmer-visible registers",
+   "Size of the L1 cache"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Registers and addressing modes appear in the instructions a programmer writes, so they belong to the ISA. Cache size and pipeline depth change speed but not what a program means; two implementations of one ISA can differ in both."
+ },
+ {
+  "node_id": "coa-addressing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In memory-indirect addressing with address field A, the effective address is:",
+  "options": [
+   "A itself",
+   "A + PC",
+   "A + [R]",
+   "M[A], the word stored at address A"
+  ],
+  "answer": 3,
+  "explanation": "Indirect addressing stores the operand's address in memory at A, so EA = M[A] and the operand is M[M[A]]. EA = A is direct, A + PC is PC-relative and A + [R] is indexed or base addressing."
+ },
+ {
+  "node_id": "coa-addressing",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which addressing modes need NO memory access to obtain the operand (beyond fetching the instruction)?",
+  "options": [
+   "Register indirect",
+   "Immediate",
+   "Direct",
+   "Register"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Immediate carries the operand inside the instruction and register mode reads it from a register, so neither touches memory. Register indirect and direct both point to memory and need one access for the operand."
+ },
+ {
+  "node_id": "coa-addressing-imm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For ADD R1, #5 (immediate mode), how many memory accesses are needed to get the operand 5, after the instruction is fetched?",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "In immediate mode the operand is a field of the instruction itself, so once the instruction is in the IR no further memory access is needed to obtain it."
+ },
+ {
+  "node_id": "coa-addressing-imm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the main limitation of immediate addressing?",
+  "options": [
+   "It needs two memory accesses for the operand",
+   "The operand's range is limited by the field width",
+   "It cannot be used to supply constants",
+   "It is slower than direct addressing"
+  ],
+  "answer": 1,
+  "explanation": "The operand must fit in the instruction's field, so a 12-bit field holds only 4096 values. It is the fastest way to supply constants, needing no memory access, so the other options are wrong."
+ },
+ {
+  "node_id": "coa-addressing-direct",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In direct (absolute) addressing, the address field of the instruction holds:",
+  "options": [
+   "The operand itself",
+   "The address of the operand's address",
+   "The memory address of the operand",
+   "An offset added to the PC"
+  ],
+  "answer": 2,
+  "explanation": "Direct addressing means EA = A: the field is the operand's address and one memory access fetches it. The operand itself is immediate, address-of-address is indirect, and an offset from the PC is PC-relative."
+ },
+ {
+  "node_id": "coa-addressing-direct",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "LOAD R1, 500 uses direct addressing; M[500] = 800 and M[800] = 30. What ends up in R1?",
+  "options": [
+   "500",
+   "30",
+   "1300",
+   "800"
+  ],
+  "answer": 3,
+  "explanation": "Direct addressing: EA = 500, so R1 ← M[500] = 800. Taking 500 itself would be immediate mode, and 30 would be indirect mode (M[M[500]])."
+ },
+ {
+  "node_id": "coa-addressing-indirect",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With memory-indirect addressing, how many memory accesses are needed to get the operand, after the instruction is fetched?",
+  "options": [
+   "2",
+   "1",
+   "0",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "One access reads the operand's address from M[A], a second reads the operand from that address. This extra access is why indirect is slower than direct."
+ },
+ {
+  "node_id": "coa-addressing-indirect",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "M[200] = 300 and M[300] = 400. An instruction loads R1 using memory-indirect addressing with address field 200. What is R1?",
+  "options": [
+   "200",
+   "400",
+   "300",
+   "700"
+  ],
+  "answer": 1,
+  "explanation": "EA = M[200] = 300, and the operand is M[300] = 400. Picking 300 stops one level early (that is the effective address, not the operand); 200 would be immediate."
+ },
+ {
+  "node_id": "coa-addressing-reg",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In register addressing, how is the operand located?",
+  "options": [
+   "Its address is in the named register",
+   "Its address is in the address field",
+   "It is in the register named by the instruction",
+   "It is the address field itself"
+  ],
+  "answer": 2,
+  "explanation": "Register mode: the operand is the register's contents, so no memory access is needed. Address-in-register is register indirect, address-in-field is direct, and the field itself is immediate."
+ },
+ {
+  "node_id": "coa-addressing-reg",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R2 = 1000 and M[1000] = 7. An instruction uses R2 as its source operand in register mode. What value does it use?",
+  "options": [
+   "7",
+   "M[7]",
+   "1007",
+   "1000"
+  ],
+  "answer": 3,
+  "explanation": "Register mode uses the register's contents directly, so the operand is 1000. Using 7 would be register indirect mode, where R2 holds the operand's address."
+ },
+ {
+  "node_id": "coa-addressing-reg-ind",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In register indirect addressing, the effective address is:",
+  "options": [
+   "The contents of the named register",
+   "The register's number",
+   "The address field plus PC",
+   "The word stored at the address field"
+  ],
+  "answer": 0,
+  "explanation": "EA = [R]: the register holds the operand's address, so one memory access fetches the operand. It is common for pointers and for stepping through arrays."
+ },
+ {
+  "node_id": "coa-addressing-reg-ind",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is register indirect usually faster than memory indirect addressing?",
+  "options": [
+   "It needs no memory access at all",
+   "It needs one memory access for the operand, not two",
+   "Its address field is wider",
+   "It skips the instruction fetch"
+  ],
+  "answer": 1,
+  "explanation": "In register indirect the pointer is already in a register, so only the operand is read from memory. Memory indirect must first read the pointer from memory, costing a second access. It still needs one access, unlike register mode."
+ },
+ {
+  "node_id": "coa-addressing-indexed",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Indexed addressing (EA = A + [Rindex]) is mainly used to:",
+  "options": [
+   "Supply constants to the ALU",
+   "Make branches position independent",
+   "Access elements of an array",
+   "Follow chains of pointers"
+  ],
+  "answer": 2,
+  "explanation": "The address field holds the array's start address and the index register holds the element offset, so changing the index register walks through the array. Constants use immediate, branches use PC-relative, pointers use indirect."
+ },
+ {
+  "node_id": "coa-addressing-indexed",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In indexed addressing as Mano and Hamacher describe it, what does the instruction's address field typically hold?",
+  "options": [
+   "The element's offset in the array",
+   "The operand value",
+   "The address of the next instruction",
+   "The start address of the array"
+  ],
+  "answer": 3,
+  "explanation": "In indexed mode the field holds the array's base address and the index register holds the offset. Base-register addressing is the mirror image: the register holds the start address and the field a small displacement."
+ },
+ {
+  "node_id": "coa-addressing-base",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In base-register addressing, the effective address is:",
+  "options": [
+   "[Rbase] + displacement from the instruction",
+   "Displacement alone",
+   "M[displacement]",
+   "PC + displacement"
+  ],
+  "answer": 0,
+  "explanation": "Base-register addressing adds a small displacement in the instruction to a base register that holds a start address. PC + displacement is PC-relative, and the displacement alone would be direct."
+ },
+ {
+  "node_id": "coa-addressing-base",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A program using base-register addressing is moved to a different place in memory. What must change for it to keep working?",
+  "options": [
+   "Every address field in the program",
+   "Only the base register's contents",
+   "All the displacements",
+   "The opcodes of memory instructions"
+  ],
+  "answer": 1,
+  "explanation": "Addresses are formed as base + displacement, and the displacements are relative to the program's start. Loading the new start address into the base register relocates the program without editing any instruction."
+ },
+ {
+  "node_id": "coa-addressing-pc-rel",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "PC-relative addressing is mainly used for:",
+  "options": [
+   "Loading constants",
+   "Following pointer chains",
+   "Branch instructions",
+   "Stack push and pop"
+  ],
+  "answer": 2,
+  "explanation": "Branches usually jump a short distance, so EA = PC + offset reaches the target with a small field, and the code works wherever it is loaded. Constants use immediate, pointers use indirect, stacks use auto-increment and auto-decrement."
+ },
+ {
+  "node_id": "coa-addressing-pc-rel",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4-byte branch instruction is at address 2000 and its PC-relative offset is +20. The PC already points to the next instruction. What is the target address?",
+  "options": [
+   "2020",
+   "2016",
+   "2004",
+   "2024"
+  ],
+  "answer": 3,
+  "explanation": "During execution the PC holds 2000 + 4 = 2004, the next instruction. Target = 2004 + 20 = 2024. Adding 20 to 2000 forgets that the PC was already incremented in the fetch."
+ },
+ {
+  "node_id": "coa-addressing-auto-inc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In auto-increment mode (R)+, what happens?",
+  "options": [
+   "EA = [R], then R ← R + operand size",
+   "R ← R + size, then EA = [R]",
+   "EA = [R] + size, R unchanged",
+   "EA = R, then R ← R + 1"
+  ],
+  "answer": 0,
+  "explanation": "Auto-increment uses the register as a pointer first and then advances it by the operand size, ready for the next element. Incrementing before use describes no standard mode; decrementing before use is auto-decrement."
+ },
+ {
+  "node_id": "coa-addressing-auto-inc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R1 = 1000 and operands are 4 bytes. After MOV R0, (R1)+ which address was read, and what is R1?",
+  "options": [
+   "Read 1004; R1 = 1004",
+   "Read 1000; R1 = 1004",
+   "Read 1000; R1 = 1001",
+   "Read 1004; R1 = 1008"
+  ],
+  "answer": 1,
+  "explanation": "Auto-increment reads at the old value of R1 (1000) and then adds the operand size, 4, giving 1004. The increment is by the operand size, not by 1, and it happens after the access."
+ },
+ {
+  "node_id": "coa-addressing-auto-dec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In auto-decrement mode −(R), what happens?",
+  "options": [
+   "EA = [R], then R ← R − size",
+   "EA = [R] − size, R unchanged",
+   "R ← R − size, then EA = [R]",
+   "EA = R − 1, R unchanged"
+  ],
+  "answer": 2,
+  "explanation": "Auto-decrement first decreases the register by the operand size and then uses it as the address. This order is the reverse of auto-increment, which uses then increments."
+ },
+ {
+  "node_id": "coa-addressing-auto-dec",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A stack grows toward lower addresses and SP points to the top item. Which pairings are correct?",
+  "options": [
+   "Push uses −(SP)",
+   "Pop uses −(SP)",
+   "Pop uses (SP)+",
+   "Push uses (SP)+"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "To push, move SP down to a free slot and then write: decrement before use, −(SP). To pop, read the top item and then move SP up: increment after use, (SP)+. Swapping them would overwrite the top item or read a free slot."
+ },
+ {
+  "node_id": "coa-addressing-implied",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In implied addressing, the operand is:",
+  "options": [
+   "The value in the address field",
+   "At the address held in a named register",
+   "At the address PC + offset",
+   "Fixed by the opcode and not named in the instruction"
+  ],
+  "answer": 3,
+  "explanation": "Implied mode needs no operand field: the opcode itself determines the operand, as CMA always complements the accumulator. A value in the field is immediate; the other two are register indirect and PC-relative."
+ },
+ {
+  "node_id": "coa-addressing-implied",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these instructions use implied addressing?",
+  "options": [
+   "CMA (complement accumulator)",
+   "CLC (clear carry flag)",
+   "MOV R1, #0",
+   "ADD on a zero-address stack machine"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "CMA and CLC name no operand: the accumulator and the carry flag are fixed by the opcode. A zero-address stack ADD takes the top of the stack implicitly. MOV R1, #0 names its operands and uses immediate mode for the 0."
+ },
+ {
+  "node_id": "coa-addressing-displacement",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Displacement addressing computes the effective address as:",
+  "options": [
+   "A + [R], an address field plus a register",
+   "M[A]",
+   "[R] only",
+   "M[[R]]"
+  ],
+  "answer": 0,
+  "explanation": "Displacement is the general form EA = A + [R]. M[A] is memory indirect, [R] alone is register indirect, and M[[R]] would be a double indirection."
+ },
+ {
+  "node_id": "coa-addressing-displacement",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which addressing modes are special cases of displacement addressing (EA = A + [R])?",
+  "options": [
+   "PC-relative",
+   "Memory indirect",
+   "Indexed",
+   "Base register"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Indexed uses an index register, base-register uses a base register and PC-relative uses the PC as R; all add a field to a register. Memory indirect reads the address from memory (EA = M[A]) and adds no register."
+ },
+ {
+  "node_id": "coa-formats",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 16-bit instruction has a 4-bit opcode and two register fields; the CPU has 16 registers. How many bits remain for other uses?",
+  "options": [
+   "8",
+   "0",
+   "4",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "16 registers need ⌈log2 16⌉ = 4 bits per field, so two fields take 8 bits. 16 − 4 (opcode) − 8 = 4 bits remain."
+ },
+ {
+  "node_id": "coa-formats",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why do processors use expanding opcodes?",
+  "options": [
+   "To make every instruction the same length",
+   "To remove the need for addressing modes",
+   "To let one instruction run several operations",
+   "To fit more opcodes for instructions that need fewer operand bits"
+  ],
+  "answer": 3,
+  "explanation": "Instructions with fewer or shorter operands leave bits free, so unused short-opcode patterns are extended into longer opcodes. This packs more distinct instructions into a fixed word; it does not change length or remove modes."
+ },
+ {
+  "node_id": "coa-formats-addr-count",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "ADD A, B meaning A ← A + B is an example of which instruction format?",
+  "options": [
+   "Two-address",
+   "Three-address",
+   "One-address",
+   "Zero-address"
+  ],
+  "answer": 0,
+  "explanation": "Two addresses are named and the first serves as both a source and the destination. Three-address would name a separate destination (ADD C, A, B); one-address implies the accumulator; zero-address uses the stack."
+ },
+ {
+  "node_id": "coa-formats-addr-count",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compared with three-address code, zero-address (stack) code for the same expression typically has:",
+  "options": [
+   "Shorter instructions",
+   "Longer instructions",
+   "Fewer instructions",
+   "More instructions"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Zero-address instructions name no operands, so each is short, but every operand must be pushed and every result popped, so the program needs more instructions. Three-address code is the opposite: long instructions, fewest of them."
+ },
+ {
+  "node_id": "coa-formats-opcode-bits",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A processor must support 100 distinct operations with a fixed-width opcode. What is the minimum number of opcode bits?",
+  "answer": 7,
+  "explanation": "6 bits give 2^6 = 64 opcodes, too few; 7 bits give 2^7 = 128 ≥ 100. So 7 bits is the minimum."
+ },
+ {
+  "node_id": "coa-formats-opcode-bits",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 32-bit instruction has a 6-bit opcode, two register fields and an immediate field. With 64 registers, how wide is the immediate field?",
+  "options": [
+   "20 bits",
+   "14 bits",
+   "24 bits",
+   "12 bits"
+  ],
+  "answer": 1,
+  "explanation": "64 registers need log2 64 = 6 bits per field, not 1 bit per register. 32 − 6 (opcode) − 6 − 6 = 14 bits for the immediate."
+ },
+ {
+  "node_id": "coa-formats-expanding",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A 4-bit opcode field has 14 patterns used for two-address instructions. Each remaining pattern is extended by 4 more bits into one-address opcodes. How many one-address instructions are possible?",
+  "answer": 32,
+  "explanation": "16 − 14 = 2 patterns are free, and each extends by 4 bits into 2^4 = 16 opcodes, so 2 × 16 = 32 one-address instructions."
+ },
+ {
+  "node_id": "coa-formats-expanding",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 6-bit opcode field has all 64 patterns used by two-address instructions. How many one-address instructions can an expanding opcode scheme add?",
+  "options": [
+   "64",
+   "32",
+   "0",
+   "4096"
+  ],
+  "answer": 2,
+  "explanation": "Expanding opcodes extend only unused patterns of the short opcode. With all 64 used, no pattern is free to act as a prefix, so no one-address opcodes can be distinguished."
+ },
+ {
+  "node_id": "coa-formats-fixed-var",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is an advantage of fixed-length instructions?",
+  "options": [
+   "Smaller program size",
+   "Room for many complex addressing modes",
+   "Fewer instructions per program",
+   "Simple decoding and easy pipelining"
+  ],
+  "answer": 3,
+  "explanation": "Every instruction starts at a known boundary and has few formats, so fetch and decode are simple and the pipeline stays fed; this is why RISC uses them. Smaller code and rich modes are advantages of variable length."
+ },
+ {
+  "node_id": "coa-formats-fixed-var",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are genuine advantages of variable-length instructions over fixed-length ones?",
+  "options": [
+   "Better code density (smaller programs)",
+   "Simpler pipelining",
+   "Room for long immediates and many addressing modes",
+   "Faster instruction decoding"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Variable length lets short instructions stay short and long ones carry big constants and complex modes, so code is compact and flexible. But the decoder must find where each instruction ends, which slows decoding and complicates pipelining."
+ },
+ {
+  "node_id": "coa-formats-mode-field",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A processor supports 6 addressing modes and each operand has its own mode field. How many bits does each mode field need?",
+  "options": [
+   "3",
+   "2",
+   "6",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "⌈log2 6⌉ = 3 bits: 2 bits give only 4 codes and 3 bits give 8 ≥ 6. A one-hot field (6 bits) would work but is not minimal."
+ },
+ {
+  "node_id": "coa-formats-mode-field",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A processor supports 9 addressing modes. What is the minimum mode-field width per operand?",
+  "options": [
+   "3 bits",
+   "4 bits",
+   "9 bits",
+   "5 bits"
+  ],
+  "answer": 1,
+  "explanation": "3 bits give only 2^3 = 8 codes, one short of 9, so ⌈log2 9⌉ = 4 bits are needed. Rounding log2 9 ≈ 3.17 down to 3 is the classic slip."
+ },
+ {
+  "node_id": "coa-exec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the basic instruction cycle, what does the CPU do after executing an instruction and before fetching the next one?",
+  "options": [
+   "Decodes the next opcode",
+   "Flushes the cache",
+   "Checks for pending interrupts",
+   "Resets the program counter"
+  ],
+  "answer": 2,
+  "explanation": "The cycle is fetch, decode, fetch operands, execute, store result, then check for interrupts. Interrupts are taken between instructions so that each instruction completes and the state saved is consistent."
+ },
+ {
+  "node_id": "coa-exec",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 2-character ASCII string \"AB\" (1 byte per character) is stored at address 100. How does its layout differ between big- and little-endian machines?",
+  "options": [
+   "The bytes are reversed on little-endian",
+   "The bits of each byte are reversed",
+   "Only the first byte moves",
+   "It is identical on both"
+  ],
+  "answer": 3,
+  "explanation": "Endianness orders the bytes within one multi-byte value. A string is an array of single bytes stored in increasing addresses on every machine, so 'A' is at 100 and 'B' at 101 either way."
+ },
+ {
+  "node_id": "coa-exec-cycle",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which micro-operation starts the fetch of an instruction?",
+  "options": [
+   "MAR ← PC",
+   "IR ← MDR",
+   "PC ← PC + size",
+   "MDR ← M[MAR]"
+  ],
+  "answer": 0,
+  "explanation": "The address of the next instruction must reach memory first, so fetch begins with MAR ← PC. Then MDR ← M[MAR], IR ← MDR, and the PC is advanced."
+ },
+ {
+  "node_id": "coa-exec-cycle",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An instruction of size s is fetched from address A. While it executes (no branch taken yet), what does the PC hold?",
+  "options": [
+   "A",
+   "A + s",
+   "A − s",
+   "The branch target"
+  ],
+  "answer": 1,
+  "explanation": "The PC is advanced during fetch, so during execution it already points to the next instruction, A + s. That is why PC-relative offsets and saved return addresses are counted from the next instruction."
+ },
+ {
+  "node_id": "coa-exec-cpi",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A program executes 10^9 instructions with an average CPI of 2 on a 2 GHz clock. What is the CPU time in seconds?",
+  "answer": 1,
+  "explanation": "CPU time = instruction count × CPI × clock period = 10^9 × 2 × 0.5 ns = 10^9 ns = 1 second."
+ },
+ {
+  "node_id": "coa-exec-cpi",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Machine A runs at 2 GHz with CPI 2. Machine B runs at 1 GHz with CPI 1. Same ISA, same program. Which is faster?",
+  "options": [
+   "A, because of its higher clock",
+   "B, because of its lower CPI",
+   "Both take the same time",
+   "It depends on the instruction count"
+  ],
+  "answer": 2,
+  "explanation": "Time per instruction = CPI ÷ clock rate: A = 2 / 2 GHz = 1 ns, B = 1 / 1 GHz = 1 ns. With the same instruction count, both take the same time; neither clock rate nor CPI alone decides."
+ },
+ {
+  "node_id": "coa-exec-mem-refs",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A one-word instruction LOAD R1, X uses direct addressing. How many memory references does it make in total, including its own fetch?",
+  "options": [
+   "1",
+   "3",
+   "0",
+   "2"
+  ],
+  "answer": 3,
+  "explanation": "One reference fetches the instruction word and one reads the operand at X. Direct addressing adds no extra level, so the total is 2."
+ },
+ {
+  "node_id": "coa-exec-mem-refs",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A one-word instruction adds to R1 a memory operand reached by memory-indirect addressing; the result goes to R1. Total memory references, including the fetch?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "Fetch the instruction (1), read the operand's address from memory (2), read the operand (3). The result goes to a register, so there is no write. Forgetting the indirection level gives 2."
+ },
+ {
+  "node_id": "coa-exec-endian",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The 32-bit value 0x12345678 is stored at address 100 on a little-endian machine. Which byte is at address 100?",
+  "options": [
+   "0x12",
+   "0x78",
+   "0x34",
+   "0x56"
+  ],
+  "answer": 1,
+  "explanation": "Little-endian puts the least significant byte at the lowest address: 100 holds 0x78, 101 0x56, 102 0x34, 103 0x12. A big-endian machine would put 0x12 at 100."
+ },
+ {
+  "node_id": "coa-exec-endian",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does endianness change?",
+  "options": [
+   "The order of bits within each byte",
+   "The order of elements in an array",
+   "The order of bytes within a multi-byte value",
+   "The order of instructions in memory"
+  ],
+  "answer": 2,
+  "explanation": "Endianness decides which byte of a multi-byte value sits at the lowest address. Bits inside a byte, array elements and instruction sequence keep the same order on both kinds of machine."
+ },
+ {
+  "node_id": "coa-exec-alignment",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A k-byte value is aligned when its address is:",
+  "options": [
+   "Even",
+   "A multiple of the word size squared",
+   "Any address in byte-addressable memory",
+   "A multiple of k"
+  ],
+  "answer": 3,
+  "explanation": "Alignment means the address is a multiple of the value's size, so it never straddles two memory words. Even is enough only for 2-byte values; byte addressing allows misaligned addresses but they may cost two accesses or trap."
+ },
+ {
+  "node_id": "coa-exec-alignment",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which addresses are aligned for an 8-byte double?",
+  "options": [
+   "0x1004",
+   "0x1008",
+   "0x2000",
+   "0x100C"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Aligned for 8 bytes means divisible by 8, i.e. the last hex digit is 0 or 8. 0x1008 and 0x2000 qualify. 0x1004 and 0x100C end in 4: they are aligned for a 4-byte int but not for an 8-byte double."
+ },
+ {
+  "node_id": "coa-exec-stack-ops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When CALL executes, which return address does it save on the stack?",
+  "options": [
+   "The address of the instruction after the CALL",
+   "The address of the CALL itself",
+   "The address of the subroutine",
+   "The current top-of-stack address"
+  ],
+  "answer": 0,
+  "explanation": "The PC has already been advanced past the CALL during fetch, and that value is pushed. RET pops it, so execution resumes just after the call instead of repeating it."
+ },
+ {
+  "node_id": "coa-exec-stack-ops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "If CALL saved the return address in one fixed register instead of on a stack, what would break?",
+  "options": [
+   "Simple calls with no nesting would fail",
+   "Nested and recursive calls would lose earlier return addresses",
+   "Arguments could no longer be passed in registers",
+   "Interrupts could never be enabled"
+  ],
+  "answer": 1,
+  "explanation": "Each new CALL overwrites the single register, so an inner call destroys the outer call's return address. A single level of call works fine; a stack keeps one return address per active call."
+ },
+ {
+  "node_id": "coa-exec-flags",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In 8-bit two's complement, 0x7F + 0x01 gives 0x80. Which flag signals that the signed result is wrong?",
+  "options": [
+   "Carry",
+   "Zero",
+   "Overflow",
+   "Parity"
+  ],
+  "answer": 2,
+  "explanation": "127 + 1 = 128 does not fit in signed 8 bits, and the result reads as −128, so the overflow flag is set. No carry leaves bit 7 (0x7F + 0x01 = 0x80 < 0x100), so carry stays 0."
+ },
+ {
+  "node_id": "coa-exec-flags",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "An 8-bit ALU adds 0x80 + 0x80 and stores 0x00. Which flags are set?",
+  "options": [
+   "Zero",
+   "Overflow",
+   "Sign (negative)",
+   "Carry"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Unsigned 128 + 128 = 256 leaves a carry out and an 8-bit result of 0, so carry and zero are set. Signed −128 + −128 = −256 does not fit, so overflow is set. The result 0x00 has bit 7 = 0, so the sign flag is clear."
+ },
+ {
+  "node_id": "coa-control",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which kind of control unit generates control signals fastest?",
+  "options": [
+   "Horizontal microprogrammed",
+   "Hardwired",
+   "Vertical microprogrammed",
+   "Nanoprogrammed"
+  ],
+  "answer": 1,
+  "explanation": "Hardwired control produces signals directly from logic gates, with no control-store read per step. Every microprogrammed design must fetch a control word from memory first, and vertical and nano designs add decoding or a second level."
+ },
+ {
+  "node_id": "coa-control",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of microprogrammed control compared with hardwired control?",
+  "options": [
+   "Slower, since each step reads a control word",
+   "Needs no control memory",
+   "The usual choice in RISC processors",
+   "Easier to modify or extend with new instructions"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Changing a microprogrammed unit means rewriting the control store, while hardwired logic must be redesigned. The price is speed, since each step fetches a control word from that store. RISC usually uses hardwired control."
+ },
+ {
+  "node_id": "coa-datapath",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a single-bus datapath, how many values can be transferred over the bus in one clock step?",
+  "options": [
+   "Two",
+   "Three",
+   "One",
+   "As many as there are registers"
+  ],
+  "answer": 2,
+  "explanation": "A single shared bus can be driven by only one source at a time, so it carries one value per step. That is why one ALU operation needs several steps on such a datapath."
+ },
+ {
+  "node_id": "coa-datapath",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a single-bus datapath, why does R3 ← R1 + R2 need a temporary register (Y) at the ALU input?",
+  "options": [
+   "The ALU cannot read general-purpose registers",
+   "Y stores the result for the next instruction",
+   "Y holds the opcode during execution",
+   "The bus carries only one operand per step, so one must be held"
+  ],
+  "answer": 3,
+  "explanation": "R1 is moved over the bus into Y in one step; in the next step R2 goes over the bus to the other ALU input while Y supplies the first. Without Y the two operands could never reach the ALU together."
+ },
+ {
+  "node_id": "coa-datapath-regs",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which register holds the address that is sent to memory?",
+  "options": [
+   "MAR",
+   "MDR",
+   "IR",
+   "PC"
+  ],
+  "answer": 0,
+  "explanation": "The memory address register (MAR) drives the address lines. MDR holds the data going to or coming from memory, IR the current instruction, and PC the address of the next instruction."
+ },
+ {
+  "node_id": "coa-datapath-regs",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When the CPU reads a word from memory, where does the data arrive first?",
+  "options": [
+   "MAR",
+   "MDR",
+   "IR",
+   "PC"
+  ],
+  "answer": 1,
+  "explanation": "Data from memory always lands in the memory data register first. During an instruction fetch it is then copied to IR (IR ← MDR); MAR only carries the address."
+ },
+ {
+  "node_id": "coa-datapath-single-bus",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In Hamacher's single-bus datapath, the ALU output is held in which register before being put on the bus?",
+  "options": [
+   "Y",
+   "MDR",
+   "Z",
+   "MAR"
+  ],
+  "answer": 2,
+  "explanation": "Y holds one ALU input and Z holds the ALU output. In the step the ALU computes, the bus is busy carrying the other operand, so the result waits in Z and goes onto the bus in the next step."
+ },
+ {
+  "node_id": "coa-datapath-single-bus",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On a single-bus datapath with Y and Z registers, how many control steps does the execute phase of R3 ← R1 + R2 take?",
+  "options": [
+   "1",
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "Step 1: R1out, Yin. Step 2: R2out, SelectY, Add, Zin. Step 3: Zout, R3in. Each step puts only one value on the bus. A three-bus datapath could do the same in one step."
+ },
+ {
+  "node_id": "coa-datapath-multi-bus",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "On a three-bus datapath, R3 ← R1 + R2 can complete in how many control steps?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "Two buses carry R1 and R2 to the ALU inputs and the third carries the result to R3, all in the same step. No temporary Y or Z register is needed."
+ },
+ {
+  "node_id": "coa-datapath-multi-bus",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does a three-bus datapath need that a single-bus datapath does not?",
+  "options": [
+   "A larger control store",
+   "A register file with two read ports and one write port",
+   "A wider instruction register",
+   "A separate cache for each bus"
+  ],
+  "answer": 1,
+  "explanation": "To read two operands and write a result in one step, the register file must offer two outputs and one input at once. The cost is extra hardware and wiring; nothing about the control store or IR has to change."
+ },
+ {
+  "node_id": "coa-datapath-micro-ops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A micro-operation is best described as:",
+  "options": [
+   "A complete machine instruction",
+   "A subroutine in the operating system",
+   "An elementary register transfer done in one control step",
+   "One stage of a five-stage pipeline"
+  ],
+  "answer": 2,
+  "explanation": "Micro-operations such as MAR ← PC or Z ← Y + bus are the smallest transfers the datapath performs in one clock step. A machine instruction is a sequence of them, so counting them gives its cycle count."
+ },
+ {
+  "node_id": "coa-datapath-micro-ops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On a single-bus datapath, which pair of control signals cannot be active in the same step?",
+  "options": [
+   "PCout and MARin",
+   "MDRout and IRin",
+   "Zout and R3in",
+   "R1out and R2out"
+  ],
+  "answer": 3,
+  "explanation": "Two 'out' signals would both drive the one bus, a conflict. Each other pair is one source driving the bus and one destination loading from it, which is exactly what a single step allows."
+ },
+ {
+  "node_id": "coa-datapath-alu",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT an operation performed by the ALU?",
+  "options": [
+   "Reading a word from memory",
+   "XOR of two operands",
+   "Shift left",
+   "Increment"
+  ],
+  "answer": 0,
+  "explanation": "The ALU does arithmetic (add, subtract, increment) and logic (AND, OR, XOR, NOT, shifts) on values given to it. Reading memory is done by the memory unit through MAR and MDR."
+ },
+ {
+  "node_id": "coa-datapath-alu",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the result of a 1-bit ARITHMETIC right shift of the 8-bit value 11110000?",
+  "options": [
+   "01111000",
+   "11111000",
+   "11100000",
+   "00001111"
+  ],
+  "answer": 1,
+  "explanation": "An arithmetic right shift copies the sign bit into the vacated position, so a negative number stays negative: 11111000 (−16 ÷ 2 = −8). A logical right shift would insert 0 and give 01111000."
+ },
+ {
+  "node_id": "coa-datapath-bus-arb",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which bus arbitration scheme is fastest but needs the most control lines?",
+  "options": [
+   "Daisy chaining",
+   "Polling",
+   "Independent requests",
+   "Round-robin token passing"
+  ],
+  "answer": 2,
+  "explanation": "With independent requests every master has its own request and grant lines, so the arbiter sees all requests at once and grants immediately. Daisy chaining shares one line and polling cycles through devices, which is cheaper but slower."
+ },
+ {
+  "node_id": "coa-datapath-bus-arb",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about daisy-chain bus arbitration are true?",
+  "options": [
+   "A device far from the arbiter can starve",
+   "It is the fastest arbitration scheme",
+   "Each device has its own request line to the arbiter",
+   "Priority is fixed by position in the chain"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "The grant passes from device to device, so the one nearest the arbiter always wins and distant devices can starve. All devices share one request line, which keeps it simple and cheap but not fast."
+ },
+ {
+  "node_id": "coa-micro",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which style of microprogramming encodes control signals into fields that must be decoded?",
+  "options": [
+   "Horizontal",
+   "Hardwired",
+   "Nanoprogrammed only",
+   "Vertical"
+  ],
+  "answer": 3,
+  "explanation": "Vertical microinstructions pack mutually exclusive signals into short encoded fields that decoders expand. Horizontal ones give each signal its own bit, and hardwired control has no microinstructions at all."
+ },
+ {
+  "node_id": "coa-micro",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compared with vertical microprogramming, horizontal microprogramming has:",
+  "options": [
+   "Fewer total bits in the control store",
+   "More signals active in one microinstruction",
+   "Field decoders between control store and datapath",
+   "Wider control words"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Horizontal uses one bit per signal, so words are wide and any combination can be active together. It needs no decoders, which is the vertical style's feature. Wider words mean more control-store bits, not fewer."
+ },
+ {
+  "node_id": "coa-micro-hardwired",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A hardwired control unit generates control signals from:",
+  "options": [
+   "Logic driven by the opcode, a step counter and the flags",
+   "Microinstructions read from a control store",
+   "A table stored in main memory",
+   "Software routines in the operating system"
+  ],
+  "answer": 0,
+  "explanation": "Hardwired control is a fixed circuit: the decoded opcode, the current step from a counter and the condition flags feed logic that outputs the signals directly. A control store is the microprogrammed alternative."
+ },
+ {
+  "node_id": "coa-micro-hardwired",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about hardwired control are true?",
+  "options": [
+   "Adding an instruction means redesigning the logic",
+   "It is the usual choice in classic CISC designs",
+   "It is faster than microprogrammed control",
+   "It needs a control store to hold signals"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Signals come straight from gates, so it is fast, but the logic is fixed and changing it means a redesign. Control stores belong to microprogrammed units, which classic CISC machines typically used."
+ },
+ {
+  "node_id": "coa-micro-control-store",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A control store holds 256 microinstructions, each 32 bits wide. What is its size in bytes?",
+  "answer": 1024,
+  "explanation": "Size = 256 × 32 bits = 8192 bits = 8192 ÷ 8 = 1024 bytes."
+ },
+ {
+  "node_id": "coa-micro-control-store",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A control store holds 1024 microinstructions, each 48 bits wide. How wide must the control address register (CAR) be?",
+  "options": [
+   "48 bits",
+   "10 bits",
+   "1024 bits",
+   "58 bits"
+  ],
+  "answer": 1,
+  "explanation": "The CAR addresses one of 1024 words, so it needs log2 1024 = 10 bits. The 48-bit word width decides the width of the data read out, not of the address."
+ },
+ {
+  "node_id": "coa-micro-horizontal",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A purely horizontal microinstruction must control 48 independent signals. How many bits does its control field need?",
+  "options": [
+   "6",
+   "24",
+   "48",
+   "96"
+  ],
+  "answer": 2,
+  "explanation": "Horizontal microcode uses one bit per control signal, so 48 signals need 48 bits. 6 bits (⌈log2 48⌉) would be a fully encoded vertical field that could raise only one signal at a time."
+ },
+ {
+  "node_id": "coa-micro-horizontal",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is horizontal microcode fast?",
+  "options": [
+   "Its words are narrower than vertical ones",
+   "It bypasses the control store",
+   "It needs no control address register",
+   "Each bit drives its signal directly, with no decoding"
+  ],
+  "answer": 3,
+  "explanation": "With one bit per signal the control word goes straight to the datapath, so there is no decoder delay, and many signals can be active together. Its words are wider, not narrower, and it still reads from a control store addressed by the CAR."
+ },
+ {
+  "node_id": "coa-micro-vertical",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A vertical microcode field selects one of 7 mutually exclusive signals, with one extra code meaning 'none'. How many bits does the field need?",
+  "options": [
+   "3",
+   "7",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "7 signals + 1 'none' code = 8 codes, and ⌈log2 8⌉ = 3 bits. One-hot would need 7 bits; 2 bits give only 4 codes."
+ },
+ {
+  "node_id": "coa-micro-vertical",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A vertical microcode field must select one of 8 mutually exclusive signals, and one code is reserved for 'none'. How many bits are needed?",
+  "options": [
+   "3",
+   "4",
+   "8",
+   "9"
+  ],
+  "answer": 1,
+  "explanation": "8 signals + 1 'none' = 9 codes, and 3 bits give only 8, so ⌈log2 9⌉ = 4 bits. Forgetting the 'none' code gives the tempting 3."
+ },
+ {
+  "node_id": "coa-micro-sequencing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In straight-line microcode with no branch, where does the next microinstruction address come from?",
+  "options": [
+   "The opcode mapping logic",
+   "The branch address field",
+   "CAR + 1",
+   "The program counter"
+  ],
+  "answer": 2,
+  "explanation": "The sequencer normally increments the control address register. Mapping is used once per instruction to jump to its routine, the branch field on a microbranch, and the PC belongs to the machine-instruction level."
+ },
+ {
+  "node_id": "coa-micro-sequencing",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are standard sources of the next microinstruction address?",
+  "options": [
+   "Mapping the opcode to its routine's start",
+   "The operand address field of the machine instruction",
+   "Incrementing the CAR",
+   "The branch field, chosen by a condition"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A sequencer picks among CAR + 1, a branch target in the microinstruction (taken when its condition holds) and the opcode mapping. The machine instruction's operand address names data in main memory, not a control-store location."
+ },
+ {
+  "node_id": "coa-micro-word-size",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A control store has 256 words. How many bits does the next-address field of a microinstruction need?",
+  "options": [
+   "256",
+   "16",
+   "7",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": "The next-address field must name any of 256 control-store words, so it needs log2 256 = 8 bits. 7 bits reach only 128 words."
+ },
+ {
+  "node_id": "coa-micro-word-size",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "A microinstruction has 20 control bits, 3 condition-select bits and a next-address field. The control store holds 512 words. How wide is the microinstruction in bits?",
+  "answer": 32,
+  "explanation": "Next-address bits = log2 512 = 9. Width = 20 + 3 + 9 = 32 bits. Using 512 instead of log2 512 for the address field is the trap."
+ },
+ {
+  "node_id": "coa-risc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is a characteristic of RISC processors?",
+  "options": [
+   "Load-store architecture",
+   "Many complex variable-length instructions",
+   "Memory operands in arithmetic instructions",
+   "Microprogrammed control as the norm"
+  ],
+  "answer": 0,
+  "explanation": "RISC lets only loads and stores touch memory and keeps instructions simple, fixed-length and hardwired. The other three describe CISC."
+ },
+ {
+  "node_id": "coa-risc",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are typical of CISC rather than RISC?",
+  "options": [
+   "Microprogrammed control",
+   "Variable-length instructions",
+   "A large register file",
+   "Arithmetic instructions with memory operands"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "CISC packs complex operations into variable-length instructions that can work on memory, and typically implements them in microcode. A large register file, such as 32 registers, is the RISC trait."
+ },
+ {
+  "node_id": "coa-risc-load-store",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a load-store architecture, which instructions access data memory?",
+  "options": [
+   "All arithmetic instructions",
+   "Only load and store instructions",
+   "Only branch instructions",
+   "Any instruction with an immediate"
+  ],
+  "answer": 1,
+  "explanation": "Load-store means arithmetic works only on registers; data moves between memory and registers only through loads and stores. This keeps the other instructions simple and single-cycle."
+ },
+ {
+  "node_id": "coa-risc-load-store",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On a load-store machine, what is the minimum number of instructions to compute M[X] ← M[X] + R1?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "Load M[X] into a register, add R1 to it, store it back: 3 instructions. A CISC machine with memory operands could do it in one, but here ADD cannot touch memory."
+ },
+ {
+  "node_id": "coa-risc-regs",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why do RISC processors usually provide many registers (often 32)?",
+  "options": [
+   "Because instructions cannot use immediates",
+   "To allow memory operands in arithmetic",
+   "Because they lack a stack pointer",
+   "To keep operands in registers and avoid memory accesses"
+  ],
+  "answer": 3,
+  "explanation": "Since only loads and stores reach memory, many registers let the compiler keep values close and reuse them, cutting slow memory traffic. Memory operands in arithmetic are a CISC feature."
+ },
+ {
+  "node_id": "coa-risc-regs",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An instruction format has three register fields. Growing the register file from 32 to 64 registers costs how many extra instruction bits?",
+  "options": [
+   "3",
+   "1",
+   "6",
+   "32"
+  ],
+  "answer": 0,
+  "explanation": "Each register field grows from log2 32 = 5 to log2 64 = 6 bits, one extra bit per field. Three fields cost 3 bits. Counting only one field gives 1."
+ },
+ {
+  "node_id": "coa-risc-fixed-length",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A RISC processor has 4-byte fixed-length instructions in byte-addressed memory. By how much does the PC advance after each sequential fetch?",
+  "options": [
+   "1",
+   "4",
+   "2",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "Every instruction is 4 bytes, so the next one always starts 4 bytes later. Fixed length lets the PC advance by a constant before the instruction is even decoded."
+ },
+ {
+  "node_id": "coa-risc-fixed-length",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are consequences of using fixed-length instructions?",
+  "options": [
+   "The next instruction's start is known before decoding",
+   "Simpler decoding",
+   "Support for many complex addressing modes",
+   "Smaller code size"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Fixed length means every instruction starts at a known boundary with few formats, so decoding is simple and fetch can run ahead. The costs are larger code (short instructions are padded) and little room for complex modes."
+ },
+ {
+  "node_id": "coa-risc-modes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which addressing mode is typical of CISC but usually absent from RISC?",
+  "options": [
+   "Register",
+   "Immediate",
+   "Memory indirect",
+   "Base plus displacement"
+  ],
+  "answer": 2,
+  "explanation": "Memory indirect needs two memory accesses for one operand, which does not fit a simple single-cycle pipeline. RISC keeps register, immediate and base + displacement, which cover nearly all compiler needs."
+ },
+ {
+  "node_id": "coa-risc-modes",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does RISC deliberately offer only a few simple addressing modes?",
+  "options": [
+   "Compilers cannot use complex modes",
+   "Memory accesses are free in RISC",
+   "It reduces the number of registers needed",
+   "Simple modes keep decoding and pipelining easy"
+  ],
+  "answer": 3,
+  "explanation": "Complex modes mean variable timing and extra memory accesses, which break the one-instruction-per-cycle pipeline. Compilers can synthesize them from simple instructions when needed, so little is lost."
+ },
+ {
+  "node_id": "coa-risc-control",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which control unit type do RISC processors usually use?",
+  "options": [
+   "Hardwired",
+   "Horizontal microprogrammed",
+   "Vertical microprogrammed",
+   "Nanoprogrammed"
+  ],
+  "answer": 0,
+  "explanation": "RISC instructions are few and simple, so hardwired logic can generate their signals quickly. Microprogrammed control suits the many complex instructions of CISC."
+ },
+ {
+  "node_id": "coa-risc-control",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "RISC aims at 'one instruction per cycle'. What does that mean?",
+  "options": [
+   "Each instruction finishes all stages in one cycle",
+   "Throughput of about one instruction per cycle, via pipelining",
+   "The clock is slowed so instructions fit in a cycle",
+   "No instruction ever accesses memory"
+  ],
+  "answer": 1,
+  "explanation": "Each instruction still passes through several pipeline stages, so its latency is several cycles. Overlapping them lets one instruction complete per cycle on average, giving CPI close to 1."
+ },
+ {
+  "node_id": "coa-pipeline",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does pipelining mainly improve?",
+  "options": [
+   "Latency of a single instruction",
+   "Size of the instruction set",
+   "Number of registers",
+   "Instruction throughput"
+  ],
+  "answer": 3,
+  "explanation": "Pipelining overlaps the stages of successive instructions so that one can complete every cycle. Each instruction still passes through every stage, so its own latency is not reduced."
+ },
+ {
+  "node_id": "coa-pipeline",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about pipelining are true?",
+  "options": [
+   "It does not reduce a single instruction's latency, and latches can increase it",
+   "Every program speeds up by exactly the number of stages",
+   "Each instruction now finishes all its stages in one cycle",
+   "It raises the number of instructions completed per unit time"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Overlap raises throughput, but one instruction still takes k stages, each padded to the slowest stage plus a latch, so its latency can grow. Fill time, unequal stages and hazards keep the speedup below k."
+ },
+ {
+  "node_id": "coa-pipe-perf",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A 5-stage pipeline with no stalls executes 100 instructions. How many clock cycles does it take?",
+  "answer": 104,
+  "explanation": "Total cycles = k + n − 1 = 5 + 100 − 1 = 104: 5 cycles for the first instruction to fill the pipeline, then one more instruction finishes every cycle."
+ },
+ {
+  "node_id": "coa-pipe-perf",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these keep the speedup of a k-stage pipeline below k?",
+  "options": [
+   "Stalls from hazards",
+   "Unequal stage delays",
+   "Latch (buffer) delay between stages",
+   "Running a very large number of instructions"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Unequal stages force the clock to the slowest one, latches add delay to every cycle, and stalls add cycles. A very large n is what makes speedup approach k, since the fill time of k − 1 cycles gets amortized."
+ },
+ {
+  "node_id": "coa-pipe-perf-cycle-time",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A pipeline has stages of 3 ns, 5 ns and 4 ns, with a 1 ns latch delay. What is the clock period?",
+  "options": [
+   "6 ns",
+   "5 ns",
+   "12 ns",
+   "13 ns"
+  ],
+  "answer": 0,
+  "explanation": "Clock period = slowest stage + latch delay = 5 + 1 = 6 ns. Every stage gets the same period, so the 3 ns and 4 ns stages sit idle part of each cycle. 12 ns is the unpipelined sum."
+ },
+ {
+  "node_id": "coa-pipe-perf-cycle-time",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Stages take 2, 8, 2 and 2 ns (latch delay ignored). The 8 ns stage is split into two 4 ns stages. What is the new clock period?",
+  "options": [
+   "2 ns",
+   "4 ns",
+   "8 ns",
+   "3.6 ns"
+  ],
+  "answer": 1,
+  "explanation": "The clock period is set by the slowest stage. After the split, the slowest stage is 4 ns, so the period drops from 8 to 4 ns. It cannot reach 2 ns while any 4 ns stage remains."
+ },
+ {
+  "node_id": "coa-pipe-perf-total-time",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With no stalls, how many cycles do n instructions take on a k-stage pipeline?",
+  "options": [
+   "n × k",
+   "k + n",
+   "k + n − 1",
+   "n − k + 1"
+  ],
+  "answer": 2,
+  "explanation": "The first instruction needs k cycles to fill the pipeline, and each of the remaining n − 1 instructions finishes one cycle later. n × k is the unpipelined count."
+ },
+ {
+  "node_id": "coa-pipe-perf-total-time",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 6-stage pipeline with a 2 ns clock runs 10 instructions with no stalls. What is the total time?",
+  "options": [
+   "32 ns",
+   "20 ns",
+   "120 ns",
+   "30 ns"
+  ],
+  "answer": 3,
+  "explanation": "Cycles = k + n − 1 = 6 + 10 − 1 = 15, and 15 × 2 ns = 30 ns. Using k + n gives 32 ns; 120 ns is the unpipelined n × k cycles."
+ },
+ {
+  "node_id": "coa-pipe-perf-speedup",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a very large number of instructions, a k-stage pipeline with equal stages, no latch delay and no stalls has a speedup approaching:",
+  "options": [
+   "k",
+   "1",
+   "k − 1",
+   "2k"
+  ],
+  "answer": 0,
+  "explanation": "Speedup = n·k ÷ (k + n − 1), which tends to k as n grows, because the k − 1 fill cycles become negligible."
+ },
+ {
+  "node_id": "coa-pipe-perf-speedup",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An unpipelined instruction takes 10 ns. It is split into 5 stages of 2 ns, with a 0.5 ns latch after each. What is the speedup for a large number of instructions?",
+  "options": [
+   "5",
+   "4",
+   "2.5",
+   "4.5"
+  ],
+  "answer": 1,
+  "explanation": "Pipelined cycle = 2 + 0.5 = 2.5 ns, so speedup = 10 ÷ 2.5 = 4. The latch delay is why it falls short of the ideal 5."
+ },
+ {
+  "node_id": "coa-pipe-perf-cpi-stalls",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "20% of instructions are branches costing 2 stall cycles each; there are no other stalls. What is the pipelined CPI?",
+  "options": [
+   "1.2",
+   "2.0",
+   "1.4",
+   "0.4"
+  ],
+  "answer": 2,
+  "explanation": "Average stalls per instruction = 0.2 × 2 = 0.4, so CPI = 1 + 0.4 = 1.4. 0.4 is only the stall part, not the CPI."
+ },
+ {
+  "node_id": "coa-pipe-perf-cpi-stalls",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A balanced 5-stage pipeline has 0.25 stall cycles per instruction. Ignoring latch delay, what is its speedup over the unpipelined machine?",
+  "options": [
+   "5",
+   "3.75",
+   "6.25",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "Speedup = depth ÷ (1 + stalls per instruction) = 5 ÷ 1.25 = 4. Stalls raise CPI from 1 to 1.25, so the ideal 5 is not reached; subtracting the stall from 5 gives the wrong 3.75."
+ },
+ {
+  "node_id": "coa-pipe-perf-throughput",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In steady state, a pipeline with a 2 ns clock and no stalls completes instructions at what rate?",
+  "options": [
+   "500 million per second",
+   "2 billion per second",
+   "250 million per second",
+   "100 million per second"
+  ],
+  "answer": 0,
+  "explanation": "One instruction completes per cycle, so throughput = 1 ÷ 2 ns = 0.5 × 10^9 = 500 million instructions per second."
+ },
+ {
+  "node_id": "coa-pipe-perf-throughput",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Stages take 4 ns each with a 1 ns latch (cycle 5 ns). Splitting every stage in half gives a 3 ns cycle. By what factor does throughput rise?",
+  "options": [
+   "2×",
+   "About 1.67×",
+   "1.5×",
+   "1.25×"
+  ],
+  "answer": 1,
+  "explanation": "Throughput = 1 ÷ cycle, so it rises by 5 ÷ 3 ≈ 1.67. It is not 2× because the 1 ns latch delay is not halved; it is paid in every cycle however deep the pipeline is."
+ },
+ {
+  "node_id": "coa-pipe-perf-non-pipelined",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Without a pipeline, how long does one instruction take?",
+  "options": [
+   "The slowest stage delay × number of stages",
+   "The slowest stage delay + latch delay",
+   "The sum of all stage delays",
+   "The sum of stage delays plus one latch per stage"
+  ],
+  "answer": 2,
+  "explanation": "An unpipelined processor runs the stages one after another with no inter-stage latches, so time = Σ stage delays. Slowest × k and the latch terms describe the pipelined machine."
+ },
+ {
+  "node_id": "coa-pipe-perf-non-pipelined",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Stage delays are 2, 3 and 5 ns, and a pipelined version would add a 1 ns latch per stage. How long do 10 instructions take WITHOUT pipelining?",
+  "options": [
+   "130 ns",
+   "60 ns",
+   "120 ns",
+   "100 ns"
+  ],
+  "answer": 3,
+  "explanation": "Unpipelined time per instruction = 2 + 3 + 5 = 10 ns, with no latches, so 10 instructions take 100 ns. Adding latches gives 130 ns; 60 ns uses the pipelined cycle of 6 ns."
+ },
+ {
+  "node_id": "coa-hazards",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which type of hazard is caused by branch instructions?",
+  "options": [
+   "Control hazard",
+   "Structural hazard",
+   "RAW data hazard",
+   "WAW data hazard"
+  ],
+  "answer": 0,
+  "explanation": "Until a branch is resolved, the pipeline does not know which instruction to fetch next, which is a control hazard. Structural hazards come from shared hardware and data hazards from register dependences."
+ },
+ {
+  "node_id": "coa-hazards",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Operand forwarding (bypassing) is designed to reduce stalls from which hazards?",
+  "options": [
+   "Control hazards",
+   "RAW data hazards",
+   "Structural hazards",
+   "WAR anti-dependences"
+  ],
+  "answer": 1,
+  "explanation": "Forwarding passes a result straight to a later instruction that needs it, which removes most read-after-write stalls. It does nothing for branches or busy hardware, and WAR is a false dependence that renaming removes."
+ },
+ {
+  "node_id": "coa-hazards-structural",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Instruction fetch and a data load need the single memory port in the same cycle. What kind of hazard is this?",
+  "options": [
+   "Control",
+   "RAW",
+   "Structural",
+   "WAW"
+  ],
+  "answer": 2,
+  "explanation": "A structural hazard occurs when two instructions need the same hardware resource in the same cycle. No data dependence or branch is involved."
+ },
+ {
+  "node_id": "coa-hazards-structural",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which change removes the fetch-versus-load memory conflict without stalling?",
+  "options": [
+   "Operand forwarding",
+   "Branch prediction",
+   "Register renaming",
+   "Separate instruction and data caches"
+  ],
+  "answer": 3,
+  "explanation": "A structural hazard is fixed by duplicating the contested resource: split I and D caches let fetch and data access proceed in the same cycle. Forwarding, prediction and renaming target data and control hazards."
+ },
+ {
+  "node_id": "coa-hazards-raw",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "I1: R1 ← R2 + R3, then I2: R4 ← R1 + R5. Which hazard can arise between them?",
+  "options": [
+   "RAW on R1",
+   "WAR on R1",
+   "WAW on R1",
+   "None"
+  ],
+  "answer": 0,
+  "explanation": "I2 reads R1, which I1 writes, so I2 must not read before I1 writes: a read-after-write, or true, data dependence."
+ },
+ {
+  "node_id": "coa-hazards-raw",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which techniques reduce or remove stall cycles caused by RAW hazards?",
+  "options": [
+   "Split instruction and data caches",
+   "Compiler scheduling of independent instructions between them",
+   "Operand forwarding",
+   "Register renaming"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Forwarding delivers the result early, and scheduling places useful work in the gap. RAW is a true dependence, so renaming cannot remove it (renaming removes WAR and WAW). Split caches fix a structural hazard."
+ },
+ {
+  "node_id": "coa-hazards-war",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "I1: R1 ← R2 + R3, then I2: R2 ← R4 + R5. What dependence exists between them?",
+  "options": [
+   "RAW on R2",
+   "WAR on R2",
+   "WAW on R1",
+   "RAW on R1"
+  ],
+  "answer": 1,
+  "explanation": "I1 reads R2 and the later I2 writes R2. If I2 wrote first, I1 would read the wrong value: write after read, an anti-dependence."
+ },
+ {
+  "node_id": "coa-hazards-war",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a simple in-order 5-stage pipeline that reads registers in ID and writes them in WB, can WAR hazards cause errors?",
+  "options": [
+   "Yes, on every anti-dependence",
+   "Yes, unless forwarding is enabled",
+   "No, earlier reads always happen before later writes",
+   "Only for load instructions"
+  ],
+  "answer": 2,
+  "explanation": "In order, the earlier instruction reads in its ID stage long before a later instruction reaches WB. WAR hazards need reordering, such as out-of-order execution, to become real."
+ },
+ {
+  "node_id": "coa-hazards-waw",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "I1: R1 ← R2 + R3, then I2: R1 ← R4 + R5. What dependence exists between them?",
+  "options": [
+   "RAW on R1",
+   "WAR on R1",
+   "None",
+   "WAW on R1"
+  ],
+  "answer": 3,
+  "explanation": "Both instructions write R1. If I2's write finished first, I1's write would leave a stale value in R1: write after write, an output dependence."
+ },
+ {
+  "node_id": "coa-hazards-waw",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When can a WAW hazard actually produce a wrong result?",
+  "options": [
+   "When a later write can complete before an earlier one",
+   "Whenever two instructions write the same register",
+   "Only when a branch lies between the writes",
+   "Only when both writes are loads"
+  ],
+  "answer": 0,
+  "explanation": "If writes always complete in program order, as in a simple pipeline with one write stage, the later value ends up in the register and WAW is harmless. It matters with out-of-order completion, e.g. a long FP unit."
+ },
+ {
+  "node_id": "coa-hazards-forwarding",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does operand forwarding do?",
+  "options": [
+   "Fetches the branch target early",
+   "Sends a result from a pipeline register straight to a later ALU input",
+   "Duplicates the memory port",
+   "Renames registers to physical registers"
+  ],
+  "answer": 1,
+  "explanation": "Forwarding takes a result that already sits in the EX/MEM or MEM/WB pipeline register and routes it to the ALU of a following instruction, so the instruction need not wait for write-back."
+ },
+ {
+  "node_id": "coa-hazards-forwarding",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the classic 5-stage pipeline (IF ID EX MEM WB) with full forwarding, LW R1, 0(R2) is followed directly by ADD R3, R1, R4. How many stall cycles?",
+  "options": [
+   "0",
+   "2",
+   "1",
+   "3"
+  ],
+  "answer": 2,
+  "explanation": "The loaded value is available only at the end of MEM, but ADD needs it at the start of EX, which is the same cycle. Forwarding cannot go back in time, so one stall is needed (the load-use hazard)."
+ },
+ {
+  "node_id": "coa-hazards-control",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a 5-stage pipeline, a branch's outcome and target are known at the end of stage 3, and the pipeline stalls until then. What is the branch penalty?",
+  "options": [
+   "3 cycles",
+   "1 cycle",
+   "5 cycles",
+   "2 cycles"
+  ],
+  "answer": 3,
+  "explanation": "The instructions fetched while the branch is in stages 2 and 3 cannot be trusted, so 3 − 1 = 2 cycles are lost per branch."
+ },
+ {
+  "node_id": "coa-hazards-control",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which instructions can cause control hazards?",
+  "options": [
+   "Return from subroutine",
+   "Conditional branch",
+   "Unconditional jump",
+   "Register-to-register ADD"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Any instruction that changes the PC can cause one: the next fetch happens before the target is known. Even an unconditional jump or return needs decoding or a stack read. An ADD changes no PC."
+ },
+ {
+  "node_id": "coa-hazards-branch-fix",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With 'predict not taken', what happens when a branch turns out to be taken?",
+  "options": [
+   "The wrongly fetched instructions are flushed",
+   "Nothing, since they are already correct",
+   "The branch is executed a second time",
+   "The pipeline stops permanently"
+  ],
+  "answer": 0,
+  "explanation": "The pipeline keeps fetching the fall-through path. If the branch is taken, those instructions were on the wrong path and are squashed, and fetch restarts at the target; the lost cycles are the penalty."
+ },
+ {
+  "node_id": "coa-hazards-branch-fix",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With a delayed branch, what happens to the instruction in the delay slot?",
+  "options": [
+   "It executes only when the branch is taken",
+   "It executes whether or not the branch is taken",
+   "It executes only when the branch is not taken",
+   "It is always discarded"
+  ],
+  "answer": 1,
+  "explanation": "The delay slot instruction always runs, so the compiler fills it with useful work that is needed on both paths (or a NOP). That is why it is not a form of prediction."
+ },
+ {
+  "node_id": "coa-hazards-renaming",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Register renaming eliminates which dependences?",
+  "options": [
+   "RAW only",
+   "RAW and WAR",
+   "WAR and WAW",
+   "Structural conflicts"
+  ],
+  "answer": 2,
+  "explanation": "WAR and WAW arise only because two instructions reuse a register name. Giving each new write its own physical register removes them. RAW is a true flow of data and stays."
+ },
+ {
+  "node_id": "coa-hazards-renaming",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "I1: R1 ← R2 × R3; I2: R2 ← R1 + R4; I3: R1 ← R5 − R6. After full register renaming, which dependence remains?",
+  "options": [
+   "WAW from I1 to I3 on R1",
+   "WAR from I1 to I2 on R2",
+   "WAR from I2 to I3 on R1",
+   "RAW from I1 to I2 on R1"
+  ],
+  "answer": 3,
+  "explanation": "I2 truly needs I1's result in R1, a RAW that no renaming can remove. The WAR on R2 (I1, I2), the WAW on R1 (I1, I3) and the WAR on R1 (I2, I3) are name conflicts that renaming removes."
+ }
+]

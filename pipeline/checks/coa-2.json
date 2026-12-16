@@ -1,0 +1,1652 @@
+[
+ {
+  "node_id": "coa-memory",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why can a memory hierarchy give close to cache speed at close to main-memory cost per bit?",
+  "options": [
+   "Programs show locality of reference",
+   "Every level is searched at the same time",
+   "DRAM is faster than SRAM",
+   "Caches are larger than main memory"
+  ],
+  "answer": 0,
+  "explanation": "Because programs reuse recent data (temporal) and touch nearby data (spatial), most accesses hit the small fast levels, while the bulk of the data sits in cheap slow levels."
+ },
+ {
+  "node_id": "coa-memory",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Moving down the hierarchy (registers → cache → main memory → disk), which of these increase?",
+  "options": [
+   "Access time",
+   "Speed of access",
+   "Capacity",
+   "Cost per bit"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Lower levels are larger and slower but cheaper per bit. Cost per bit and speed both fall, so only capacity and access time grow."
+ },
+ {
+  "node_id": "coa-amat",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Hit time 1 ns, miss rate 10%, miss penalty 20 ns. What is the AMAT?",
+  "options": [
+   "2 ns",
+   "3 ns",
+   "2.9 ns",
+   "21 ns"
+  ],
+  "answer": 1,
+  "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.1 × 20 = 3 ns. 2.9 ns comes from mixing in the h·T1 + (1 − h)·T2 form, which treats 20 ns as total access time rather than penalty."
+ },
+ {
+  "node_id": "coa-amat",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In AMAT = T1 + m1 × (T2 + m2 × Tmem) for a two-level cache, m2 must be L2's:",
+  "options": [
+   "Global miss rate (misses ÷ CPU accesses)",
+   "Hit rate",
+   "Local miss rate (misses ÷ L2 accesses)",
+   "Miss rate multiplied by m1"
+  ],
+  "answer": 2,
+  "explanation": "The bracket is already reached only on an L1 miss (weighted by m1), so m2 is the local miss rate of L2. Using the global rate there would count the L1 miss factor twice."
+ },
+ {
+  "node_id": "coa-amat-hit-ratio",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Out of 1000 cache accesses, 950 are hits. What is the miss rate, in percent?",
+  "answer": 5,
+  "explanation": "Hit ratio h = 950 ÷ 1000 = 0.95, so miss rate = 1 − h = 0.05 = 5%."
+ },
+ {
+  "node_id": "coa-amat-hit-ratio",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The hit ratio improves from 0.90 to 0.95. For the same number of accesses, the number of misses:",
+  "options": [
+   "Falls by about 10%",
+   "Falls by about 5%",
+   "Stays the same",
+   "Halves"
+  ],
+  "answer": 3,
+  "explanation": "Miss rate drops from 0.10 to 0.05, so misses halve. The 5-point gain in hit ratio looks small, but it is a 50% cut in misses, which is why small hit-ratio gains matter so much."
+ },
+ {
+  "node_id": "coa-amat-amat",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "L1 hit time 1 ns, L1 miss rate 0.1; L2 hit time 10 ns, L2 local miss rate 0.5; memory 100 ns. AMAT in ns?",
+  "answer": 7,
+  "explanation": "AMAT = T1 + m1 × (T2 + m2 × Tmem) = 1 + 0.1 × (10 + 0.5 × 100) = 1 + 0.1 × 60 = 7 ns."
+ },
+ {
+  "node_id": "coa-amat-amat",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Doubling L1 size lowers its miss rate but raises its hit time. Everything else fixed, AMAT then:",
+  "options": [
+   "May rise or fall, depending on the numbers",
+   "Always decreases",
+   "Always increases",
+   "Is unchanged, as miss penalty is unchanged"
+  ],
+  "answer": 0,
+  "explanation": "AMAT = hit time + miss rate × miss penalty. A lower miss rate helps but a higher hit time hurts every access, so the net effect depends on the values. Bigger is not automatically better."
+ },
+ {
+  "node_id": "coa-amat-simultaneous",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Simultaneous access: hit ratio 0.8, cache 10 ns, memory 100 ns. Average access time?",
+  "options": [
+   "30 ns",
+   "28 ns",
+   "38 ns",
+   "110 ns"
+  ],
+  "answer": 1,
+  "explanation": "In simultaneous (parallel) access, a hit costs T1 and a miss costs only T2: 0.8 × 10 + 0.2 × 100 = 8 + 20 = 28 ns. 30 ns would be the hierarchical answer."
+ },
+ {
+  "node_id": "coa-amat-simultaneous",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In simultaneous organisation, why does a miss cost T2 and not T1 + T2?",
+  "options": [
+   "The cache is skipped on predicted misses",
+   "T1 is treated as zero in this model",
+   "Memory is accessed in parallel with the cache, so its data arrives at T2",
+   "Misses are served from a write buffer"
+  ],
+  "answer": 2,
+  "explanation": "Both levels start together; on a miss the CPU just waits for the lower level, which finishes at T2. In hierarchical access the lower level starts only after the cache check, giving T1 + T2."
+ },
+ {
+  "node_id": "coa-amat-hierarchical",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Hierarchical access: hit ratio 0.9, cache 10 ns, memory 100 ns. Average access time?",
+  "options": [
+   "19 ns",
+   "29 ns",
+   "110 ns",
+   "20 ns"
+  ],
+  "answer": 3,
+  "explanation": "Tavg = h·T1 + (1 − h)(T1 + T2) = T1 + (1 − h)·T2 = 10 + 0.1 × 100 = 20 ns. 19 ns is the simultaneous answer (9 + 10)."
+ },
+ {
+  "node_id": "coa-amat-hierarchical",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Same h, T1 and T2. The hierarchical average time exceeds the simultaneous one by:",
+  "options": [
+   "(1 − h)·T1",
+   "Nothing; they are equal",
+   "(1 − h)·T2",
+   "h·T1"
+  ],
+  "answer": 0,
+  "explanation": "Hierarchical = T1 + (1 − h)T2; simultaneous = hT1 + (1 − h)T2. The difference is T1 − hT1 = (1 − h)T1: each miss also pays the cache check first."
+ },
+ {
+  "node_id": "coa-amat-local-global",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "L1 gets 1000 accesses and misses 50. L2 gets those 50 and misses 20. L2's local miss rate?",
+  "options": [
+   "2%",
+   "40%",
+   "5%",
+   "20%"
+  ],
+  "answer": 1,
+  "explanation": "Local miss rate = L2 misses ÷ accesses reaching L2 = 20 ÷ 50 = 40%. 2% (20 ÷ 1000) is L2's global miss rate."
+ },
+ {
+  "node_id": "coa-amat-local-global",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about local and global miss rates are true?",
+  "options": [
+   "L2's local miss rate is never lower than its global miss rate",
+   "For L1, local and global miss rates are equal",
+   "L2's global miss rate can exceed its local one",
+   "L2's global miss rate = L2 misses ÷ L2 accesses"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Global = local × fraction of CPU accesses reaching L2, and that fraction is ≤ 1, so global ≤ local. L1 sees every CPU access, so its two rates coincide. Misses ÷ L2 accesses is the local rate, not global."
+ },
+ {
+  "node_id": "coa-amat-miss-penalty",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A miss costs 20 cycles of latency plus 1 cycle per word transferred. Block = 8 words, bus = 1 word wide. Miss penalty?",
+  "options": [
+   "160 cycles",
+   "21 cycles",
+   "28 cycles",
+   "36 cycles"
+  ],
+  "answer": 2,
+  "explanation": "Penalty = latency + (block size ÷ bus width) × transfer time = 20 + 8 × 1 = 28 cycles. 160 wrongly pays the latency for every word."
+ },
+ {
+  "node_id": "coa-amat-miss-penalty",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Latency 20 cycles, 1 cycle per bus transfer, block = 8 words. The bus is widened from 1 word to 2 words. New miss penalty?",
+  "options": [
+   "14 cycles",
+   "28 cycles",
+   "12 cycles",
+   "24 cycles"
+  ],
+  "answer": 3,
+  "explanation": "Only the transfer term shrinks: 20 + (8 ÷ 2) × 1 = 24 cycles. Halving everything to 14 is the trap; the latency does not depend on bus width."
+ },
+ {
+  "node_id": "coa-cache-map",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A k-way set-associative cache has L lines. How many sets does it have?",
+  "options": [
+   "L ÷ k",
+   "L × k",
+   "k ÷ L",
+   "log2(L ÷ k)"
+  ],
+  "answer": 0,
+  "explanation": "Each set holds k lines (ways), so the number of sets is L ÷ k. log2 of that is the number of index bits, not the number of sets."
+ },
+ {
+  "node_id": "coa-cache-map",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Cache size and block size stay fixed while associativity doubles. What happens to the address fields?",
+  "options": [
+   "Index gains 1 bit and tag loses 1 bit",
+   "Index loses 1 bit and tag gains 1 bit",
+   "Tag and index are unchanged",
+   "Offset loses 1 bit"
+  ],
+  "answer": 1,
+  "explanation": "Doubling ways halves the number of sets, so index bits drop by 1; the address width and offset are fixed, so the tag grows by 1."
+ },
+ {
+  "node_id": "coa-cache-map-direct",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A direct-mapped cache has 16 lines. Main-memory block 37 goes to which line?",
+  "options": [
+   "2",
+   "7",
+   "5",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "Line = block number mod number of lines = 37 mod 16 = 5."
+ },
+ {
+  "node_id": "coa-cache-map-direct",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Direct-mapped cache with 8 lines, initially empty. Blocks 0, 8, 0, 8 are accessed in order. How many hits?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "0"
+  ],
+  "answer": 3,
+  "explanation": "0 mod 8 = 8 mod 8 = 0, so both blocks fight over line 0 and evict each other every time: 4 misses, 0 hits, though 7 lines sit empty. These are conflict misses."
+ },
+ {
+  "node_id": "coa-cache-map-fully-assoc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "32-bit byte addresses, 64-byte blocks, fully associative cache with 256 lines. How many tag bits?",
+  "options": [
+   "26",
+   "18",
+   "24",
+   "32"
+  ],
+  "answer": 0,
+  "explanation": "Fully associative has no index field: tag = 32 − offset = 32 − 6 = 26 bits. 18 would wrongly carve out 8 index bits for 256 lines."
+ },
+ {
+  "node_id": "coa-cache-map-fully-assoc",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which kinds of miss can still occur in a fully associative cache?",
+  "options": [
+   "Conflict",
+   "Compulsory",
+   "Capacity",
+   "None after the cache warms up"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Any block can go in any line, so conflict misses vanish. First-touch (compulsory) misses remain, and if the working set exceeds the cache, capacity misses remain too."
+ },
+ {
+  "node_id": "coa-cache-map-set-assoc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 4-way set-associative cache has 64 lines. Block 45 maps to which set?",
+  "options": [
+   "1",
+   "13",
+   "45",
+   "11"
+  ],
+  "answer": 1,
+  "explanation": "Sets = 64 ÷ 4 = 16; set = 45 mod 16 = 13. 1 comes from wrongly taking mod 4 (the ways), 45 from mod 64 (the lines)."
+ },
+ {
+  "node_id": "coa-cache-map-set-assoc",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For a cache with L lines, which statements about k-way set associativity are true?",
+  "options": [
+   "Raising k always lowers hit time",
+   "k = 1 is a direct-mapped cache",
+   "k = L is a direct-mapped cache",
+   "k = L is a fully associative cache"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "1-way means one line per set, i.e. direct mapped; L-way means a single set holding every line, i.e. fully associative. More ways need more comparators and a wider mux, so hit time tends to rise, not fall."
+ },
+ {
+  "node_id": "coa-cache-map-offset",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Byte-addressable memory, 32-byte cache blocks. How many offset bits?",
+  "options": [
+   "32",
+   "6",
+   "5",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "Offset bits = log2(block size in addressable units) = log2 32 = 5."
+ },
+ {
+  "node_id": "coa-cache-map-offset",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Word-addressable memory with 4-byte words, cache block = 32 bytes. How many offset bits?",
+  "options": [
+   "5",
+   "2",
+   "8",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "Each address names a word, so a block holds 32 ÷ 4 = 8 addressable units: log2 8 = 3 bits. 5 would be correct only for byte addressing."
+ },
+ {
+  "node_id": "coa-cache-map-tag-bits",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "32-bit byte address, 32 KB direct-mapped cache, 32-byte blocks. How many tag bits?",
+  "options": [
+   "17",
+   "15",
+   "22",
+   "27"
+  ],
+  "answer": 0,
+  "explanation": "Offset = log2 32 = 5. Lines = 32 KB ÷ 32 B = 1024, so index = 10. Tag = 32 − 10 − 5 = 17."
+ },
+ {
+  "node_id": "coa-cache-map-tag-bits",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Direct-mapped cache, 1024 lines, 17-bit tag, plus one valid and one dirty bit per line. Total tag-memory bits?",
+  "options": [
+   "17 × 1024",
+   "19 × 1024",
+   "18 × 1024",
+   "17 × 1024 + 2"
+  ],
+  "answer": 1,
+  "explanation": "Tag memory stores tag plus status bits for every line: (17 + 1 + 1) × 1024 = 19 × 1024. Forgetting the valid and dirty bits gives 17 × 1024."
+ },
+ {
+  "node_id": "coa-cache-map-comparators",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An 8-way set-associative cache has 20-bit tags. What comparators are needed?",
+  "options": [
+   "1 comparator of 160 bits",
+   "20 comparators of 8 bits",
+   "8 comparators of 20 bits",
+   "One per set, 20 bits each"
+  ],
+  "answer": 2,
+  "explanation": "All 8 ways of the selected set are checked in parallel, so k = 8 comparators, each as wide as the tag (20 bits)."
+ },
+ {
+  "node_id": "coa-cache-map-comparators",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A direct-mapped cache has 512 lines. How many tag comparators does it need?",
+  "options": [
+   "512",
+   "9",
+   "2",
+   "1"
+  ],
+  "answer": 3,
+  "explanation": "The index selects exactly one line, so only one tag comparison is ever needed. 512 comparators would be a fully associative cache of 512 lines."
+ },
+ {
+  "node_id": "coa-cache-sim",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The three classic categories of cache misses are:",
+  "options": [
+   "Compulsory, capacity, conflict",
+   "Cold, coherence, contention",
+   "Compulsory, coherence, capacity",
+   "Conflict, contention, capacity"
+  ],
+  "answer": 0,
+  "explanation": "The 3 Cs model splits misses into compulsory (first touch), capacity (working set too big) and conflict (blocks fighting over a set)."
+ },
+ {
+  "node_id": "coa-cache-sim",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which change reduces conflict misses but cannot reduce compulsory misses?",
+  "options": [
+   "Prefetching the next block",
+   "Increasing associativity",
+   "Increasing block size",
+   "Lowering the hit time"
+  ],
+  "answer": 1,
+  "explanation": "More ways let clashing blocks coexist, cutting conflict misses, but a block never seen before still misses. Larger blocks and prefetching bring data in early and so do cut compulsory misses; hit time does not affect miss counts."
+ },
+ {
+  "node_id": "coa-cache-sim-compulsory",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The very first reference to a block misses even in an infinitely large cache. This miss is called:",
+  "options": [
+   "Conflict",
+   "Capacity",
+   "Compulsory",
+   "Coherence"
+  ],
+  "answer": 2,
+  "explanation": "A block not yet in the cache must be fetched on first touch no matter how big the cache is: a compulsory (cold-start) miss."
+ },
+ {
+  "node_id": "coa-cache-sim-compulsory",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which changes can reduce compulsory misses?",
+  "options": [
+   "Larger block size",
+   "Higher associativity",
+   "Larger cache, same block size",
+   "Prefetching blocks before use"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Compulsory misses are first touches. Larger blocks and prefetching bring data in before its first use. A bigger cache or more ways cannot avoid the first access to a block that was never loaded."
+ },
+ {
+  "node_id": "coa-cache-sim-capacity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Misses that would still happen in a fully associative cache of the same size, apart from first-touch misses, are:",
+  "options": [
+   "Conflict misses",
+   "Write misses",
+   "Compulsory misses",
+   "Capacity misses"
+  ],
+  "answer": 3,
+  "explanation": "If even a fully associative cache of that size misses (and it is not a first touch), the cache simply cannot hold the working set: a capacity miss."
+ },
+ {
+  "node_id": "coa-cache-sim-capacity",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A loop's working set is 64 KB but the cache is 32 KB. Which can reduce its capacity misses?",
+  "options": [
+   "Write-back instead of write-through",
+   "Blocking (tiling) the loop to shrink the working set",
+   "Higher associativity, same size",
+   "A larger cache"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Capacity misses come from the working set exceeding cache size, so either grow the cache or shrink the working set. Capacity misses are defined against a fully associative cache, so more ways do not remove them; the write policy is unrelated."
+ },
+ {
+  "node_id": "coa-cache-sim-conflict",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Conflict misses occur when:",
+  "options": [
+   "Blocks mapping to the same set evict each other while other sets have room",
+   "The working set is larger than the whole cache",
+   "A block is referenced for the first time",
+   "A dirty block must be written back"
+  ],
+  "answer": 0,
+  "explanation": "Conflict misses come from the mapping, not the size: blocks share a set and push each other out even though the cache has free space elsewhere."
+ },
+ {
+  "node_id": "coa-cache-sim-conflict",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An 8-line cache, LRU, sees blocks 0, 8, 0, 8, … repeatedly. Changed from direct mapped to 2-way (same size), the later accesses:",
+  "options": [
+   "Hit every other time",
+   "All hit after the first two misses",
+   "All miss, as 0 and 8 still share a set",
+   "Still all miss"
+  ],
+  "answer": 1,
+  "explanation": "2-way gives 4 sets; 0 and 8 both map to set 0 but the set now has 2 ways, so both stay resident. Sharing a set is fine as long as the set has room."
+ },
+ {
+  "node_id": "coa-cache-sim-lru",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "One set, 2 ways, LRU, initially empty. Blocks A, B, A, C, B are accessed. How many misses?",
+  "options": [
+   "3",
+   "5",
+   "4",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "A miss, B miss, A hit (B is now LRU), C miss evicts B, B miss evicts A. Total 4 misses. FIFO would give 3 here, since it would evict A instead."
+ },
+ {
+  "node_id": "coa-cache-sim-lru",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the minimum number of bits per set needed to track exact LRU order in a 4-way set?",
+  "options": [
+   "2",
+   "8",
+   "4",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "There are 4! = 24 possible orderings of 4 ways, needing ⌈log2 24⌉ = 5 bits. 8 bits (a 2-bit counter per way) is a common implementation, but it is not the minimum."
+ },
+ {
+  "node_id": "coa-cache-sim-fifo-repl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When a full set needs a victim, FIFO replacement evicts the block that was:",
+  "options": [
+   "Loaded earliest",
+   "Used least recently",
+   "Used least often",
+   "Chosen at random"
+  ],
+  "answer": 0,
+  "explanation": "FIFO ignores use: it evicts the block that entered the set first, even if it was just accessed. Least recently used is LRU; least often used is LFU."
+ },
+ {
+  "node_id": "coa-cache-sim-fifo-repl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "One set, 2 ways, FIFO, initially empty. Blocks A, B, A, C, B are accessed. How many misses?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "answer": 1,
+  "explanation": "A miss, B miss, A hit (FIFO order unchanged), C miss evicts A (loaded first), B hit. Total 3. The tempting 4 is the LRU count, where the hit on A would have protected it."
+ },
+ {
+  "node_id": "coa-cache-sim-locality",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A loop counter i is read and updated in every iteration. Which locality does this show?",
+  "options": [
+   "No locality",
+   "Branch locality",
+   "Temporal locality",
+   "Spatial locality"
+  ],
+  "answer": 2,
+  "explanation": "The same item is reused soon and repeatedly: temporal locality. Spatial locality is about touching nearby addresses, as in walking through an array."
+ },
+ {
+  "node_id": "coa-cache-sim-locality",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Larger blocks exploit which locality, and what is the risk if they grow too large in a fixed-size cache?",
+  "options": [
+   "Temporal; hit time drops to zero",
+   "Temporal; conflict misses vanish",
+   "Spatial; compulsory misses rise",
+   "Spatial; fewer blocks fit, so misses can rise"
+  ],
+  "answer": 3,
+  "explanation": "Bigger blocks fetch neighbours (spatial locality) and cut compulsory misses. But with fixed cache size there are fewer blocks, so conflict/capacity misses and the miss penalty grow; past a point the miss rate rises."
+ },
+ {
+  "node_id": "coa-cache-sim-array-loops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An empty cache, 8 words per block. A 1024-word array, block-aligned, is read once in order. How many misses?",
+  "options": [
+   "128",
+   "1024",
+   "8",
+   "64"
+  ],
+  "answer": 0,
+  "explanation": "Each block brings in 8 consecutive words, so only the first word of each block misses: 1024 ÷ 8 = 128 misses."
+ },
+ {
+  "node_id": "coa-cache-sim-array-loops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A[64][64] stored row-major, 8 elements per block. Traversed column by column; every block is evicted before reuse. Misses?",
+  "options": [
+   "512",
+   "4096",
+   "64",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "Going down a column jumps a whole row each step, so every access lands in a different block, and since blocks are evicted before reuse, all 64 × 64 = 4096 accesses miss. 512 is the row-wise count."
+ },
+ {
+  "node_id": "coa-write-policy",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Write-allocate and no-write-allocate differ in how they handle:",
+  "options": [
+   "Write hits",
+   "Eviction of clean blocks",
+   "Write misses",
+   "Read misses"
+  ],
+  "answer": 2,
+  "explanation": "Both are write-miss policies: write-allocate fetches the block into the cache, no-write-allocate writes straight to memory. Write hits are governed by write-through vs write-back."
+ },
+ {
+  "node_id": "coa-write-policy",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about write policies are true?",
+  "options": [
+   "Write-back is usually paired with write-allocate",
+   "Write-through needs a dirty bit per line",
+   "Write-back sends every write to memory",
+   "Write-through is usually paired with no-write-allocate"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Write-back + allocate lets repeated writes hit in cache; write-through + no-allocate avoids fetching a block that memory already gets updated for. Write-through keeps memory current, so it needs no dirty bit; write-back writes memory only on eviction."
+ },
+ {
+  "node_id": "coa-write-policy-write-through",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a write-through cache, a write hit updates:",
+  "options": [
+   "Only main memory",
+   "Only the cache",
+   "The cache, and memory at eviction",
+   "Both the cache and main memory"
+  ],
+  "answer": 3,
+  "explanation": "Write-through propagates every write to memory as well as the cache, so memory always holds current data. Updating memory only at eviction is write-back."
+ },
+ {
+  "node_id": "coa-write-policy-write-through",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a write-through cache, evicting a block that was written while cached:",
+  "options": [
+   "Needs no write to memory",
+   "Invalidates memory's copy",
+   "Needs a write-back of the block",
+   "Always writes the block to memory"
+  ],
+  "answer": 0,
+  "explanation": "Every write already reached memory, so memory is up to date and the block can just be dropped. That is why write-through needs no dirty bit; write-back on eviction belongs to write-back caches."
+ },
+ {
+  "node_id": "coa-write-policy-write-back",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a write-back cache, a block is written to main memory when:",
+  "options": [
+   "Every read miss occurs",
+   "It is evicted and its dirty bit is set",
+   "It is first loaded",
+   "Every write hit occurs"
+  ],
+  "answer": 1,
+  "explanation": "Writes go only to the cache; memory is updated once, when a modified (dirty) block is evicted."
+ },
+ {
+  "node_id": "coa-write-policy-write-back",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A cached word is written 100 times, then its block is evicted. Memory writes: write-back vs write-through?",
+  "options": [
+   "100 vs 100",
+   "100 word writes vs 1 block write",
+   "1 block write vs 100 word writes",
+   "0 vs 100"
+  ],
+  "answer": 2,
+  "explanation": "Write-back absorbs all 100 writes in the cache and writes the dirty block once at eviction. Write-through sends each of the 100 writes to memory. This saving is the main point of write-back."
+ },
+ {
+  "node_id": "coa-write-policy-dirty",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a write-back cache, a line's dirty bit is set when the line:",
+  "options": [
+   "Is read",
+   "Becomes invalid",
+   "Is loaded from memory",
+   "Is modified"
+  ],
+  "answer": 3,
+  "explanation": "The dirty bit marks a line whose contents differ from memory because it was written; only such lines need writing back on eviction."
+ },
+ {
+  "node_id": "coa-write-policy-dirty",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Write-back cache: fetching a block takes 100 ns, writing one back takes 100 ns, and 30% of evicted blocks are dirty. Average miss penalty?",
+  "options": [
+   "130 ns",
+   "200 ns",
+   "100 ns",
+   "30 ns"
+  ],
+  "answer": 0,
+  "explanation": "Every miss fetches (100 ns); only dirty victims add a write-back: 100 + 0.3 × 100 = 130 ns. 200 ns assumes every victim is written back, which is exactly what the dirty bit avoids."
+ },
+ {
+  "node_id": "coa-write-policy-write-alloc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "On a write miss, a write-allocate cache:",
+  "options": [
+   "Discards the write",
+   "Loads the block, then performs the write in the cache",
+   "Writes only to memory",
+   "Invalidates the line and leaves the write pending"
+  ],
+  "answer": 1,
+  "explanation": "Write-allocate (fetch-on-write) treats a write miss like a read miss: bring the block in, then write it there."
+ },
+ {
+  "node_id": "coa-write-policy-write-alloc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is write-allocate usually paired with write-back?",
+  "options": [
+   "It removes compulsory misses",
+   "It keeps memory always current",
+   "Later writes to that block then hit and stay in the cache",
+   "Write-back cannot handle write hits"
+  ],
+  "answer": 2,
+  "explanation": "Once the block is allocated, subsequent writes hit and are absorbed by write-back. With write-through, every write goes to memory anyway, so fetching the block on a write miss gains little."
+ },
+ {
+  "node_id": "coa-write-policy-no-write-alloc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With no-write-allocate, a write miss:",
+  "options": [
+   "Stalls until the set has a free line",
+   "Writes the cache and marks the line dirty",
+   "Loads the block, then writes it",
+   "Updates memory only; the block is not loaded"
+  ],
+  "answer": 3,
+  "explanation": "No-write-allocate (write-around) sends the write to memory and leaves the cache unchanged; the block is not brought in."
+ },
+ {
+  "node_id": "coa-write-policy-no-write-alloc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Write-through, no-write-allocate cache. X is not cached. The CPU writes X, then reads X. The read is:",
+  "options": [
+   "A miss, since the write did not bring X's block in",
+   "Decided by the dirty bit",
+   "A hit, since X was just written",
+   "A hit only if the write buffer is empty"
+  ],
+  "answer": 0,
+  "explanation": "No-write-allocate does not load the block on a write miss, so the following read still misses. Write-through caches have no dirty bit."
+ },
+ {
+  "node_id": "coa-mem-chips",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To build a 1K × 16 memory from 1K × 8 chips, the chips are arranged:",
+  "options": [
+   "2 rows of 1 chip, picked by a decoder",
+   "2 chips side by side, sharing all address lines",
+   "4 rows of 1 chip, picked by a decoder",
+   "2 chips, low-order interleaved"
+  ],
+  "answer": 1,
+  "explanation": "The number of words is unchanged; only the word width doubles. Two chips side by side each supply 8 of the 16 data bits for the same address, so no decoder is needed."
+ },
+ {
+  "node_id": "coa-mem-chips",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Building 4K × 8 memory from 1K × 8 chips. What extra logic selects the right chip?",
+  "options": [
+   "None; the chips sit side by side",
+   "A 12-to-4096 decoder",
+   "A 2-to-4 decoder",
+   "A 4-to-16 decoder"
+  ],
+  "answer": 2,
+  "explanation": "Width already matches, so the 4 chips form 4 rows that add words. 4K needs 12 address bits; 10 go to every chip and the top 2 drive a 2-to-4 decoder for chip select."
+ },
+ {
+  "node_id": "coa-mem-chips-sram-dram",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which memory type is used for caches and needs no refresh?",
+  "options": [
+   "Flash",
+   "EPROM",
+   "DRAM",
+   "SRAM"
+  ],
+  "answer": 3,
+  "explanation": "SRAM keeps each bit in a flip-flop (latch), which holds its value while powered, and is fast enough for caches. DRAM needs refresh."
+ },
+ {
+  "node_id": "coa-mem-chips-sram-dram",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about SRAM and DRAM are true?",
+  "options": [
+   "SRAM uses more transistors per bit than DRAM",
+   "SRAM needs periodic refresh",
+   "DRAM is denser than SRAM",
+   "DRAM stores a bit as charge on a capacitor"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A DRAM cell is one transistor and a capacitor, so it is dense but leaks and needs refresh. An SRAM cell is a latch of about six transistors: bigger, faster, and needs no refresh."
+ },
+ {
+  "node_id": "coa-mem-chips-refresh",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A DRAM has 1024 rows; each row refresh takes 100 ns; every row must be refreshed once per 1 ms. Fraction of time spent refreshing?",
+  "options": [
+   "About 10%",
+   "About 50%",
+   "About 1%",
+   "About 0.1%"
+  ],
+  "answer": 0,
+  "explanation": "Refresh time per period = 1024 × 100 ns ≈ 102 µs. Divided by the 1 ms period that is about 10%."
+ },
+ {
+  "node_id": "coa-mem-chips-refresh",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does DRAM need refresh while SRAM does not?",
+  "options": [
+   "DRAM cells use cross-coupled latches",
+   "The charge on a DRAM cell's capacitor leaks away",
+   "DRAM rows are wider than SRAM rows",
+   "SRAM is non-volatile"
+  ],
+  "answer": 1,
+  "explanation": "A DRAM bit is charge on a tiny capacitor that leaks, so it must be rewritten periodically. SRAM is still volatile (it loses data without power), but its latch holds the value without refresh."
+ },
+ {
+  "node_id": "coa-mem-chips-chip-count",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many 256 × 4 chips are needed to build a 2K × 8 memory?",
+  "options": [
+   "8",
+   "32",
+   "16",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "Chips = (2048 × 8) ÷ (256 × 4) = 8 rows × 2 chips per row = 16."
+ },
+ {
+  "node_id": "coa-mem-chips-chip-count",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Building 4K × 16 memory from 1K × 4 chips. How are the chips arranged?",
+  "options": [
+   "16 rows of 1 chip",
+   "2 rows of 8 chips",
+   "4 rows of 16 chips",
+   "4 rows of 4 chips"
+  ],
+  "answer": 3,
+  "explanation": "Each row must be 16 bits wide: 16 ÷ 4 = 4 chips side by side. Rows needed for 4K words: 4K ÷ 1K = 4. Total 16 chips, as 4 rows of 4."
+ },
+ {
+  "node_id": "coa-mem-chips-addr-decode",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 16K-word memory is built from 4K-word chips (no interleaving). How are the address bits used?",
+  "options": [
+   "12 to every chip, 2 to a 2-to-4 decoder",
+   "14 to every chip, no decoder",
+   "2 to every chip, 12 to a decoder",
+   "4 to every chip, 10 to a decoder"
+  ],
+  "answer": 0,
+  "explanation": "16K needs 14 address bits. Each chip has 4K = 2^12 words, so 12 bits go to all chips; the remaining 2 bits feed a 2-to-4 decoder picking one of 4 rows."
+ },
+ {
+  "node_id": "coa-mem-chips-addr-decode",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a plain (non-interleaved) bank of chips, which address bits drive the chip-select decoder?",
+  "options": [
+   "The middle bits",
+   "The highest-order bits",
+   "All address bits",
+   "The lowest-order bits"
+  ],
+  "answer": 1,
+  "explanation": "Each chip holds a contiguous range of addresses, so the high bits choose the chip and the low bits choose the word inside it. Using the low bits for selection is low-order interleaving, a different scheme."
+ },
+ {
+  "node_id": "coa-mem-chips-interleaving",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Memory uses 4-way low-order interleaving. Word address 13 is in which module (numbered 0-3)?",
+  "options": [
+   "3",
+   "0",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "Low-order interleaving picks the module from the low address bits: module = 13 mod 4 = 1."
+ },
+ {
+  "node_id": "coa-mem-chips-interleaving",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about 4-way low-order interleaving are true?",
+  "options": [
+   "The module is chosen by the 2 lowest address bits",
+   "A whole block lies inside one module",
+   "The module is chosen by the highest address bits",
+   "Consecutive words lie in different modules"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Low-order interleaving uses the low 2 bits to pick one of 4 modules, so consecutive words go to different modules and a block can be read in parallel. High-bit selection is high-order interleaving, which keeps a block in one module."
+ },
+ {
+  "node_id": "coa-mem-chips-rom-types",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which type of ROM is erased by exposure to ultraviolet light?",
+  "options": [
+   "PROM",
+   "Mask ROM",
+   "EEPROM",
+   "EPROM"
+  ],
+  "answer": 3,
+  "explanation": "EPROM is erased with UV light through a quartz window. PROM is one-time programmable, EEPROM is erased electrically, mask ROM is fixed at manufacture."
+ },
+ {
+  "node_id": "coa-mem-chips-rom-types",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these can be erased and rewritten electrically?",
+  "options": [
+   "EPROM",
+   "EEPROM",
+   "PROM",
+   "Flash memory"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "EEPROM and flash are erased electrically (flash in blocks). EPROM needs UV light, and PROM can be programmed only once."
+ },
+ {
+  "node_id": "coa-io",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which I/O technique keeps the CPU busiest during a transfer?",
+  "options": [
+   "Programmed I/O",
+   "Cycle-stealing DMA",
+   "DMA",
+   "Interrupt-driven I/O"
+  ],
+  "answer": 0,
+  "explanation": "In programmed I/O the CPU loops checking the status and moves every word itself, so it is tied up for the whole transfer."
+ },
+ {
+  "node_id": "coa-io",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In DMA, when is the CPU interrupted about the transfer?",
+  "options": [
+   "Once per bus cycle stolen",
+   "Once, when the whole block is done",
+   "Once per word moved",
+   "Never; the CPU polls a flag"
+  ],
+  "answer": 1,
+  "explanation": "The DMA controller moves the whole block and raises one interrupt at completion. An interrupt per word is interrupt-driven I/O."
+ },
+ {
+  "node_id": "coa-io-modes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In which I/O mode does the CPU move every word but does not sit in a waiting loop?",
+  "options": [
+   "DMA",
+   "Programmed I/O",
+   "Interrupt-driven I/O",
+   "Burst-mode DMA"
+  ],
+  "answer": 2,
+  "explanation": "The device interrupts when ready and the CPU's handler moves the data, so there is no busy-waiting, yet the CPU still handles each word or small chunk."
+ },
+ {
+  "node_id": "coa-io-modes",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A fast disk delivers large blocks. Why is interrupt-driven I/O a poor fit?",
+  "options": [
+   "Interrupts cannot carry data",
+   "It needs the CPU to poll the disk",
+   "Disks cannot raise interrupts",
+   "An interrupt per word costs too much CPU time"
+  ],
+  "answer": 3,
+  "explanation": "At high rates the per-word interrupt overhead (save state, run handler, return) swamps the CPU, which is why block devices use DMA with one interrupt per block."
+ },
+ {
+  "node_id": "coa-io-modes-programmed",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In programmed I/O, how does the CPU learn the device is ready?",
+  "options": [
+   "It repeatedly reads the device's status register",
+   "It looks up an interrupt vector",
+   "The device sends an interrupt",
+   "The DMA controller grants the bus"
+  ],
+  "answer": 0,
+  "explanation": "Programmed I/O is polling: the CPU loops reading the status flag until the device is ready, then moves the word itself."
+ },
+ {
+  "node_id": "coa-io-modes-programmed",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When is programmed I/O a reasonable choice?",
+  "options": [
+   "When the CPU has much other work to do",
+   "When the device is almost always ready at once",
+   "When the device is slow and rarely ready",
+   "When large blocks move at high speed"
+  ],
+  "answer": 1,
+  "explanation": "If the device is nearly always ready, polling succeeds immediately and avoids interrupt overhead. For slow devices it wastes cycles; for fast bulk transfers DMA is better."
+ },
+ {
+  "node_id": "coa-io-modes-interrupt",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In interrupt-driven I/O, who moves each data word between the device and memory?",
+  "options": [
+   "The DMA controller",
+   "The cache controller",
+   "The CPU, in the interrupt handler",
+   "The device, directly into memory"
+  ],
+  "answer": 2,
+  "explanation": "The interrupt only signals readiness; the CPU's service routine still reads or writes the data. Moving data without the CPU is DMA."
+ },
+ {
+  "node_id": "coa-io-modes-interrupt",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Compared with programmed I/O, what CPU cost does interrupt-driven I/O remove?",
+  "options": [
+   "Moving the data; the device writes memory",
+   "Neither; only latency improves",
+   "Both waiting and moving the data",
+   "Busy-waiting; the CPU still moves the data"
+  ],
+  "answer": 3,
+  "explanation": "The CPU no longer spins on the status flag, but each word still passes through the CPU in the handler. Removing data movement needs DMA."
+ },
+ {
+  "node_id": "coa-io-modes-dma-mode",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With DMA, when is the CPU involved in a block transfer?",
+  "options": [
+   "Only at setup and at the completion interrupt",
+   "For every word moved",
+   "Never, not even for setup",
+   "At every bus cycle"
+  ],
+  "answer": 0,
+  "explanation": "The CPU programs the DMA controller (address, count, direction), the controller moves the whole block, and then interrupts the CPU once at the end."
+ },
+ {
+  "node_id": "coa-io-modes-dma-mode",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "During a DMA transfer, which resource do the CPU and the DMA controller compete for?",
+  "options": [
+   "The ALU",
+   "The system bus to memory",
+   "The instruction decoder",
+   "The register file"
+  ],
+  "answer": 1,
+  "explanation": "DMA moves data over the memory bus; the CPU can keep computing from cache and registers but must wait whenever it needs the bus the controller holds."
+ },
+ {
+  "node_id": "coa-io-modes-polling-cost",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A device is polled 1000 times per second; each poll takes 1000 cycles; clock = 100 MHz. Percentage of CPU time spent polling?",
+  "answer": 1,
+  "explanation": "Polling uses 1000 × 1000 = 10^6 cycles per second out of 10^8 available: 10^6 ÷ 10^8 = 1%."
+ },
+ {
+  "node_id": "coa-io-modes-polling-cost",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A polled device has data only 1% of the time. Compared with when it is always busy, the polling overhead is:",
+  "options": [
+   "1% of the busy-case cost",
+   "99% lower",
+   "The same, since polls happen whether or not there is data",
+   "Zero"
+  ],
+  "answer": 2,
+  "explanation": "Polling cost = polls per second × cycles per poll ÷ clock rate; the polls run on a fixed schedule whether or not data is waiting. That waste on idle devices is why interrupts are preferred for them."
+ },
+ {
+  "node_id": "coa-io-modes-mapped",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In memory-mapped I/O, device registers are accessed with:",
+  "options": [
+   "Special IN and OUT instructions",
+   "Privileged trap instructions only",
+   "DMA transfers only",
+   "Ordinary load and store instructions"
+  ],
+  "answer": 3,
+  "explanation": "Device registers occupy addresses in the memory address space, so normal loads and stores reach them. IN/OUT belong to isolated (port-mapped) I/O."
+ },
+ {
+  "node_id": "coa-io-modes-mapped",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about memory-mapped and isolated I/O are true?",
+  "options": [
+   "Isolated I/O uses separate IN/OUT instructions",
+   "Memory-mapped I/O uses part of the memory address space",
+   "Memory-mapped I/O needs IN/OUT instructions",
+   "Isolated I/O reduces the addressable memory"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Memory-mapped I/O takes addresses from the memory space (slightly reducing the memory addressable) and uses normal loads/stores. Isolated I/O has its own address space and IN/OUT, so memory addresses are untouched."
+ },
+ {
+  "node_id": "coa-io-modes-serial",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Asynchronous serial link at 1200 baud; each character is 1 start, 8 data and 1 stop bit. Characters per second?",
+  "options": [
+   "120",
+   "150",
+   "1200",
+   "109"
+  ],
+  "answer": 0,
+  "explanation": "Each character takes 1 + 8 + 1 = 10 bit times, so 1200 ÷ 10 = 120 characters per second. 150 forgets the start and stop bits."
+ },
+ {
+  "node_id": "coa-io-modes-serial",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "At 1200 baud each character is 1 start, 8 data, 1 parity and 2 stop bits. Useful data bits per second?",
+  "options": [
+   "960",
+   "800",
+   "1200",
+   "872"
+  ],
+  "answer": 1,
+  "explanation": "A frame is 12 bits, so 1200 ÷ 12 = 100 characters per second, each with 8 data bits: 800 bits/s. Parity and stop bits are overhead, not data."
+ },
+ {
+  "node_id": "coa-interrupts",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "On accepting an external interrupt, what does the CPU do first?",
+  "options": [
+   "Flushes the cache",
+   "Grants the bus to the device",
+   "Saves the PC (and status) and jumps to the handler",
+   "Abandons the current instruction"
+  ],
+  "answer": 2,
+  "explanation": "The CPU finishes the current instruction, saves the return address (PC) and status so the program can resume, then transfers control to the interrupt service routine."
+ },
+ {
+  "node_id": "coa-interrupts",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With non-vectored interrupts, how does the CPU find which device interrupted?",
+  "options": [
+   "The DMA controller reports it",
+   "It is always the highest-numbered device",
+   "The device places the handler address on the bus",
+   "The handler polls the devices' status registers"
+  ],
+  "answer": 3,
+  "explanation": "Without a vector, all requests reach one common handler that checks each device in turn (software polling). Supplying the handler address is what vectored interrupts add."
+ },
+ {
+  "node_id": "coa-interrupts-check",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When does a CPU normally check for pending external interrupts?",
+  "options": [
+   "At the end of each instruction cycle",
+   "At the start of every clock cycle",
+   "Only after a HALT instruction",
+   "After every memory access"
+  ],
+  "answer": 0,
+  "explanation": "Interrupts are sampled between instructions, after the execute phase, so the machine state is consistent and only the PC and status need saving."
+ },
+ {
+  "node_id": "coa-interrupts-check",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An enabled device interrupt arrives while instruction I is executing. When does the handler start?",
+  "options": [
+   "Only when the program ends",
+   "After I completes",
+   "Immediately, abandoning I",
+   "After the instruction following I"
+  ],
+  "answer": 1,
+  "explanation": "External interrupts wait for the current instruction to finish, so I is never left half done. Abandoning and restarting an instruction happens with exceptions such as page faults, not device interrupts."
+ },
+ {
+  "node_id": "coa-interrupts-isr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Before jumping to an interrupt handler, what must at least be saved so the program can resume?",
+  "options": [
+   "All of main memory",
+   "The cache contents",
+   "The program counter and status (flags)",
+   "Only the general-purpose registers"
+  ],
+  "answer": 2,
+  "explanation": "The PC gives the return point and the status/flags register holds the condition codes and interrupt state; the handler saves any other registers it uses."
+ },
+ {
+  "node_id": "coa-interrupts-isr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does return-from-interrupt differ from an ordinary subroutine return?",
+  "options": [
+   "It flushes the cache before returning",
+   "It restarts the interrupted instruction",
+   "It resets the interrupting device",
+   "It also restores the saved status, including interrupt enable"
+  ],
+  "answer": 3,
+  "explanation": "An interrupt saved the status as well as the PC, so its return pops both, restoring flags and the interrupt-enable state. A normal return restores only the PC."
+ },
+ {
+  "node_id": "coa-interrupts-vectored",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With vectored interrupts, where does the handler address come from?",
+  "options": [
+   "The device supplies a vector, directly or as a table index",
+   "The CPU polls each device in turn",
+   "The DMA controller provides it",
+   "One fixed address is used for all devices"
+  ],
+  "answer": 0,
+  "explanation": "The interrupting device puts a vector on the bus during acknowledge; it is the handler address or an index into an interrupt vector table."
+ },
+ {
+  "node_id": "coa-interrupts-vectored",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "With vectored interrupts, which of these still hold?",
+  "options": [
+   "Software must poll devices to find the source",
+   "Maskable interrupts can still be disabled",
+   "Priority among simultaneous requests is unnecessary",
+   "The PC must be saved before entering the handler"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Vectoring only tells the CPU where the handler is, so no device polling is needed. Saving the PC, masking, and resolving simultaneous requests by priority all still apply."
+ },
+ {
+  "node_id": "coa-interrupts-priority",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a daisy-chained interrupt scheme, which device has the highest priority?",
+  "options": [
+   "The one with the lowest address",
+   "The one closest to the CPU on the acknowledge line",
+   "The one farthest from the CPU",
+   "The one that requested first"
+  ],
+  "answer": 1,
+  "explanation": "The acknowledge signal passes device to device; the first requesting device it reaches keeps it. So priority is fixed by position, nearest the CPU highest."
+ },
+ {
+  "node_id": "coa-interrupts-priority",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Nested interrupts enabled. While a low-priority handler runs, a higher-priority device interrupts. What happens?",
+  "options": [
+   "It waits until the low-priority handler ends",
+   "All interrupts are masked permanently",
+   "The higher-priority handler pre-empts the running one",
+   "The request is discarded"
+  ],
+  "answer": 2,
+  "explanation": "With nesting, a higher-priority request can interrupt a lower-priority handler; the lower one resumes afterwards. Only equal or lower priority requests wait."
+ },
+ {
+  "node_id": "coa-interrupts-maskable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which interrupt cannot be disabled by the CPU?",
+  "options": [
+   "Maskable hardware interrupt",
+   "Keyboard interrupt",
+   "Timer interrupt",
+   "Non-maskable interrupt (NMI)"
+  ],
+  "answer": 3,
+  "explanation": "By definition an NMI ignores the interrupt-enable/mask bits; ordinary device interrupts, timers included, are maskable."
+ },
+ {
+  "node_id": "coa-interrupts-maskable",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is a typical use of the non-maskable interrupt?",
+  "options": [
+   "Power failure or a critical hardware error",
+   "Normal disk-transfer completion",
+   "Routine keyboard input",
+   "System calls from user programs"
+  ],
+  "answer": 0,
+  "explanation": "NMI is reserved for events that must never be ignored, like imminent power loss or memory parity errors. Routine I/O uses maskable interrupts, and system calls are software traps."
+ },
+ {
+  "node_id": "coa-interrupts-traps",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which of these are internal interrupts (traps or exceptions) caused by the running program?",
+  "options": [
+   "System call instruction",
+   "Page fault",
+   "Divide by zero",
+   "Keyboard key press"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Divide by zero, page faults and system calls arise from the instruction being executed. A key press is an external interrupt from a device."
+ },
+ {
+  "node_id": "coa-interrupts-traps",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "After a page fault is serviced, execution resumes:",
+  "options": [
+   "In the page-fault handler again",
+   "By re-executing the faulting instruction",
+   "At the instruction after the faulting one",
+   "At the start of the program"
+  ],
+  "answer": 1,
+  "explanation": "The faulting instruction could not complete, so it is restarted once the page is in memory. A system call, by contrast, resumes at the next instruction."
+ },
+ {
+  "node_id": "coa-dma",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "During a DMA transfer, who generates the memory addresses?",
+  "options": [
+   "The CPU",
+   "The I/O device",
+   "The DMA controller",
+   "The cache controller"
+  ],
+  "answer": 2,
+  "explanation": "The CPU loads the start address into the controller's address register; the controller then puts each address on the bus and updates it itself."
+ },
+ {
+  "node_id": "coa-dma",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about DMA modes are true?",
+  "options": [
+   "Transparent DMA makes the CPU wait for the bus",
+   "In burst mode the CPU may use the bus between words",
+   "Burst mode moves a block fastest",
+   "Cycle stealing delays the CPU less than burst mode"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Burst mode holds the bus for the whole block: fastest transfer but the CPU is locked out. Cycle stealing takes one cycle at a time, so the CPU is delayed only slightly. Transparent DMA uses only cycles the CPU does not need."
+ },
+ {
+  "node_id": "coa-dma-burst",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In burst-mode DMA, the controller releases the bus:",
+  "options": [
+   "Only when an error occurs",
+   "Whenever the CPU asks for it",
+   "After each word",
+   "After the whole block is transferred"
+  ],
+  "answer": 3,
+  "explanation": "Burst (block) mode keeps the bus for the entire block, giving the fastest transfer at the cost of blocking the CPU's bus use."
+ },
+ {
+  "node_id": "coa-dma-burst",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about burst-mode DMA are true?",
+  "options": [
+   "It releases the bus after each word",
+   "It raises an interrupt for every word",
+   "The CPU is kept off the bus for the whole block",
+   "It is the fastest DMA transfer mode"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Burst mode holds the bus until the whole block is moved: fastest transfer, but CPU memory accesses must wait. It interrupts once per block; releasing the bus per word is cycle stealing."
+ },
+ {
+  "node_id": "coa-dma-cycle-steal",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In cycle-stealing DMA, the controller takes the bus for:",
+  "options": [
+   "One word (one bus cycle) at a time",
+   "Half the block at a time",
+   "Only cycles the CPU is not using",
+   "The whole block"
+  ],
+  "answer": 0,
+  "explanation": "Cycle stealing interleaves single bus cycles with the CPU's own cycles. Using only cycles the CPU leaves idle is transparent DMA."
+ },
+ {
+  "node_id": "coa-dma-cycle-steal",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which DMA mode can delay the CPU by taking a bus cycle the CPU wanted, yet never holds the bus for a whole block?",
+  "options": [
+   "Burst mode",
+   "Cycle stealing",
+   "Programmed I/O",
+   "Transparent DMA"
+  ],
+  "answer": 1,
+  "explanation": "Cycle stealing grabs single cycles even if the CPU needs them, slowing it slightly. Transparent DMA never delays the CPU, and burst mode holds the bus for the whole block."
+ },
+ {
+  "node_id": "coa-dma-transparent",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Transparent DMA uses the bus:",
+  "options": [
+   "For the whole block at once",
+   "One word at a time even if the CPU needs it",
+   "Only when the CPU is not using it",
+   "Only during interrupt service"
+  ],
+  "answer": 2,
+  "explanation": "Transparent (hidden) DMA slips transfers into cycles the CPU would leave the bus idle, such as during instruction decode."
+ },
+ {
+  "node_id": "coa-dma-transparent",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about transparent DMA are true?",
+  "options": [
+   "It is the slowest DMA mode",
+   "It never delays the CPU",
+   "It steals cycles the CPU needs",
+   "It holds the bus for the whole block"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Transparent DMA uses only bus cycles the CPU leaves idle, so the CPU is never slowed, but the transfer is slow because it depends on those idle cycles. Holding the bus is burst mode; stealing needed cycles is cycle stealing."
+ },
+ {
+  "node_id": "coa-dma-registers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which DMA register tells the controller that the block transfer is complete?",
+  "options": [
+   "Address register",
+   "Control register",
+   "Data buffer register",
+   "Word count register"
+  ],
+  "answer": 3,
+  "explanation": "The word count is decremented after each word; when it reaches zero the block is done and the controller interrupts the CPU."
+ },
+ {
+  "node_id": "coa-dma-registers",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "As the transfer proceeds, the DMA address register:",
+  "options": [
+   "Is incremented (or decremented) after each word",
+   "Is reloaded by the CPU for every word",
+   "Stays at the start address",
+   "Holds the device number"
+  ],
+  "answer": 0,
+  "explanation": "The CPU loads only the start address; the controller steps it after each word so each word goes to the next location. Reloading per word would defeat the purpose of DMA."
+ },
+ {
+  "node_id": "coa-dma-cpu-share",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Cycle-stealing DMA: the device produces a word every 10 µs and the controller steals 1 µs of bus time per word. Percentage of time the CPU is blocked?",
+  "answer": 10,
+  "explanation": "Fraction blocked = time stolen per word ÷ time per word produced = 1 ÷ 10 = 10%."
+ },
+ {
+  "node_id": "coa-dma-cpu-share",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Cycle-stealing DMA. The device becomes twice as fast; bus time stolen per word is unchanged. The fraction of time the CPU is blocked:",
+  "options": [
+   "Halves",
+   "Doubles",
+   "Stays the same",
+   "Quadruples"
+  ],
+  "answer": 1,
+  "explanation": "Blocked fraction = stolen time per word ÷ time between words. A faster device halves the time between words, so the same stolen time is twice as large a share."
+ },
+ {
+  "node_id": "coa-dma-handshake",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which signal does a DMA controller raise to ask the CPU for the bus?",
+  "options": [
+   "Chip select",
+   "Interrupt acknowledge",
+   "Bus request (BR / HOLD)",
+   "Bus grant (BG / HLDA)"
+  ],
+  "answer": 2,
+  "explanation": "The controller asks with bus request (HOLD on 8085/8086); the CPU replies with bus grant (HLDA). Grant comes from the CPU, not the controller."
+ },
+ {
+  "node_id": "coa-dma-handshake",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On receiving a bus request (HOLD), the CPU:",
+  "options": [
+   "Aborts its current bus cycle at once",
+   "Sends an interrupt to the DMA controller",
+   "Waits until the current program ends",
+   "Finishes its current bus cycle, then grants the bus (HLDA)"
+  ],
+  "answer": 3,
+  "explanation": "The CPU completes the bus (machine) cycle in progress, then floats the bus and asserts grant. Unlike interrupts, it need not wait for the whole instruction to end."
+ }
+]

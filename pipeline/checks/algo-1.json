@@ -1,0 +1,1770 @@
+[
+ {
+  "node_id": "algorithms",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which design paradigm solves each overlapping subproblem once and stores its result for reuse?",
+  "options": [
+   "Dynamic programming",
+   "Divide and conquer",
+   "Greedy choice",
+   "Backtracking"
+  ],
+  "answer": 0,
+  "explanation": "Dynamic programming memoises or tabulates overlapping subproblems so each is solved once. Divide and conquer splits into independent subproblems; greedy commits to one local choice."
+ },
+ {
+  "node_id": "algorithms",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about divide and conquer (D&C) versus dynamic programming (DP) is correct?",
+  "options": [
+   "DP can never be written recursively",
+   "D&C suits independent subproblems; DP suits overlapping ones",
+   "Memoising merge sort makes it faster than Θ(n log n)",
+   "Greedy is optimal whenever DP is optimal"
+  ],
+  "answer": 1,
+  "explanation": "Merge sort's halves never repeat, so memoising gains nothing. DP pays off only when subproblems overlap. Greedy can fail where DP succeeds (0/1 knapsack), and DP is often written as memoised recursion."
+ },
+ {
+  "node_id": "algo-analysis",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The worst-case running time T(n) of an algorithm is defined as:",
+  "options": [
+   "The steps taken on a sorted input of size n",
+   "The minimum steps over all inputs of size n",
+   "The maximum steps over all inputs of size n",
+   "The average steps over all inputs of size n"
+  ],
+  "answer": 2,
+  "explanation": "Worst case is the maximum cost over every input of size n; best case is the minimum and average case is the expectation over an input distribution."
+ },
+ {
+  "node_id": "algo-analysis",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "Big O describes only the worst case",
+   "Insertion sort takes Θ(n²) time on every input",
+   "An O(n²) algorithm may run in Θ(n) time on some inputs",
+   "Worst-case time can be stated with Θ notation"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "O is just an upper bound, so an O(n²) algorithm can be faster on some inputs (insertion sort is Θ(n) on sorted input). O, Ω and Θ are bounds on functions and can describe best, worst or average case alike."
+ },
+ {
+  "node_id": "algo-asymptotic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "f(n) = 3n² + 10n log n + 7. Which is the tight bound for f(n)?",
+  "options": [
+   "Θ(n²)",
+   "Θ(n log n)",
+   "Θ(n² log n)",
+   "Θ(n³)"
+  ],
+  "answer": 0,
+  "explanation": "The fastest-growing term dominates: n² grows faster than n log n and constants. Coefficients are dropped, so f(n) = Θ(n²)."
+ },
+ {
+  "node_id": "algo-asymptotic",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For f(n) = n log n, which statements are true?",
+  "options": [
+   "f = O(n²)",
+   "f = Θ(n²)",
+   "f = Ω(n)",
+   "f = o(n)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "n ≤ n log n ≤ n² for large n, so f = Ω(n) and f = O(n²). It is not Θ(n²) because n log n / n² → 0, and not o(n) because it grows faster than n."
+ },
+ {
+  "node_id": "algo-asymptotic-big-o",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "f(n) = O(g(n)) means:",
+  "options": [
+   "f(n)/g(n) → 0 as n → ∞",
+   "f(n) = g(n) for all large n",
+   "f(n) ≤ c·g(n) for some c > 0 and all n ≥ n0",
+   "f(n) ≥ c·g(n) for some c > 0 and all n ≥ n0"
+  ],
+  "answer": 2,
+  "explanation": "Big O is an asymptotic upper bound: beyond some n0, f stays below a constant multiple of g. The ≥ version is Ω, and the ratio → 0 version is little o."
+ },
+ {
+  "node_id": "algo-asymptotic-big-o",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "2^(2n) = O(2^n)",
+   "2^(n+1) = O(2^n)",
+   "n = O(n³)",
+   "n³ = O(n²)"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "2^(n+1) = 2·2^n, only a constant factor, so it is O(2^n). But 2^(2n) = 4^n and 4^n/2^n = 2^n → ∞, so it is not O(2^n). A loose upper bound like n = O(n³) is still true."
+ },
+ {
+  "node_id": "algo-asymptotic-omega",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which statement is true?",
+  "options": [
+   "n² = Ω(n log n)",
+   "n² = Ω(n³)",
+   "n² = Ω(2^n)",
+   "n² = Ω(n² log n)"
+  ],
+  "answer": 0,
+  "explanation": "Ω is a lower bound: f = Ω(g) if f ≥ c·g for large n. n² ≥ n log n for large n, but n² is eventually smaller than n³, 2^n and n² log n."
+ },
+ {
+  "node_id": "algo-asymptotic-omega",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An algorithm's worst-case running time is Ω(n log n). This means:",
+  "options": [
+   "Its best-case time is also Ω(n log n)",
+   "For each large n, some input makes it take ≥ c·n log n steps",
+   "Every input of size n takes ≥ c·n log n steps",
+   "Every input of size n takes ≤ c·n log n steps"
+  ],
+  "answer": 1,
+  "explanation": "A lower bound on the worst case only says the slowest input is at least c·n log n. It says nothing about every input, so the best case may be much faster."
+ },
+ {
+  "node_id": "algo-asymptotic-theta",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "f(n) = Θ(g(n)) holds exactly when:",
+  "options": [
+   "f = o(g)",
+   "f(n)/g(n) → ∞",
+   "f = O(g) and f = Ω(g)",
+   "f = O(g) or f = Ω(g)"
+  ],
+  "answer": 2,
+  "explanation": "Θ is a tight bound: c1·g(n) ≤ f(n) ≤ c2·g(n) for large n, i.e. both an upper bound (O) and a lower bound (Ω)."
+ },
+ {
+  "node_id": "algo-asymptotic-theta",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For which pairs is f = Θ(g)?",
+  "options": [
+   "f = 2^n, g = 3^n",
+   "f = n, g = n log n",
+   "f = log2 n, g = log10 n",
+   "f = 2^n, g = 2^(n+1)"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Logs to different bases differ by a constant factor (log2 n = log10 n / log10 2), and 2^(n+1) = 2·2^n. But 3^n/2^n = 1.5^n → ∞ and n log n / n = log n → ∞, so those are not Θ."
+ },
+ {
+  "node_id": "algo-asymptotic-little",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "f(n) = o(g(n)) means:",
+  "options": [
+   "f(n)/g(n) → 0 as n → ∞",
+   "f(n)/g(n) → ∞ as n → ∞",
+   "f(n)/g(n) → a positive constant",
+   "f(n) ≤ g(n) for every n"
+  ],
+  "answer": 0,
+  "explanation": "Little o is a strict upper bound: f grows strictly slower than g, so the ratio tends to 0. A ratio tending to ∞ is ω; a positive constant limit means Θ."
+ },
+ {
+  "node_id": "algo-asymptotic-little",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "n = o(n²)",
+   "n² = o(n²)",
+   "2n² = O(n²)",
+   "n log n = ω(n²)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "n/n² → 0, so n = o(n²). But no function is o of itself: n²/n² = 1, not 0. 2n² = O(n²) holds with c = 2. n log n grows slower than n², so it is not ω(n²)."
+ },
+ {
+  "node_id": "algo-asymptotic-hierarchy",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which ordering is from slowest to fastest growth?",
+  "options": [
+   "log n < √n < n! < 2^n",
+   "log n < 2^n < √n < n!",
+   "log n < √n < 2^n < n!",
+   "√n < log n < 2^n < n!"
+  ],
+  "answer": 2,
+  "explanation": "Logs grow slower than any power (log n < √n), polynomials slower than exponentials, and n! grows faster than 2^n since most of its n factors exceed 2."
+ },
+ {
+  "node_id": "algo-asymptotic-hierarchy",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which function grows fastest as n → ∞?",
+  "options": [
+   "n^100",
+   "(log n)^100",
+   "n^10 · log n",
+   "1.01^n"
+  ],
+  "answer": 3,
+  "explanation": "Any exponential with base > 1 eventually beats any polynomial: log(1.01^n) = n·log 1.01 is linear in n, while log(n^100) = 100 log n is only logarithmic. The huge exponent 100 is the trap."
+ },
+ {
+  "node_id": "algo-asymptotic-compare",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "As a function of n, log(n!) grows as:",
+  "options": [
+   "Θ(n log n)",
+   "Θ(n)",
+   "Θ(log n)",
+   "Θ(n²)"
+  ],
+  "answer": 0,
+  "explanation": "log(n!) = log 1 + … + log n ≤ n log n, and the top n/2 terms are each ≥ log(n/2), giving ≥ (n/2)log(n/2). So log(n!) = Θ(n log n) (also from Stirling)."
+ },
+ {
+  "node_id": "algo-asymptotic-compare",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Compare f(n) = n^(log n) with g(n) = 2^n (logs base 2).",
+  "options": [
+   "f = ω(g)",
+   "f = o(g)",
+   "f = Θ(g)",
+   "g = o(f)"
+  ],
+  "answer": 1,
+  "explanation": "Take logs: log f = (log n)² and log g = n. Since (log n)² grows much slower than n, f = o(g). n^(log n) is superpolynomial but still subexponential."
+ },
+ {
+  "node_id": "algo-asymptotic-properties",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "If f = O(g) and g = O(h), then:",
+  "options": [
+   "f = Θ(h)",
+   "g = Θ(f)",
+   "f = O(h)",
+   "h = O(f)"
+  ],
+  "answer": 2,
+  "explanation": "Big O is transitive: f ≤ c1·g and g ≤ c2·h give f ≤ c1c2·h. It gives no lower bound, so Θ and the reverse direction do not follow."
+ },
+ {
+  "node_id": "algo-asymptotic-properties",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which properties hold for all positive functions f and g?",
+  "options": [
+   "f = O(g) if and only if g = Ω(f)",
+   "Either f = O(g) or g = O(f)",
+   "f = Θ(g) implies g = Θ(f)",
+   "f = O(g) implies g = O(f)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Θ is symmetric and O/Ω are transposes of each other. O is not symmetric (n = O(n²) but not vice versa). Some pairs are incomparable, e.g. n and n^(1 + sin n), so the last fails."
+ },
+ {
+  "node_id": "algo-recurrence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T(n) = 2T(n/2) + n solves to:",
+  "options": [
+   "Θ(n log n)",
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(log n)"
+  ],
+  "answer": 0,
+  "explanation": "n^(log2 2) = n matches f(n) = n, so the master theorem's equal case adds a log factor: Θ(n log n). This is merge sort's recurrence."
+ },
+ {
+  "node_id": "algo-recurrence",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Solve T(n) = T(n/2) + 1 and T(n) = T(n − 1) + 1.",
+  "options": [
+   "Θ(n) and Θ(log n) respectively",
+   "Θ(log n) and Θ(n) respectively",
+   "Both are Θ(log n)",
+   "Both are Θ(n)"
+  ],
+  "answer": 1,
+  "explanation": "Halving reaches 1 after log n steps (binary search), so the first is Θ(log n). Subtracting 1 takes n steps, so the second is Θ(n). Halving and decrementing are easy to confuse."
+ },
+ {
+  "node_id": "algo-recurrence-master",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T(n) = 4T(n/2) + n solves to:",
+  "options": [
+   "Θ(n² log n)",
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(n log n)"
+  ],
+  "answer": 2,
+  "explanation": "n^(log2 4) = n². f(n) = n is polynomially smaller, so case 1 applies: T(n) = Θ(n²)."
+ },
+ {
+  "node_id": "algo-recurrence-master",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For T(n) = 2T(n/2) + n/log n, the basic three-case master theorem:",
+  "options": [
+   "Applies, case 1: Θ(n)",
+   "Applies, case 2: Θ(n log n)",
+   "Applies, case 3: Θ(n/log n)",
+   "Does not apply: n/log n is smaller than n but not polynomially"
+  ],
+  "answer": 3,
+  "explanation": "Case 1 needs f(n) = O(n^(1−ε)) for some ε > 0, but n/log n is only a log factor below n. It falls in the gap between cases (the answer is Θ(n log log n) via a recursion tree)."
+ },
+ {
+  "node_id": "algo-recurrence-extended",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T(n) = 2T(n/2) + n log n solves to:",
+  "options": [
+   "Θ(n log² n)",
+   "Θ(n log n)",
+   "Θ(n²)",
+   "Θ(n log n · log log n)"
+  ],
+  "answer": 0,
+  "explanation": "n^(log2 2) = n and f(n) = n·log¹ n, so the extended case 2 with k = 1 gives Θ(n log^(k+1) n) = Θ(n log² n)."
+ },
+ {
+  "node_id": "algo-recurrence-extended",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T(n) = 8T(n/2) + n³ log n solves to:",
+  "options": [
+   "Θ(n⁴)",
+   "Θ(n³ log² n)",
+   "Θ(n³ log n)",
+   "Θ(n³)"
+  ],
+  "answer": 1,
+  "explanation": "n^(log2 8) = n³, and f(n) = n³ log n is only a log factor larger, not polynomially larger, so it is not case 3. The extended case 2 with k = 1 gives Θ(n³ log² n)."
+ },
+ {
+  "node_id": "algo-recurrence-tree",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the recursion tree of T(n) = 2T(n/2) + n, every level costs n. How many levels are there?",
+  "options": [
+   "Θ(1)",
+   "Θ(√n)",
+   "Θ(log n)",
+   "Θ(n)"
+  ],
+  "answer": 2,
+  "explanation": "The size halves at each level, reaching 1 after log2 n levels. n work per level times log n levels gives Θ(n log n)."
+ },
+ {
+  "node_id": "algo-recurrence-tree",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T(n) = T(n/3) + T(2n/3) + n solves to:",
+  "options": [
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(n log² n)",
+   "Θ(n log n)"
+  ],
+  "answer": 3,
+  "explanation": "Each full level of the tree costs at most n, and the depth is between log3 n and log_(3/2) n, both Θ(log n). The uneven split changes only the log base, so T(n) = Θ(n log n)."
+ },
+ {
+  "node_id": "algo-recurrence-substitution",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The substitution method for solving a recurrence consists of:",
+  "options": [
+   "Guessing the solution's form, then proving it by induction",
+   "Matching f(n) against n^(log_b a)",
+   "Summing the cost of each level of a tree",
+   "Replacing n by 2^m to simplify the recurrence"
+  ],
+  "answer": 0,
+  "explanation": "Substitution means guess a bound, substitute it into the recurrence and prove it by induction, adjusting constants. The others are the master theorem, recursion tree and change of variable."
+ },
+ {
+  "node_id": "algo-recurrence-substitution",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For T(n) = 2T(n/2) + n, guessing T(n) ≤ cn gives T(n) ≤ cn + n. Concluding T(n) = O(n) is:",
+  "options": [
+   "Wrong only because the base case fails",
+   "Wrong: induction must prove exactly T(n) ≤ cn",
+   "Correct, since cn + n = O(n)",
+   "Correct whenever c ≥ 1"
+  ],
+  "answer": 1,
+  "explanation": "The inductive step must reproduce the same constant c. cn + n is not ≤ cn, so the guess fails; indeed T(n) = Θ(n log n). Writing O(n) hides the growing constant."
+ },
+ {
+  "node_id": "algo-recurrence-subtract",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T(n) = T(n − 1) + n with T(1) = 1 solves to:",
+  "options": [
+   "Θ(n)",
+   "Θ(2^n)",
+   "Θ(n²)",
+   "Θ(n log n)"
+  ],
+  "answer": 2,
+  "explanation": "Unrolling gives n + (n − 1) + … + 1 = n(n + 1)/2 = Θ(n²)."
+ },
+ {
+  "node_id": "algo-recurrence-subtract",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T(n) = 2T(n − 1) + 1 with T(1) = 1 solves to:",
+  "options": [
+   "Θ(n)",
+   "Θ(n log n)",
+   "Θ(n²)",
+   "Θ(2^n)"
+  ],
+  "answer": 3,
+  "explanation": "Each level doubles the number of calls and there are n levels, so T(n) = 2^n − 1 = Θ(2^n). It looks like 2T(n/2) + 1 = Θ(n), but subtracting 1 instead of halving makes it exponential."
+ },
+ {
+  "node_id": "algo-recurrence-change-var",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T(n) = T(√n) + 1 solves to:",
+  "options": [
+   "Θ(log log n)",
+   "Θ(log n)",
+   "Θ(√n)",
+   "Θ(1)"
+  ],
+  "answer": 0,
+  "explanation": "Put n = 2^m: S(m) = S(m/2) + 1 = Θ(log m). Since m = log n, T(n) = Θ(log log n)."
+ },
+ {
+  "node_id": "algo-recurrence-change-var",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T(n) = 2T(√n) + log n solves to:",
+  "options": [
+   "Θ(√n · log n)",
+   "Θ(log n · log log n)",
+   "Θ(log n)",
+   "Θ(log log n)"
+  ],
+  "answer": 1,
+  "explanation": "Put n = 2^m: S(m) = 2S(m/2) + m = Θ(m log m). With m = log n this is Θ(log n · log log n). The 2 in front adds the log log factor."
+ },
+ {
+  "node_id": "algo-code-time",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Time of: for (i = 1; i < n; i = i*2) for (j = 0; j < n; j++) x++;",
+  "options": [
+   "Θ(n)",
+   "Θ(log² n)",
+   "Θ(n log n)",
+   "Θ(n²)"
+  ],
+  "answer": 2,
+  "explanation": "The outer loop doubles i, so it runs about log n times; the inner loop always runs n times. Independent loops multiply: Θ(n log n)."
+ },
+ {
+  "node_id": "algo-code-time",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Time of: for (i = 1; i <= n; i = i*2) for (j = 0; j < i; j++) x++;",
+  "options": [
+   "Θ(n log n)",
+   "Θ(log n)",
+   "Θ(n²)",
+   "Θ(n)"
+  ],
+  "answer": 3,
+  "explanation": "The inner loop runs i times for i = 1, 2, 4, …, up to n, totalling 1 + 2 + 4 + … + n < 2n = Θ(n). Multiplying log n outer passes by n inner steps overcounts."
+ },
+ {
+  "node_id": "algo-code-time-nested",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "for (i = 1; i <= n; i++) for (j = 1; j <= i; j++) count++; Final value of count (starting at 0)?",
+  "options": [
+   "n(n + 1)/2",
+   "n²",
+   "n(n − 1)/2",
+   "n log n"
+  ],
+  "answer": 0,
+  "explanation": "The inner loop runs i times for each i from 1 to n, so count = 1 + 2 + … + n = n(n + 1)/2."
+ },
+ {
+  "node_id": "algo-code-time-nested",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Time of: for (i = 0; i < n; i++) for (j = 0; j < n; j++) for (k = 0; k < 10; k++) x++;",
+  "options": [
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(n³)",
+   "Θ(n² log n)"
+  ],
+  "answer": 1,
+  "explanation": "The innermost loop runs a constant 10 times, so the total is 10n² = Θ(n²). Three nested loops do not mean Θ(n³) unless all three depend on n."
+ },
+ {
+  "node_id": "algo-code-time-log-loops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many times does this loop run? while (n > 1) n = n / 2;",
+  "options": [
+   "Θ(√n)",
+   "Θ(log log n)",
+   "Θ(log n)",
+   "Θ(n)"
+  ],
+  "answer": 2,
+  "explanation": "Halving n reaches 1 after about log2 n iterations."
+ },
+ {
+  "node_id": "algo-code-time-log-loops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many times does this loop run? for (i = 2; i < n; i = i*i)",
+  "options": [
+   "Θ(log n)",
+   "Θ(√n)",
+   "Θ(log² n)",
+   "Θ(log log n)"
+  ],
+  "answer": 3,
+  "explanation": "i goes 2, 4, 16, 256, …, i.e. 2^(2^k). It stops when 2^k ≥ log n, after Θ(log log n) iterations. Squaring is much faster than doubling."
+ },
+ {
+  "node_id": "algo-code-time-harmonic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Time of: for (i = 1; i <= n; i++) for (j = 1; j <= n; j += i) x++;",
+  "options": [
+   "Θ(n log n)",
+   "Θ(n²)",
+   "Θ(n)",
+   "Θ(n log log n)"
+  ],
+  "answer": 0,
+  "explanation": "For each i the inner loop runs about n/i times. The sum n(1 + 1/2 + … + 1/n) is n times the harmonic number, which is Θ(log n): Θ(n log n)."
+ },
+ {
+  "node_id": "algo-code-time-harmonic",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Time of: for (i = 1; i <= n; i = i*2) for (j = 1; j <= n; j += i) x++;",
+  "options": [
+   "Θ(n²)",
+   "Θ(n)",
+   "Θ(n log n)",
+   "Θ(log² n)"
+  ],
+  "answer": 1,
+  "explanation": "i takes only powers of 2, so the inner counts are n + n/2 + n/4 + … < 2n, a geometric sum: Θ(n). The full harmonic sum over every i would give n log n."
+ },
+ {
+  "node_id": "algo-code-time-recursive",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Time of f(n) { if (n <= 1) return 1; return f(n/2) + f(n/2); }",
+  "options": [
+   "Θ(n log n)",
+   "Θ(2^n)",
+   "Θ(n)",
+   "Θ(log n)"
+  ],
+  "answer": 2,
+  "explanation": "Two calls on n/2 plus constant work: T(n) = 2T(n/2) + 1. n^(log2 2) = n dominates the constant, so T(n) = Θ(n)."
+ },
+ {
+  "node_id": "algo-code-time-recursive",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Time of f(n) { if (n <= 1) return 1; return f(n − 1) + f(n − 1); }",
+  "options": [
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(n log n)",
+   "Θ(2^n)"
+  ],
+  "answer": 3,
+  "explanation": "Two calls on n − 1: T(n) = 2T(n − 1) + 1 = Θ(2^n). Storing x = f(n − 1) and returning x + x would make one call and run in Θ(n)."
+ },
+ {
+  "node_id": "algo-code-time-value",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "f(n) { if (n == 0) return 0; return n + f(n − 1); } What does f(5) return?",
+  "answer": 15,
+  "explanation": "f(5) = 5 + 4 + 3 + 2 + 1 + 0 = 15; the function returns 1 + 2 + … + n = n(n + 1)/2."
+ },
+ {
+  "node_id": "algo-code-time-value",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "c = 0; for (i = 16; i > 0; i = i / 2) c++; (integer division) What is c at the end?",
+  "answer": 5,
+  "explanation": "i takes the values 16, 8, 4, 2, 1, then 0 ends the loop: 5 iterations. log2 16 = 4 is the trap; the loop also runs for i = 1, i.e. ⌊log2 n⌋ + 1 times."
+ },
+ {
+  "node_id": "algo-sorting",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which sorting algorithm runs in Θ(n log n) time in the worst case?",
+  "options": [
+   "Merge sort",
+   "Quick sort",
+   "Insertion sort",
+   "Bubble sort"
+  ],
+  "answer": 0,
+  "explanation": "Merge sort always splits in half and merges in linear time, so it is Θ(n log n) on every input. Quick sort degrades to Θ(n²) with bad pivots; insertion and bubble sort are Θ(n²) worst case."
+ },
+ {
+  "node_id": "algo-sorting",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which sorts run in O(n) time on an already sorted array?",
+  "options": [
+   "Insertion sort",
+   "Bubble sort with an early-exit flag",
+   "Selection sort",
+   "Merge sort"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Insertion sort makes one comparison per element on sorted input, and bubble sort with a no-swap flag stops after one pass. Selection sort still scans for every minimum (Θ(n²)); merge sort always does Θ(n log n)."
+ },
+ {
+  "node_id": "algo-search",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Worst-case time of binary search on a sorted array of n elements?",
+  "options": [
+   "Θ(1)",
+   "Θ(n log n)",
+   "Θ(log n)",
+   "Θ(n)"
+  ],
+  "answer": 2,
+  "explanation": "Each comparison halves the remaining range, so at most about log2 n + 1 probes are needed."
+ },
+ {
+  "node_id": "algo-search",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Binary search on a sorted singly linked list of n nodes takes:",
+  "options": [
+   "Θ(log n) time, the same as on an array",
+   "Θ(log² n) time",
+   "Θ(n log n) time",
+   "Θ(n) time, since reaching a middle node needs traversal"
+  ],
+  "answer": 3,
+  "explanation": "Binary search needs O(1) random access. On a linked list, walking to the middles costs n/2 + n/4 + … = Θ(n), no better than a linear scan."
+ },
+ {
+  "node_id": "algo-search-linear",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Linear search for a key equally likely to be at any of n positions (search succeeds). Average comparisons?",
+  "options": [
+   "(n + 1)/2",
+   "n/2",
+   "n",
+   "log2 n"
+  ],
+  "answer": 0,
+  "explanation": "The key is at position i with probability 1/n and costs i comparisons, so the average is (1 + 2 + … + n)/n = (n + 1)/2."
+ },
+ {
+  "node_id": "algo-search-linear",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An unsuccessful linear search in an unsorted array of n elements makes how many comparisons?",
+  "options": [
+   "About log2 n",
+   "Always n",
+   "(n + 1)/2 on average",
+   "1 in the best case"
+  ],
+  "answer": 1,
+  "explanation": "With no order, absence can only be confirmed by checking every element, so it always takes n comparisons. Stopping early only works if the array is sorted."
+ },
+ {
+  "node_id": "algo-search-binary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Max comparisons for binary search on a sorted array of 100 elements (one comparison per probed element)?",
+  "options": [
+   "8",
+   "10",
+   "7",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "The maximum is ⌊log2 n⌋ + 1. 2^6 = 64 ≤ 100 < 128, so ⌊log2 100⌋ = 6 and the answer is 7."
+ },
+ {
+  "node_id": "algo-search-binary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A sorted array has duplicate keys. Finding the FIRST occurrence of key x takes, in the worst case:",
+  "options": [
+   "O(n), since the duplicates must be scanned",
+   "O(log² n)",
+   "O(n log n)",
+   "O(log n), by continuing left after a match"
+  ],
+  "answer": 3,
+  "explanation": "On a match, record the index and keep searching the left half; the range still halves each step, so it stays O(log n). Scanning left from a match would be O(n) if all keys equal x."
+ },
+ {
+  "node_id": "algo-search-min-max",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Fewest comparisons to find both the minimum and the maximum of 100 elements (pairwise method)?",
+  "options": [
+   "148",
+   "198",
+   "150",
+   "99"
+  ],
+  "answer": 0,
+  "explanation": "The pair method needs ⌈3n/2⌉ − 2 = 150 − 2 = 148 comparisons: compare each pair once, then the smaller with the min and the larger with the max. Two separate scans need 2n − 3 = 197 or more."
+ },
+ {
+  "node_id": "algo-search-min-max",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about finding both min and max of n elements is true?",
+  "options": [
+   "Θ(n log n) comparisons are needed",
+   "Pairing gives about 3n/2 comparisons, fewer than two separate scans",
+   "At least 2n − 2 comparisons are always needed",
+   "n − 1 comparisons suffice"
+  ],
+  "answer": 1,
+  "explanation": "Comparing elements in pairs sends each pair's larger to the max and smaller to the min, costing 3 per 2 elements: ⌈3n/2⌉ − 2, which is optimal. Two independent scans cost about 2n."
+ },
+ {
+  "node_id": "algo-search-second",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Fewest comparisons to find the second largest of 8 elements (tournament method)?",
+  "options": [
+   "10",
+   "14",
+   "9",
+   "13"
+  ],
+  "answer": 2,
+  "explanation": "n + ⌈log2 n⌉ − 2 = 8 + 3 − 2 = 9: 7 comparisons to find the max, then 2 more among the 3 elements that lost to it. Two scans would need 2n − 3 = 13."
+ },
+ {
+  "node_id": "algo-search-second",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a knockout tournament for the maximum, the second largest must be among:",
+  "options": [
+   "The two elements in the final match",
+   "The losers of the first round",
+   "The elements in the other half from the maximum",
+   "The elements that lost directly to the maximum"
+  ],
+  "answer": 3,
+  "explanation": "The second largest can lose only to the maximum, so it is one of the ⌈log2 n⌉ elements the maximum beat. It need not reach the final: it may meet the maximum in round 1."
+ },
+ {
+  "node_id": "algo-search-select",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The median-of-medians algorithm finds the k-th smallest of n elements in worst-case time:",
+  "options": [
+   "O(n)",
+   "O(n log n)",
+   "O(log n)",
+   "O(n²)"
+  ],
+  "answer": 0,
+  "explanation": "Choosing the pivot as the median of group medians guarantees a constant-fraction split, giving T(n) ≤ T(n/5) + T(7n/10) + O(n) = O(n) in the worst case."
+ },
+ {
+  "node_id": "algo-search-select",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about selection (finding the k-th smallest) are true?",
+  "options": [
+   "Quickselect takes Θ(n²) time in the worst case",
+   "Median of medians takes O(n) time in the worst case",
+   "Selection needs sorting, so it takes Ω(n log n)",
+   "Quickselect takes Θ(n log n) expected time"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Quickselect recurses into one side only: Θ(n) expected, but Θ(n²) with consistently bad pivots. Median of medians is O(n) worst case. Selection does not require sorting, so the n log n bound does not apply."
+ },
+ {
+  "node_id": "algo-search-interp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Interpolation search on n sorted, uniformly distributed keys takes expected time:",
+  "options": [
+   "O(1)",
+   "O(√n)",
+   "O(log log n)",
+   "O(log n)"
+  ],
+  "answer": 2,
+  "explanation": "It estimates the key's position from its value; on uniform data each probe shrinks the range to about its square root, giving O(log log n) expected probes."
+ },
+ {
+  "node_id": "algo-search-interp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Interpolation search's worst-case time on n sorted keys (e.g. exponentially growing values) is:",
+  "options": [
+   "O(log n)",
+   "O(log log n)",
+   "O(n log n)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "explanation": "On skewed data the position estimates can move the boundary by only one element per probe, degenerating to O(n). Binary search keeps its O(log n) guarantee regardless."
+ },
+ {
+  "node_id": "algo-simple-sorts",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which sort performs at most n − 1 swaps on any input of n elements?",
+  "options": [
+   "Selection sort",
+   "Bubble sort",
+   "Insertion sort done with swaps",
+   "Bubble sort with an early-exit flag"
+  ],
+  "answer": 0,
+  "explanation": "Selection sort makes one swap per pass to place the minimum, at most n − 1 in all. Bubble sort and swap-based insertion sort make one swap per inversion, up to n(n − 1)/2."
+ },
+ {
+  "node_id": "algo-simple-sorts",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "On an already sorted array, which still make Θ(n²) comparisons?",
+  "options": [
+   "Selection sort",
+   "Bubble sort without an early-exit flag",
+   "Insertion sort",
+   "Bubble sort with an early-exit flag"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Selection sort always scans the rest for the minimum, and bubble sort without a flag runs all n − 1 passes. Insertion sort and flagged bubble sort finish in Θ(n) on sorted input."
+ },
+ {
+  "node_id": "algo-simple-sorts-insertion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Insertion sort's worst-case and best-case times are:",
+  "options": [
+   "Θ(n log n) worst, Θ(n) best",
+   "Θ(n) worst, Θ(1) best",
+   "Θ(n²) worst, Θ(n) best",
+   "Θ(n²) in both cases"
+  ],
+  "answer": 2,
+  "explanation": "Reverse-sorted input forces each element to shift past all earlier ones (Θ(n²)); sorted input needs one comparison per element (Θ(n))."
+ },
+ {
+  "node_id": "algo-simple-sorts-insertion",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Insertion sort uses binary search to find each insertion point. Its worst-case time becomes:",
+  "options": [
+   "Θ(n log n)",
+   "Θ(n)",
+   "Θ(n log² n)",
+   "Still Θ(n²), since shifting elements dominates"
+  ],
+  "answer": 3,
+  "explanation": "Binary search cuts comparisons to O(n log n), but inserting into an array still shifts up to i elements each time, so the total stays Θ(n²)."
+ },
+ {
+  "node_id": "algo-simple-sorts-selection",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many comparisons does selection sort make on n elements?",
+  "options": [
+   "n(n − 1)/2 on every input",
+   "n − 1 on every input",
+   "About n log n",
+   "Between n − 1 and n(n − 1)/2, by input"
+  ],
+  "answer": 0,
+  "explanation": "Pass i scans the remaining n − i elements regardless of order, so comparisons total (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 for every input."
+ },
+ {
+  "node_id": "algo-simple-sorts-selection",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is standard (array, swap-based) selection sort not stable?",
+  "options": [
+   "It makes Θ(n²) swaps",
+   "Swapping the minimum forward can move an element past an equal key",
+   "It compares only non-adjacent elements",
+   "It needs extra memory proportional to n"
+  ],
+  "answer": 1,
+  "explanation": "In [2a, 2b, 1], the minimum 1 is swapped with 2a giving [1, 2b, 2a]: the equal keys are now reversed. It swaps only O(n) times and uses O(1) extra space."
+ },
+ {
+  "node_id": "algo-simple-sorts-bubble",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "After the first left-to-right pass of bubble sort (ascending order), which is guaranteed?",
+  "options": [
+   "The first half is sorted",
+   "The median is in the middle",
+   "The largest element is in the last position",
+   "The smallest element is in the first position"
+  ],
+  "answer": 2,
+  "explanation": "The largest element wins every comparison it meets and is carried to the end. The smallest moves left by only one position per pass."
+ },
+ {
+  "node_id": "algo-simple-sorts-bubble",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about bubble sort are true?",
+  "options": [
+   "It makes Θ(n²) swaps on sorted input",
+   "Its number of swaps equals the number of inversions",
+   "It is stable",
+   "With an early-exit flag it is O(n) on sorted input"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "It swaps only adjacent strictly out-of-order pairs, so equal keys never cross (stable), and each swap removes exactly one inversion. On sorted input it makes zero swaps; a flag lets it stop after one pass."
+ },
+ {
+  "node_id": "algo-simple-sorts-inversions",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many inversions does the array [2, 4, 1, 3] have?",
+  "answer": 3,
+  "explanation": "Inversions are pairs i < j with a[i] > a[j]: (2, 1), (4, 1) and (4, 3). So there are 3."
+ },
+ {
+  "node_id": "algo-simple-sorts-inversions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Maximum number of inversions in an array of 6 distinct elements?",
+  "options": [
+   "15",
+   "36",
+   "30",
+   "21"
+  ],
+  "answer": 0,
+  "explanation": "The maximum occurs for reverse order, where every pair is inverted: C(6, 2) = 6·5/2 = 15. n(n + 1)/2 = 21 and n² = 36 are common slips."
+ },
+ {
+  "node_id": "algo-simple-sorts-count-inv",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The number of inversions in an array of n elements can be counted in:",
+  "options": [
+   "Only Θ(n²), by checking every pair",
+   "O(n log n), with a modified merge sort",
+   "O(n), with a single scan",
+   "O(log n), with binary search"
+  ],
+  "answer": 1,
+  "explanation": "During merging, each time a right-half element is taken before remaining left-half elements, all of those are inversions; counting them adds O(1) per step, so total time stays O(n log n)."
+ },
+ {
+  "node_id": "algo-simple-sorts-count-inv",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Merging left half [2, 5] with right half [1, 3]: when 1 is taken first, how many inversions are counted?",
+  "options": [
+   "0",
+   "3",
+   "2",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "1 is smaller than every element still in the left half, 2 and 5, so it forms 2 inversions at once. Counting just 1 (only against the head 2) is the usual slip."
+ },
+ {
+  "node_id": "algo-merge",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which describes merge sort on n elements?",
+  "options": [
+   "T(n) = T(n − 1) + Θ(n), Θ(n²) worst case",
+   "T(n) = 2T(n/2) + Θ(1), Θ(n)",
+   "T(n) = 2T(n/2) + Θ(n), but Θ(n) on sorted input",
+   "T(n) = 2T(n/2) + Θ(n), Θ(n log n) in all cases"
+  ],
+  "answer": 3,
+  "explanation": "Merge sort always splits in half and merges in linear time whatever the input, so it is Θ(n log n) in best, average and worst case."
+ },
+ {
+  "node_id": "algo-merge",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of standard top-down merge sort on an array?",
+  "options": [
+   "It is asymptotically faster on sorted input",
+   "It is stable",
+   "It sorts in place with O(1) extra space",
+   "It runs in Θ(n log n) in the worst case"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Taking from the left half on ties keeps it stable, and it is Θ(n log n) on every input, sorted or not. Merging arrays needs an O(n) auxiliary buffer, so it is not in place."
+ },
+ {
+  "node_id": "algo-merge-split",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Merge sort on n = 1024 elements: how many levels of halving until every subarray has size 1?",
+  "options": [
+   "20",
+   "10",
+   "1024",
+   "512"
+  ],
+  "answer": 1,
+  "explanation": "Each level halves the size: 1024 = 2^10, so after 10 levels every piece has size 1."
+ },
+ {
+  "node_id": "algo-merge-split",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "3-way merge sort splits into three equal parts and merges three sorted lists in linear time. Its time is:",
+  "options": [
+   "Θ(n)",
+   "Θ(n^(log3 2))",
+   "Θ(n log n)",
+   "Θ(n log² n)"
+  ],
+  "answer": 2,
+  "explanation": "T(n) = 3T(n/3) + Θ(n): n^(log3 3) = n matches f(n), giving Θ(n log n). More parts only change the log base, a constant factor."
+ },
+ {
+  "node_id": "algo-merge-merge-cost",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Maximum comparisons to merge two sorted lists of sizes 5 and 7?",
+  "options": [
+   "12",
+   "5",
+   "35",
+   "11"
+  ],
+  "answer": 3,
+  "explanation": "At most m + n − 1 = 11: each comparison outputs one element, and the last element needs no comparison once the other list is empty."
+ },
+ {
+  "node_id": "algo-merge-merge-cost",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Minimum comparisons to merge two sorted lists of sizes 4 and 10?",
+  "options": [
+   "4",
+   "13",
+   "10",
+   "14"
+  ],
+  "answer": 0,
+  "explanation": "If all 4 elements of the short list are smaller than the long list's first, 4 comparisons empty the short list and the rest is copied. So the minimum is min(m, n) = 4; 13 is the maximum."
+ },
+ {
+  "node_id": "algo-merge-optimal-merge",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To merge many sorted files into one with the fewest total record moves, repeatedly merge:",
+  "options": [
+   "The largest file with the smallest",
+   "The two smallest files",
+   "The two largest files",
+   "Files in the order given"
+  ],
+  "answer": 1,
+  "explanation": "Like Huffman coding, records in early merges are moved again in every later merge, so small files should be merged first. The greedy two-smallest rule is optimal."
+ },
+ {
+  "node_id": "algo-merge-optimal-merge",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Files of sizes 10, 20 and 30 are merged two at a time; each merge costs the sum of the two sizes. Minimum total cost?",
+  "options": [
+   "60",
+   "100",
+   "90",
+   "110"
+  ],
+  "answer": 2,
+  "explanation": "Optimal: 10 + 20 = 30, then 30 + 30 = 60, total 90. Merging the larger files first gives (20 + 30) + 60 = 110 or (10 + 30) + 60 = 100."
+ },
+ {
+  "node_id": "algo-merge-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Extra space used by standard merge sort on an array of n elements:",
+  "options": [
+   "O(1)",
+   "O(log n) only",
+   "O(n²)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "explanation": "Merging two halves of an array needs a temporary buffer of up to n elements, plus O(log n) recursion stack."
+ },
+ {
+  "node_id": "algo-merge-props",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Merge sort applied to a linked list:",
+  "options": [
+   "Needs no O(n) auxiliary array; nodes are just relinked",
+   "Needs an O(n) auxiliary array, as on arrays",
+   "Becomes Θ(n²) for lack of random access",
+   "Is no longer stable"
+  ],
+  "answer": 0,
+  "explanation": "Merging lists only changes next pointers, so no extra array is needed, and finding the middle is a linear pass that fits in the merge budget: still Θ(n log n) and stable."
+ },
+ {
+  "node_id": "algo-merge-bottom-up",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many passes does bottom-up merge sort make on n = 16 elements?",
+  "options": [
+   "5",
+   "4",
+   "16",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "Run sizes go 1 → 2 → 4 → 8 → 16, one pass each: log2 16 = 4 passes."
+ },
+ {
+  "node_id": "algo-merge-bottom-up",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many passes does bottom-up merge sort make on n = 20 elements?",
+  "options": [
+   "10",
+   "20",
+   "5",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "Passes = ⌈log2 n⌉. After 4 passes runs have size 16, which does not cover 20, so a 5th pass is needed. ⌊log2 20⌋ = 4 is the trap."
+ },
+ {
+  "node_id": "algo-quick",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Quick sort's average-case and worst-case times are:",
+  "options": [
+   "Θ(n log n) in both cases",
+   "Θ(n) average, Θ(n log n) worst",
+   "Θ(n²) in both cases",
+   "Θ(n log n) average, Θ(n²) worst"
+  ],
+  "answer": 3,
+  "explanation": "Typical pivots split reasonably, giving Θ(n log n) on average; a pivot that is always the min or max gives T(n) = T(n − 1) + n = Θ(n²)."
+ },
+ {
+  "node_id": "algo-quick",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Quick sort with Lomuto partition (elements ≤ pivot go left) on an array of n equal keys takes:",
+  "options": [
+   "Θ(n²)",
+   "Θ(n log n)",
+   "Θ(n)",
+   "Θ(log n)"
+  ],
+  "answer": 0,
+  "explanation": "Every element is ≤ the pivot, so each partition puts all n − 1 elements on one side: T(n) = T(n − 1) + n = Θ(n²). Equal keys look like an easy case but are a worst case for Lomuto."
+ },
+ {
+  "node_id": "algo-quick-partition",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "After one partition step of quick sort, which is guaranteed?",
+  "options": [
+   "Both parts have equal size",
+   "The pivot is in its final sorted position",
+   "The left part is sorted",
+   "The smallest element is at index 0"
+  ],
+  "answer": 1,
+  "explanation": "Everything before the pivot is ≤ it and everything after is ≥ it, so the pivot is already where it belongs. The two parts are not sorted and may be very unequal."
+ },
+ {
+  "node_id": "algo-quick-partition",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "[4, 7, 1, 9, 3] is partitioned around pivot 4 (any scheme that places the pivot). Which must hold (0-based)?",
+  "options": [
+   "1 is at index 0",
+   "7 is at index 3",
+   "4 is at index 2",
+   "9 is at index 4"
+  ],
+  "answer": 2,
+  "explanation": "Exactly two elements (1 and 3) are smaller than 4, so 4 lands at index 2. The order within each side depends on the scheme, so positions of 1, 7 and 9 are not fixed."
+ },
+ {
+  "node_id": "algo-quick-best-avg",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "If every partition in quick sort splits the array exactly in half, the running time is:",
+  "options": [
+   "Θ(n)",
+   "Θ(n²)",
+   "Θ(log n)",
+   "Θ(n log n)"
+  ],
+  "answer": 3,
+  "explanation": "Balanced splits give T(n) = 2T(n/2) + Θ(n), which is Θ(n log n) by the master theorem."
+ },
+ {
+  "node_id": "algo-quick-best-avg",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Quick sort's partitions always split in the given way. Which give Θ(n log n) time?",
+  "options": [
+   "Always a 1 : 99 ratio",
+   "Always a 1 : 9 ratio",
+   "Always exactly in half",
+   "Always 0 and n − 1 elements"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Any constant-fraction split gives depth Θ(log n) with at most n work per level, so even 1 : 99 is Θ(n log n). Only a 0 : n − 1 split makes the depth n, giving Θ(n²)."
+ },
+ {
+  "node_id": "algo-quick-worst",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Quick sort with the first element as pivot, on an already sorted array of n distinct keys, takes:",
+  "options": [
+   "Θ(n log² n)",
+   "Θ(n²)",
+   "Θ(n log n)",
+   "Θ(n)"
+  ],
+  "answer": 1,
+  "explanation": "The pivot is always the minimum, so each partition removes just one element: T(n) = T(n − 1) + Θ(n) = Θ(n²)."
+ },
+ {
+  "node_id": "algo-quick-worst",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "With first-element pivot quick sort on n distinct keys, which inputs cause Θ(n²) time?",
+  "options": [
+   "Sorted in descending order",
+   "A typical random permutation",
+   "An input where every pivot is the median",
+   "Sorted in ascending order"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Ascending or descending order makes every pivot the minimum or maximum, so each split is 0 : n − 1. Random input gives Θ(n log n) on average, and median pivots give the best case."
+ },
+ {
+  "node_id": "algo-quick-random",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Randomised quick sort (uniformly random pivot) has expected running time on any input of:",
+  "options": [
+   "Θ(n²)",
+   "Θ(n)",
+   "Θ(n log² n)",
+   "Θ(n log n)"
+  ],
+  "answer": 3,
+  "explanation": "With a random pivot the expectation is taken over the algorithm's coin flips, not the input, so every input has expected Θ(n log n) time."
+ },
+ {
+  "node_id": "algo-quick-random",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The worst-case running time of randomised quick sort is:",
+  "options": [
+   "Θ(n²)",
+   "Θ(n log n)",
+   "Θ(n log² n)",
+   "Θ(n)"
+  ],
+  "answer": 0,
+  "explanation": "Randomisation removes bad inputs, not bad luck: if the random pivot happens to be the min or max every time, it still takes Θ(n²). Only the expected time is Θ(n log n)."
+ },
+ {
+  "node_id": "algo-quick-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Standard quick sort on an array is:",
+  "options": [
+   "Neither stable nor in place",
+   "In place but not stable",
+   "Stable but not in place",
+   "Both stable and in place"
+  ],
+  "answer": 1,
+  "explanation": "Partitioning rearranges elements within the array (only the recursion stack is extra), but long-distance swaps can reorder equal keys, so it is not stable."
+ },
+ {
+  "node_id": "algo-quick-props",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Quick sort recurses on the smaller part and loops on the larger part. Its worst-case stack depth is:",
+  "options": [
+   "O(1)",
+   "O(n log n)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "answer": 2,
+  "explanation": "Each recursive call gets at most half the current range, so recursion is at most log2 n deep, even when time is Θ(n²). Naively recursing on both parts can reach O(n) depth."
+ },
+ {
+  "node_id": "algo-heap-sort",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Worst-case running time of heap sort on n elements:",
+  "options": [
+   "Θ(n²)",
+   "Θ(n)",
+   "Θ(log n)",
+   "Θ(n log n)"
+  ],
+  "answer": 3,
+  "explanation": "Building the heap is O(n), then n − 1 extractions each sift down at most log n levels: Θ(n log n) overall."
+ },
+ {
+  "node_id": "algo-heap-sort",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of heap sort?",
+  "options": [
+   "Its build-heap phase needs Θ(n log n)",
+   "It sorts in place",
+   "It is stable",
+   "It is Θ(n log n) even on sorted input of distinct keys"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Heap sort uses the array itself as the heap (O(1) extra) and does Θ(n log n) work regardless of input order. Root-to-end swaps break stability, and bottom-up build-heap is only O(n)."
+ },
+ {
+  "node_id": "algo-heap-sort-build",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Bottom-up build-heap (sift down from the last internal node to the root) on n elements takes:",
+  "options": [
+   "O(n²)",
+   "O(n)",
+   "O(n log n)",
+   "O(log n)"
+  ],
+  "answer": 1,
+  "explanation": "Most nodes are near the bottom and sift down only a short way: the sum over heights Σ h·n/2^(h+1) is O(n)."
+ },
+ {
+  "node_id": "algo-heap-sort-build",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Building a heap by inserting n elements one at a time (each sifted up) takes, in the worst case:",
+  "options": [
+   "Θ(log n)",
+   "Θ(n²)",
+   "Θ(n log n)",
+   "Θ(n)"
+  ],
+  "answer": 2,
+  "explanation": "Sift-up costs grow with depth, and about half the nodes are at depth ≈ log n, so the worst case (e.g. increasing keys into a max-heap) is Θ(n log n). Only bottom-up heapify achieves O(n)."
+ },
+ {
+  "node_id": "algo-heap-sort-extract",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In heap sort, after the root (maximum) is removed, the heap is restored by:",
+  "options": [
+   "Moving the last heap element to the root and sifting it up",
+   "Scanning for the smallest element to put at the root",
+   "Rebuilding the whole heap from scratch",
+   "Moving the last heap element to the root and sifting it down"
+  ],
+  "answer": 3,
+  "explanation": "The root is swapped with the last element, the heap shrinks by one, and the new root sifts down by swapping with its larger child: O(log n) per extraction."
+ },
+ {
+  "node_id": "algo-heap-sort-extract",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Max-heap [9, 7, 8, 3, 5] in array form. After one heap-sort extraction, the remaining heap is:",
+  "options": [
+   "[8, 7, 5, 3]",
+   "[7, 5, 8, 3]",
+   "[8, 5, 7, 3]",
+   "[7, 8, 5, 3]"
+  ],
+  "answer": 0,
+  "explanation": "Swap 9 with the last element 5: [5, 7, 8, 3]. Sift 5 down: its larger child is 8, so swap to get [8, 7, 5, 3], and 5 now has no children."
+ },
+ {
+  "node_id": "algo-heap-sort-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Heap sort on an already sorted array of n distinct keys takes:",
+  "options": [
+   "Θ(log n)",
+   "Θ(n log n)",
+   "Θ(n)",
+   "Θ(n²)"
+  ],
+  "answer": 1,
+  "explanation": "Unlike insertion sort, heap sort gains nothing from sorted input: building a max-heap scrambles it, and each extraction still sifts down about log n levels."
+ },
+ {
+  "node_id": "algo-heap-sort-props",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is heap sort not stable?",
+  "options": [
+   "It is not comparison-based",
+   "It takes Θ(n²) time with duplicate keys",
+   "Swapping the root with the last element can reorder equal keys",
+   "It uses O(n) extra space"
+  ],
+  "answer": 2,
+  "explanation": "Extractions swap elements across long distances, so two equal keys can end up in the opposite order. It is in place, comparison-based and Θ(n log n) worst case."
+ },
+ {
+  "node_id": "algo-heap-sort-compare",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which sort has Θ(n log n) worst-case time AND uses O(1) extra space?",
+  "options": [
+   "Merge sort",
+   "Quick sort",
+   "Insertion sort",
+   "Heap sort"
+  ],
+  "answer": 3,
+  "explanation": "Heap sort is in place with a Θ(n log n) worst case. Merge sort needs O(n) extra space, quick sort is Θ(n²) worst case, and insertion sort is Θ(n²)."
+ },
+ {
+  "node_id": "algo-heap-sort-compare",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Heap sort and merge sort are both Θ(n log n) worst case. Heap sort is usually slower in practice because:",
+  "options": [
+   "It makes more comparisons and has poor cache locality",
+   "Its worst case is actually Θ(n²)",
+   "It needs O(n) extra space",
+   "It is not comparison-based"
+  ],
+  "answer": 0,
+  "explanation": "Sift-down does about 2 comparisons per level (≈ 2n log n total, versus ≈ n log n for merge sort) and jumps between distant array positions, so constant factors are worse."
+ },
+ {
+  "node_id": "algo-sort-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these sorting algorithms is NOT comparison-based?",
+  "options": [
+   "Quick sort",
+   "Counting sort",
+   "Heap sort",
+   "Merge sort"
+  ],
+  "answer": 1,
+  "explanation": "Counting sort uses key values as array indices to count occurrences and never compares two keys, so the Ω(n log n) comparison bound does not apply to it."
+ },
+ {
+  "node_id": "algo-sort-props",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Radix sort sorts n fixed-width integers in O(n) time. Does this contradict the Ω(n log n) sorting lower bound?",
+  "options": [
+   "No: the bound is only for the average case",
+   "No: radix sort is really Θ(n log n)",
+   "No: the bound applies only to comparison sorts",
+   "Yes: the lower bound is wrong"
+  ],
+  "answer": 2,
+  "explanation": "The decision-tree bound covers algorithms that learn only by comparing keys. Radix sort uses the digits themselves, so it can beat n log n when keys have bounded width."
+ },
+ {
+  "node_id": "algo-sort-props-lower-bound",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A decision tree for any comparison sort of n distinct elements must have at least how many leaves?",
+  "options": [
+   "2^n",
+   "n²",
+   "n log n",
+   "n!"
+  ],
+  "answer": 3,
+  "explanation": "Each of the n! permutations needs its own leaf. A binary tree with n! leaves has height ≥ log2(n!) = Θ(n log n), which is the lower bound."
+ },
+ {
+  "node_id": "algo-sort-props-lower-bound",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Minimum number of comparisons that sorts any 3 distinct elements in the worst case?",
+  "options": [
+   "3",
+   "2",
+   "6",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "There are 3! = 6 orders and a binary decision tree of height 2 has only 4 leaves, so at least ⌈log2 6⌉ = 3 comparisons are needed, and 3 suffice. 2 comparisons only work in lucky cases."
+ },
+ {
+  "node_id": "algo-sort-props-stable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these sorts is stable in its standard form?",
+  "options": [
+   "Quick sort",
+   "Insertion sort",
+   "Heap sort",
+   "Selection sort"
+  ],
+  "answer": 1,
+  "explanation": "Insertion sort only shifts strictly greater elements right, so an equal key never passes another. Heap, selection and quick sort swap across distances and can reorder equal keys."
+ },
+ {
+  "node_id": "algo-sort-props-stable",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which sorting algorithms are stable in their standard form?",
+  "options": [
+   "Selection sort",
+   "Counting sort",
+   "Quick sort",
+   "Merge sort"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Merge sort takes from the left half on ties, and counting sort places elements by scanning the input from the end. Selection and quick sort use long-range swaps that can reorder equal keys."
+ },
+ {
+  "node_id": "algo-sort-props-in-place",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT an in-place sort in its standard array form?",
+  "options": [
+   "Heap sort",
+   "Insertion sort",
+   "Selection sort",
+   "Merge sort"
+  ],
+  "answer": 3,
+  "explanation": "Merge sort needs an O(n) auxiliary buffer to merge arrays. Heap, insertion and selection sort use only O(1) extra memory."
+ },
+ {
+  "node_id": "algo-sort-props-in-place",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these sort an array in place (O(1) or O(log n) extra memory)?",
+  "options": [
+   "Counting sort",
+   "Heap sort",
+   "Quick sort",
+   "Merge sort"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Heap sort uses O(1) extra and quick sort only an O(log n) stack (when the smaller side is recursed first). Merge sort needs an O(n) buffer and counting sort needs a count array plus an output array."
+ },
+ {
+  "node_id": "algo-sort-props-counting",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Counting sort on n integer keys in the range 0 … k takes:",
+  "options": [
+   "Θ(k log k)",
+   "Θ(n + k)",
+   "Θ(n log n)",
+   "Θ(nk)"
+  ],
+  "answer": 1,
+  "explanation": "One pass counts the keys (n), one pass prefix-sums the counts (k), and one pass places the elements (n): Θ(n + k)."
+ },
+ {
+  "node_id": "algo-sort-props-counting",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Counting sort on n integer keys in the range 0 … n² − 1 takes:",
+  "options": [
+   "Θ(n log n)",
+   "Θ(n³)",
+   "Θ(n²)",
+   "Θ(n)"
+  ],
+  "answer": 2,
+  "explanation": "Time is Θ(n + k) with k = n², so the count array dominates: Θ(n²). Counting sort is linear only when k = O(n); radix sort in base n handles this range in Θ(n)."
+ },
+ {
+  "node_id": "algo-sort-props-radix",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "LSD radix sort processes the digits:",
+  "options": [
+   "Most significant first, with any sort per digit",
+   "Least significant first, with any sort per digit",
+   "Most significant first, stable only on the last digit",
+   "Least significant first, with a stable sort per digit"
+  ],
+  "answer": 3,
+  "explanation": "LSD radix sort sorts by the lowest digit first and moves up, using a stable sort (usually counting sort) for each digit: Θ(d(n + b)) for d digits in base b."
+ },
+ {
+  "node_id": "algo-sort-props-radix",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why must the per-digit sort in LSD radix sort be stable?",
+  "options": [
+   "To keep the order already set by lower digits",
+   "To keep the sort in place",
+   "To make each pass take O(n log n)",
+   "Because radix sort is comparison-based"
+  ],
+  "answer": 0,
+  "explanation": "Keys with equal current digits must stay in the order the earlier, less significant passes produced; an unstable pass would undo that work and give a wrong result."
+ },
+ {
+  "node_id": "algo-sort-props-bucket",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Bucket sort on n keys uniformly distributed in [0, 1), using n buckets, takes expected time:",
+  "options": [
+   "Θ(log n)",
+   "Θ(n)",
+   "Θ(n log n)",
+   "Θ(n²)"
+  ],
+  "answer": 1,
+  "explanation": "With uniform keys each bucket gets O(1) elements on average, so sorting all buckets is expected O(n), plus O(n) to distribute and concatenate."
+ },
+ {
+  "node_id": "algo-sort-props-bucket",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Bucket sort sorts each bucket with insertion sort. If all n keys fall into one bucket, the time is:",
+  "options": [
+   "Θ(n log n)",
+   "Θ(n + k)",
+   "Θ(n²)",
+   "Θ(n)"
+  ],
+  "answer": 2,
+  "explanation": "The linear time depends on keys being spread evenly. With all keys in one bucket, the work is one insertion sort on n elements: Θ(n²) worst case."
+ },
+ {
+  "node_id": "algo-sort-props-table",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which pair of sorts both have Θ(n log n) worst-case time?",
+  "options": [
+   "Quick sort and heap sort",
+   "Merge sort and quick sort",
+   "Insertion sort and merge sort",
+   "Merge sort and heap sort"
+  ],
+  "answer": 3,
+  "explanation": "Merge sort and heap sort are Θ(n log n) on every input. Quick sort's worst case is Θ(n²), as is insertion sort's."
+ },
+ {
+  "node_id": "algo-sort-props-table",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Best-case times of selection sort, insertion sort and merge sort, respectively:",
+  "options": [
+   "Θ(n²), Θ(n), Θ(n log n)",
+   "Θ(n), Θ(n), Θ(n)",
+   "Θ(n²), Θ(n²), Θ(n log n)",
+   "Θ(n), Θ(n), Θ(n log n)"
+  ],
+  "answer": 0,
+  "explanation": "Selection sort always scans for each minimum (Θ(n²)), insertion sort is linear on sorted input, and merge sort does Θ(n log n) on every input. Selection sort gains nothing from sorted input."
+ }
+]

@@ -1,22 +1,20 @@
 #!/usr/bin/env node
-// Render check: walks every node of the map on phone and desktop screen sizes and fails on
-// any rendering error. Run before every deploy (see DEPLOY.md):
+// Island render check. Run before every deploy (see DEPLOY.md):
 //
-//   node tools/render_check.js            # all viewports
-//   node tools/render_check.js --quick    # one phone + desktop, no per-level question walk
+//   node tools/render_check.js            # 3 phone sizes + desktop, every node, every tier
+//   node tools/render_check.js --quick    # one phone + desktop
 //
-// Needs Node 18+ and Playwright (`npm install playwright && npx playwright install chromium`).
-// Dev-only: the site itself still has zero runtime dependencies.
+// Needs Node 18+ and Playwright. Dev-only: the site itself has no runtime dependencies.
 //
-// At every node, closed and open, and with each question level open, it checks that:
-//   1. no JavaScript error was thrown;
-//   2. every visible card lies fully inside the screen's width (no half-cut text);
-//   3. no title overflows its card;
-//   4. no two visible cards overlap;
-//   5. the focused card sits between the top bar and the dock / status bar
-//      (a tall question may scroll inside its card instead);
-//   6. every visible card except the root is joined to a visible parent by an edge,
-//      and every visible edge joins two visible cards (no orphans, no dangling lines).
+// It fails on:
+//   1. any JavaScript error or console error;
+//   2. a node with no hex tile, or two tiles overlapping on the map;
+//   3. an opened node whose sheet title is wrong, whose sheet overflows sideways or runs
+//      off the screen, or whose tile is not inside the visible map area;
+//   4. a tier button that is enabled but shows no question, a question with a missing
+//      or overflowing option, or an MCQ answer that shows no verdict;
+//   5. Solve, Recall or Challenge failing to run, or a challenge link that does not
+//      replay the same question set in a fresh browser.
 "use strict";
 
 const http = require("http");
@@ -26,158 +24,159 @@ const { chromium, devices } = require("playwright");
 
 const ROOT = path.resolve(process.env.RENDER_ROOT || path.join(__dirname, ".."));
 const QUICK = process.argv.includes("--quick");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
-
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
 const VIEWPORTS = [
-  { name: "phone 360x640", opts: { ...devices["Galaxy S8"], viewport: { width: 360, height: 640 } }, questions: true },
-  { name: "phone 390x664 (iPhone 13)", opts: devices["iPhone 13"], questions: !QUICK, skip: QUICK },
-  { name: "phone 412x780", opts: { ...devices["Galaxy S9+"], viewport: { width: 412, height: 780 } }, questions: false, skip: QUICK },
-  { name: "desktop 1280x720", opts: { viewport: { width: 1280, height: 720 } }, questions: !QUICK },
+  { name: "phone 360x640", opts: { ...devices["Galaxy S8"], viewport: { width: 360, height: 640 } } },
+  { name: "phone 390x664 (iPhone 13)", opts: devices["iPhone 13"], skip: QUICK },
+  { name: "phone 412x915 (Pixel 7)", opts: devices["Pixel 7"], skip: QUICK },
+  { name: "desktop 1280x720", opts: { viewport: { width: 1280, height: 720 } } },
 ].filter(v => !v.skip);
 
 function serve() {
   const server = http.createServer((req, res) => {
-    const rel = decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html";
+    const rel = decodeURIComponent(req.url.split("?")[0].split("#")[0]).replace(/^\/+/, "") || "index.html";
     const file = path.join(ROOT, rel);
-    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-      res.writeHead(404); res.end(); return;
-    }
+    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
     fs.createReadStream(file).pipe(res);
   });
   return new Promise(r => server.listen(0, "127.0.0.1", () => r(server)));
 }
 
-// Runs in the page: returns a list of problems with the current frame.
-function inspect() {
-  const problems = [];
-  const vw = innerWidth;
-  const shown = el => getComputedStyle(el).display !== "none" && parseFloat(el.style.opacity || "1") > 0.05;
-  const nodes = [...document.querySelectorAll("#world .node")].filter(shown);
-  const rects = nodes.map(el => ({ el, r: el.querySelector(".card").getBoundingClientRect(), t: el.querySelector(".title").textContent }));
+// Runs in the page. Walks every node (every `step`-th in quick mode) and every tier.
+function walk(step) {
+  const I = window.__island, problems = [];
+  const vw = innerWidth, vh = innerHeight;
+  const sheet = document.getElementById("sheet");
+  const tabsTop = document.getElementById("tabs").getBoundingClientRect().top;
+  const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 48;
 
-  for (const { el, r, t } of rects) {
-    if (r.left < -1 || r.right > vw + 1) problems.push(`"${t}" is cut by the screen edge (x ${Math.round(r.left)}..${Math.round(r.right)}, width ${vw})`);
-    const title = el.querySelector(".title");
-    if (title.scrollWidth > title.clientWidth + 1) problems.push(`"${t}" title overflows its card`);
-  }
-  for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
-    const a = rects[i].r, b = rects[j].r;
-    if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
-      problems.push(`"${rects[i].t}" overlaps "${rects[j].t}"`);
+  // 2. layout
+  if (I.tiles.length !== I.nodes.length) problems.push(`${I.nodes.length} nodes but ${I.tiles.length} tiles`);
+  const ts = I.tiles;
+  for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) {
+    const a = ts[i], b = ts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d < (a.rad + b.rad) * 0.85) problems.push(`tiles "${a.n.term}" and "${b.n.term}" overlap`);
   }
 
-  const focus = rects.find(o => o.el.classList.contains("focused"));
-  if (!focus) problems.push("no focused card is visible");
-  else {
-    const top = document.getElementById("crumbs").getBoundingClientRect().bottom;
-    let bottom = innerHeight;
-    for (const id of ["controls", "status"]) {
-      const el = document.getElementById(id);
-      if (getComputedStyle(el).display !== "none") bottom = Math.min(bottom, el.getBoundingClientRect().top);
+  const fits = (el, what) => {
+    if (el.scrollWidth > el.clientWidth + 1) problems.push(`${what}: overflows sideways`);
+    const r = el.getBoundingClientRect();
+    if (r.left < -1 || r.right > vw + 1 || r.bottom > tabsTop + 1) problems.push(`${what}: off screen (${Math.round(r.left)},${Math.round(r.top)})-(${Math.round(r.right)},${Math.round(r.bottom)})`);
+  };
+
+  let opened = 0, asked = 0;
+  for (let k = 0; k < I.nodes.length; k += step) {
+    const n = I.nodes[k];
+    I.openNode(n.id);
+    opened++;
+    const where = `"${n.term}" (${n.id})`;
+    const title = sheet.querySelector(".node-title");
+    if (sheet.hidden || !title || title.textContent !== n.term) { problems.push(`${where}: sheet did not open`); continue; }
+    fits(sheet, `${where} sheet`);
+    const [sx, sy] = I.proj(n.tile);
+    const sr = sheet.getBoundingClientRect();
+    const bottom = vw < 900 ? Math.min(tabsTop, sr.top) : tabsTop;
+    const right = vw < 900 ? vw : sr.left;
+    if (sx < 0 || sx > right || sy < topH - 4 || sy > bottom + 4) problems.push(`${where}: tile at (${Math.round(sx)},${Math.round(sy)}) is outside the map area`);
+
+    for (const tier of ["concept", "trap", "pyq"]) {
+      const btn = sheet.querySelector(`.tier.${tier}`);
+      if (!btn || btn.disabled) { if (tier !== "pyq") problems.push(`${where}: no ${tier} question`); continue; }
+      btn.click();
+      asked++;
+      const opts = [...sheet.querySelectorAll(".opt")];
+      const nat = sheet.querySelector("input");
+      if (!opts.length && !nat) { problems.push(`${where} ${tier}: no question shown`); continue; }
+      for (const o of opts) if (o.scrollWidth > o.clientWidth + 1) problems.push(`${where} ${tier}: option "${o.textContent.slice(0, 40)}" overflows`);
+      fits(sheet, `${where} ${tier} sheet`);
+      if (opts.length) {
+        opts[0].click();
+        const chk = [...sheet.querySelectorAll(".btn.primary")].find(b => b.textContent === "Check");
+        if (chk) chk.click();
+        const v = sheet.querySelector(".verdict");
+        if (!v || v.hidden) problems.push(`${where} ${tier}: no verdict after answering`);
+        else fits(sheet, `${where} ${tier} answered sheet`);
+      }
     }
-    const r = focus.r;
-    if (r.top < top - 1) problems.push(`focused "${focus.t}" starts under the top bar (${Math.round(r.top)} < ${Math.round(top)})`);
-    if (r.bottom > bottom + 1) problems.push(`focused "${focus.t}" runs under the bottom bar (${Math.round(r.bottom)} > ${Math.round(bottom)})`);
   }
-
-  // edges: each visible path must start at the bottom of one visible card and end at the top of another
-  const paths = [...document.querySelectorAll("#edges path")].filter(p => getComputedStyle(p).display !== "none" && parseFloat(p.style.opacity || "1") > 0.05 && p.getAttribute("d"));
-  const ctm = document.getElementById("edges").getScreenCTM();
-  const toScreen = pt => { const q = new DOMPoint(pt.x, pt.y).matrixTransform(ctm); return { x: q.x, y: q.y }; };
-  const near = (p, r, edge) => p.x >= r.left - 2 && p.x <= r.right + 2 && Math.abs(p.y - (edge === "top" ? r.top : r.bottom)) <= 6;
-  const hasParent = new Set();
-  for (const p of paths) {
-    const len = p.getTotalLength();
-    const a = toScreen(p.getPointAtLength(0)), b = toScreen(p.getPointAtLength(len));
-    const from = rects.find(o => near(a, o.r, "bottom")), to = rects.find(o => near(b, o.r, "top"));
-    if (!from || !to) problems.push(`an edge is not attached to visible cards (${from ? from.t : "?"} → ${to ? to.t : "?"})`);
-    if (to) hasParent.add(to.el);
-  }
-  const rootEl = rects.reduce((m, o) => (!m || o.r.top < m.r.top ? o : m), null);
-  for (const o of rects) if (o !== rootEl && !hasParent.has(o.el)) problems.push(`"${o.t}" has no visible edge to its parent`);
-  return problems;
+  return { problems, opened, asked };
 }
 
-async function settle(page) {
-  // wait until the spring animation has stopped (transforms unchanged across a few frames)
-  await page.waitForFunction(() => new Promise(res => {
-    const snap = () => [...document.querySelectorAll("#world, #world .node")].map(e => e.style.transform + e.style.opacity).join("|");
-    let prev = snap(), still = 0, frames = 0;
-    (function tick() {
-      requestAnimationFrame(() => {
-        const now = snap();
-        still = now === prev ? still + 1 : 0; prev = now;
-        if (still >= 4) res(true);
-        else if (++frames > 300) res(false);
-        else tick();
-      });
-    })();
-  }), null, { timeout: 15000 });
+async function playPanel(page) {
+  for (let i = 0; i < 40; i++) {
+    const nat = await page.$("#panel input[type=text], #panel input[inputmode]");
+    if (nat) { await nat.fill("1"); await page.click("#panel .btn.primary:text-is('Check')"); }
+    else {
+      const opt = await page.$("#panel .opt");
+      if (!opt) break;
+      await opt.click();
+      const chk = await page.$("#panel .btn.primary:text-is('Check')");
+      if (chk && await chk.isEnabled()) await chk.click();
+    }
+    const nx = await page.$("#panel button:text-is('Next'), #panel button:text-is('See result')");
+    if (!nx) break;
+    const t = await nx.textContent();
+    await nx.click();
+    if (t === "See result") return true;
+  }
+  return false;
 }
 
-async function main() {
+(async () => {
   const server = await serve();
-  const url = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  let failures = 0, checks = 0;
-
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  let total = 0, shot = 0;
   for (const vp of VIEWPORTS) {
-    // reduced motion: the app places cards at once, so no waiting for animations
     const ctx = await browser.newContext({ ...vp.opts, reducedMotion: "reduce" });
     const page = await ctx.newPage();
-    const errors = [];
-    page.on("pageerror", e => errors.push(e.message));
-    await page.addInitScript(() => localStorage.setItem("gate_explorer_progress_v2",
-      JSON.stringify({ nodes: {}, meta: { tabHintSeen: true } })));
-    await page.goto(url);
-    await page.waitForSelector("#world .node");
-    await settle(page);
+    const errs = [];
+    page.on("pageerror", e => errs.push(`JS error: ${e.message}`));
+    page.on("console", m => { if (m.type() === "error") errs.push(`console: ${m.text()}`); });
+    await page.goto(base);
+    await page.waitForFunction(() => window.__island, null, { timeout: 10000 }).catch(() => errs.push("app did not start"));
+    let problems = [];
+    let stats = { opened: 0, asked: 0 };
+    if (!errs.length) {
+      const r = await page.evaluate(walk, QUICK ? 7 : 1);
+      problems = r.problems; stats = r;
+      await page.evaluate(() => document.querySelector("#sheet .close")?.click());
 
-    const label = () => page.$eval("#btn-go", b => (b.disabled ? "" : b.textContent));
-    const focusName = () => page.$eval("#world .node.focused .title", e => e.textContent).catch(() => "?");
-    const key = async k => { await page.keyboard.press(k); await settle(page); };
-    const check = async what => {
-      checks++;
-      const problems = (await page.evaluate(inspect)).concat(errors.splice(0));
-      if (problems.length) {
-        failures += problems.length;
-        console.log(`  FAIL [${vp.name}] ${await focusName()} (${what})`);
-        problems.forEach(p => console.log(`       - ${p}`));
-        await page.screenshot({ path: path.join(ROOT, `render-fail-${failures}.png`) });
+      // 5. panels
+      await page.click("#tabs [data-tab=solve]");
+      await page.click("#panel button:text-is('Start')");
+      if (!await playPanel(page)) problems.push("Solve: round did not reach a result");
+      await page.click("#tabs [data-tab=recall]");
+      if (!await page.$("#panel h2, #panel .empty, #panel .label")) problems.push("Recall: panel empty");
+      await page.click("#tabs [data-tab=challenge]");
+      await page.click("#panel button:text-is('Create challenge')");
+      const link = (await page.$eval("#panel .link-box", el => el.value || el.textContent).catch(() => "")).trim();
+      if (!/#c=[0-9a-z.]+/.test(link) || !await page.$("#panel svg")) problems.push("Challenge: no link or QR code");
+      else {
+        const want = link.split("#c=")[1].split("&")[0].split(".").length;
+        const p2 = await (await browser.newContext({ ...vp.opts, reducedMotion: "reduce" })).newPage();
+        p2.on("pageerror", e => errs.push(`JS error (challenge link): ${e.message}`));
+        await p2.goto(link.replace(/^https?:\/\/[^/]+\//, base));
+        await p2.waitForSelector("#panel button:text-is('Start')", { timeout: 5000 }).catch(() => problems.push("Challenge link: no start screen"));
+        if (await p2.$("#panel button:text-is('Start')")) {
+          await p2.click("#panel button:text-is('Start')");
+          if (!await playPanel(p2)) problems.push("Challenge link: round did not reach a result");
+          const txt = await p2.textContent("#panel");
+          if (!txt.includes(`/ ${want}`) && !txt.includes(`/${want}`)) problems.push(`Challenge link: result does not show ${want} questions`);
+        }
       }
-    };
-    const questions = async () => {
-      if (!vp.questions) return;
-      const hasQ = await page.$eval("#btn-q", b => !b.disabled);
-      if (!hasQ) return;
-      for (const lvl of ["easy", "medium", "hard"]) { await key("Tab"); await check(`${lvl} question open`); }
-      await key("Tab"); // fourth press hides it
-    };
-
-    // depth-first walk with the keyboard: Enter opens / goes deeper; → past the last sibling
-    // returns to the parent (part of the interaction contract)
-    const depth = () => page.$$eval("#crumbs button", b => b.length);
-    async function visit() {
-      await check((await label()) === "Go deeper" ? "open" : "closed");
-      await questions();
-      if ((await label()).startsWith("Open")) { await key("Enter"); await check("open"); }
-      if ((await label()) !== "Go deeper") return; // leaf
-      const d = await depth();
-      await key("Enter"); // first child
-      do { await visit(); await key("ArrowRight"); } while ((await depth()) > d);
     }
-    process.stdout.write(`${vp.name}: `);
-    const before = failures;
-    await visit();
-    console.log(failures === before ? "ok" : `${failures - before} problem(s)`);
+    problems = errs.concat(problems);
+    console.log(`${vp.name}: ${stats.opened} nodes opened, ${stats.asked} questions answered, ${problems.length} problem(s)`);
+    for (const p of problems.slice(0, 30)) console.log("  - " + p);
+    if (problems.length > 30) console.log(`  … and ${problems.length - 30} more`);
+    if (problems.length) await page.screenshot({ path: path.join(ROOT, `render-fail-${++shot}.png`) });
+    total += problems.length;
     await ctx.close();
   }
-
   await browser.close();
   server.close();
-  console.log(`\n${checks} screens checked, ${failures} problem(s).`);
-  if (failures) { console.log("Screenshots of failures: render-fail-*.png in the repo root (not committed)."); process.exit(1); }
-}
-
-main().catch(e => { console.error(e); process.exit(1); });
+  console.log(`${total} problem(s)`);
+  process.exit(total ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

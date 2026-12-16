@@ -1,0 +1,1915 @@
+[
+  {
+    "node_id": "cd-ir",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the main reason compilers translate to a machine-independent intermediate code first?",
+    "options": [
+      "It makes lexical analysis faster",
+      "One front end can be paired with back ends for many targets",
+      "It guarantees faster code than assembly",
+      "It removes the need for a code generator"
+    ],
+    "answer": 1,
+    "explanation": "Intermediate code separates the front end from the target: a new machine needs only a new back end, and machine-independent optimisations are written once on the IR."
+  },
+  {
+    "node_id": "cd-ir",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these are forms of intermediate code?",
+    "options": [
+      "Relocatable machine code",
+      "Postfix notation",
+      "Three-address code",
+      "Syntax trees and DAGs"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Three-address code, postfix notation and syntax trees/DAGs are all standard IRs. Relocatable machine code is the target output of code generation, not an intermediate form."
+  },
+  {
+    "node_id": "cd-tac",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In three-address code, at most how many operators may appear on the right side of one instruction?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Three-address code allows at most one operator per instruction (x = y op z), so compound expressions are broken up using temporaries."
+  },
+  {
+    "node_id": "cd-tac",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "What is the fewest three-address instructions needed for a = b + c * d − e?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "t1 = c * d; t2 = b + t1; a = t2 − e. The last instruction can assign straight to a, so no extra copy is needed: 3 instructions, one per operator."
+  },
+  {
+    "node_id": "cd-tac-form",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which of these is NOT a valid three-address instruction?",
+    "options": [
+      "x = y * z",
+      "if x < y goto L",
+      "x = y + z * w",
+      "x = −y"
+    ],
+    "answer": 2,
+    "explanation": "x = y + z * w has two operators; three-address code allows only one. Binary ops, unary minus and conditional jumps with one relop are all valid forms."
+  },
+  {
+    "node_id": "cd-tac-form",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these are valid three-address instructions?",
+    "options": [
+      "goto L",
+      "x = y * z + 1",
+      "x = y",
+      "x = a[i]"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Three-address means AT MOST three addresses: a copy (x = y), a jump (goto L) and an indexed load (x = a[i]) are all valid. x = y * z + 1 has two operators, so it is not."
+  },
+  {
+    "node_id": "cd-tac-quadruples",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In the quadruple representation, how is the result of an instruction recorded?",
+    "options": [
+      "On an operand stack",
+      "By the instruction's position in the list",
+      "In a separate list of pointers",
+      "In an explicit result field, usually a temporary"
+    ],
+    "answer": 3,
+    "explanation": "A quadruple has four fields: op, arg1, arg2 and result. The result field names the variable or temporary that receives the value."
+  },
+  {
+    "node_id": "cd-tac-quadruples",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about quadruples versus triples are true?",
+    "options": [
+      "Triples need more space than quadruples",
+      "Quadruples name results with explicit temporaries",
+      "Moving a quadruple needs no change to instructions using its result",
+      "Triples refer to results by temporaries' names"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Quadruples name results, so moving one breaks no references. Triples drop the result field (less space) and refer to results by instruction number, which is why moving them is hard."
+  },
+  {
+    "node_id": "cd-tac-triples",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In triples, how does a later instruction refer to the result of an earlier one?",
+    "options": [
+      "By the earlier instruction's position number",
+      "By a temporary name in a result field",
+      "By a pointer into the symbol table only",
+      "By re-evaluating the expression"
+    ],
+    "answer": 0,
+    "explanation": "Triples have only op, arg1 and arg2. A result is referred to by the triple's position, e.g. (2), not by a temporary name."
+  },
+  {
+    "node_id": "cd-tac-triples",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "An optimiser moves triple (3) to an earlier position in a list of triples. What else must change?",
+    "options": [
+      "Only the triple immediately after (3)",
+      "Every triple that refers to (3) by its number",
+      "Nothing: triples are position-independent",
+      "Only the symbol-table entry for (3)"
+    ],
+    "answer": 1,
+    "explanation": "Triples name results by position, so moving one changes its number and every reference to it must be updated. This is the drawback indirect triples and quadruples avoid."
+  },
+  {
+    "node_id": "cd-tac-indirect",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What do indirect triples add to plain triples?",
+    "options": [
+      "A fourth operand for ternary operations",
+      "An explicit result field in each triple",
+      "A separate list of pointers to triples giving the execution order",
+      "A stack of temporaries"
+    ],
+    "answer": 2,
+    "explanation": "Indirect triples keep the triples as they are and add a list of pointers that fixes their order. The optimiser reorders the pointer list instead of the triples."
+  },
+  {
+    "node_id": "cd-tac-indirect",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about indirect triples are true?",
+    "options": [
+      "The triples stay in place when code is reordered",
+      "Results are referred to by temporary names",
+      "Reordering instructions changes only the pointer list",
+      "Each triple gains an explicit result field"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Indirect triples reorder by moving pointers, so triples (and references to them by number) stay valid. They still have no result field and still refer to results by triple position."
+  },
+  {
+    "node_id": "cd-tac-backpatch",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is backpatching used for?",
+    "options": [
+      "Rewriting temporaries into registers",
+      "Undoing optimisations that changed meaning",
+      "Removing jumps to jumps after code generation",
+      "Filling in jump targets once they become known, in one pass"
+    ],
+    "answer": 3,
+    "explanation": "When a jump is generated its target may not exist yet. Backpatching keeps lists of such incomplete jumps and fills in the target label later, so code can be produced in a single pass."
+  },
+  {
+    "node_id": "cd-tac-backpatch",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Backpatching B → B1 || B2: which instruction is B1.falselist patched to?",
+    "options": [
+      "The first instruction of B2",
+      "The jumps in B2.falselist",
+      "The target of B.truelist",
+      "The instruction after the whole statement"
+    ],
+    "answer": 0,
+    "explanation": "If B1 is false, B2 must still be tested, so B1.falselist goes to the start of B2. B1.truelist is not patched here; it is merged into B.truelist, and B.falselist = B2.falselist."
+  },
+  {
+    "node_id": "cd-tac-temporaries",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "To minimise registers/temporaries when evaluating a binary operator node, which child should be evaluated first?",
+    "options": [
+      "Always the right child",
+      "The child that needs more registers",
+      "The child that needs fewer registers",
+      "Always the left child"
+    ],
+    "answer": 1,
+    "explanation": "Evaluating the heavier subtree first means only its single result is held while the lighter one is computed, so the total need is max(k, j + 1) = k when k > j."
+  },
+  {
+    "node_id": "cd-tac-temporaries",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A node's left subtree needs 3 registers and its right needs 2. Registers needed if left is done first vs right first?",
+    "options": [
+      "4 and 3",
+      "3 and 3",
+      "3 and 4",
+      "5 and 5"
+    ],
+    "answer": 2,
+    "explanation": "Left first: max(3, 2 + 1) = 3. Right first: one register holds the right result while the left needs 3: max(2, 3 + 1) = 4. Order matters."
+  },
+  {
+    "node_id": "cd-dag",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What does a DAG for expressions do that a syntax tree does not?",
+    "options": [
+      "Removes all temporaries from the code",
+      "Shows the order of jumps between blocks",
+      "Records operator precedence",
+      "Represents each common subexpression by a single shared node"
+    ],
+    "answer": 3,
+    "explanation": "In a syntax tree a repeated subexpression appears as separate copies; in a DAG it is one node with several parents, exposing the common subexpression."
+  },
+  {
+    "node_id": "cd-dag",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Block: x = a + b; a = x − c; y = a + b. How many '+' nodes does its DAG have?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "a is reassigned between the two a + b, so the second uses a different value of a. Its operands differ from the first node's, so a new '+' node is needed: 2 in all."
+  },
+  {
+    "node_id": "cd-dag-sharing",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "How many '+' nodes are in the DAG for (a + b) * (a + b)?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Both operands of * are the same operation on the same operands, so they share one '+' node; the * node has that node as both children."
+  },
+  {
+    "node_id": "cd-dag-sharing",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "For x = a − b; y = b − a, how many '−' nodes does the DAG have?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Subtraction is not commutative: a − b and b − a are different operations on the operands, so they are two nodes. Only the leaves a and b are shared."
+  },
+  {
+    "node_id": "cd-dag-build",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "When building a DAG for x = y op z, what is done first?",
+    "options": [
+      "Look for an existing node op with children y and z",
+      "Delete all nodes labelled x",
+      "Always create a new node for op",
+      "Create new leaves for y and z"
+    ],
+    "answer": 0,
+    "explanation": "If op(y, z) already exists (with operands unchanged) it is reused; only otherwise is a new node created. Then x is attached as a label to that node."
+  },
+  {
+    "node_id": "cd-dag-build",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Block: x = a + b; x = c * d; y = a + b. Is a new node created for the second a + b?",
+    "options": [
+      "No: y becomes a label on the * node",
+      "No: the a + b node is reused and labelled y",
+      "Yes: x was reassigned, so a + b is lost",
+      "Yes: each assignment gets a new node"
+    ],
+    "answer": 1,
+    "explanation": "Reassigning x only moves the label x off the a + b node. a and b are unchanged, so the node still holds a + b and y is attached to it."
+  },
+  {
+    "node_id": "cd-dag-count",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "How many nodes are in the DAG for (a + b) * (a + b) + c?",
+    "answer": 6,
+    "explanation": "Leaves: a, b, c (3). Operations: one shared a + b, one *, one outer + (3). Total 3 + 3 = 6."
+  },
+  {
+    "node_id": "cd-dag-count",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Block: t1 = a + b; t2 = a + b; t3 = t1 * t2. How many nodes in its DAG?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "Leaves a and b, one '+' node labelled t1 and t2, and one '*' node with that '+' node as both operands: 4. Labels do not add nodes."
+  },
+  {
+    "node_id": "cd-dag-uses",
+    "tier": "concept",
+    "type": "MSQ",
+    "question": "Which can a basic block's DAG directly expose?",
+    "options": [
+      "Local common subexpressions",
+      "A valid order to regenerate the block's code",
+      "Loop-invariant computations across iterations",
+      "Unreachable blocks elsewhere in the flow graph"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "A block DAG shows shared subexpressions and its topological order gives a valid evaluation order. It sees only one block, so it cannot find unreachable blocks or loop invariants."
+  },
+  {
+    "node_id": "cd-dag-uses",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A DAG node has only the label x, no parents, and x is not live on exit from the block. What can be done?",
+    "options": [
+      "Move it into the next block",
+      "Turn it into a leaf for x",
+      "Remove it: the assignment to x is dead",
+      "Keep it: every labelled node must be computed"
+    ],
+    "answer": 2,
+    "explanation": "No node uses its value and x is not needed after the block, so computing it is dead code. Root nodes are deletable only when none of their labels are live on exit."
+  },
+  {
+    "node_id": "cd-ssa",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In SSA form, how many times is each variable version assigned in the program text?",
+    "options": [
+      "Exactly once",
+      "At most twice",
+      "Once per loop iteration",
+      "Any number of times"
+    ],
+    "answer": 0,
+    "explanation": "Static single assignment: each version (x1, x2, …) has exactly one assignment in the code; a reassignment creates a new version."
+  },
+  {
+    "node_id": "cd-ssa",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In SSA, a loop body contains i3 = i2 + 1 with i2 = φ(i1, i3) at the loop header. Which is true?",
+    "options": [
+      "i3 may be assigned only once at run time",
+      "SSA forbids loops, so the loop must be unrolled",
+      "The φ must be placed at the loop exit instead",
+      "i3 has one assignment in the text but may run many times"
+    ],
+    "answer": 3,
+    "explanation": "The single assignment rule is static: one assignment in the text. It can execute on every iteration; the φ at the header merges i1 (entry) and i3 (back edge)."
+  },
+  {
+    "node_id": "cd-ssa-rule",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Convert x = 1; x = x + 2; y = x to SSA. What is the last line?",
+    "options": [
+      "y1 = x2",
+      "y1 = φ(x1, x2)",
+      "y1 = x3",
+      "y1 = x1"
+    ],
+    "answer": 0,
+    "explanation": "x1 = 1; x2 = x1 + 2; y1 = x2. Each assignment makes a new version and y reads the latest one. Straight-line code needs no φ."
+  },
+  {
+    "node_id": "cd-ssa-rule",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "a was last defined as a1. In SSA, what does a = a + 1 become?",
+    "options": [
+      "a2 = a2 + 1",
+      "a2 = a1 + 1",
+      "a1 = a2 + 1",
+      "a1 = a1 + 1"
+    ],
+    "answer": 1,
+    "explanation": "The right side reads the current version a1 and the assignment creates a fresh version a2. Writing a1 = a1 + 1 would assign a1 twice, breaking SSA."
+  },
+  {
+    "node_id": "cd-ssa-phi",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What does x3 = φ(x1, x2) at a join point mean?",
+    "options": [
+      "x3 gets the larger of x1 and x2",
+      "x3 = x1 + x2",
+      "x3 gets x1 or x2, depending on which predecessor control came from",
+      "Both x1 and x2 are computed and then discarded"
+    ],
+    "answer": 2,
+    "explanation": "A φ-function selects the version from the incoming edge actually taken: x1 if control came from the first predecessor, x2 if from the second."
+  },
+  {
+    "node_id": "cd-ssa-phi",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Which code needs a φ-function in SSA form?",
+    "options": [
+      "x assigned once before a loop and only read in it",
+      "x assigned twice in straight-line code, then used",
+      "y = x + x with x assigned once",
+      "x set on both arms of an if-else, then used after it"
+    ],
+    "answer": 3,
+    "explanation": "φ is needed only where different definitions of x reach a join point. Straight-line reassignment just renames; a single definition reaching all uses needs no φ."
+  },
+  {
+    "node_id": "cd-ssa-count",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "In SSA form, how many assigned versions are there for: x = a + b; y = x * 2; x = y − 1; y = x + a?",
+    "answer": 4,
+    "explanation": "Each of the four assignments creates its own version: x1, y1, x2, y2. With no branches there are no φ results, so 4."
+  },
+  {
+    "node_id": "cd-ssa-count",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "if (c) x = 1; else x = 2; y = x. How many versions of x does the SSA form have?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "x1 = 1 and x2 = 2 on the two arms, plus x3 = φ(x1, x2) at the join, which y1 = x3 uses. Forgetting the φ result gives the tempting 2."
+  },
+  {
+    "node_id": "cd-ssa-benefit",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Why does SSA form make constant propagation simpler?",
+    "options": [
+      "Each use has exactly one reaching definition",
+      "It removes all branches from the code",
+      "It needs no data-flow at join points",
+      "It has fewer variables than the original"
+    ],
+    "answer": 0,
+    "explanation": "In SSA a use names its single definition directly, so if that definition is a constant the use can be replaced without computing reaching-definition sets."
+  },
+  {
+    "node_id": "cd-ssa-benefit",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about SSA are true?",
+    "options": [
+      "Each use is reached by exactly one definition",
+      "It removes the need for register allocation",
+      "φ-functions are replaced by copies before final code",
+      "It reduces the number of variable names"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "SSA gives one definition per use. Machines have no φ instruction, so leaving SSA turns φ into copies. SSA increases the number of names and registers must still be allocated."
+  },
+  {
+    "node_id": "cd-basic-blocks",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Partitioning three-address code into basic blocks starts by finding which instructions?",
+    "options": [
+      "Back edges",
+      "Leaders",
+      "Dominators",
+      "Live variables"
+    ],
+    "answer": 1,
+    "explanation": "First mark the leaders (first instruction, jump targets, instructions after jumps); each block then runs from a leader up to the next leader."
+  },
+  {
+    "node_id": "cd-basic-blocks",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "1: i = 1  2: if i > n goto 6  3: x = x + i  4: i = i + 1  5: goto 2  6: print x. How many basic blocks?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Leaders: 1 (first), 2 (target of goto 2), 3 (after a jump), 6 (target and after goto). Blocks: {1}, {2}, {3,4,5}, {6} = 4. Line 2 is easy to miss as a leader."
+  },
+  {
+    "node_id": "cd-basic-blocks-leaders",
+    "tier": "concept",
+    "type": "MSQ",
+    "question": "Which of these are leaders when forming basic blocks?",
+    "options": [
+      "The instruction right after a conditional jump",
+      "Any target of a jump",
+      "The first instruction of the code",
+      "Every instruction that assigns a variable"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Leaders are the first instruction, every jump target, and every instruction immediately after a jump. Assignments by themselves do not start blocks."
+  },
+  {
+    "node_id": "cd-basic-blocks-leaders",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Line 5 is 'goto 9' and nothing jumps to line 6. Is line 6 a leader?",
+    "options": [
+      "Only if 9 comes before 6",
+      "No: nothing jumps to it",
+      "Yes: it follows a jump",
+      "Only if line 6 has a label"
+    ],
+    "answer": 2,
+    "explanation": "The rule is purely syntactic: any instruction right after a jump is a leader. Line 6 starts a block even though it may be unreachable."
+  },
+  {
+    "node_id": "cd-basic-blocks-blocks",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which property holds for a basic block?",
+    "options": [
+      "It contains exactly one assignment",
+      "It always ends with a return",
+      "It never contains a jump",
+      "Control enters only at the first instruction and leaves only at the last"
+    ],
+    "answer": 3,
+    "explanation": "A basic block is a maximal straight-line sequence: entry only at the top, exit only at the bottom, so if its first instruction runs, all of them run."
+  },
+  {
+    "node_id": "cd-basic-blocks-blocks",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Can a basic block contain a jump instruction?",
+    "options": [
+      "Yes, but only as its last instruction",
+      "Only conditional jumps, never goto",
+      "Yes, anywhere in the block",
+      "No: jumps form blocks of their own"
+    ],
+    "answer": 0,
+    "explanation": "A jump ends a block because the next instruction is a leader. So a jump may appear, but only as the last instruction of its block."
+  },
+  {
+    "node_id": "cd-basic-blocks-cfg",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "A block ends with 'if x < y goto L', and L is not the next block. How many successors does it have in the flow graph?",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "A conditional jump can go to L or fall through to the next block, so there are two edges."
+  },
+  {
+    "node_id": "cd-basic-blocks-cfg",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Block B ends with an unconditional 'goto L', and L is not the next block. Is there an edge from B to the textually next block?",
+    "options": [
+      "Yes, if the next block is a leader",
+      "No: B's only successor is L",
+      "Yes: every block falls through",
+      "Only if L is earlier in the code"
+    ],
+    "answer": 1,
+    "explanation": "Fall-through edges exist only when control can actually reach the next block, i.e. after a conditional jump or no jump. After an unconditional goto, the only edge is to L."
+  },
+  {
+    "node_id": "cd-basic-blocks-loops",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "An edge t → h is a back edge defining a natural loop when:",
+    "options": [
+      "t has no successors",
+      "h and t are in the same block",
+      "h dominates t",
+      "t dominates h"
+    ],
+    "answer": 2,
+    "explanation": "A back edge goes to a header that dominates its source. The natural loop is h plus every node that can reach t without passing through h."
+  },
+  {
+    "node_id": "cd-basic-blocks-loops",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A flow graph has a cycle B2 → B3 → B2, and the entry jumps directly to both B2 and B3. Which is true?",
+    "options": [
+      "B3 → B2 is a back edge with header B2",
+      "Both edges are back edges",
+      "B2 → B3 is a back edge with header B3",
+      "Neither edge is a back edge: no natural loop"
+    ],
+    "answer": 3,
+    "explanation": "B2 does not dominate B3 (entry reaches B3 directly) and B3 does not dominate B2. With no dominating header, the cycle is irreducible, not a natural loop."
+  },
+  {
+    "node_id": "cd-basic-blocks-dominators",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which node dominates every node in a flow graph?",
+    "options": [
+      "The entry node",
+      "The loop header",
+      "The exit node",
+      "The node with most successors"
+    ],
+    "answer": 0,
+    "explanation": "Every path from the entry to any node starts at the entry, so the entry dominates all nodes."
+  },
+  {
+    "node_id": "cd-basic-blocks-dominators",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "If-else diamond: B1 → B2, B1 → B3, B2 → B4, B3 → B4 (B1 is entry). Which dominate B4?",
+    "options": [
+      "B3",
+      "B2",
+      "B1",
+      "B4"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Every path to B4 passes B1, and every node dominates itself. B2 does not dominate B4 because the path via B3 avoids it, and likewise for B3."
+  },
+  {
+    "node_id": "cd-basic-blocks-cyclomatic",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "A connected flow graph has 9 edges and 7 nodes. What is its cyclomatic complexity?",
+    "answer": 4,
+    "explanation": "Cyclomatic complexity = E − N + 2 = 9 − 7 + 2 = 4, the number of linearly independent paths."
+  },
+  {
+    "node_id": "cd-basic-blocks-cyclomatic",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A single-entry, single-exit function has 3 simple if-statements and 1 while loop (no compound conditions). Its cyclomatic complexity?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "With only binary decisions, complexity = decisions + 1. A while loop's test is also a decision: 3 + 1 + 1 = 5. Forgetting the +1 gives 4."
+  },
+  {
+    "node_id": "cd-opt",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which of these is a machine-dependent part of the back end rather than a machine-independent optimisation?",
+    "options": [
+      "Constant folding",
+      "Dead-code elimination",
+      "Instruction selection",
+      "Common subexpression elimination"
+    ],
+    "answer": 2,
+    "explanation": "Choosing target instructions depends on the machine's instruction set. CSE, constant folding and dead-code elimination work on intermediate code for any target."
+  },
+  {
+    "node_id": "cd-opt",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Which is a requirement for every correct code optimisation?",
+    "options": [
+      "It runs in linear time in the code size",
+      "It always reduces running time on every input",
+      "It always reduces code size",
+      "It preserves the program's observable meaning"
+    ],
+    "answer": 3,
+    "explanation": "An optimisation must be safe: same output for every input. It need not shrink code (loop unrolling grows it) and gains are not guaranteed on every input."
+  },
+  {
+    "node_id": "cd-optimisation",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which pair is correctly matched?",
+    "options": [
+      "Code motion: moving loop-invariant code out of loops",
+      "Dead-code elimination: replacing * with +",
+      "Constant folding: replacing loops with copies",
+      "Strength reduction: deleting unused assignments"
+    ],
+    "answer": 0,
+    "explanation": "Code motion hoists loop-invariant computations. Strength reduction swaps costly operations for cheaper ones, folding evaluates constants at compile time, and dead-code elimination removes useless code."
+  },
+  {
+    "node_id": "cd-optimisation",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A loop that may run zero times contains x = a / b, with a and b unchanged in it. Why may hoisting it above the loop be unsafe?",
+    "options": [
+      "Hoisting always increases running time",
+      "If the loop never runs, it may raise an error the original never did",
+      "Division cannot be moved by any optimiser",
+      "a / b changes value on each iteration"
+    ],
+    "answer": 1,
+    "explanation": "The expression is invariant, but moving it where it runs unconditionally can introduce a divide-by-zero when b = 0 and the loop body never executes. Code motion must keep meaning."
+  },
+  {
+    "node_id": "cd-optimisation-fold",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Constant folding turns x = 3 * 4 + y into:",
+    "options": [
+      "x = 12 * y",
+      "x = 3 * 4 + y (no change)",
+      "x = 12 + y",
+      "x = y + 7"
+    ],
+    "answer": 2,
+    "explanation": "Folding evaluates the constant sub-expression 3 * 4 at compile time, giving 12; y is unknown so the addition stays."
+  },
+  {
+    "node_id": "cd-optimisation-fold",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Turning x = 4; y = x * 2 into y = 8 needs which?",
+    "options": [
+      "Strength reduction",
+      "Constant folding alone",
+      "Code motion",
+      "Constant propagation, then folding"
+    ],
+    "answer": 3,
+    "explanation": "Folding alone cannot touch x * 2 since x is a variable. Propagation first replaces x with 4, giving 4 * 2, which folding then turns into 8."
+  },
+  {
+    "node_id": "cd-optimisation-propagate",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "After x = 5, constant propagation rewrites y = x + z as:",
+    "options": [
+      "y = 5 + z",
+      "y = x + 5",
+      "y = z",
+      "y = 5 + 5"
+    ],
+    "answer": 0,
+    "explanation": "Propagation replaces uses of x that are reached only by x = 5 with the constant 5. z is unknown, so it stays."
+  },
+  {
+    "node_id": "cd-optimisation-propagate",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "if (c) x = 5; else x = 6; y = x + 1. Can propagation make y a constant?",
+    "options": [
+      "Yes: y = 6",
+      "No: two different values of x reach y",
+      "Yes: y = 7",
+      "Yes, if folding runs first"
+    ],
+    "answer": 1,
+    "explanation": "Constant propagation needs every reaching definition to give the same constant. Here 5 and 6 both reach the use, so x is not constant there."
+  },
+  {
+    "node_id": "cd-optimisation-cse",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "t1 = a + b; t2 = a + b (a, b unchanged between them). What does CSE do to the second?",
+    "options": [
+      "Deletes t1 = a + b",
+      "Changes it to t2 = 2 * a",
+      "Replaces it with t2 = t1",
+      "Moves it before the first"
+    ],
+    "answer": 2,
+    "explanation": "The second a + b recomputes a value already in t1, so it becomes the copy t2 = t1 (later copy propagation can remove t2 entirely)."
+  },
+  {
+    "node_id": "cd-optimisation-cse",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "t1 = a[i]; a[j] = 5; t2 = a[i]. Why can't t2 simply reuse t1?",
+    "options": [
+      "a[i] is never a common subexpression",
+      "Array accesses cannot be optimised at all",
+      "t1 is dead after the store",
+      "If j = i, the store changed a[i]"
+    ],
+    "answer": 3,
+    "explanation": "a[j] may alias a[i] when j equals i, so the store may have changed it. Unless the compiler proves j ≠ i, a[i] must be reloaded."
+  },
+  {
+    "node_id": "cd-optimisation-dead",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In x = y + 1; x = 7; print(x), which statement is dead?",
+    "options": [
+      "x = y + 1",
+      "print(x)",
+      "Both assignments",
+      "x = 7"
+    ],
+    "answer": 0,
+    "explanation": "The value from x = y + 1 is overwritten by x = 7 before any read, so it is never used and can be removed. x = 7 is used by print."
+  },
+  {
+    "node_id": "cd-optimisation-dead",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which can safely be removed as dead code?",
+    "options": [
+      "x = y + 1, where x is never read again",
+      "A store to a global read by a later call",
+      "x = f(y), where f prints and x is never read",
+      "Code after a return that no jump reaches"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Unused results and unreachable code are dead. A call with side effects must stay even if its result is unused, and a global read later is live."
+  },
+  {
+    "node_id": "cd-optimisation-code-motion",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Loop-invariant code motion moves:",
+    "options": [
+      "Every assignment out of the loop",
+      "Computations whose operands don't change in the loop to before it",
+      "Unused code to the end of the program",
+      "The loop test to the loop's end"
+    ],
+    "answer": 1,
+    "explanation": "If an expression's operands are not changed inside the loop, it gives the same value every iteration, so it can be computed once in the preheader."
+  },
+  {
+    "node_id": "cd-optimisation-code-motion",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "for (i = 0; i < n; i++) { t = x * y; a[i] = t + i; } with x, y unchanged in the loop. Which is loop-invariant?",
+    "options": [
+      "Both x * y and t + i",
+      "t + i only",
+      "x * y only",
+      "Neither"
+    ],
+    "answer": 2,
+    "explanation": "x * y uses only values not changed in the loop. t + i depends on i, which changes every iteration, so it must stay."
+  },
+  {
+    "node_id": "cd-optimisation-strength",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Replacing x * 8 by x << 3 is an example of:",
+    "options": [
+      "Code motion",
+      "Constant folding",
+      "Dead-code elimination",
+      "Strength reduction"
+    ],
+    "answer": 3,
+    "explanation": "Strength reduction replaces an expensive operation (multiply) with a cheaper equivalent (shift)."
+  },
+  {
+    "node_id": "cd-optimisation-strength",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In a loop where i grows by 1, j = 4 * i is replaced by j = j + 4 (j initialised before the loop). This is:",
+    "options": [
+      "Strength reduction on an induction variable",
+      "Constant folding",
+      "Loop unrolling",
+      "Loop-invariant code motion"
+    ],
+    "answer": 0,
+    "explanation": "4 * i changes every iteration, so it is not invariant and cannot be hoisted. Instead the multiply becomes a running addition: strength reduction."
+  },
+  {
+    "node_id": "cd-optimisation-peephole",
+    "tier": "concept",
+    "type": "MSQ",
+    "question": "Which are typical peephole optimisations?",
+    "options": [
+      "Register allocation by graph colouring",
+      "Replacing jumps to jumps with a single jump",
+      "Moving loop-invariant code across blocks",
+      "Removing redundant loads and stores"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Peephole optimisation inspects a short window of instructions: redundant load/store removal and jump-chain elimination fit. Graph colouring and loop code motion need global analysis."
+  },
+  {
+    "node_id": "cd-optimisation-peephole",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Code: LD R0, a then ST a, R0 (the store has no label). Which can be deleted?",
+    "options": [
+      "Both instructions",
+      "The store, since a already holds R0",
+      "Neither: they do different things",
+      "The load"
+    ],
+    "answer": 1,
+    "explanation": "After loading a into R0, storing R0 back to a writes the same value, so the store is redundant. The load is still needed if R0 is used later. A label on the store would block this."
+  },
+  {
+    "node_id": "cd-optimisation-unroll",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Loop unrolling mainly reduces:",
+    "options": [
+      "Code size",
+      "The number of variables",
+      "Loop-control overhead (tests and branches)",
+      "The work done in the loop body"
+    ],
+    "answer": 2,
+    "explanation": "Repeating the body k times per iteration means the test and branch run about k times less often. The body's useful work is unchanged and code grows."
+  },
+  {
+    "node_id": "cd-optimisation-unroll",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which are true of loop unrolling?",
+    "options": [
+      "Fewer branch instructions are executed",
+      "It can change the program's output",
+      "It always reduces code size",
+      "Code size usually grows"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Unrolling cuts executed tests and branches at the cost of larger code. Like every correct optimisation it must keep the output unchanged."
+  },
+  {
+    "node_id": "cd-liveness",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Live variable analysis is a data-flow problem that is:",
+    "options": [
+      "Forward, with union at joins",
+      "Backward, with intersection at joins",
+      "Forward, with intersection at joins",
+      "Backward, with union at joins"
+    ],
+    "answer": 3,
+    "explanation": "Liveness depends on future uses, so information flows backward; a variable is live if it is used on ANY path, so successors are combined by union."
+  },
+  {
+    "node_id": "cd-liveness",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these data-flow analyses are forward problems?",
+    "options": [
+      "Reaching definitions",
+      "Very busy expressions",
+      "Available expressions",
+      "Live variables"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Reaching definitions and available expressions depend on what happened earlier: forward. Live variables and very busy expressions depend on future uses: backward."
+  },
+  {
+    "node_id": "cd-liveness-def",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "A variable v is live at point p if:",
+    "options": [
+      "On some path from p, v is read before it is redefined",
+      "Every path from p reads v",
+      "v appears anywhere in the program after p",
+      "v is assigned somewhere after p"
+    ],
+    "answer": 0,
+    "explanation": "Liveness asks whether the current value may still be needed: one path that reads v before any redefinition is enough."
+  },
+  {
+    "node_id": "cd-liveness-def",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "x = 5; y = x + 1; x = 3; print(x). Is x live just after y = x + 1?",
+    "options": [
+      "Yes: x is printed later",
+      "No: x is overwritten before it is read",
+      "Yes: x was just read",
+      "Only if y is live"
+    ],
+    "answer": 1,
+    "explanation": "The next thing done to x is x = 3, which kills the old value. The print reads the new value, so the old x is dead at that point."
+  },
+  {
+    "node_id": "cd-liveness-equations",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In live variable analysis, in[B] equals:",
+    "options": [
+      "use[B] ∩ (out[B] − def[B])",
+      "def[B] ∪ (out[B] − use[B])",
+      "use[B] ∪ (out[B] − def[B])",
+      "out[B] ∪ (def[B] − use[B])"
+    ],
+    "answer": 2,
+    "explanation": "A variable is live on entry if B reads it before writing, or if it is live on exit and B does not define it."
+  },
+  {
+    "node_id": "cd-liveness-equations",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Block B has use[B] = {a}, def[B] = {b}, out[B] = {b, c}. What is in[B]?",
+    "options": [
+      "{a, b, c}",
+      "{a}",
+      "{c}",
+      "{a, c}"
+    ],
+    "answer": 3,
+    "explanation": "in = {a} ∪ ({b, c} − {b}) = {a, c}. b is live on exit but B defines it, so the entry value of b is not needed."
+  },
+  {
+    "node_id": "cd-liveness-use-def",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Block: a = b + c; b = a − d. What is use[B] (variables read before any write in B)?",
+    "options": [
+      "{b, c, d}",
+      "{a, b, c, d}",
+      "{b, c}",
+      "{c, d}"
+    ],
+    "answer": 0,
+    "explanation": "b and c are read in the first instruction and d in the second, all before being written in B. a is written before it is read, so it is not in use[B]."
+  },
+  {
+    "node_id": "cd-liveness-use-def",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Same block: a = b + c; b = a − d. With def[B] = variables written before any read in B, what is def[B]?",
+    "options": [
+      "{a, b}",
+      "{a}",
+      "{b}",
+      "{a, b, d}"
+    ],
+    "answer": 1,
+    "explanation": "a is written before being read. b is written too, but it was read first (in b + c), so its entry value matters and it is not in def[B] under this convention."
+  },
+  {
+    "node_id": "cd-liveness-reaching",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "For reaching definitions, out[B] equals:",
+    "options": [
+      "kill[B] ∪ (in[B] − gen[B])",
+      "in[B] − gen[B]",
+      "gen[B] ∪ (in[B] − kill[B])",
+      "gen[B] ∩ (in[B] − kill[B])"
+    ],
+    "answer": 2,
+    "explanation": "Definitions leaving B are those made in B (gen) plus incoming ones not overwritten in B (in − kill). The analysis runs forward."
+  },
+  {
+    "node_id": "cd-liveness-reaching",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Definition d: x = 5 reaches point p if:",
+    "options": [
+      "Every path from d to p has no other definition of x",
+      "x is used at p",
+      "x is live at d",
+      "Some path from d to p has no other definition of x"
+    ],
+    "answer": 3,
+    "explanation": "Reaching definitions is a 'may' analysis (union at joins): one path without a redefinition is enough. 'Every path' is the tempting but wrong condition."
+  },
+  {
+    "node_id": "cd-liveness-available",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Available expressions analysis combines predecessors at a join using:",
+    "options": [
+      "Intersection",
+      "Concatenation",
+      "Union",
+      "Difference"
+    ],
+    "answer": 0,
+    "explanation": "An expression is available only if it was computed on EVERY path to the point and not killed since, so predecessors are combined by intersection."
+  },
+  {
+    "node_id": "cd-liveness-available",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "B1 and B2 both compute a + b and both flow into B3. In B2, a is reassigned after a + b. Is a + b available at entry to B3?",
+    "options": [
+      "Only if B3 also computes a + b",
+      "No: it is killed on the path through B2",
+      "Yes: both blocks compute it",
+      "Yes: it reaches along the path via B1"
+    ],
+    "answer": 1,
+    "explanation": "Availability needs the expression valid along every path. The reassignment of a in B2 kills a + b there, so the intersection at B3 excludes it."
+  },
+  {
+    "node_id": "cd-regalloc",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Two variables can share one register when:",
+    "options": [
+      "They have the same type",
+      "They are used in the same block",
+      "They are never live at the same point",
+      "Neither is used inside a loop"
+    ],
+    "answer": 2,
+    "explanation": "Variables that are simultaneously live interfere. If their live ranges never overlap, one register can hold each in turn."
+  },
+  {
+    "node_id": "cd-regalloc",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "At the busiest point of a program exactly 3 variables are live, and never more. Which is guaranteed?",
+    "options": [
+      "3 registers always suffice in every program",
+      "Spilling is unavoidable",
+      "2 registers can suffice",
+      "At least 3 registers are needed to avoid spilling"
+    ],
+    "answer": 3,
+    "explanation": "Three values live at once need three distinct registers, so max-live is a lower bound. With branches the interference graph can need more colours than max-live (e.g. a 5-cycle)."
+  },
+  {
+    "node_id": "cd-regalloc-interference",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "An interference graph has an edge between variables u and v when:",
+    "options": [
+      "u and v are live at the same point",
+      "u is assigned from v",
+      "u and v have the same name in different scopes",
+      "u and v appear in the same instruction"
+    ],
+    "answer": 0,
+    "explanation": "An edge records that u and v hold needed values at the same time, so they must be in different registers."
+  },
+  {
+    "node_id": "cd-regalloc-interference",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "t = x + 1 is the last use of x. Can t be given the same register as x?",
+    "options": [
+      "Only if t is a temporary",
+      "Yes: x is dead once read, so t can reuse it",
+      "No: they appear in the same instruction",
+      "No: t depends on x"
+    ],
+    "answer": 1,
+    "explanation": "x is live into the instruction but not out of it, and t is live only after it. Their live ranges do not overlap, so no interference edge is needed."
+  },
+  {
+    "node_id": "cd-regalloc-coloring",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "The minimum number of registers needed without spilling equals which property of the interference graph?",
+    "options": [
+      "Its number of edges",
+      "Its number of vertices",
+      "Its chromatic number",
+      "Its maximum degree plus one"
+    ],
+    "answer": 2,
+    "explanation": "Registers are colours: adjacent (interfering) variables need different colours, so the fewest colours, the chromatic number, is the minimum register count."
+  },
+  {
+    "node_id": "cd-regalloc-coloring",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "An interference graph is a single cycle through 5 variables. How many registers are needed without spilling?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "An odd cycle cannot be 2-coloured, so it needs 3. Though each variable has only two neighbours, 2 colours fail on odd cycles."
+  },
+  {
+    "node_id": "cd-regalloc-max-live",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "Straight-line code: a = 1; b = 2; c = a + b; d = c + a; return d. Minimum registers needed?",
+    "answer": 2,
+    "explanation": "Live sets after each line: {a}, {a, b}, {a, c} (b is dead), {d}. The most live at once is 2, which equals the minimum for straight-line code."
+  },
+  {
+    "node_id": "cd-regalloc-max-live",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "a, b live on entry. x = a + b; y = a − b; z = x * y; only z is used afterward. Minimum registers?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "After x = a + b, a and b are still needed for y, so a, b, x are live together: 3. After y only x, y are live. Counting all 5 names, or just 2 operands, are the traps."
+  },
+  {
+    "node_id": "cd-regalloc-spill",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Spilling a variable means:",
+    "options": [
+      "Merging it with another variable",
+      "Deleting it as dead code",
+      "Moving it out of a loop",
+      "Keeping it in memory and loading/storing it around its uses"
+    ],
+    "answer": 3,
+    "explanation": "When colours run out, a spilled variable lives in memory; a load is placed before each use and a store after each definition."
+  },
+  {
+    "node_id": "cd-regalloc-spill",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Which variable is usually the better choice to spill?",
+    "options": [
+      "One used rarely and outside loops",
+      "The loop index variable",
+      "One used in the innermost loop",
+      "The one with the most uses"
+    ],
+    "answer": 0,
+    "explanation": "Spill cost is the loads and stores added, weighted by how often they run. A rarely used variable outside loops adds the least cost."
+  },
+  {
+    "node_id": "cd-regalloc-sethi-ullman",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Sethi-Ullman labels: a node whose two children have labels 2 and 2 gets which label?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "When both children need the same number k, one result must be held while the other needs k, so the node needs k + 1 = 3. Unequal labels give the max."
+  },
+  {
+    "node_id": "cd-regalloc-sethi-ullman",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Sethi-Ullman (left leaf 1, right leaf 0): what is the label of (a + b) * (c + d)?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "a + b: children 1 and 0 differ, so 1. c + d: likewise 1. The root has equal children 1 and 1, so 1 + 1 = 2. Labelling every leaf 1 gives the tempting 3."
+  },
+  {
+    "node_id": "cd-runtime",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which run-time storage area holds the activation records of currently active calls?",
+    "options": [
+      "The static data area",
+      "The code area",
+      "The heap",
+      "The stack"
+    ],
+    "answer": 3,
+    "explanation": "Each call pushes an activation record on the control stack and pops it on return. The heap holds data whose lifetime is not tied to calls."
+  },
+  {
+    "node_id": "cd-runtime",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these need a run-time stack rather than purely static allocation?",
+    "options": [
+      "Recursive procedures",
+      "Global variables",
+      "Mutually recursive procedures",
+      "Fixed-size arrays declared globally"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Recursion, direct or mutual, can have several activations of one procedure alive at once, each needing its own locals. Globals and fixed-size global arrays fit static allocation."
+  },
+  {
+    "node_id": "cd-activation",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "When is a new activation record created?",
+    "options": [
+      "Each time a procedure is called",
+      "Each time a variable is assigned",
+      "Once per procedure, at compile time",
+      "Once per program, at load time"
+    ],
+    "answer": 0,
+    "explanation": "Every call, including each recursive call, gets its own activation record holding its parameters, locals and links."
+  },
+  {
+    "node_id": "cd-activation",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Which item is NOT normally stored in an activation record?",
+    "options": [
+      "The control link",
+      "The procedure's machine code",
+      "The return address",
+      "Local variables"
+    ],
+    "answer": 1,
+    "explanation": "One copy of the code is shared by all activations and lives in the code area. The record holds per-call data: return address, links, saved registers, locals."
+  },
+  {
+    "node_id": "cd-activation-contents",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "The control link in an activation record points to:",
+    "options": [
+      "The lexically enclosing procedure's record",
+      "The heap's free list",
+      "The caller's activation record",
+      "The first instruction of the callee"
+    ],
+    "answer": 2,
+    "explanation": "The control (dynamic) link points to the caller's record, so the stack can be restored on return."
+  },
+  {
+    "node_id": "cd-activation-contents",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "With nested procedures, the access link in an activation record points to:",
+    "options": [
+      "The global data area",
+      "The record of the caller",
+      "The instruction after the call",
+      "A record of the textually enclosing procedure"
+    ],
+    "answer": 3,
+    "explanation": "The access (static) link follows the program text's nesting to reach non-local variables. It differs from the control link whenever the caller is not the enclosing procedure."
+  },
+  {
+    "node_id": "cd-activation-stack",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Why does stack allocation support recursion?",
+    "options": [
+      "Each call pushes its own fresh record, popped on return",
+      "The compiler unrolls recursion into a loop",
+      "Locals are kept in the heap forever",
+      "All calls share one fixed set of locals"
+    ],
+    "answer": 0,
+    "explanation": "Every active call has a separate record on the stack, so recursive activations do not overwrite each other's locals."
+  },
+  {
+    "node_id": "cd-activation-stack",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A C function returns the address of one of its own local (automatic) variables. What is wrong?",
+    "options": [
+      "Nothing: locals live until the program ends",
+      "Its record is popped on return, so the pointer dangles",
+      "The compiler moves the variable to the heap",
+      "The caller gets a copy, so it is safe"
+    ],
+    "answer": 1,
+    "explanation": "Stack-allocated locals cannot outlive their call. After the return their space may be reused by the next call, so the pointer refers to dead storage."
+  },
+  {
+    "node_id": "cd-activation-static",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Under static allocation, when are names bound to storage addresses?",
+    "options": [
+      "When the garbage collector runs",
+      "At each procedure call",
+      "At compile time, fixed for the whole run",
+      "When the variable is first assigned"
+    ],
+    "answer": 2,
+    "explanation": "Static allocation (as in early Fortran) gives each name one fixed address decided before execution, kept for the whole run."
+  },
+  {
+    "node_id": "cd-activation-static",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which are impossible with purely static allocation?",
+    "options": [
+      "Fixed-size local arrays",
+      "Recursive procedures",
+      "Global variables",
+      "Data structures whose size is known only at run time"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "With one fixed address per name, a recursive call would overwrite the caller's locals, and sizes must be known at compile time. Globals and fixed-size locals fit fine."
+  },
+  {
+    "node_id": "cd-activation-heap",
+    "tier": "concept",
+    "type": "MSQ",
+    "question": "Which of these typically live in the heap?",
+    "options": [
+      "A local int of the running function",
+      "An object created with malloc or new",
+      "A list node that outlives the function that built it",
+      "The return address of the current call"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "The heap holds data whose lifetime is not tied to a call, such as dynamically created objects. Locals and return addresses live in the activation record on the stack."
+  },
+  {
+    "node_id": "cd-activation-heap",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A tracing garbage collector reclaims an object when:",
+    "options": [
+      "The function that created it returns",
+      "The program will never use it again",
+      "Its reference count is above zero",
+      "No chain of pointers from the roots reaches it"
+    ],
+    "answer": 3,
+    "explanation": "A collector cannot predict future use, so it frees unreachable objects. A reachable object that is never used again is not reclaimed."
+  },
+  {
+    "node_id": "cd-activation-access-link",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Access links (or a display) are needed to:",
+    "options": [
+      "Reach non-local variables of enclosing procedures",
+      "Pass parameters by value",
+      "Free heap objects",
+      "Return to the caller after a call"
+    ],
+    "answer": 0,
+    "explanation": "With nested procedures under static scope, a procedure may use variables declared in enclosing procedures; access links locate their activation records."
+  },
+  {
+    "node_id": "cd-activation-access-link",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Compared with following a chain of access links, a display makes access to a non-local variable:",
+    "options": [
+      "Impossible for global variables",
+      "Constant time, whatever the nesting distance",
+      "Linear in the nesting distance",
+      "Dependent on the recursion depth"
+    ],
+    "answer": 1,
+    "explanation": "A display is an array d[i] pointing to the current record at nesting depth i, so one lookup plus an offset finds the variable. Access links need one hop per nesting level."
+  },
+  {
+    "node_id": "cd-activation-calling",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In a typical calling sequence, who evaluates the actual parameters?",
+    "options": [
+      "The callee",
+      "The garbage collector",
+      "The caller",
+      "The loader"
+    ],
+    "answer": 2,
+    "explanation": "The caller evaluates the arguments and places them where the callee expects them, then transfers control with the return address saved."
+  },
+  {
+    "node_id": "cd-activation-calling",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "In a typical calling sequence, which steps are done by the caller?",
+    "options": [
+      "Evaluating the actual parameters",
+      "Saving the return address (e.g. by the call instruction)",
+      "Allocating and initialising the callee's locals",
+      "Restoring the callee's saved registers"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "The caller evaluates arguments and saves the return address. The callee sets up its own locals and saves/restores registers it uses; the return reverses these steps."
+  },
+  {
+    "node_id": "cd-params",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which parameter-passing method passes the address of the argument?",
+    "options": [
+      "Call by value",
+      "Call by name",
+      "Call by value-result",
+      "Call by reference"
+    ],
+    "answer": 3,
+    "explanation": "By reference passes the argument's location, so the parameter is an alias for it. By value copies, value-result copies in and out, and by name re-evaluates the expression."
+  },
+  {
+    "node_id": "cd-params",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "With a plain variable as argument, which methods can change the caller's variable?",
+    "options": [
+      "Call by value-result",
+      "Call by value",
+      "Call by name",
+      "Call by reference"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Reference changes it at once, value-result copies the final value back on return, and by name assigns to the argument expression itself. By value only changes a local copy."
+  },
+  {
+    "node_id": "cd-params-value",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "void f(int x) { x = 10; }  a = 5; f(a); print(a). Output under call by value?",
+    "options": [
+      "5",
+      "10",
+      "0",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "x is a copy of a; changing x does not affect a, so 5 is printed."
+  },
+  {
+    "node_id": "cd-params-value",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "C: void f(int *p) { *p = 10; }  a = 5; f(&a); print(a). Output?",
+    "options": [
+      "10: the copied pointer still points to a",
+      "Compile error",
+      "Undefined behaviour",
+      "5: C passes by value, so a is unchanged"
+    ],
+    "answer": 0,
+    "explanation": "C is call by value, but the value copied is a's address. Writing through *p changes a itself. The pointer copy is what cannot be changed for the caller."
+  },
+  {
+    "node_id": "cd-params-reference",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "f(x) { x = x + 1 } with x passed by reference. a = 5; f(a); print(a). Output?",
+    "options": [
+      "6",
+      "5",
+      "1",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "x is an alias for a, so x = x + 1 increments a itself to 6."
+  },
+  {
+    "node_id": "cd-params-reference",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "f(x, y) { x = x + 1; y = y + 1 } both by reference. a = 1; f(a, a); print(a). Output?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "x and y both alias a, so a is incremented twice: 1 → 2 → 3. Thinking of them as separate copies gives the tempting 2."
+  },
+  {
+    "node_id": "cd-params-value-result",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Under call by value-result, when is the parameter's value written back to the argument?",
+    "options": [
+      "At the call",
+      "At the return",
+      "At every assignment to the parameter",
+      "Never"
+    ],
+    "answer": 1,
+    "explanation": "The argument is copied into the parameter at the call and the parameter is copied back to the argument when the procedure returns."
+  },
+  {
+    "node_id": "cd-params-value-result",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "f(x, y) { x = x + 1; y = y + 1 } both by value-result. a = 1; f(a, a); print(a). Output?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "x and y each start as copies of 1 and become 2; both copy 2 back to a, so a = 2. By reference the aliases would give 3."
+  },
+  {
+    "node_id": "cd-params-name",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Under call by name, when is the argument expression evaluated?",
+    "options": [
+      "Once, at the call",
+      "Only at the return",
+      "Each time the parameter is used, in the caller's environment",
+      "Once, at its first use, then cached"
+    ],
+    "answer": 2,
+    "explanation": "Call by name acts like substituting the argument text (with renaming) for the parameter, so it is re-evaluated at every use."
+  },
+  {
+    "node_id": "cd-params-name",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Global i = 1, a[1] = 10, a[2] = 20. p(x) { i = 2; print(x) } by name. Call p(a[i]). Output?",
+    "options": [
+      "20",
+      "10",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "By name, x means the expression a[i], evaluated when used. i is 2 by then, so a[2] = 20 is printed. By value or reference it would be 10."
+  },
+  {
+    "node_id": "cd-params-need",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "How does call by need differ from call by name?",
+    "options": [
+      "The argument is evaluated before the call",
+      "The argument's address is passed",
+      "The result is copied back on return",
+      "The argument is evaluated at most once and the result cached"
+    ],
+    "answer": 3,
+    "explanation": "Call by need is lazy: evaluation is delayed until first use, like by name, but then the value is remembered for later uses."
+  },
+  {
+    "node_id": "cd-params-need",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Argument g() prints 'hi' each time it runs. f uses its parameter twice. How many 'hi' under by name, then by need?",
+    "options": [
+      "2 and 1",
+      "1 and 1",
+      "2 and 2",
+      "1 and 2"
+    ],
+    "answer": 0,
+    "explanation": "By name re-evaluates g() at each use: 2. By need evaluates it at the first use and caches the value: 1."
+  },
+  {
+    "node_id": "cd-params-tracing",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "x = 1; f(y) { y = y + 1; print(x) }; call f(x). Output under by value, then by reference?",
+    "options": [
+      "2 and 1",
+      "1 and 2",
+      "1 and 1",
+      "2 and 2"
+    ],
+    "answer": 1,
+    "explanation": "By value y is a copy, so x stays 1. By reference y aliases x, so x becomes 2 before the print."
+  },
+  {
+    "node_id": "cd-params-tracing",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Global x = 1; f(y) { y = 5; print(x) }; call f(x). Output under value-result, then by reference?",
+    "options": [
+      "5 and 5",
+      "1 and 1",
+      "1 and 5",
+      "5 and 1"
+    ],
+    "answer": 2,
+    "explanation": "Value-result writes y back to x only at return, so print sees 1. By reference the assignment y = 5 changes x at once, so 5 is printed."
+  },
+  {
+    "node_id": "cd-scoping",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Under static (lexical) scoping, a free name is resolved using:",
+    "options": [
+      "The heap",
+      "The most recent caller that declares it",
+      "Whichever declaration ran last",
+      "The program text: the nearest enclosing declaration"
+    ],
+    "answer": 3,
+    "explanation": "Static scope binds a name to the declaration in the closest enclosing block in the source, which the compiler can determine."
+  },
+  {
+    "node_id": "cd-scoping",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements are true?",
+    "options": [
+      "Under dynamic scope a free variable can bind differently on different calls",
+      "C and Java use static scoping",
+      "Dynamic scoping is resolved at compile time",
+      "Static scoping needs the call stack to resolve names"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Most modern languages are statically scoped, fixed by the text at compile time. Dynamic scope depends on the run-time call chain, so bindings can change from call to call."
+  },
+  {
+    "node_id": "cd-scoping-static",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Under static scoping, a non-local name used in function f refers to:",
+    "options": [
+      "The declaration in the nearest block enclosing f in the text",
+      "The declaration executed most recently",
+      "The declaration in f's most recent caller",
+      "Any global with that name only"
+    ],
+    "answer": 0,
+    "explanation": "Lexical scoping looks outward through the blocks that textually enclose f, independent of who calls f."
+  },
+  {
+    "node_id": "cd-scoping-static",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Static scope. Global x = 1. f() { x = 2 }. g() { int x = 3; f(); print(x) }. main: g(); print(x). Output?",
+    "options": [
+      "2 1",
+      "3 2",
+      "3 1",
+      "2 2"
+    ],
+    "answer": 1,
+    "explanation": "f's x is the global (textually enclosing), so f sets global x = 2. g prints its own local x = 3, then main prints the global 2."
+  },
+  {
+    "node_id": "cd-scoping-dynamic",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Under dynamic scoping, a non-local name refers to:",
+    "options": [
+      "Always the global declaration",
+      "The nearest enclosing declaration in the text",
+      "The most recent active declaration in the call chain",
+      "The first declaration in the file"
+    ],
+    "answer": 2,
+    "explanation": "Dynamic scope searches the active calls from the most recent backward and uses the first one that declares the name."
+  },
+  {
+    "node_id": "cd-scoping-dynamic",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Dynamic scope. Global x = 1. f() { print(x) }. h() { f() }. g() { int x = 2; h() }. main: g(); f(). Output?",
+    "options": [
+      "2 2",
+      "1 1",
+      "1 2",
+      "2 1"
+    ],
+    "answer": 3,
+    "explanation": "Via g → h → f, h has no x, so the search continues to g: prints 2. Called from main directly, only the global is active: prints 1."
+  },
+  {
+    "node_id": "cd-scoping-tracing",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Global x = 1. f() { print(x) }. g() { int x = 2; f() }. main calls g(). Output under static, then dynamic scope?",
+    "options": [
+      "1 and 2",
+      "2 and 1",
+      "1 and 1",
+      "2 and 2"
+    ],
+    "answer": 0,
+    "explanation": "Static: f's x is the textually enclosing global, 1. Dynamic: the latest active declaration is g's x, 2."
+  },
+  {
+    "node_id": "cd-scoping-tracing",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Dynamic scope. Global x = 1. f() { x = 2 }. g() { int x = 3; f(); print(x) }. main: g(); print(x). Output?",
+    "options": [
+      "2 2",
+      "2 1",
+      "3 2",
+      "3 1"
+    ],
+    "answer": 1,
+    "explanation": "f's x binds to g's local (most recent active), so g's x becomes 2 and g prints 2. The global is untouched, so main prints 1. Static scope would give 3 2."
+  },
+  {
+    "node_id": "cd-scoping-lifetime",
+    "tier": "concept",
+    "type": "MSQ",
+    "question": "In C, which variables have a lifetime of the whole program run?",
+    "options": [
+      "A function parameter",
+      "An automatic local variable",
+      "A static local variable",
+      "A global variable"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Globals and static locals are allocated statically and keep their storage for the whole run. Automatic locals and parameters live only during their call."
+  },
+  {
+    "node_id": "cd-scoping-lifetime",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "int f() { static int c = 0; c = c + 1; return c; } What does the third call to f return?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "A static local is initialised once and keeps its value between calls: 1, 2, 3. Its scope is local but its lifetime is the whole run."
+  }
+]

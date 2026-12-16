@@ -1,0 +1,1842 @@
+[
+  {
+    "node_id": "algo-graphs",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which algorithm finds single-source shortest paths in a directed graph that has negative edge weights but no negative cycle?",
+    "options": [
+      "Bellman-Ford",
+      "Dijkstra",
+      "Prim",
+      "Breadth-first search"
+    ],
+    "answer": 0,
+    "explanation": "Bellman-Ford relaxes every edge V − 1 times and tolerates negative edges. Dijkstra can settle a vertex too early when edges are negative; Prim builds an MST; BFS ignores weights."
+  },
+  {
+    "node_id": "algo-graphs",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these run in O(V + E) time on a graph stored as adjacency lists?",
+    "options": [
+      "Breadth-first search",
+      "Depth-first search",
+      "Topological sort of a DAG",
+      "Dijkstra with a binary heap"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "BFS, DFS and DFS- or Kahn-based topological sort touch each vertex and edge a constant number of times. Dijkstra with a binary heap pays a log V factor for heap operations: O((V + E) log V)."
+  },
+  {
+    "node_id": "algo-traversal",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the running time of DFS on a graph with V vertices and E edges stored as adjacency lists?",
+    "options": [
+      "O(V²)",
+      "O(V + E)",
+      "O(E log V)",
+      "O(V·E)"
+    ],
+    "answer": 1,
+    "explanation": "Each vertex is discovered once and each adjacency list is scanned once, so the total work is O(V + E). O(V²) is the cost with an adjacency matrix."
+  },
+  {
+    "node_id": "algo-traversal",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In an unweighted graph, which spanning tree built from source s always gives shortest paths (fewest edges) from s to every reachable vertex?",
+    "options": [
+      "The DFS tree only",
+      "Both BFS and DFS trees",
+      "The BFS tree only",
+      "Neither tree"
+    ],
+    "answer": 2,
+    "explanation": "BFS discovers vertices in order of distance, so each BFS-tree path has the fewest edges. A DFS tree can reach a vertex by a long detour, e.g. around a cycle, even when it is adjacent to s."
+  },
+  {
+    "node_id": "algo-traversal-bfs",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which data structure holds the frontier in breadth-first search?",
+    "options": [
+      "A LIFO stack",
+      "A min-priority queue",
+      "A max-heap",
+      "A FIFO queue"
+    ],
+    "answer": 3,
+    "explanation": "BFS expands vertices in the order they were discovered, which is exactly first-in first-out. A stack gives DFS order; a min-priority queue gives Dijkstra."
+  },
+  {
+    "node_id": "algo-traversal-bfs",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "What is the running time of BFS on a graph with V vertices stored as an adjacency matrix?",
+    "options": [
+      "Θ(V²)",
+      "Θ(V + E)",
+      "Θ(E log V)",
+      "Θ(V log V)"
+    ],
+    "answer": 0,
+    "explanation": "Finding a vertex's neighbours in a matrix means scanning its whole row of V entries, so V vertices cost Θ(V²) whatever E is. Θ(V + E) holds only for adjacency lists."
+  },
+  {
+    "node_id": "algo-traversal-dfs",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In a DFS with discovery time d and finish time f, v is a proper descendant of u in the DFS forest. Which ordering holds?",
+    "options": [
+      "d[v] < d[u] < f[u] < f[v]",
+      "d[u] < d[v] < f[v] < f[u]",
+      "d[u] < f[u] < d[v] < f[v]",
+      "d[u] < d[v] < f[u] < f[v]"
+    ],
+    "answer": 1,
+    "explanation": "Parenthesis theorem: a descendant is discovered after its ancestor and finished before it, so v's interval nests inside u's. Intervals never partially overlap."
+  },
+  {
+    "node_id": "algo-traversal-dfs",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In a directed graph, a single DFS call started at s (with no restarts) visits exactly which vertices?",
+    "options": [
+      "Only the vertices in s's SCC",
+      "All vertices of the graph",
+      "All vertices reachable from s",
+      "All vertices that can reach s"
+    ],
+    "answer": 2,
+    "explanation": "DFS follows outgoing edges, so it reaches every vertex with a path from s and nothing else. That set can be larger than s's SCC, which also needs a path back to s."
+  },
+  {
+    "node_id": "algo-traversal-edges",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "During DFS of a directed graph, edge (u, v) is explored where v is an ancestor of u that is still unfinished. What type of edge is it?",
+    "options": [
+      "Tree edge",
+      "Forward edge",
+      "Cross edge",
+      "Back edge"
+    ],
+    "answer": 3,
+    "explanation": "An edge to an ancestor in the DFS tree is a back edge. Forward edges go to a descendant that is not a child, cross edges go between subtrees, and tree edges discover new vertices."
+  },
+  {
+    "node_id": "algo-traversal-edges",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "In a DFS of an undirected graph, which edge types can appear?",
+    "options": [
+      "Back edges",
+      "Forward edges",
+      "Cross edges",
+      "Tree edges"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "In an undirected graph every non-tree edge joins a vertex to its ancestor, so it is met first as a back edge. A cross edge would have been explored as a tree edge earlier, so forward and cross edges never occur."
+  },
+  {
+    "node_id": "algo-traversal-cycle",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "A directed graph has a cycle if and only if its DFS produces at least one:",
+    "options": [
+      "Back edge",
+      "Forward edge",
+      "Cross edge",
+      "Vertex of in-degree zero"
+    ],
+    "answer": 0,
+    "explanation": "A back edge (u, v) plus the tree path from v to u closes a cycle, and every cycle yields a back edge to its first-discovered vertex. Forward and cross edges occur in DAGs too."
+  },
+  {
+    "node_id": "algo-traversal-cycle",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A DFS of a directed graph finds several cross edges but no back edge. What can you conclude?",
+    "options": [
+      "The graph has a cycle",
+      "The graph is acyclic",
+      "Nothing about cycles",
+      "The graph is disconnected"
+    ],
+    "answer": 1,
+    "explanation": "A directed graph has a cycle iff DFS finds a back edge. Cross edges are harmless: they point to an already finished vertex and appear in many DAGs."
+  },
+  {
+    "node_id": "algo-traversal-components",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "An undirected graph is traversed by an outer loop that starts a new DFS from every still-unvisited vertex. The number of DFS calls made by the outer loop equals the number of:",
+    "options": [
+      "Edges minus vertices",
+      "Vertices of degree one",
+      "Connected components",
+      "Cycles in the graph"
+    ],
+    "answer": 2,
+    "explanation": "Each DFS visits exactly the component of its start vertex, and the next start must lie in a new component, so one call is made per connected component."
+  },
+  {
+    "node_id": "algo-traversal-components",
+    "tier": "trap",
+    "type": "NAT",
+    "question": "An undirected forest (acyclic graph) has 10 vertices and 7 edges. How many connected components does it have?",
+    "answer": 3,
+    "explanation": "Each tree with k vertices has k − 1 edges, so a forest has V − c edges for c components. 10 − c = 7 gives c = 3."
+  },
+  {
+    "node_id": "algo-traversal-bridges",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In a DFS tree of a connected undirected graph, when is the root an articulation point?",
+    "options": [
+      "When its degree is at least two",
+      "When it lies on some cycle",
+      "When it has a back edge to it",
+      "When it has at least two DFS-tree children"
+    ],
+    "answer": 3,
+    "explanation": "With two or more tree children there is no edge between their subtrees (no cross edges in undirected DFS), so removing the root separates them. High degree alone is not enough: a root on a cycle has degree 2 but one child."
+  },
+  {
+    "node_id": "algo-traversal-bridges",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "For a connected undirected graph with at least 3 vertices, which statements are true?",
+    "options": [
+      "An edge is a bridge iff it lies on no cycle",
+      "A vertex of degree 1 is never an articulation point",
+      "Both endpoints of a bridge are always articulation points",
+      "A graph with an articulation point always has a bridge"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "An edge is a bridge exactly when no cycle contains it. Removing a degree-1 vertex leaves the rest connected. But a bridge to a leaf has a non-articulation endpoint, and two triangles sharing a vertex have an articulation point and no bridge."
+  },
+  {
+    "node_id": "algo-traversal-bipartite",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "An undirected graph is bipartite if and only if it contains no:",
+    "options": [
+      "Odd-length cycle",
+      "Even-length cycle",
+      "Cycle of any length",
+      "Vertex of odd degree"
+    ],
+    "answer": 0,
+    "explanation": "Two-colouring with BFS fails exactly when an edge joins two vertices of the same colour, which happens iff there is an odd cycle. Even cycles are fine, e.g. a square is bipartite."
+  },
+  {
+    "node_id": "algo-traversal-bipartite",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these graphs are bipartite?",
+    "options": [
+      "The complete graph K3",
+      "A cycle on 6 vertices",
+      "A cycle on 5 vertices",
+      "Any tree"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "C6 alternates two colours around an even cycle, and a tree has no cycles at all, so both are bipartite. C5 and K3 are odd cycles, so they are not."
+  },
+  {
+    "node_id": "algo-topo",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which directed graphs have a topological ordering?",
+    "options": [
+      "All directed graphs",
+      "Exactly the directed acyclic graphs",
+      "Only strongly connected graphs",
+      "Any graph with a source vertex"
+    ],
+    "answer": 1,
+    "explanation": "A topological order needs every edge to point forward, which is impossible around a cycle, and every DAG has one. A graph can have a source and still contain a cycle elsewhere."
+  },
+  {
+    "node_id": "algo-topo",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A DAG has 8 vertices and 12 edges. How many strongly connected components does it have?",
+    "options": [
+      "1",
+      "4",
+      "8",
+      "It depends on the edges"
+    ],
+    "answer": 2,
+    "explanation": "In a DAG no two distinct vertices are mutually reachable, since that would need a cycle. So every vertex is its own SCC: 8, regardless of the edges."
+  },
+  {
+    "node_id": "algo-topo-topo-dfs",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "DFS-based topological sort outputs the vertices in which order?",
+    "options": [
+      "Increasing finish time",
+      "Increasing discovery time",
+      "Decreasing discovery time",
+      "Decreasing finish time"
+    ],
+    "answer": 3,
+    "explanation": "For every edge u → v in a DAG, v finishes before u, so listing vertices by decreasing finish time puts u before v. Discovery order does not guarantee this."
+  },
+  {
+    "node_id": "algo-topo-topo-dfs",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "For an edge u → v in a DAG, which relation does every DFS of the graph guarantee?",
+    "options": [
+      "f[u] > f[v]",
+      "d[u] < d[v]",
+      "f[u] < f[v]",
+      "d[v] < d[u]"
+    ],
+    "answer": 0,
+    "explanation": "With no back edges, v always finishes before u. Discovery order is not fixed: if an earlier DFS tree reaches v first, d[v] < d[u]; otherwise d[u] < d[v]."
+  },
+  {
+    "node_id": "algo-topo-kahn",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "At each step of Kahn's topological sort, which vertex is removed and output?",
+    "options": [
+      "A vertex with out-degree 0",
+      "A vertex with in-degree 0",
+      "The vertex finished last by DFS",
+      "The vertex of highest degree"
+    ],
+    "answer": 1,
+    "explanation": "A vertex with no incoming edges can safely go first. Removing it lowers its successors' in-degrees, creating new candidates."
+  },
+  {
+    "node_id": "algo-topo-kahn",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Kahn's algorithm stops with no in-degree-0 vertex left, but 3 vertices are still unprocessed. What does this show?",
+    "options": [
+      "The graph is disconnected",
+      "The order is not unique",
+      "The graph contains a directed cycle",
+      "The 3 vertices are isolated"
+    ],
+    "answer": 2,
+    "explanation": "In a DAG some remaining vertex always has in-degree 0. If none does, the leftover subgraph has a cycle. Isolated vertices have in-degree 0 and would have been removed."
+  },
+  {
+    "node_id": "algo-topo-count",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "A DAG has vertices a, b, c and edges a → b and a → c only. How many topological orders does it have?",
+    "answer": 2,
+    "explanation": "a must come first; b and c are then free in either order: a b c or a c b, so 2."
+  },
+  {
+    "node_id": "algo-topo-count",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "When does a DAG have exactly one topological order?",
+    "options": [
+      "When it has exactly one source",
+      "When it is weakly connected",
+      "When it has exactly one sink",
+      "When a directed path passes through all vertices"
+    ],
+    "answer": 3,
+    "explanation": "The order is unique iff each consecutive pair in it is joined by an edge, i.e. a Hamiltonian path. One source is not enough: a → b, a → c has one source but two orders."
+  },
+  {
+    "node_id": "algo-topo-scc",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In Kosaraju's SCC algorithm, the second DFS pass runs on:",
+    "options": [
+      "The transposed graph, in decreasing first-pass finish time",
+      "The original graph, in increasing finish time",
+      "The transposed graph, in increasing discovery time",
+      "The undirected version, in any order"
+    ],
+    "answer": 0,
+    "explanation": "Pass 1 records finish times on G. Pass 2 runs DFS on Gᵀ taking start vertices by decreasing finish time; each tree found is one SCC. Total O(V + E)."
+  },
+  {
+    "node_id": "algo-topo-scc",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about strongly connected components are true?",
+    "options": [
+      "Every vertex belongs to exactly one SCC",
+      "A DAG with n vertices has exactly n SCCs",
+      "Adding one edge can reduce the SCC count by more than one",
+      "G and its transpose can have different SCCs"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "SCCs partition the vertices, and in a DAG each vertex is alone. Adding v → u to a path u → … → v merges the whole path into one SCC. Reversing all edges keeps mutual reachability, so G and Gᵀ have the same SCCs."
+  },
+  {
+    "node_id": "algo-topo-condensation",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Contracting each strongly connected component of a directed graph to a single vertex always gives:",
+    "options": [
+      "A rooted tree",
+      "A directed acyclic graph",
+      "A strongly connected graph",
+      "A complete graph"
+    ],
+    "answer": 1,
+    "explanation": "If the component graph had a cycle, the SCCs on it would be mutually reachable and should have been one SCC. So the condensation is always a DAG, though not necessarily a tree."
+  },
+  {
+    "node_id": "algo-topo-condensation",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "The condensation of a directed graph G with 10 vertices has exactly one vertex. What follows?",
+    "options": [
+      "G is a DAG",
+      "G has no edges",
+      "G is strongly connected",
+      "G is weakly but not strongly connected"
+    ],
+    "answer": 2,
+    "explanation": "One component vertex means all 10 vertices are in the same SCC, so G is strongly connected. A DAG with 10 vertices would condense to 10 vertices."
+  },
+  {
+    "node_id": "algo-mst",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which MST algorithm grows a single tree from a start vertex, adding one vertex at a time?",
+    "options": [
+      "Kruskal",
+      "Bellman-Ford",
+      "Floyd-Warshall",
+      "Prim"
+    ],
+    "answer": 3,
+    "explanation": "Prim keeps one connected tree and adds the lightest edge leaving it. Kruskal instead scans edges globally and may hold a forest of many trees at once."
+  },
+  {
+    "node_id": "algo-mst",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "For a connected weighted undirected graph, which statements are true?",
+    "options": [
+      "Adding a constant to every edge weight keeps the same MSTs",
+      "Adding a constant to every edge weight keeps the same shortest paths",
+      "An MST minimises the heaviest edge among all spanning trees",
+      "The MST path between two vertices is a shortest path in G"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Every spanning tree has V − 1 edges, so a constant shift changes all totals equally and MSTs stay the same. Shortest paths can change, since paths differ in edge count. An MST is a bottleneck tree, but its paths need not be shortest."
+  },
+  {
+    "node_id": "algo-mst-kruskal",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which data structure does Kruskal's algorithm use to check whether an edge joins two different trees?",
+    "options": [
+      "Union-find (disjoint sets)",
+      "A min-heap of vertices",
+      "A FIFO queue",
+      "An adjacency matrix"
+    ],
+    "answer": 0,
+    "explanation": "Kruskal calls Find on both endpoints: different roots mean the edge joins two trees and is added with Union; the same root means it would form a cycle."
+  },
+  {
+    "node_id": "algo-mst-kruskal",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A connected undirected graph has some negative edge weights. Which MST algorithms still give a correct MST?",
+    "options": [
+      "Only Kruskal",
+      "Both Kruskal and Prim",
+      "Only Prim",
+      "Neither, like Dijkstra"
+    ],
+    "answer": 1,
+    "explanation": "Kruskal and Prim only compare edge weights and rely on the cut property, which holds for any real weights. Negative weights break Dijkstra, not MST algorithms."
+  },
+  {
+    "node_id": "algo-mst-prim",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "At each step, which edge does Prim's algorithm add?",
+    "options": [
+      "Lightest edge anywhere that forms no cycle",
+      "Edge giving the smallest distance from the start",
+      "Lightest edge with exactly one endpoint in the tree",
+      "Heaviest edge leaving the tree"
+    ],
+    "answer": 2,
+    "explanation": "Prim adds the lightest edge crossing the cut between the tree and the rest. The lightest-edge-anywhere rule is Kruskal; smallest distance from the start is Dijkstra."
+  },
+  {
+    "node_id": "algo-mst-prim",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "For a dense graph with E = Θ(V²), which Prim implementation is asymptotically faster?",
+    "options": [
+      "Binary heap: O(E log V)",
+      "Both are equally fast",
+      "Neither beats Kruskal",
+      "Array of keys: O(V²)"
+    ],
+    "answer": 3,
+    "explanation": "With E = Θ(V²), the binary heap costs Θ(V² log V), while the simple array version costs Θ(V²). The heap only wins on sparse graphs."
+  },
+  {
+    "node_id": "algo-mst-cut",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "All edge weights are distinct. Edge e is the lightest edge crossing some cut (S, V − S). Then e is:",
+    "options": [
+      "In every MST",
+      "In no MST",
+      "In some MST but maybe not all",
+      "In the MST only if |S| = 1"
+    ],
+    "answer": 0,
+    "explanation": "Cut property: the lightest crossing edge is safe. With distinct weights it is the unique lightest crossing edge, and the MST is unique, so e belongs to it."
+  },
+  {
+    "node_id": "algo-mst-cut",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "All edge weights are distinct. Which edges must be in the MST?",
+    "options": [
+      "The second-lightest edge of the graph",
+      "The third-lightest edge of the graph",
+      "The lightest edge of the graph",
+      "The lightest edge incident on any given vertex"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The cut {v} vs the rest makes each vertex's lightest edge safe. Kruskal takes the two lightest edges since two edges cannot form a cycle. The third can close a triangle with them and be rejected."
+  },
+  {
+    "node_id": "algo-mst-cycle",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "All edge weights are distinct. The heaviest edge on some cycle of the graph is:",
+    "options": [
+      "In every MST",
+      "In no MST",
+      "In the MST if it is incident on a leaf",
+      "In the MST if the cycle is a triangle"
+    ],
+    "answer": 1,
+    "explanation": "Cycle property: removing the heaviest cycle edge from any spanning tree containing it and adding another cycle edge across the same cut gives a lighter tree, so it cannot be in an MST."
+  },
+  {
+    "node_id": "algo-mst-cycle",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "All edge weights are distinct. When is the heaviest edge of the whole graph in the MST?",
+    "options": [
+      "Never",
+      "Always",
+      "Exactly when it is a bridge",
+      "Exactly when it lies on a cycle"
+    ],
+    "answer": 2,
+    "explanation": "If it lies on a cycle, it is the heaviest edge there and is excluded. If it is a bridge, every spanning tree must contain it. So 'never' is the tempting but wrong answer."
+  },
+  {
+    "node_id": "algo-mst-unique",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which condition guarantees that a connected weighted graph has a unique MST?",
+    "options": [
+      "All edge weights are positive",
+      "The graph is connected",
+      "The graph has no triangles",
+      "All edge weights are distinct"
+    ],
+    "answer": 3,
+    "explanation": "With distinct weights, the lightest edge across every cut is unique and must be in every MST, so only one MST exists. Positive or triangle-free graphs can still have ties, e.g. a square with equal weights."
+  },
+  {
+    "node_id": "algo-mst-unique",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "A connected graph has some repeated edge weights. Which statements are true?",
+    "options": [
+      "Kruskal may return different MSTs for different tie orders",
+      "Its MST may still be unique",
+      "All its MSTs have the same total weight",
+      "It must have at least two MSTs"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Distinct weights are sufficient, not necessary: a tree with repeated weights has one MST. All MSTs share the minimum total by definition, and Kruskal's choice among equal edges can produce different trees."
+  },
+  {
+    "node_id": "algo-mst-props",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "How many edges does a minimum spanning tree of a connected graph with 12 vertices have?",
+    "answer": 11,
+    "explanation": "Any spanning tree on V vertices has exactly V − 1 edges: 12 − 1 = 11."
+  },
+  {
+    "node_id": "algo-mst-props",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "How many distinct spanning trees does the complete graph K4 on 4 labelled vertices have?",
+    "options": [
+      "16",
+      "4",
+      "12",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Cayley's formula gives n^(n−2) labelled spanning trees for K_n: 4² = 16. Common slips are 4 (n) or 6 (the number of edges)."
+  },
+  {
+    "node_id": "algo-mst-union-find",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which two techniques together make union-find run in almost constant amortised time per operation?",
+    "options": [
+      "Path compression and hashing",
+      "Union by rank and path compression",
+      "Union by index and sorting",
+      "Linked lists with tail pointers"
+    ],
+    "answer": 1,
+    "explanation": "Union by rank keeps trees shallow and path compression flattens them during Find. Together they give O(α(n)) amortised per operation, where α is the inverse Ackermann function."
+  },
+  {
+    "node_id": "algo-mst-union-find",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Union by rank is used but path compression is not. What is the worst-case cost of one Find on n elements?",
+    "options": [
+      "Θ(1)",
+      "Θ(n)",
+      "Θ(log n)",
+      "Θ(α(n))"
+    ],
+    "answer": 2,
+    "explanation": "Union by rank alone keeps tree height at most log n, so Find is Θ(log n) in the worst case. The near-constant α(n) bound needs both heuristics, amortised."
+  },
+  {
+    "node_id": "algo-sssp",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which algorithm computes all-pairs shortest paths in Θ(V³) time?",
+    "options": [
+      "Dijkstra",
+      "Bellman-Ford",
+      "Prim",
+      "Floyd-Warshall"
+    ],
+    "answer": 3,
+    "explanation": "Floyd-Warshall runs three nested loops over k, i and j. Dijkstra and Bellman-Ford solve single-source problems; Prim builds an MST."
+  },
+  {
+    "node_id": "algo-sssp",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Edge weights may be negative but there is no negative cycle. Which algorithms give correct shortest paths?",
+    "options": [
+      "Bellman-Ford",
+      "Floyd-Warshall",
+      "Dijkstra",
+      "Relaxing in topological order (graph is a DAG)"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Bellman-Ford, Floyd-Warshall and DAG shortest paths make no assumption about the sign of weights. Dijkstra settles a vertex permanently and can be wrong once a later negative edge offers a shorter path."
+  },
+  {
+    "node_id": "algo-sssp-relax",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Relaxing edge (u, v) with d[u] = 5, w(u, v) = 3 and d[v] = 10 sets d[v] to:",
+    "options": [
+      "8",
+      "10",
+      "13",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Relaxation checks d[u] + w(u, v) = 5 + 3 = 8 < 10, so d[v] becomes 8 and v's predecessor becomes u."
+  },
+  {
+    "node_id": "algo-sssp-relax",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Relaxing edge (u, v) with d[u] = ∞, w(u, v) = −2 and d[v] = 7 sets d[v] to:",
+    "options": [
+      "−2",
+      "7",
+      "5",
+      "∞"
+    ],
+    "answer": 1,
+    "explanation": "∞ + (−2) is still ∞, which is not less than 7, so nothing changes. An unreached vertex cannot improve its neighbours, however negative the edge."
+  },
+  {
+    "node_id": "algo-sssp-dijkstra",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the running time of Dijkstra's algorithm using a binary heap?",
+    "options": [
+      "O(V + E)",
+      "O(V·E)",
+      "O((V + E) log V)",
+      "O(V³)"
+    ],
+    "answer": 2,
+    "explanation": "There are V extract-min and up to E decrease-key operations, each O(log V) on a binary heap. O(V·E) is Bellman-Ford."
+  },
+  {
+    "node_id": "algo-sssp-dijkstra",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A graph has some negative edges but no negative cycle. What can go wrong with Dijkstra's algorithm?",
+    "options": [
+      "Nothing, as there is no negative cycle",
+      "It never terminates",
+      "It reports the negative edge",
+      "It may return wrong distances"
+    ],
+    "answer": 3,
+    "explanation": "Dijkstra finalises the closest unsettled vertex and never revisits it. A negative edge found later could give that vertex a shorter path, so results can be wrong even without a negative cycle."
+  },
+  {
+    "node_id": "algo-sssp-bellman",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the running time of Bellman-Ford on V vertices and E edges?",
+    "options": [
+      "O(V·E)",
+      "O(V + E)",
+      "O((V + E) log V)",
+      "O(V³)"
+    ],
+    "answer": 0,
+    "explanation": "It relaxes all E edges in each of V − 1 passes, plus one checking pass: O(V·E)."
+  },
+  {
+    "node_id": "algo-sssp-bellman",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "After V − 1 passes of Bellman-Ford, one more pass still lowers some d[v]. What does this show?",
+    "options": [
+      "The graph has a negative edge",
+      "A negative cycle is reachable from the source",
+      "The graph is not a DAG",
+      "Some vertex is unreachable"
+    ],
+    "answer": 1,
+    "explanation": "Without a reachable negative cycle, all distances are final after V − 1 passes. A further improvement is only possible around a negative cycle. A negative edge alone causes no extra change."
+  },
+  {
+    "node_id": "algo-sssp-dag",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Shortest paths from one source in a weighted DAG, by relaxing edges in topological order, take:",
+    "options": [
+      "O(V·E)",
+      "O((V + E) log V)",
+      "O(V + E)",
+      "O(V²)"
+    ],
+    "answer": 2,
+    "explanation": "Topological sort is O(V + E), and each edge is relaxed exactly once afterwards, so the total is O(V + E), even with negative weights."
+  },
+  {
+    "node_id": "algo-sssp-dag",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Can the longest path from a source in a weighted DAG be found in O(V + E)?",
+    "options": [
+      "No: longest path is NP-hard in every graph",
+      "Only if all weights are positive",
+      "Only with Bellman-Ford in O(V·E)",
+      "Yes: negate weights, then use DAG shortest paths"
+    ],
+    "answer": 3,
+    "explanation": "A DAG has no cycles, so negating weights creates no negative cycle, and DAG shortest paths handles negative weights. Longest simple path is NP-hard only in general graphs."
+  },
+  {
+    "node_id": "algo-sssp-floyd",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In Floyd-Warshall's three nested loops over k, i and j, which index must be the outermost loop?",
+    "options": [
+      "k, the intermediate vertex",
+      "i, the source",
+      "j, the destination",
+      "Any order works"
+    ],
+    "answer": 0,
+    "explanation": "Phase k allows vertex k as an intermediate and needs all d[i][k] and d[k][j] from phase k − 1. Putting k inside the i and j loops breaks this dependency."
+  },
+  {
+    "node_id": "algo-sssp-floyd",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about Floyd-Warshall are true?",
+    "options": [
+      "d[i][i] < 0 at the end reveals a negative cycle",
+      "The k loop may be the innermost loop",
+      "It needs Θ(V³) memory",
+      "It works with negative edges if no negative cycle exists"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Floyd-Warshall allows negative edges, and a negative cycle shows up as a negative diagonal entry. The k loop must be outermost, and one V × V table updated in place needs only Θ(V²) memory."
+  },
+  {
+    "node_id": "algo-sssp-unweighted",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "All edges of a graph have weight 1. Which algorithm finds single-source shortest paths in O(V + E)?",
+    "options": [
+      "Depth-first search",
+      "Breadth-first search",
+      "Floyd-Warshall",
+      "Bellman-Ford"
+    ],
+    "answer": 1,
+    "explanation": "With unit weights, path length is edge count, and BFS discovers vertices in increasing edge count. DFS does not give shortest paths."
+  },
+  {
+    "node_id": "algo-sssp-unweighted",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Every edge of a graph has the same weight 5. Which methods give correct single-source shortest paths in O(V + E)?",
+    "options": [
+      "Dijkstra with a binary heap",
+      "Relaxing in topological order, if the graph is a DAG",
+      "BFS, then multiply hop counts by 5",
+      "DFS, then multiply depths by 5"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Equal weights make path cost 5 × hop count, so BFS is correct in O(V + E), and DAG relaxation is O(V + E) for any weights. DFS depths are not shortest, and Dijkstra is correct but needs O((V + E) log V)."
+  },
+  {
+    "node_id": "algo-design",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which design technique solves each overlapping subproblem once and stores its answer for reuse?",
+    "options": [
+      "Greedy method",
+      "Divide and conquer",
+      "Dynamic programming",
+      "Backtracking"
+    ],
+    "answer": 2,
+    "explanation": "Dynamic programming caches subproblem answers in a table or memo. Divide and conquer assumes independent subproblems, and greedy commits to one choice without solving subproblems at all."
+  },
+  {
+    "node_id": "algo-design",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about design techniques are true?",
+    "options": [
+      "Divide and conquer suits subproblems that overlap heavily",
+      "Merge sort is a divide-and-conquer algorithm",
+      "Huffman coding is a greedy algorithm",
+      "Fractional knapsack needs DP for an optimal answer"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Merge sort splits, recurses and merges; Huffman always merges the two least frequent nodes. Fractional knapsack is solved optimally by greedy, and heavily overlapping subproblems call for DP, not plain divide and conquer."
+  },
+  {
+    "node_id": "algo-dc",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What does T(n) = 2T(n/2) + Θ(n) solve to?",
+    "options": [
+      "Θ(n)",
+      "Θ(n²)",
+      "Θ(log n)",
+      "Θ(n log n)"
+    ],
+    "answer": 3,
+    "explanation": "Master theorem: a = 2, b = 2, so n^(log_b a) = n, matching f(n) = n. Each of the log n levels does Θ(n) work: Θ(n log n), as in merge sort."
+  },
+  {
+    "node_id": "algo-dc",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which recurrences solve to Θ(n log n)?",
+    "options": [
+      "T(n) = 2T(n/2) + n",
+      "T(n) = T(n/2) + n",
+      "T(n) = 2T(n/2) + 1",
+      "T(n) = T(n − 1) + log n"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "2T(n/2) + n is merge sort. T(n − 1) + log n sums log k to log n! = Θ(n log n). T(n/2) + n is a geometric sum Θ(n), and 2T(n/2) + 1 has n leaves doing constant work: Θ(n)."
+  },
+  {
+    "node_id": "algo-dc-pattern",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In merge sort, which step of divide-conquer-combine does Θ(n) work at a call on n elements, apart from recursion?",
+    "options": [
+      "Combine (merging the halves)",
+      "Divide (picking the midpoint)",
+      "Conquer (the base cases)",
+      "No step, all work is recursive"
+    ],
+    "answer": 0,
+    "explanation": "Divide just computes the middle index in O(1). The merge, which is the combine step, compares and copies all n elements."
+  },
+  {
+    "node_id": "algo-dc-pattern",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In quicksort, how is the non-recursive work split between divide and combine?",
+    "options": [
+      "Divide is O(1); combine is Θ(n)",
+      "Divide (partition) is Θ(n); combine is trivial",
+      "Both divide and combine are Θ(n)",
+      "Both are O(1); work is in base cases"
+    ],
+    "answer": 1,
+    "explanation": "Quicksort does its work up front: partitioning places the pivot and splits elements, after which the sorted parts are already in place. Merge sort is the opposite: trivial divide, Θ(n) combine."
+  },
+  {
+    "node_id": "algo-dc-binary-search",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which recurrence describes binary search on a sorted array of n elements?",
+    "options": [
+      "T(n) = 2T(n/2) + O(1)",
+      "T(n) = T(n/2) + O(n)",
+      "T(n) = T(n/2) + O(1)",
+      "T(n) = T(n − 1) + O(1)"
+    ],
+    "answer": 2,
+    "explanation": "Each step compares with the middle element in O(1) and continues in only one half, giving T(n) = T(n/2) + O(1) = Θ(log n)."
+  },
+  {
+    "node_id": "algo-dc-binary-search",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "What is the worst-case time of binary search on a sorted singly linked list of n nodes?",
+    "options": [
+      "Θ(log n)",
+      "Θ(n log n)",
+      "Θ(1)",
+      "Θ(n)"
+    ],
+    "answer": 3,
+    "explanation": "Only Θ(log n) comparisons are made, but reaching each middle node means walking the list: n/2 + n/4 + … = Θ(n) steps. Binary search needs random access to be logarithmic."
+  },
+  {
+    "node_id": "algo-dc-strassen",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "How many half-size matrix multiplications does Strassen's algorithm make at each level of recursion?",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Strassen trades one of the 8 block products for extra additions: T(n) = 7T(n/2) + Θ(n²) = Θ(n^log2 7) ≈ Θ(n^2.81)."
+  },
+  {
+    "node_id": "algo-dc-strassen",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Plain divide-and-conquer matrix multiplication computes all 8 half-size block products. What is its running time?",
+    "options": [
+      "Θ(n^2.81)",
+      "Θ(n³)",
+      "Θ(n² log n)",
+      "Θ(n²)"
+    ],
+    "answer": 1,
+    "explanation": "T(n) = 8T(n/2) + Θ(n²) gives n^(log2 8) = n³, no better than the triple loop. Only Strassen's reduction to 7 products beats n³."
+  },
+  {
+    "node_id": "algo-dc-karatsuba",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the running time of Karatsuba multiplication of two n-digit numbers?",
+    "options": [
+      "Θ(n log n)",
+      "Θ(n²)",
+      "Θ(n^log2 3) ≈ Θ(n^1.585)",
+      "Θ(n^log2 7) ≈ Θ(n^2.81)"
+    ],
+    "answer": 2,
+    "explanation": "Karatsuba solves T(n) = 3T(n/2) + Θ(n), and the master theorem gives Θ(n^log2 3) ≈ Θ(n^1.585)."
+  },
+  {
+    "node_id": "algo-dc-karatsuba",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Splitting both numbers into halves and computing all four half-size products gives Θ(n²). What lets Karatsuba beat this?",
+    "options": [
+      "Splitting into three parts instead of two",
+      "Avoiding carries during addition",
+      "Using only additions and shifts",
+      "Using 3 half-size products instead of 4"
+    ],
+    "answer": 3,
+    "explanation": "4T(n/2) + Θ(n) = Θ(n²), so halving alone gains nothing. Karatsuba gets the middle term from (a + b)(c + d) − ac − bd, needing only 3 products: 3T(n/2) + Θ(n) = Θ(n^1.585)."
+  },
+  {
+    "node_id": "algo-dc-closest",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the running time of the divide-and-conquer closest pair of points algorithm on n points?",
+    "options": [
+      "Θ(n log n)",
+      "Θ(n²)",
+      "Θ(log n)",
+      "Θ(n)"
+    ],
+    "answer": 0,
+    "explanation": "With points presorted by x and y, the recurrence is T(n) = 2T(n/2) + Θ(n) = Θ(n log n). The naive check of every pair is Θ(n²)."
+  },
+  {
+    "node_id": "algo-dc-closest",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Why does checking the strip around the dividing line cost only O(n) and not O(n²)?",
+    "options": [
+      "The strip always holds a constant number of points",
+      "Each strip point is compared with only a constant number of next points by y",
+      "Strip points are removed after each check",
+      "Strip distances are precomputed during sorting"
+    ],
+    "answer": 1,
+    "explanation": "The strip can hold many points, but within it, points sorted by y need only be compared with a constant number (at most 7 in CLRS) of following points, since closer ones would contradict the halves' minimum δ."
+  },
+  {
+    "node_id": "algo-dc-power",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "Using repeated squaring (x², x⁴, x⁸, …), how many multiplications are needed to compute x^64?",
+    "answer": 6,
+    "explanation": "64 = 2⁶, so six squarings suffice: x², x⁴, x⁸, x¹⁶, x³², x⁶⁴. Naive repeated multiplication would need 63."
+  },
+  {
+    "node_id": "algo-dc-power",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "pow(x, n) is coded as pow(x, n/2) * pow(x, n/2) for even n, making two recursive calls. How many multiplications does it perform for n a power of 2?",
+    "options": [
+      "Θ(log n)",
+      "Θ(n log n)",
+      "Θ(n)",
+      "Θ(log² n)"
+    ],
+    "answer": 2,
+    "explanation": "Two calls give T(n) = 2T(n/2) + 1 = Θ(n). Fast power is Θ(log n) only when pow(x, n/2) is computed once, stored and squared."
+  },
+  {
+    "node_id": "algo-greedy",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which problem does a greedy algorithm always solve optimally?",
+    "options": [
+      "0/1 knapsack",
+      "Longest common subsequence",
+      "Matrix chain ordering",
+      "Fractional knapsack"
+    ],
+    "answer": 3,
+    "explanation": "Taking items by decreasing value per unit weight is optimal when items can be split. 0/1 knapsack, LCS and matrix chain ordering need dynamic programming."
+  },
+  {
+    "node_id": "algo-greedy",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these algorithms are greedy?",
+    "options": [
+      "Kruskal's MST",
+      "Dijkstra's shortest paths",
+      "Floyd-Warshall all-pairs paths",
+      "Prim's MST"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Prim, Kruskal and Dijkstra each commit to the locally best edge or vertex and never undo it. Floyd-Warshall is dynamic programming over the set of allowed intermediate vertices."
+  },
+  {
+    "node_id": "algo-greedy-property",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which two properties together make a greedy algorithm optimal?",
+    "options": [
+      "Greedy-choice property and optimal substructure",
+      "Overlapping subproblems and optimal substructure",
+      "Overlapping subproblems only",
+      "Sorted input and integer weights"
+    ],
+    "answer": 0,
+    "explanation": "The greedy choice must be extendable to a global optimum, and what remains must be a smaller instance of the same problem. Overlapping subproblems plus optimal substructure is the DP pair."
+  },
+  {
+    "node_id": "algo-greedy-property",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Which property must hold for both dynamic programming and greedy algorithms to be correct?",
+    "options": [
+      "Greedy-choice property",
+      "Optimal substructure",
+      "Overlapping subproblems",
+      "A constant number of choices per step"
+    ],
+    "answer": 1,
+    "explanation": "Both build an optimum from optimal solutions to subproblems. The greedy-choice property is needed only by greedy, and overlapping subproblems only make DP worthwhile; greedy does not need them."
+  },
+  {
+    "node_id": "algo-greedy-activity",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "To maximise the number of non-overlapping activities, which activity does the greedy algorithm pick first?",
+    "options": [
+      "The one that starts earliest",
+      "The one with the shortest duration",
+      "The one that finishes earliest",
+      "The one with the fewest overlaps"
+    ],
+    "answer": 2,
+    "explanation": "Finishing earliest leaves the most room for the rest, and an exchange argument shows some optimal schedule starts with it. Then repeat on activities starting after it finishes."
+  },
+  {
+    "node_id": "algo-greedy-activity",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which greedy rules can fail to maximise the number of compatible activities?",
+    "options": [
+      "Fewest overlaps with others first",
+      "Earliest finish time first",
+      "Earliest start time first",
+      "Shortest duration first"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A long early-starting activity blocks many; a short one can straddle two compatible ones; fewest-overlaps also has known counterexamples (CLRS 16.1-3). Only earliest finish is always optimal."
+  },
+  {
+    "node_id": "algo-greedy-fractional",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In fractional knapsack, in what order does the greedy algorithm take items?",
+    "options": [
+      "Decreasing value",
+      "Increasing weight",
+      "Decreasing weight",
+      "Decreasing value ÷ weight"
+    ],
+    "answer": 3,
+    "explanation": "Each unit of capacity should earn as much as possible, so take items by value per unit weight, splitting the last one to fill the knapsack exactly."
+  },
+  {
+    "node_id": "algo-greedy-fractional",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Capacity 50. Items (value, weight): A (60, 10), B (100, 20), C (120, 30). Whole items taken by value ÷ weight give A + B = 160. What is the best 0/1 total?",
+    "options": [
+      "220",
+      "160",
+      "240",
+      "180"
+    ],
+    "answer": 0,
+    "explanation": "B + C weighs exactly 50 and is worth 220, beating A + B = 160 and A + C = 180; all three weigh 60. 240 is the fractional optimum (A, B and 2/3 of C). Greedy by ratio fails for 0/1."
+  },
+  {
+    "node_id": "algo-greedy-job-seq",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In greedy job sequencing with deadlines (unit-time jobs), in what order are jobs considered?",
+    "options": [
+      "Increasing deadline",
+      "Decreasing profit",
+      "Decreasing deadline",
+      "Increasing profit"
+    ],
+    "answer": 1,
+    "explanation": "Take jobs by decreasing profit and put each in the latest free slot on or before its deadline; skip it if no such slot exists."
+  },
+  {
+    "node_id": "algo-greedy-job-seq",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In job sequencing with deadlines, why is each job placed in the latest free slot before its deadline rather than the earliest?",
+    "options": [
+      "It maximises the profit of that job",
+      "It lets jobs finish after their deadlines",
+      "It keeps early slots free for jobs with tighter deadlines",
+      "It makes the sort by profit unnecessary"
+    ],
+    "answer": 2,
+    "explanation": "A job with a later deadline can go late, while a job with deadline 1 can only use slot 1. Filling early slots first could block such jobs and lose profit."
+  },
+  {
+    "node_id": "algo-greedy-failures",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Coins are {1, 3, 4} and the amount is 6. Largest-coin-first greedy uses 3 coins (4 + 1 + 1). What is the fewest possible?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "3 + 3 = 6 uses only 2 coins. Greedy's first choice of 4 cannot be undone, so it is stuck with 1 + 1. Coin change with arbitrary denominations needs DP."
+  },
+  {
+    "node_id": "algo-greedy-failures",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "For which problems does a natural greedy strategy fail to guarantee an optimum?",
+    "options": [
+      "Fractional knapsack",
+      "0/1 knapsack",
+      "Coin change with coins {1, 5, 10, 25}",
+      "Longest simple path in a graph"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "0/1 knapsack and longest path have no greedy-choice property. The US coin system {1, 5, 10, 25} is canonical, so largest-first is optimal there, and fractional knapsack is solved by greedy."
+  },
+  {
+    "node_id": "algo-huffman",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which design technique does Huffman coding use?",
+    "options": [
+      "Greedy",
+      "Dynamic programming",
+      "Divide and conquer",
+      "Backtracking"
+    ],
+    "answer": 0,
+    "explanation": "At every step it merges the two least frequent nodes and never revisits that choice, which is the greedy method. It is still provably optimal among prefix codes."
+  },
+  {
+    "node_id": "algo-huffman",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about the Huffman tree for n ≥ 2 symbols are true?",
+    "options": [
+      "It has exactly n − 1 internal nodes",
+      "Every internal node has exactly two children",
+      "The most frequent symbol always gets a 1-bit code",
+      "It is always a balanced binary tree"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Each merge creates one internal node with two children, and n − 1 merges reduce n nodes to 1. With four equal frequencies every code has 2 bits, so the most frequent symbol need not get 1 bit; skewed frequencies give unbalanced trees."
+  },
+  {
+    "node_id": "algo-huffman-build",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "At each step of building a Huffman tree, which nodes are merged?",
+    "options": [
+      "The two with the highest frequencies",
+      "The two with the lowest frequencies",
+      "The lowest with the highest",
+      "The two most recently created"
+    ],
+    "answer": 1,
+    "explanation": "Huffman repeatedly extracts the two minimum-frequency nodes from a min-heap and inserts their parent with the summed frequency, O(n log n) in total."
+  },
+  {
+    "node_id": "algo-huffman-build",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Frequencies are a: 5, b: 9, c: 12, d: 13. The first merge gives a node of 14 from a and b. What is merged next?",
+    "options": [
+      "The new node 14 and c",
+      "The new node 14 and d",
+      "c and d (12 + 13)",
+      "a and c"
+    ],
+    "answer": 2,
+    "explanation": "After the first merge the pool is 12, 13, 14. The two smallest are 12 and 13, so c and d merge next. The new node does not have to be used straight away."
+  },
+  {
+    "node_id": "algo-huffman-prefix",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "With the code a = 0, b = 10, c = 110, d = 111, what does the bit string 1101001110 decode to?",
+    "options": [
+      "cbdaa",
+      "dbaca",
+      "cabda",
+      "cbada"
+    ],
+    "answer": 3,
+    "explanation": "Read greedily: 110 = c, 10 = b, 0 = a, 111 = d, 0 = a. Because the code is prefix-free, each codeword is recognised as soon as it ends."
+  },
+  {
+    "node_id": "algo-huffman-prefix",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which of these codes are prefix-free?",
+    "options": [
+      "{00, 01, 10, 11}",
+      "{0, 01, 11}",
+      "{1, 10, 100}",
+      "{0, 10, 110, 111}"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "A fixed-length code is always prefix-free, and in {0, 10, 110, 111} no codeword starts another. In {0, 01, 11}, 0 is a prefix of 01; in {1, 10, 100}, 1 is a prefix of 10."
+  },
+  {
+    "node_id": "algo-huffman-avg-len",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "Symbols have probabilities 0.5, 0.25, 0.125 and 0.125 and Huffman code lengths 1, 2, 3 and 3. What is the average code length in bits per symbol?",
+    "answer": 1.75,
+    "tolerance": 0.01,
+    "explanation": "Average = Σ p × length = 0.5 × 1 + 0.25 × 2 + 0.125 × 3 + 0.125 × 3 = 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits."
+  },
+  {
+    "node_id": "algo-huffman-avg-len",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A message has 8 characters: a × 4, b × 2, c × 1, d × 1, with code lengths 1, 2, 3, 3. How many bits does the encoded message take?",
+    "options": [
+      "14",
+      "1.75",
+      "16",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "Total bits = Σ count × length = 4 × 1 + 2 × 2 + 1 × 3 + 1 × 3 = 14. 1.75 is the average per symbol (14 ÷ 8), not the total; 16 is a fixed 2-bit code."
+  },
+  {
+    "node_id": "algo-huffman-ties",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Two Huffman trees are built for the same frequencies, breaking ties differently. What must be the same for both?",
+    "options": [
+      "Every symbol's codeword",
+      "The average code length",
+      "Every symbol's code length",
+      "The shape of the tree"
+    ],
+    "answer": 1,
+    "explanation": "Both trees are optimal prefix codes, so their weighted average length is identical. The codewords, individual lengths and tree shapes can differ."
+  },
+  {
+    "node_id": "algo-huffman-ties",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Frequencies are 1, 1, 2, 2. Two different tie-breakings give two Huffman trees. Which can differ between them?",
+    "options": [
+      "The longest codeword length",
+      "The total bits to encode a message with exactly these symbol counts",
+      "The code length of a given symbol",
+      "The weighted average code length"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "After merging 1 + 1 = 2, three nodes of weight 2 tie. One choice gives lengths 2, 2, 2, 2; another gives 3, 3, 2, 1. Both total 12 for these counts, so average and total bits stay equal."
+  },
+  {
+    "node_id": "algo-huffman-fixed",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "A fixed-length binary code for an alphabet of 6 symbols needs how many bits per symbol?",
+    "options": [
+      "2",
+      "6",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A fixed-length code needs ⌈log2 n⌉ bits: 2 bits give only 4 codewords, while 3 bits give 8 ≥ 6."
+  },
+  {
+    "node_id": "algo-huffman-fixed",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "8 symbols all have equal frequency. What is the Huffman average code length?",
+    "options": [
+      "Less than 3 bits",
+      "Exactly 2 bits",
+      "More than 3 bits",
+      "Exactly 3 bits"
+    ],
+    "answer": 3,
+    "explanation": "Equal frequencies produce a complete binary tree of depth 3, the same as the 3-bit fixed code. Huffman is never worse than fixed length, but not always strictly better."
+  },
+  {
+    "node_id": "algo-dp",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Which of these is a dynamic programming algorithm?",
+    "options": [
+      "Floyd-Warshall",
+      "Prim",
+      "Kruskal",
+      "Dijkstra"
+    ],
+    "answer": 0,
+    "explanation": "Floyd-Warshall builds d[i][j] for intermediate set {1..k} from the table for {1..k − 1}, reusing overlapping subproblems. Prim, Kruskal and Dijkstra are greedy."
+  },
+  {
+    "node_id": "algo-dp",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "What happens if you memoise the recursive calls of merge sort?",
+    "options": [
+      "It drops to Θ(n) time",
+      "No asymptotic gain: its subproblems do not overlap",
+      "It drops to Θ(log n) time",
+      "It becomes Θ(n²) due to table lookups"
+    ],
+    "answer": 1,
+    "explanation": "Memoisation helps only when the same subproblem recurs. Merge sort's subarrays are all distinct, so nothing is reused and it stays Θ(n log n). That is why it is divide and conquer, not DP."
+  },
+  {
+    "node_id": "algo-dp-props",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the top-down form of DP, which recurses and caches each subproblem's result, called?",
+    "options": [
+      "Tabulation",
+      "Branch and bound",
+      "Memoisation",
+      "Backtracking"
+    ],
+    "answer": 2,
+    "explanation": "Memoisation is top-down: recurse, but look up a stored answer before recomputing. Tabulation is bottom-up: fill the table in dependency order without recursion."
+  },
+  {
+    "node_id": "algo-dp-props",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Which statement comparing memoisation with bottom-up tabulation is true?",
+    "options": [
+      "Tabulation always solves fewer subproblems",
+      "Memoisation lowers the number of distinct subproblems",
+      "Tabulation cannot recover the optimal solution",
+      "Memoisation solves only subproblems reachable from the original call"
+    ],
+    "answer": 3,
+    "explanation": "Top-down only touches subproblems the recursion actually needs, while a table fill computes every entry. The number of distinct subproblems is a property of the problem, and both styles can reconstruct a solution."
+  },
+  {
+    "node_id": "algo-dp-lcs",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In the LCS table, if x_i = y_j, then L[i][j] equals:",
+    "options": [
+      "L[i−1][j−1] + 1",
+      "max(L[i−1][j], L[i][j−1])",
+      "L[i−1][j] + 1",
+      "max(L[i−1][j], L[i][j−1]) + 1"
+    ],
+    "answer": 0,
+    "explanation": "A matching last character extends the LCS of both shorter prefixes by one. The max of the two neighbours is the rule when x_i ≠ y_j."
+  },
+  {
+    "node_id": "algo-dp-lcs",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "What is the length of the longest common subsequence of ABCD and ACBD?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "ABD and ACD are common subsequences of length 3, and 4 would need the strings to be equal. A subsequence need not be contiguous; the longest common substring here is only 1."
+  },
+  {
+    "node_id": "algo-dp-knapsack",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In the 0/1 knapsack table, if item i's weight w_i exceeds capacity w, then K[i][w] equals:",
+    "options": [
+      "v_i + K[i−1][w]",
+      "K[i][w−1]",
+      "K[i−1][w]",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "Item i does not fit, so the only choice is to skip it, leaving the best value from the first i − 1 items at the same capacity."
+  },
+  {
+    "node_id": "algo-dp-knapsack",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "The 0/1 knapsack DP runs in Θ(nW). Why is it called pseudo-polynomial?",
+    "options": [
+      "Its table has n² entries",
+      "Each entry takes Θ(W) time",
+      "It is polynomial; the name is historical",
+      "W takes only about log W bits, so nW is exponential in input size"
+    ],
+    "answer": 3,
+    "explanation": "Input size grows with the number of bits of W, about log W, while the running time grows with the value W itself, i.e. exponentially in those bits. The table has n × W entries, each O(1)."
+  },
+  {
+    "node_id": "algo-dp-edit",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "With insert, delete and substitute each costing 1, what is the edit distance between kitten and sitting?",
+    "answer": 3,
+    "explanation": "Substitute k → s, substitute e → i, and insert g at the end: 3 operations, and the DP table confirms no 2-operation edit exists."
+  },
+  {
+    "node_id": "algo-dp-edit",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "With insert, delete and substitute each costing 1, what is the edit distance between ABC and CAB?",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "Delete C from the end and insert C at the front: 2. Three substitutions would also work but cost more. One operation is impossible, as equal-length strings would need a single substitution, yet they differ in all 3 positions."
+  },
+  {
+    "node_id": "algo-dp-subset-sum",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In the subset sum table, S[i][s] = S[i−1][s] ? S[i−1][s − a_i]. Which operator fills the blank?",
+    "options": [
+      "AND",
+      "OR",
+      "XOR",
+      "max plus 1"
+    ],
+    "answer": 1,
+    "explanation": "Sum s is reachable with the first i items if it was reachable without item i, or if s − a_i was reachable and item i is added. Either case suffices, so it is OR."
+  },
+  {
+    "node_id": "algo-dp-subset-sum",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Subset sum is NP-complete, yet DP solves it in Θ(n·S) for target S. Does this show P = NP?",
+    "options": [
+      "Yes: the DP is polynomial in n",
+      "No: the DP is correct only for distinct items",
+      "No: Θ(n·S) is exponential in the bit length of S",
+      "Yes, but only for positive integers"
+    ],
+    "answer": 2,
+    "explanation": "The running time depends on the numeric value S, which can be exponential in its number of bits. So the DP is pseudo-polynomial, not polynomial in input size, and nothing is implied about P vs NP."
+  },
+  {
+    "node_id": "algo-dp-coin",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "With unlimited coins of value 1 and 2, in how many ways (ignoring order) can you make 4?",
+    "answer": 3,
+    "explanation": "The combinations are 1+1+1+1, 1+1+2 and 2+2: 3 ways. Order does not matter, so 1+2+1 is the same as 1+1+2."
+  },
+  {
+    "node_id": "algo-dp-coin",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "Coin-change ways are computed with W[n] += W[n − c]. If the loop over amounts is outer and the loop over coins is inner, what does W count?",
+    "options": [
+      "Unordered combinations, as before",
+      "Only ways using each coin once",
+      "The fewest coins needed",
+      "Ordered sequences, so 1+2 and 2+1 differ"
+    ],
+    "answer": 3,
+    "explanation": "With coins in the outer loop, each combination is built in one fixed coin order and counted once. With amounts outer, every last-coin choice is allowed at every step, so permutations are counted: for {1, 2} and 4 that gives 5, not 3."
+  },
+  {
+    "node_id": "algo-dp-lis",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What is the length of the longest strictly increasing subsequence of 3, 1, 4, 1, 5, 9, 2, 6?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "3, 4, 5, 9 and 1, 4, 5, 6 have length 4. A fifth term is impossible: after the run 1 or 3, then 4, 5, only one of 9 or 6 can follow, and 2 comes too late."
+  },
+  {
+    "node_id": "algo-dp-lis",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In the Θ(n log n) LIS method that keeps a 'tails' array updated by binary search, what is true of the final array?",
+    "options": [
+      "It is always a valid longest increasing subsequence",
+      "Its length is the LIS length, but it may not be a subsequence",
+      "Its length is always n",
+      "It holds the LIS in reverse order"
+    ],
+    "answer": 1,
+    "explanation": "tails[k] is the smallest possible tail of an increasing subsequence of length k + 1. For 3, 4, 1 the array ends as [1, 4], yet 1 comes after 4 in the input. Recovering an actual LIS needs parent pointers."
+  },
+  {
+    "node_id": "algo-dp-fib",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Computing fib(n) recursively but storing each fib(k) once computed takes how long (counting O(1) per addition)?",
+    "options": [
+      "Θ(log n)",
+      "Θ(n²)",
+      "Θ(n)",
+      "Θ(2^n)"
+    ],
+    "answer": 2,
+    "explanation": "There are only n + 1 distinct subproblems, each solved once with one addition, so memoised Fibonacci is Θ(n)."
+  },
+  {
+    "node_id": "algo-dp-fib",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "How does the number of calls made by naive recursive fib(n) grow?",
+    "options": [
+      "Θ(2^n)",
+      "Θ(n²)",
+      "Θ(n log n)",
+      "Θ(φ^n), with φ ≈ 1.618"
+    ],
+    "answer": 3,
+    "explanation": "The call count satisfies C(n) = C(n−1) + C(n−2) + 1, which grows like the Fibonacci numbers, Θ(φ^n). 2^n is only an upper bound; the tree is lopsided, so Θ(2^n) is wrong."
+  },
+  {
+    "node_id": "algo-mcm",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "What are the time and space of the standard DP for matrix chain multiplication of n matrices?",
+    "options": [
+      "Θ(n³) time, Θ(n²) space",
+      "Θ(n²) time, Θ(n²) space",
+      "Θ(n³) time, Θ(n³) space",
+      "Θ(2^n) time, Θ(n) space"
+    ],
+    "answer": 0,
+    "explanation": "There are Θ(n²) table entries m[i][j], and each tries up to n − 1 split points, giving Θ(n³) time with a Θ(n²) table."
+  },
+  {
+    "node_id": "algo-mcm",
+    "tier": "trap",
+    "type": "MSQ",
+    "question": "Which statements about matrix chain multiplication are true?",
+    "options": [
+      "Doing the cheapest single product first is always optimal",
+      "Every parenthesisation gives the same result matrix",
+      "Costs can differ greatly between parenthesisations",
+      "The DP may reorder the matrices to lower cost"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Matrix multiplication is associative, so the result is the same, but the scalar multiplication count depends on bracketing. It is not commutative, so the order is fixed, and the greedy cheapest-first rule can be suboptimal."
+  },
+  {
+    "node_id": "algo-mcm-cost",
+    "tier": "concept",
+    "type": "NAT",
+    "question": "How many scalar multiplications does multiplying a 10 × 20 matrix by a 20 × 5 matrix take?",
+    "answer": 1000,
+    "explanation": "A p × q times q × r product costs p·q·r = 10 × 20 × 5 = 1000 scalar multiplications and gives a 10 × 5 matrix."
+  },
+  {
+    "node_id": "algo-mcm-cost",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "A is 10 × 100, B is 100 × 5, C is 5 × 50. How many scalar multiplications does A(BC) take?",
+    "options": [
+      "7500",
+      "75000",
+      "25000",
+      "50000"
+    ],
+    "answer": 1,
+    "explanation": "BC costs 100 × 5 × 50 = 25000 and gives 100 × 50; then A(BC) costs 10 × 100 × 50 = 50000, total 75000. (AB)C costs only 5000 + 2500 = 7500, ten times less."
+  },
+  {
+    "node_id": "algo-mcm-recurrence",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "Matrix A_i is p(i−1) × p(i). In m[i][j] = min over k of m[i][k] + m[k+1][j] + X, what is X?",
+    "options": [
+      "p(i)·p(k)·p(j)",
+      "p(i−1)·p(k+1)·p(j)",
+      "p(i−1)·p(k)·p(j)",
+      "p(k)·p(k+1)·p(j)"
+    ],
+    "answer": 2,
+    "explanation": "A_i…A_k is p(i−1) × p(k) and A_(k+1)…A_j is p(k) × p(j), so the final product costs p(i−1)·p(k)·p(j)."
+  },
+  {
+    "node_id": "algo-mcm-recurrence",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "In m[i][j] = min over k of m[i][k] + m[k+1][j] + p(i−1)·p(k)·p(j), what range does k take?",
+    "options": [
+      "i < k < j",
+      "i ≤ k ≤ j",
+      "i < k ≤ j",
+      "i ≤ k < j"
+    ],
+    "answer": 3,
+    "explanation": "The split must leave both parts non-empty: A_i…A_k and A_(k+1)…A_j. So k runs from i up to j − 1. k = j would leave the right part empty, and excluding k = i misses splitting off A_i alone."
+  },
+  {
+    "node_id": "algo-mcm-order",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In what order must the matrix chain table m[i][j] be filled bottom-up?",
+    "options": [
+      "By increasing chain length j − i",
+      "Row i = 1 first, left to right",
+      "Any order, entries are independent",
+      "By decreasing chain length j − i"
+    ],
+    "answer": 0,
+    "explanation": "m[i][j] needs m[i][k] and m[k+1][j], which are all shorter chains. Filling by increasing length guarantees they are ready; row 1 first would need m[2][3] before it exists."
+  },
+  {
+    "node_id": "algo-mcm-order",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "The MCM table has Θ(n²) entries. Why is the running time Θ(n³) and not Θ(n²)?",
+    "options": [
+      "Each entry needs a Θ(n) matrix copy",
+      "Each entry minimises over up to n − 1 split points",
+      "The table is filled n times",
+      "Printing the brackets takes Θ(n³)"
+    ],
+    "answer": 1,
+    "explanation": "Each m[i][j] tries every k from i to j − 1, which is Θ(n) work for a typical entry. Θ(n²) entries × Θ(n) work = Θ(n³), while space stays Θ(n²)."
+  },
+  {
+    "node_id": "algo-mcm-parens",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "The number of ways to fully parenthesise a chain of n matrices is:",
+    "options": [
+      "2^(n − 1)",
+      "n!",
+      "The Catalan number C(n − 1)",
+      "n(n − 1)/2"
+    ],
+    "answer": 2,
+    "explanation": "Splitting at the top level and recursing gives the Catalan recurrence, so the count is C(n − 1), which grows exponentially (about 4^n / n^1.5). That is why brute force fails."
+  },
+  {
+    "node_id": "algo-mcm-parens",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "How many ways are there to fully parenthesise a chain of 5 matrices?",
+    "options": [
+      "42",
+      "5",
+      "24",
+      "14"
+    ],
+    "answer": 3,
+    "explanation": "The count is the Catalan number C(n − 1) = C(4) = 14 (Catalan: 1, 1, 2, 5, 14, 42). 42 is C(5), the classic off-by-one slip."
+  },
+  {
+    "node_id": "algo-mcm-split",
+    "tier": "concept",
+    "type": "MCQ",
+    "question": "In the matrix chain DP, what does s[i][j] store?",
+    "options": [
+      "The k that gives the minimum m[i][j]",
+      "The minimum cost of A_i…A_j",
+      "The dimensions of A_i…A_j",
+      "The number of bracketings of A_i…A_j"
+    ],
+    "answer": 0,
+    "explanation": "s[i][j] records the best split point. The optimal bracketing is printed recursively as (A_i…A_s)(A_(s+1)…A_j) with s = s[i][j]."
+  },
+  {
+    "node_id": "algo-mcm-split",
+    "tier": "trap",
+    "type": "MCQ",
+    "question": "For a chain A1…A6, s[1][6] = 3. What is the outermost split of the optimal parenthesisation?",
+    "options": [
+      "(A1 A2)(A3 A4 A5 A6)",
+      "(A1 A2 A3)(A4 A5 A6)",
+      "(A1 A2 A3 A4)(A5 A6)",
+      "A3 is multiplied first"
+    ],
+    "answer": 1,
+    "explanation": "s[1][6] = 3 means the last multiplication combines A1…A3 with A4…A6. It says nothing about which product is computed first; that comes from s[1][3] and s[4][6]."
+  }
+]

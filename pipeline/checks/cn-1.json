@@ -1,0 +1,1846 @@
+[
+ {
+  "node_id": "networks",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which layer provides process-to-process delivery using port numbers?",
+  "options": [
+   "Transport",
+   "Network",
+   "Data link",
+   "Application"
+  ],
+  "answer": 0,
+  "explanation": "The transport layer (TCP/UDP) delivers data between processes, identified by port numbers. The network layer only delivers between hosts using IP addresses."
+ },
+ {
+  "node_id": "networks",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "An Ethernet switch forwards frames by IP address",
+   "The UDP header includes a checksum field",
+   "IP is connectionless and gives best-effort delivery",
+   "TCP guarantees a bounded end-to-end delay"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "IP is connectionless and best effort, and UDP's 8-byte header has a checksum. TCP gives reliability and ordering but no delay guarantee, and a switch forwards by MAC address, not IP."
+ },
+ {
+  "node_id": "cn-basics",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Nodal delay is the sum of processing, queuing, transmission and which other delay?",
+  "options": [
+   "Routing",
+   "Propagation",
+   "Encapsulation",
+   "Handshake"
+  ],
+  "answer": 1,
+  "explanation": "The four standard components of delay at each hop are processing, queuing, transmission and propagation (Kurose)."
+ },
+ {
+  "node_id": "cn-basics",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which delay component is the only one that depends on the physical length of the link?",
+  "options": [
+   "Transmission",
+   "Queuing",
+   "Propagation",
+   "Processing"
+  ],
+  "answer": 2,
+  "explanation": "Propagation delay = distance ÷ signal speed. Transmission delay depends on packet size and bandwidth, not on how long the cable is."
+ },
+ {
+  "node_id": "cn-layers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many layers does the OSI reference model have?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "7"
+  ],
+  "answer": 3,
+  "explanation": "OSI has seven layers: physical, data link, network, transport, session, presentation and application."
+ },
+ {
+  "node_id": "cn-layers",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which OSI layer provides end-to-end delivery between processes, rather than just between hosts?",
+  "options": [
+   "Transport",
+   "Network",
+   "Data link",
+   "Session"
+  ],
+  "answer": 0,
+  "explanation": "The network layer delivers between hosts; the transport layer adds port numbers to reach the right process. The data link layer is only hop-to-hop."
+ },
+ {
+  "node_id": "cn-layers-physical",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which device works only at the physical layer?",
+  "options": [
+   "Bridge",
+   "Repeater",
+   "Switch",
+   "Router"
+  ],
+  "answer": 1,
+  "explanation": "A repeater just regenerates and forwards bits; it understands no frames or addresses. Bridges and switches are layer 2, routers layer 3."
+ },
+ {
+  "node_id": "cn-layers-physical",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are physical-layer concerns?",
+  "options": [
+   "The signalling (bit) rate",
+   "Error detection with a CRC",
+   "Addressing stations by MAC address",
+   "Voltage levels used for 0 and 1"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "The physical layer deals with raw bits and signals: voltages, timing and rates. CRC error detection and MAC addressing belong to the data link layer."
+ },
+ {
+  "node_id": "cn-layers-data-link",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the unit of data at the data link layer called?",
+  "options": [
+   "Packet",
+   "Segment",
+   "Frame",
+   "Message"
+  ],
+  "answer": 2,
+  "explanation": "The data link layer wraps network-layer packets into frames, adding a header and a trailer (the CRC)."
+ },
+ {
+  "node_id": "cn-layers-data-link",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Data link layer error and flow control operate between which parties?",
+  "options": [
+   "The source and destination hosts",
+   "Two processes on different hosts",
+   "Only the routers along the path",
+   "Two adjacent nodes on one link"
+  ],
+  "answer": 3,
+  "explanation": "The data link layer is hop-to-hop: it controls one link between neighbours. End-to-end reliability between hosts or processes is the transport layer's job."
+ },
+ {
+  "node_id": "cn-layers-network",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which layer chooses the route a packet takes across many networks?",
+  "options": [
+   "Network",
+   "Data link",
+   "Transport",
+   "Session"
+  ],
+  "answer": 0,
+  "explanation": "Routing between networks using logical (IP) addresses is the network layer's job; routers are its devices."
+ },
+ {
+  "node_id": "cn-layers-network",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A router joins two LANs. Which layers must it implement to forward IP packets?",
+  "options": [
+   "Data link",
+   "Physical",
+   "Transport",
+   "Network"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A router receives bits, deframes them, and forwards by IP address, so it needs layers 1-3. It does not process transport headers to forward a packet."
+ },
+ {
+  "node_id": "cn-layers-transport",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What identifies a particular process (application) at the transport layer?",
+  "options": [
+   "IP address",
+   "Port number",
+   "MAC address",
+   "Sequence number"
+  ],
+  "answer": 1,
+  "explanation": "Ports multiplex many processes onto one host. The IP address identifies the host, the MAC address the interface on a link."
+ },
+ {
+  "node_id": "cn-layers-transport",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which services does UDP provide?",
+  "options": [
+   "Congestion control",
+   "In-order delivery",
+   "Multiplexing with port numbers",
+   "Error detection with a checksum"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "UDP only adds ports and a checksum to IP. Ordering, reliability, flow and congestion control are TCP features."
+ },
+ {
+  "node_id": "cn-layers-session",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which OSI layer inserts checkpoints so a long transfer can resume after a crash?",
+  "options": [
+   "Transport",
+   "Presentation",
+   "Session",
+   "Data link"
+  ],
+  "answer": 2,
+  "explanation": "Synchronisation points (checkpoints) are a session-layer service in OSI, so only data after the last checkpoint needs to be resent."
+ },
+ {
+  "node_id": "cn-layers-session",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the OSI model, dialog control (whose turn it is to send) belongs to which layer?",
+  "options": [
+   "Transport",
+   "Presentation",
+   "Application",
+   "Session"
+  ],
+  "answer": 3,
+  "explanation": "OSI's session layer provides dialog control, token management and synchronisation. Transport is tempting but it only moves data reliably between processes."
+ },
+ {
+  "node_id": "cn-layers-presentation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Converting between data representations (for example ASCII and EBCDIC) is done by which OSI layer?",
+  "options": [
+   "Presentation",
+   "Session",
+   "Application",
+   "Data link"
+  ],
+  "answer": 0,
+  "explanation": "The presentation layer handles the syntax and meaning of data: translation, encryption and compression."
+ },
+ {
+  "node_id": "cn-layers-presentation",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the OSI model, encryption and compression are assigned to which layer?",
+  "options": [
+   "Application",
+   "Presentation",
+   "Session",
+   "Transport"
+  ],
+  "answer": 1,
+  "explanation": "OSI places encryption and compression in the presentation layer, which sits between session and application."
+ },
+ {
+  "node_id": "cn-layers-application",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is an application-layer protocol?",
+  "options": [
+   "ARP",
+   "ICMP",
+   "DNS",
+   "IP"
+  ],
+  "answer": 2,
+  "explanation": "DNS is used directly by applications to resolve names. ARP, ICMP and IP are lower-layer protocols."
+ },
+ {
+  "node_id": "cn-layers-application",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are application-layer protocols?",
+  "options": [
+   "ARP",
+   "DNS",
+   "SMTP",
+   "ICMP"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "DNS and SMTP are application protocols (over UDP and TCP). ICMP is carried in IP and belongs to the network layer; ARP works between the link and network layers."
+ },
+ {
+  "node_id": "cn-layers-tcpip",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which protocol belongs to the Internet (network) layer of the TCP/IP model?",
+  "options": [
+   "TCP",
+   "HTTP",
+   "Ethernet",
+   "IP"
+  ],
+  "answer": 3,
+  "explanation": "IP is the Internet-layer protocol. TCP is transport, HTTP is application and Ethernet is link layer."
+ },
+ {
+  "node_id": "cn-layers-tcpip",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about the TCP/IP model is correct?",
+  "options": [
+   "Its application layer covers OSI's session and presentation",
+   "It has a separate session layer",
+   "TCP sits in its Internet layer",
+   "It defines exactly seven layers"
+  ],
+  "answer": 0,
+  "explanation": "TCP/IP has no session or presentation layers; applications handle those functions. TCP is a transport protocol, and seven layers is OSI."
+ },
+ {
+  "node_id": "cn-layers-encap",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Going down the stack, which is the correct order of data units?",
+  "options": [
+   "Packet → segment → frame → bits",
+   "Segment → packet → frame → bits",
+   "Frame → packet → segment → bits",
+   "Segment → frame → packet → bits"
+  ],
+  "answer": 1,
+  "explanation": "Transport makes segments, the network layer wraps them in packets (datagrams), the data link layer in frames, and the physical layer sends bits."
+ },
+ {
+  "node_id": "cn-layers-encap",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which layer usually adds a trailer as well as a header?",
+  "options": [
+   "Network",
+   "Transport",
+   "Data link",
+   "Application"
+  ],
+  "answer": 2,
+  "explanation": "The data link layer adds a header and a trailer holding the CRC (frame check sequence). The higher layers add only headers."
+ },
+ {
+  "node_id": "cn-delays",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Ignoring queuing and processing, what is the delay of a packet of L bits over one link of rate R, length d and signal speed v?",
+  "options": [
+   "L/R × d/v",
+   "d/R + L/v",
+   "2(L/R + d/v)",
+   "L/R + d/v"
+  ],
+  "answer": 3,
+  "explanation": "The packet takes L/R to be pushed onto the link, and the last bit then takes d/v to reach the far end."
+ },
+ {
+  "node_id": "cn-delays",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A small packet is sent over a high-bandwidth geostationary satellite link. Which delay dominates?",
+  "options": [
+   "Propagation",
+   "Transmission",
+   "Queuing",
+   "Processing"
+  ],
+  "answer": 0,
+  "explanation": "The path is about 36,000 km each way, so propagation (≈ 0.12 s per leg) is huge, while a small packet on a fast link transmits in microseconds."
+ },
+ {
+  "node_id": "cn-delays-transmission",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "What is the transmission delay, in ms, of a 1000-byte packet on a 1 Mbps link?",
+  "answer": 8,
+  "explanation": "1000 bytes = 8000 bits. 8000 ÷ 10^6 bps = 0.008 s = 8 ms."
+ },
+ {
+  "node_id": "cn-delays-transmission",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which changes reduce a packet's transmission delay?",
+  "options": [
+   "Using a shorter cable",
+   "Using a medium with faster signal speed",
+   "Sending a shorter packet",
+   "Raising the link bandwidth"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Transmission delay = packet length ÷ bandwidth. Cable length and signal speed affect propagation delay, not the time to push bits onto the link."
+ },
+ {
+  "node_id": "cn-delays-propagation",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "What is the propagation delay, in ms, over 2000 km of cable with signal speed 2 × 10^8 m/s?",
+  "answer": 10,
+  "explanation": "2 × 10^6 m ÷ 2 × 10^8 m/s = 0.01 s = 10 ms."
+ },
+ {
+  "node_id": "cn-delays-propagation",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A link's propagation delay changes when which of these change?",
+  "options": [
+   "Signal speed in the medium",
+   "Packet size",
+   "Link bandwidth",
+   "Link length"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Propagation delay = distance ÷ signal speed. Upgrading bandwidth or changing packet size alters only the transmission delay."
+ },
+ {
+  "node_id": "cn-delays-queuing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which delay component varies with the traffic load at a router?",
+  "options": [
+   "Propagation",
+   "Queuing",
+   "Transmission",
+   "Encapsulation"
+  ],
+  "answer": 1,
+  "explanation": "Queuing delay is the time a packet waits behind others in the router's buffer, so it depends on how busy the link is."
+ },
+ {
+  "node_id": "cn-delays-queuing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "As traffic intensity La/R at a router approaches 1, the average queuing delay:",
+  "options": [
+   "Stays constant",
+   "Drops towards zero",
+   "Grows very large",
+   "Grows only slightly, in proportion"
+  ],
+  "answer": 2,
+  "explanation": "Queuing delay rises sharply, not linearly, as La/R nears 1, and if La/R > 1 the queue grows without bound (Kurose)."
+ },
+ {
+  "node_id": "cn-delays-rtt",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "One-way propagation delay is 25 ms. Ignoring transmission and processing, what is the RTT in ms?",
+  "answer": 50,
+  "explanation": "RTT = 2 × one-way propagation = 2 × 25 = 50 ms when transmission and processing are negligible."
+ },
+ {
+  "node_id": "cn-delays-rtt",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A frame takes Tt to transmit and Tp to propagate; the ACK's transmission time is negligible. When does the ACK arrive after sending starts?",
+  "options": [
+   "2Tt + 2Tp",
+   "Tt + Tp",
+   "2Tp",
+   "Tt + 2Tp"
+  ],
+  "answer": 3,
+  "explanation": "The frame is fully sent after Tt, its last bit arrives Tp later, and the ACK takes another Tp back: Tt + 2Tp. Only the data frame's transmission time counts."
+ },
+ {
+  "node_id": "cn-delays-bdp",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A link has bandwidth 1 Mbps and one-way propagation delay 10 ms. How many bits fit on it (bandwidth × propagation)?",
+  "answer": 10000,
+  "explanation": "10^6 bits/s × 0.01 s = 10,000 bits in flight."
+ },
+ {
+  "node_id": "cn-delays-bdp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A link has a very large bandwidth-delay product. What does a sender need to keep it busy?",
+  "options": [
+   "A large window of unacknowledged frames",
+   "Stop-and-wait with a fast timer",
+   "Smaller frames, one at a time",
+   "A lower-bandwidth link"
+  ],
+  "answer": 0,
+  "explanation": "Many bits are in flight before any ACK can return, so the sender must be allowed to have many frames outstanding; stop-and-wait would leave the link mostly idle."
+ },
+ {
+  "node_id": "cn-delays-circuit",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which switching method reserves a dedicated path and bandwidth for the whole call before data flows?",
+  "options": [
+   "Datagram packet switching",
+   "Circuit switching",
+   "Message switching",
+   "Store-and-forward routing"
+  ],
+  "answer": 1,
+  "explanation": "Circuit switching sets up a path first and holds its resources for the whole call, as in the classic telephone network."
+ },
+ {
+  "node_id": "cn-delays-circuit",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compared with datagram packet switching, which are true of circuit switching?",
+  "options": [
+   "Each hop stores and forwards whole packets",
+   "It needs a call set-up before data flows",
+   "Data is queued at every switch",
+   "Reserved bandwidth sits idle during silences"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Circuit switching pays a set-up delay and wastes its reserved capacity when the source is silent, but then data flows with no per-hop queuing or store-and-forward delay."
+ },
+ {
+  "node_id": "cn-delays-packet",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "One packet crosses 3 equal store-and-forward links with transmission time 2 ms each. Ignoring propagation, what is the total delay in ms?",
+  "answer": 6,
+  "explanation": "Each router must receive the whole packet before forwarding it, so the transmission delay is paid on every link: 3 × 2 = 6 ms."
+ },
+ {
+  "node_id": "cn-delays-packet",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "3 packets cross 2 equal store-and-forward links, transmission time 1 ms per packet per link, no propagation. When does the last packet arrive?",
+  "options": [
+   "6 ms",
+   "5 ms",
+   "4 ms",
+   "3 ms"
+  ],
+  "answer": 2,
+  "explanation": "Pipelining: (k + n − 1) × Tt = (2 + 3 − 1) × 1 = 4 ms. The first packet arrives at 2 ms and each later one 1 ms after the previous. 6 ms wrongly assumes no overlap."
+ },
+ {
+  "node_id": "cn-delays-msg-vs-pkt",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why does splitting a message into packets cut its delay over several hops?",
+  "options": [
+   "Propagation delay is shorter for packets",
+   "Packets need no headers",
+   "Routers skip store-and-forward for small packets",
+   "Different hops can work on different packets at once"
+  ],
+  "answer": 3,
+  "explanation": "While one router forwards packet 1, the previous hop is already sending packet 2, so the hops are pipelined instead of each waiting for the whole message."
+ },
+ {
+  "node_id": "cn-delays-msg-vs-pkt",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does making packets ever smaller eventually increase total delay?",
+  "options": [
+   "Header overhead grows relative to data",
+   "Propagation delay grows per packet",
+   "The number of hops increases",
+   "Links switch to circuit mode"
+  ],
+  "answer": 0,
+  "explanation": "Each packet carries a fixed-size header. With tiny packets, the headers make up most of the bits, so total transmission time rises again."
+ },
+ {
+  "node_id": "cn-dll",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT a data link layer function?",
+  "options": [
+   "Framing",
+   "Routing packets between networks",
+   "Error detection",
+   "Medium access control"
+  ],
+  "answer": 1,
+  "explanation": "The data link layer frames bits, detects errors and controls access to a shared link. Choosing routes between networks is the network layer's job."
+ },
+ {
+  "node_id": "cn-dll",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A packet crosses several routers (no NAT). Which of these changes at every hop?",
+  "options": [
+   "Source IP address",
+   "Destination IP address",
+   "Source and destination MAC addresses",
+   "TCP port numbers"
+  ],
+  "answer": 2,
+  "explanation": "Each router builds a new frame for the next link, so the MAC addresses change hop by hop. The IP addresses and ports stay the same end to end."
+ },
+ {
+  "node_id": "cn-framing",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which methods let a receiver find where frames begin and end?",
+  "options": [
+   "Flag pattern with bit stuffing",
+   "A character count in the header",
+   "Flag bytes with byte stuffing",
+   "A CRC in the trailer"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Byte stuffing, bit stuffing and character count are framing methods. A CRC detects errors; it does not mark frame boundaries."
+ },
+ {
+  "node_id": "cn-framing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which framing method allows a frame to contain any number of bits, not just whole bytes?",
+  "options": [
+   "Byte stuffing",
+   "Character count",
+   "Flag byte with escape byte",
+   "Bit stuffing"
+  ],
+  "answer": 3,
+  "explanation": "Bit stuffing works on the bit stream, so frames need not be a multiple of 8 bits. Byte stuffing and character count work in whole bytes (characters)."
+ },
+ {
+  "node_id": "cn-framing-byte-stuff",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In byte stuffing, what does the sender do when a flag byte occurs inside the data?",
+  "options": [
+   "Inserts an escape byte before it",
+   "Removes it from the data",
+   "Replaces it with two flag bytes",
+   "Ends the frame there"
+  ],
+  "answer": 0,
+  "explanation": "An escape (ESC) byte is put before the data flag so the receiver treats it as data. The receiver removes the ESC."
+ },
+ {
+  "node_id": "cn-framing-byte-stuff",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "With byte stuffing, before which data bytes does the sender insert an escape (ESC) byte?",
+  "options": [
+   "ESC bytes",
+   "Every zero byte",
+   "Every byte with its high bit set",
+   "Flag bytes"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Both flag and ESC bytes in the data must be escaped; otherwise a data ESC would be read as escaping the next byte. All other bytes are sent unchanged."
+ },
+ {
+  "node_id": "cn-framing-bit-stuff",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With HDLC bit stuffing, what is sent for the data bits 01111110?",
+  "options": [
+   "011111100",
+   "011111010",
+   "01111110",
+   "0111111010"
+  ],
+  "answer": 1,
+  "explanation": "After five consecutive 1s the sender inserts a 0: 0 11111 [0] 1 0 = 011111010, so the flag pattern never appears in the data."
+ },
+ {
+  "node_id": "cn-framing-bit-stuff",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With HDLC bit stuffing, the data bits are 111110. What is sent?",
+  "options": [
+   "111110",
+   "1111010",
+   "1111100",
+   "11111010"
+  ],
+  "answer": 2,
+  "explanation": "A 0 is stuffed after any five consecutive 1s, even if the next data bit is already 0: 11111 [0] 0 = 1111100. The receiver always deletes the 0 after five 1s."
+ },
+ {
+  "node_id": "cn-framing-count",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In character-count framing, what does the count field in the header give?",
+  "options": [
+   "The sequence number of the frame",
+   "The number of frames to follow",
+   "The position of the CRC",
+   "The number of characters in the frame"
+  ],
+  "answer": 3,
+  "explanation": "The receiver reads the count and knows how many characters belong to this frame, and so where the next frame begins."
+ },
+ {
+  "node_id": "cn-framing-count",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A bit error corrupts the count field of one frame. What is the result?",
+  "options": [
+   "The receiver loses track of all later frame boundaries",
+   "Only that frame is lost; the next one is read correctly",
+   "The receiver resynchronises at the next flag byte",
+   "The CRC corrects the count"
+  ],
+  "answer": 0,
+  "explanation": "The wrong count sends the receiver to the wrong start for the next frame, and with no flags it cannot find its place again. That is why count is rarely used alone."
+ },
+ {
+  "node_id": "cn-framing-encoding",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Data is sent at 10 Mbps with Manchester encoding. What is the baud (signal) rate?",
+  "options": [
+   "10 Mbaud",
+   "20 Mbaud",
+   "5 Mbaud",
+   "40 Mbaud"
+  ],
+  "answer": 1,
+  "explanation": "Manchester has a transition in the middle of every bit, so each bit takes two signal elements: 2 × 10 = 20 Mbaud."
+ },
+ {
+  "node_id": "cn-framing-encoding",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which hold for BOTH Manchester and differential Manchester encoding?",
+  "options": [
+   "No transitions during long runs of 0s",
+   "A transition in the middle of every bit",
+   "Baud rate is twice the bit rate",
+   "Bit value is set by a transition at the bit's start"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Both have a mid-bit transition, so both need twice the baud rate and keep the clock. Only differential Manchester encodes the value by a transition (or none) at the start of the bit."
+ },
+ {
+  "node_id": "cn-error",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which technique can correct an error, not just detect it?",
+  "options": [
+   "A single parity bit",
+   "CRC",
+   "Hamming code",
+   "Internet checksum"
+  ],
+  "answer": 2,
+  "explanation": "A Hamming code's syndrome locates the bad bit so it can be flipped. Parity, CRC and checksum as normally used only detect errors and need a retransmission."
+ },
+ {
+  "node_id": "cn-error",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On a highly reliable link such as fibre, which approach is usually preferred?",
+  "options": [
+   "Error-correcting codes on every frame",
+   "No error control at all",
+   "Sending every frame twice",
+   "Error detection with retransmission"
+  ],
+  "answer": 3,
+  "explanation": "When errors are rare, a short detecting code plus an occasional resend costs less than adding correction bits to every frame. Correction pays off on noisy links like wireless."
+ },
+ {
+  "node_id": "cn-error-parity",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "What even-parity bit is added to the data 1011001?",
+  "answer": 0,
+  "explanation": "1011001 has four 1s, already an even number, so the even-parity bit is 0."
+ },
+ {
+  "node_id": "cn-error-parity",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A single even-parity bit is used. Which error patterns go undetected?",
+  "options": [
+   "3 bits flipped",
+   "4 bits flipped",
+   "1 bit flipped",
+   "2 bits flipped"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "An even number of flips keeps the parity unchanged, so it goes unnoticed. Any odd number of flips is caught."
+ },
+ {
+  "node_id": "cn-error-checksum",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How is the Internet checksum formed from the 16-bit words of the data?",
+  "options": [
+   "1's complement of their 1's complement sum",
+   "2's complement of their ordinary sum",
+   "XOR of all the words",
+   "Remainder after division by a generator"
+  ],
+  "answer": 0,
+  "explanation": "The words are added with end-around carry (1's complement sum) and the result is complemented. Division by a generator is CRC."
+ },
+ {
+  "node_id": "cn-error-checksum",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The receiver adds all words, including the checksum, with 1's complement addition. Which sum means no error was detected?",
+  "options": [
+   "All 0s",
+   "All 1s",
+   "The checksum itself",
+   "A value with even parity"
+  ],
+  "answer": 1,
+  "explanation": "The checksum is the complement of the data sum, so data sum + checksum = all 1s (−0). Complementing that gives 0, which is why some texts say 'the result is 0'."
+ },
+ {
+  "node_id": "cn-error-crc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The CRC generator is x³ + x + 1 (1011). How many 0s are appended to the data before dividing?",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "Append r zeros where r is the degree of the generator: degree 3, so 3 zeros. The 4-bit generator gives a 3-bit remainder."
+ },
+ {
+  "node_id": "cn-error-crc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which error pattern can a CRC with generator G(x) fail to detect?",
+  "options": [
+   "A single-bit error, if G(x) has two or more terms",
+   "A burst of length ≤ deg G(x), G having a constant term",
+   "An error only in the CRC bits",
+   "One whose polynomial is a multiple of G(x)"
+  ],
+  "answer": 3,
+  "explanation": "An error E(x) is missed only if G(x) divides E(x). Single-bit errors and bursts up to the degree are always caught by good generators, and errors in the CRC bits still leave a non-zero remainder."
+ },
+ {
+  "node_id": "cn-error-crc-power",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A CRC generator has r check bits (degree r, with a constant term). Which burst errors does it always detect?",
+  "options": [
+   "All bursts of length ≤ r",
+   "All bursts of length ≤ 2r",
+   "Only bursts of length 1",
+   "All bursts of any length"
+  ],
+  "answer": 0,
+  "explanation": "A burst of length ≤ r cannot be divisible by a degree-r generator with a constant term, so it is always detected. Longer bursts are caught with high probability, not always."
+ },
+ {
+  "node_id": "cn-error-crc-power",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "G(x) has degree r, a constant term, and (x + 1) as a factor. Which errors is it guaranteed to detect?",
+  "options": [
+   "Every burst of length ≤ 2r",
+   "Every burst of length ≤ r",
+   "Every single-bit error",
+   "Every odd number of bit errors"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Two or more terms catch single-bit errors, the (x + 1) factor catches all odd-weight errors, and degree r with a constant term catches bursts ≤ r. Longer bursts are caught only with high probability."
+ },
+ {
+  "node_id": "cn-error-hamming-dist",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "What is the Hamming distance between 10110 and 11011?",
+  "answer": 3,
+  "explanation": "Compare bit by bit: 1-1 same, 0-1 differ, 1-0 differ, 1-1 same, 0-1 differ. Three positions differ."
+ },
+ {
+  "node_id": "cn-error-hamming-dist",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A code has minimum Hamming distance 4. What can it guarantee?",
+  "options": [
+   "Detect up to 4 errors or correct 2",
+   "Detect up to 3 errors or correct 1",
+   "Detect up to 3 errors or correct 2",
+   "Detect up to 2 errors or correct 2"
+  ],
+  "answer": 1,
+  "explanation": "Detection: d − 1 = 3. Correction: ⌊(d − 1)/2⌋ = ⌊1.5⌋ = 1. Correcting 2 errors needs d ≥ 5."
+ },
+ {
+  "node_id": "cn-error-hamming-code",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a Hamming code, at which positions are the check bits placed?",
+  "options": [
+   "Odd positions: 1, 3, 5, …",
+   "The last r positions",
+   "Powers of 2: 1, 2, 4, 8, …",
+   "Multiples of 4"
+  ],
+  "answer": 2,
+  "explanation": "Check bits go at positions 1, 2, 4, 8, … so each one covers the positions whose binary index has that bit set."
+ },
+ {
+  "node_id": "cn-error-hamming-code",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "What is the minimum number of check bits for a single-error-correcting Hamming code with 7 data bits?",
+  "answer": 4,
+  "explanation": "Need 2^r ≥ m + r + 1. r = 3: 8 ≥ 11 fails. r = 4: 16 ≥ 12 holds. So 4, not ⌈log2 7⌉ = 3."
+ },
+ {
+  "node_id": "cn-flow",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Stop-and-wait is a sliding-window protocol with which window sizes?",
+  "options": [
+   "Sender 2^k − 1, receiver 1",
+   "Sender 1, receiver 2^k",
+   "Sender 2^(k−1), receiver 2^(k−1)",
+   "Sender 1, receiver 1"
+  ],
+  "answer": 3,
+  "explanation": "Stop-and-wait has at most one frame outstanding and accepts one frame at a time, so both windows are 1."
+ },
+ {
+  "node_id": "cn-flow",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "On the same link, the frame size in stop-and-wait is increased. What happens to efficiency 1/(1 + 2a)?",
+  "options": [
+   "It increases",
+   "It decreases",
+   "It stays the same",
+   "It drops to zero"
+  ],
+  "answer": 0,
+  "explanation": "a = propagation ÷ transmission time. Bigger frames take longer to transmit, so a falls and 1/(1 + 2a) rises."
+ },
+ {
+  "node_id": "cn-flow-stop-wait",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Stop-and-wait: transmission time 1 ms, propagation delay 2 ms. What is the efficiency?",
+  "options": [
+   "33%",
+   "20%",
+   "50%",
+   "25%"
+  ],
+  "answer": 1,
+  "explanation": "a = 2/1 = 2, so efficiency = 1/(1 + 2 × 2) = 1/5 = 20%."
+ },
+ {
+  "node_id": "cn-flow-stop-wait",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Stop-and-wait without sequence numbers: an ACK is lost and the frame is resent. What goes wrong?",
+  "options": [
+   "The sender waits forever",
+   "The frame is lost for good",
+   "The receiver accepts the frame twice",
+   "The receiver sends a NAK"
+  ],
+  "answer": 2,
+  "explanation": "The timeout makes the sender resend a frame that already arrived. With no sequence number the receiver cannot tell it is a duplicate; a 1-bit sequence number fixes this."
+ },
+ {
+  "node_id": "cn-flow-window",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Propagation time is 2 × transmission time (a = 2). What is the smallest window for 100% efficiency?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "The window must cover a full cycle: W ≥ 1 + 2a = 1 + 4 = 5 frames."
+ },
+ {
+  "node_id": "cn-flow-window",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "a = 2 and the sender window is 10 frames. What is the efficiency?",
+  "options": [
+   "100%",
+   "200%",
+   "50%",
+   "10%"
+  ],
+  "answer": 0,
+  "explanation": "W/(1 + 2a) = 10/5 = 2, but efficiency cannot exceed 1: whenever W ≥ 1 + 2a the link is always busy, so it is 100%."
+ },
+ {
+  "node_id": "cn-flow-gbn",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Go-Back-N uses 3-bit sequence numbers. What is the maximum sender window?",
+  "options": [
+   "8",
+   "7",
+   "4",
+   "3"
+  ],
+  "answer": 1,
+  "explanation": "GBN allows up to 2^k − 1 = 2^3 − 1 = 7 outstanding frames. A window of 8 could make the receiver accept an old frame as new."
+ },
+ {
+  "node_id": "cn-flow-gbn",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of Go-Back-N?",
+  "options": [
+   "A lost frame forces resending every frame sent after it",
+   "With k-bit numbers the sender window can be 2^k",
+   "The receiver window is 1",
+   "The receiver buffers out-of-order frames"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "GBN's receiver accepts only the expected frame, so later frames are discarded and resent. Buffering out-of-order frames is Selective Repeat, and the GBN sender window is at most 2^k − 1."
+ },
+ {
+  "node_id": "cn-flow-sr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Selective Repeat uses 4-bit sequence numbers. What is the maximum window size?",
+  "options": [
+   "15",
+   "16",
+   "8",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "SR windows can be at most 2^(k−1) = 2^3 = 8. 15 = 2^k − 1 is the Go-Back-N limit."
+ },
+ {
+  "node_id": "cn-flow-sr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why must Selective Repeat's window be at most half the sequence-number space?",
+  "options": [
+   "So the sender can buffer fewer frames",
+   "So cumulative ACKs work",
+   "So the receiver window can be 1",
+   "So a resent old frame is not taken for a new one"
+  ],
+  "answer": 3,
+  "explanation": "If all ACKs are lost and the window is larger, the receiver's advanced window overlaps the old numbers, so it accepts a retransmitted old frame as new data."
+ },
+ {
+  "node_id": "cn-flow-seq-bits",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Go-Back-N has sender window 7 and receiver window 1. How many sequence-number bits are needed at minimum?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "7"
+  ],
+  "answer": 0,
+  "explanation": "Bits = ⌈log2 (7 + 1)⌉ = ⌈log2 8⌉ = 3."
+ },
+ {
+  "node_id": "cn-flow-seq-bits",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Selective Repeat has sender and receiver windows of 5. How many sequence-number bits are needed at minimum?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "10"
+  ],
+  "answer": 1,
+  "explanation": "Bits = ⌈log2 (5 + 5)⌉ = ⌈log2 10⌉ = 4. Three bits can count to 5 but give only 8 numbers, fewer than the 10 needed."
+ },
+ {
+  "node_id": "cn-flow-throughput",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A protocol runs at 40% efficiency on a 10 Mbps link. What is its throughput?",
+  "options": [
+   "10 Mbps",
+   "2.5 Mbps",
+   "4 Mbps",
+   "0.4 Mbps"
+  ],
+  "answer": 2,
+  "explanation": "Throughput = efficiency × bandwidth = 0.4 × 10 Mbps = 4 Mbps."
+ },
+ {
+  "node_id": "cn-flow-throughput",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Window 10,000 bits, RTT 10 ms, link 10 Mbps. What is the throughput?",
+  "options": [
+   "10 Mbps",
+   "100 Mbps",
+   "0.1 Mbps",
+   "1 Mbps"
+  ],
+  "answer": 3,
+  "explanation": "The link could hold 10 Mbps × 10 ms = 100,000 bits per RTT, but only 10,000 may be outstanding. So throughput = 10,000 bits ÷ 0.01 s = 1 Mbps, not the link rate."
+ },
+ {
+  "node_id": "cn-flow-lost-frames",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Go-Back-N: frames 0–3 are sent and only frame 1 is lost. How many frames are sent again after the timeout?",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "answer": 0,
+  "explanation": "The receiver discards 2 and 3 because 1 is missing, so the sender goes back and resends 1, 2 and 3."
+ },
+ {
+  "node_id": "cn-flow-lost-frames",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Selective Repeat: frames 0–3 are sent and only frame 1 is lost. How many frames are sent again?",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "answer": 1,
+  "explanation": "The SR receiver buffers 2 and 3 and acknowledges them individually, so only frame 1 is retransmitted. Resending 1, 2 and 3 is what Go-Back-N does."
+ },
+ {
+  "node_id": "cn-mac",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which medium-access protocol detects collisions while the frame is being sent?",
+  "options": [
+   "CSMA/CA",
+   "Slotted ALOHA",
+   "CSMA/CD",
+   "Token passing"
+  ],
+  "answer": 2,
+  "explanation": "CSMA/CD listens while transmitting and stops on a collision. CSMA/CA tries to avoid collisions, ALOHA learns of them only by a missing ACK, and token passing has none."
+ },
+ {
+  "node_id": "cn-mac",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which medium-access schemes are collision-free?",
+  "options": [
+   "Polling",
+   "Slotted ALOHA",
+   "CSMA/CD",
+   "Token passing"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "In token passing and polling only one station is allowed to send at a time, so no collisions occur. CSMA/CD and slotted ALOHA are random access and do collide."
+ },
+ {
+  "node_id": "cn-mac-pure-aloha",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the maximum throughput of pure ALOHA, and at what offered load G?",
+  "options": [
+   "36.8% at G = 1",
+   "18.4% at G = 1",
+   "36.8% at G = 0.5",
+   "18.4% at G = 0.5"
+  ],
+  "answer": 3,
+  "explanation": "S = G·e^(−2G) peaks at G = 0.5, giving 1/(2e) ≈ 0.184."
+ },
+ {
+  "node_id": "cn-mac-pure-aloha",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In pure ALOHA with frame time T, how long is the vulnerable period of a frame?",
+  "options": [
+   "2T",
+   "T",
+   "T/2",
+   "4T"
+  ],
+  "answer": 0,
+  "explanation": "A frame collides with any frame that started up to T before it or up to T after it, so the vulnerable period is 2T. Slotted ALOHA cuts it to T."
+ },
+ {
+  "node_id": "cn-mac-slotted-aloha",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the throughput of slotted ALOHA at offered load G?",
+  "options": [
+   "S = G·e^(−2G)",
+   "S = G·e^(−G)",
+   "S = e^(−G)",
+   "S = G·e^(G)"
+  ],
+  "answer": 1,
+  "explanation": "A frame succeeds if no other frame is sent in its slot, with probability e^(−G). So S = G·e^(−G), peaking at 1/e ≈ 36.8% when G = 1."
+ },
+ {
+  "node_id": "cn-mac-slotted-aloha",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Slotted ALOHA runs at G = 1. What fraction of slots have a collision?",
+  "options": [
+   "About 37%",
+   "About 63%",
+   "About 26%",
+   "About 18%"
+  ],
+  "answer": 2,
+  "explanation": "At G = 1 about 37% of slots are empty (e^−1) and 37% succeed (G·e^−1), leaving 1 − 0.368 − 0.368 ≈ 26% with collisions."
+ },
+ {
+  "node_id": "cn-mac-csma",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which CSMA variant, on finding the channel busy, waits a random time before sensing again?",
+  "options": [
+   "1-persistent",
+   "p-persistent",
+   "CSMA/CD",
+   "Non-persistent"
+  ],
+  "answer": 3,
+  "explanation": "Non-persistent CSMA backs off a random time instead of watching the channel. 1-persistent keeps sensing and sends as soon as it is idle."
+ },
+ {
+  "node_id": "cn-mac-csma",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With 1-persistent CSMA, two stations are waiting for a busy channel. What happens when it goes idle?",
+  "options": [
+   "Both send at once and collide",
+   "Only the first to sense it sends",
+   "Each sends with probability p",
+   "Both wait a random time first"
+  ],
+  "answer": 0,
+  "explanation": "1-persistent means 'send with probability 1 as soon as the channel is idle', so all waiting stations transmit together and collide."
+ },
+ {
+  "node_id": "cn-mac-csma-cd",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "CSMA/CD at 10 Mbps with one-way propagation delay 25.6 μs. What is the minimum frame size in bits?",
+  "answer": 512,
+  "explanation": "Minimum frame = 2 × bandwidth × propagation = 2 × 10^7 × 25.6 × 10^−6 = 512 bits (64 bytes)."
+ },
+ {
+  "node_id": "cn-mac-csma-cd",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In CSMA/CD, what goes wrong if a frame's transmission time is less than twice the propagation delay?",
+  "options": [
+   "The frame cannot be framed with flags",
+   "The sender may finish before the collision reaches it",
+   "The receiver cannot compute the CRC",
+   "The backoff time becomes negative"
+  ],
+  "answer": 1,
+  "explanation": "The collision signal may arrive after the sender has finished, so it believes the frame succeeded and never retransmits it."
+ },
+ {
+  "node_id": "cn-mac-efficiency",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With a = propagation ÷ transmission time, what is the approximate efficiency of classic Ethernet (CSMA/CD)?",
+  "options": [
+   "1/(1 + 2a)",
+   "1/(1 + a)",
+   "1/(1 + 6.44a)",
+   "e^(−2a)"
+  ],
+  "answer": 2,
+  "explanation": "The standard approximation for Ethernet efficiency is 1/(1 + 6.44a). 1/(1 + 2a) is stop-and-wait."
+ },
+ {
+  "node_id": "cn-mac-efficiency",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which change raises Ethernet's efficiency 1/(1 + 6.44a)?",
+  "options": [
+   "Raising bandwidth with the same frames and cable",
+   "Making the cable longer",
+   "Adding many more stations",
+   "Using longer frames on the same cable"
+  ],
+  "answer": 3,
+  "explanation": "Longer frames raise the transmission time, so a falls. Higher bandwidth shortens transmission time, so a rises and efficiency falls; a longer cable raises propagation."
+ },
+ {
+  "node_id": "cn-mac-backoff",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "After the 3rd collision in a row, a station picks K from which range (in slot times)?",
+  "options": [
+   "0 to 7",
+   "0 to 3",
+   "0 to 15",
+   "1 to 8"
+  ],
+  "answer": 0,
+  "explanation": "After the n-th collision K is chosen from 0 to 2^n − 1; for n = 3 that is 0 to 7."
+ },
+ {
+  "node_id": "cn-mac-backoff",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "After the 12th collision in a row, a station picks K from which range?",
+  "options": [
+   "0 to 4095",
+   "0 to 1023",
+   "0 to 2047",
+   "It gives up and reports failure"
+  ],
+  "answer": 1,
+  "explanation": "The exponent is capped at 10, so from the 10th collision on K is in 0 to 1023. The station gives up only after 16 collisions."
+ },
+ {
+  "node_id": "cn-mac-csma-ca",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why do wireless LANs use CSMA/CA rather than CSMA/CD?",
+  "options": [
+   "Radio has no propagation delay",
+   "Wireless frames have no CRC",
+   "A station cannot detect collisions while sending",
+   "Wireless links are always full duplex"
+  ],
+  "answer": 2,
+  "explanation": "A radio's own strong signal drowns out others, and hidden stations may be out of range, so collisions can't be detected during sending. 802.11 tries to avoid them and uses ACKs."
+ },
+ {
+  "node_id": "cn-mac-csma-ca",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In 802.11, which problem is the optional RTS/CTS exchange mainly meant to solve?",
+  "options": [
+   "Bit errors from noise",
+   "Clock synchronisation",
+   "Duplicate frames after a lost ACK",
+   "The hidden station problem"
+  ],
+  "answer": 3,
+  "explanation": "Stations hidden from the sender still hear the receiver's CTS and stay quiet for the stated time. Noise errors are handled by CRC and ACKs, duplicates by sequence numbers."
+ },
+ {
+  "node_id": "cn-mac-token",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In token passing, when may a station transmit?",
+  "options": [
+   "Only while it holds the token",
+   "Whenever the channel is idle",
+   "At the start of any slot",
+   "After a random backoff"
+  ],
+  "answer": 0,
+  "explanation": "Only the holder of the circulating token may send, which is why token passing has no collisions."
+ },
+ {
+  "node_id": "cn-mac-token",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Under very heavy load, which scheme typically keeps the highest efficiency?",
+  "options": [
+   "CSMA/CD",
+   "Token passing",
+   "Pure ALOHA",
+   "Slotted ALOHA"
+  ],
+  "answer": 1,
+  "explanation": "Random-access schemes waste more time in collisions as load rises, while token passing never collides and gives each station a turn."
+ },
+ {
+  "node_id": "cn-lan",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which IEEE standard defines Ethernet?",
+  "options": [
+   "802.11",
+   "802.5",
+   "802.3",
+   "802.1Q"
+  ],
+  "answer": 2,
+  "explanation": "802.3 is Ethernet. 802.11 is wireless LAN, 802.5 token ring and 802.1Q VLAN tagging."
+ },
+ {
+  "node_id": "cn-lan",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Hosts connect to a switch over full-duplex links. Which access method do they need?",
+  "options": [
+   "CSMA/CA",
+   "Token passing",
+   "Slotted ALOHA",
+   "None: the links are collision-free"
+  ],
+  "answer": 3,
+  "explanation": "Each full-duplex switch port is a separate link with separate send and receive paths, so there is no contention and CSMA/CD is not used."
+ },
+ {
+  "node_id": "cn-lan-frame",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the largest data (payload) field in a standard Ethernet frame?",
+  "options": [
+   "1500 bytes",
+   "1518 bytes",
+   "1460 bytes",
+   "1024 bytes"
+  ],
+  "answer": 0,
+  "explanation": "The data field is 46–1500 bytes. 1518 is the whole frame (with header and CRC), and 1460 is a typical TCP payload inside it."
+ },
+ {
+  "node_id": "cn-lan-frame",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the smallest data (payload) field in a standard Ethernet frame?",
+  "options": [
+   "64 bytes",
+   "46 bytes",
+   "18 bytes",
+   "0 bytes"
+  ],
+  "answer": 1,
+  "explanation": "The minimum frame is 64 bytes; minus 18 bytes of header and CRC that leaves 46 bytes of data. 64 is the whole frame."
+ },
+ {
+  "node_id": "cn-lan-mac",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How long is an Ethernet MAC address?",
+  "options": [
+   "32 bits",
+   "64 bits",
+   "48 bits",
+   "128 bits"
+  ],
+  "answer": 2,
+  "explanation": "A MAC address is 48 bits, written as six hex bytes. 32 bits is IPv4, 128 bits IPv6."
+ },
+ {
+  "node_id": "cn-lan-mac",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A laptop moves to a different network. What normally happens to its addresses?",
+  "options": [
+   "MAC changes, IP stays the same",
+   "Both change",
+   "Neither changes",
+   "IP changes, MAC stays the same"
+  ],
+  "answer": 3,
+  "explanation": "The MAC address is fixed to the interface hardware; the IP address depends on which network the host is on, so it changes."
+ },
+ {
+  "node_id": "cn-lan-min-frame",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why must frames on 10 Mbps Ethernet be at least 64 bytes long?",
+  "options": [
+   "So a collision is detected before sending ends",
+   "So the CRC fits in the frame",
+   "To match the switch's buffer size",
+   "So the preamble can synchronise clocks"
+  ],
+  "answer": 0,
+  "explanation": "64 bytes take 51.2 μs at 10 Mbps, the worst-case round trip, so a sender is still transmitting when news of a collision returns."
+ },
+ {
+  "node_id": "cn-lan-min-frame",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "An Ethernet frame carries 20 bytes of data. How many bytes of padding are added?",
+  "answer": 26,
+  "explanation": "The data field must be at least 46 bytes, so 46 − 20 = 26 bytes of padding. Not 44: the 64-byte minimum already includes the 18 bytes of header and CRC."
+ },
+ {
+  "node_id": "cn-lan-token-ring",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Each station adds a 1-bit delay. What is a token ring's latency (time for a bit to go round)?",
+  "options": [
+   "Ring propagation only",
+   "Ring propagation + N bit times for N stations",
+   "N bit times only",
+   "Frame transmission time + propagation"
+  ],
+  "answer": 1,
+  "explanation": "A bit must travel the whole ring and pass through every station's interface, so latency = total propagation + N × one bit time."
+ },
+ {
+  "node_id": "cn-lan-token-ring",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "Token ring at 10 Mbps: ring propagation 10 μs, 50 stations each add a 1-bit delay. What is the ring latency in μs?",
+  "answer": 15,
+  "explanation": "One bit time at 10 Mbps is 0.1 μs, so 50 stations add 5 μs. Latency = 10 + 5 = 15 μs."
+ },
+ {
+  "node_id": "cn-lan-wifi",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which medium-access method does 802.11 Wi-Fi use?",
+  "options": [
+   "CSMA/CD",
+   "Token passing",
+   "CSMA/CA",
+   "Pure ALOHA"
+  ],
+  "answer": 2,
+  "explanation": "802.11 uses CSMA/CA with random backoff and ACKs, because collisions can't be detected while sending."
+ },
+ {
+  "node_id": "cn-lan-wifi",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A and C are both in range of B but not of each other. A senses the channel while C is sending to B. What happens?",
+  "options": [
+   "A hears C and waits",
+   "A's frame is detected as a collision by A",
+   "B forwards C's frame to A",
+   "A hears nothing, sends, and collides at B"
+  ],
+  "answer": 3,
+  "explanation": "This is the hidden station problem: carrier sensing at A fails because C is out of range, yet both signals collide at B. RTS/CTS helps here."
+ },
+ {
+  "node_id": "cn-lan-vlan",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does each VLAN on a switch form?",
+  "options": [
+   "A separate broadcast domain",
+   "A separate collision domain per VLAN",
+   "A separate IP routing table",
+   "A separate physical cable"
+  ],
+  "answer": 0,
+  "explanation": "A broadcast in one VLAN reaches only ports of that VLAN, so each VLAN is its own broadcast domain."
+ },
+ {
+  "node_id": "cn-lan-vlan",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two hosts are on the same switch but in different VLANs. What is needed for them to communicate?",
+  "options": [
+   "Nothing: same switch",
+   "A router (layer-3 device)",
+   "A hub between them",
+   "A repeater"
+  ],
+  "answer": 1,
+  "explanation": "Different VLANs are different broadcast domains, like separate LANs, so traffic between them must be routed at layer 3."
+ },
+ {
+  "node_id": "cn-devices",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "At which layers do a hub, a switch and a router work, respectively?",
+  "options": [
+   "2, 2, 3",
+   "1, 2, 4",
+   "1, 2, 3",
+   "1, 3, 3"
+  ],
+  "answer": 2,
+  "explanation": "A hub repeats bits (physical), a switch forwards frames by MAC (data link), and a router forwards packets by IP (network)."
+ },
+ {
+  "node_id": "cn-devices",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which devices split a network into separate collision domains?",
+  "options": [
+   "Switch",
+   "Bridge",
+   "Router",
+   "Hub"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Each port of a switch, bridge or router is its own collision domain. A hub repeats bits to all ports, so everything on it shares one collision domain."
+ },
+ {
+  "node_id": "cn-devices-hub",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A hub connects 8 hosts. How many collision domains are there?",
+  "options": [
+   "8",
+   "2",
+   "9",
+   "1"
+  ],
+  "answer": 3,
+  "explanation": "A hub repeats every bit to all ports, so all 8 hosts share one collision domain (and one broadcast domain)."
+ },
+ {
+  "node_id": "cn-devices-hub",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Host A sends a frame to host B through a hub. Where does the frame go?",
+  "options": [
+   "Out of every other port",
+   "Only to B's port",
+   "Only to B, once the hub learns B's MAC",
+   "Back to A only"
+  ],
+  "answer": 0,
+  "explanation": "A hub has no address table; it repeats the signal on every port. Learning MAC addresses and forwarding to one port is what a switch does."
+ },
+ {
+  "node_id": "cn-devices-switch",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How does a switch learn which port leads to a given MAC address?",
+  "options": [
+   "From the destination address of incoming frames",
+   "From the source address of incoming frames",
+   "By asking with ARP",
+   "From a router's routing table"
+  ],
+  "answer": 1,
+  "explanation": "When a frame arrives, the switch records its source MAC against the arrival port. Later frames to that MAC go out of that port only."
+ },
+ {
+  "node_id": "cn-devices-switch",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of a learning switch?",
+  "options": [
+   "It floods frames whose destination is unknown",
+   "It splits the LAN into separate broadcast domains",
+   "It learns from the source addresses of frames",
+   "It forwards broadcast frames out of all other ports"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A switch learns from source MACs and floods unknown and broadcast frames. Because broadcasts pass through it, all its ports (without VLANs) are one broadcast domain; only routers split them."
+ },
+ {
+  "node_id": "cn-devices-router",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does a router use to decide where to forward a packet?",
+  "options": [
+   "The destination MAC address",
+   "The source IP address",
+   "The destination IP address (longest prefix match)",
+   "The TCP port number"
+  ],
+  "answer": 2,
+  "explanation": "A router looks up the destination IP in its forwarding table and picks the longest matching prefix."
+ },
+ {
+  "node_id": "cn-devices-router",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of a router?",
+  "options": [
+   "It must process transport headers to forward",
+   "Each of its interfaces is a separate broadcast domain",
+   "It does not forward link-layer broadcasts to other networks",
+   "It forwards packets by destination MAC address"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "A router keeps local broadcasts on their own network, so each interface is a broadcast domain. It forwards by destination IP and needs only layers 1-3."
+ },
+ {
+  "node_id": "cn-devices-stp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the spanning tree protocol, which bridge becomes the root?",
+  "options": [
+   "The one with the highest bridge ID",
+   "The one with the most ports",
+   "The first to power up",
+   "The one with the lowest bridge ID"
+  ],
+  "answer": 3,
+  "explanation": "Bridges exchange BPDUs and elect the one with the lowest bridge ID (priority, then MAC address) as the root."
+ },
+ {
+  "node_id": "cn-devices-stp",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of the spanning tree protocol?",
+  "options": [
+   "The root is the bridge with the highest ID",
+   "Redundant ports are blocked, not removed",
+   "Ethernet frames carry a TTL to stop loops",
+   "A blocked port can become active after a link fails"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "STP blocks redundant ports and recomputes the tree after a failure, so blocked ports may reopen. Ethernet frames have no TTL, which is why loops must be prevented; the root has the lowest ID."
+ },
+ {
+  "node_id": "cn-devices-arp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How are ARP request and reply normally sent?",
+  "options": [
+   "Request by broadcast, reply by unicast",
+   "Request by unicast, reply by broadcast",
+   "Both by broadcast",
+   "Both by unicast"
+  ],
+  "answer": 0,
+  "explanation": "The requester does not know the target's MAC, so it broadcasts; the owner of the IP knows the requester's MAC and replies directly."
+ },
+ {
+  "node_id": "cn-devices-arp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A host sends an IP packet to a host on a different network. Whose MAC address does it look up with ARP?",
+  "options": [
+   "The destination host's",
+   "Its default gateway's",
+   "The DNS server's",
+   "Its own"
+  ],
+  "answer": 1,
+  "explanation": "ARP only works on the local network. The frame goes to the router (default gateway), which forwards the packet onward."
+ },
+ {
+  "node_id": "cn-devices-rarp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does RARP find?",
+  "options": [
+   "A MAC address for a known IP address",
+   "A host name for an IP address",
+   "An IP address for a known MAC address",
+   "A port for a service"
+  ],
+  "answer": 2,
+  "explanation": "Reverse ARP lets a diskless host learn its own IP from its MAC. ARP does the opposite; DHCP has since replaced RARP."
+ },
+ {
+  "node_id": "cn-devices-rarp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With proxy ARP, what does a router send in reply to an ARP request for a host on another network?",
+  "options": [
+   "The remote host's MAC address",
+   "A broadcast MAC address",
+   "An ICMP redirect",
+   "Its own MAC address"
+  ],
+  "answer": 3,
+  "explanation": "The router answers with its own MAC, so frames for that IP come to the router, which forwards them. It cannot know or give the remote host's MAC."
+ },
+ {
+  "node_id": "cn-devices-domains",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A router has 3 interfaces, each connected to a switch. How many broadcast domains are there?",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "Each router interface is its own broadcast domain; switches do not split broadcast domains. So 3."
+ },
+ {
+  "node_id": "cn-devices-domains",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4-port switch has a hub with 3 hosts on one port and a single host on each other port. How many collision domains?",
+  "options": [
+   "6",
+   "4",
+   "1",
+   "7"
+  ],
+  "answer": 1,
+  "explanation": "Each switch port is one collision domain, and the hub's 3 hosts share the domain of their port. So 4, not one per host."
+ }
+]

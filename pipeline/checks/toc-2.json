@@ -1,0 +1,1885 @@
+[
+ {
+  "node_id": "toc-cfl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which machine model accepts exactly the class of context-free languages?",
+  "options": [
+   "Nondeterministic pushdown automaton",
+   "Deterministic pushdown automaton",
+   "Linear bounded automaton",
+   "Two-way finite automaton"
+  ],
+  "answer": 0,
+  "explanation": "NPDAs accept exactly the CFLs. DPDAs accept only the DCFLs, LBAs accept the context-sensitive languages, and two-way finite automata accept only regular languages."
+ },
+ {
+  "node_id": "toc-cfl",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about context-free languages are true?",
+  "options": [
+   "Every regular language is context-free",
+   "Every context-free language is recursive",
+   "The complement of every CFL is a CFL",
+   "Every CFL is accepted by some DPDA"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Regular ⊂ CFL, and CYK decides membership, so every CFL is recursive. But DPDAs accept only DCFLs (ww^R needs nondeterminism), and CFLs are not closed under complement."
+ },
+ {
+  "node_id": "toc-cfg",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a context-free grammar, the left-hand side of every production must be:",
+  "options": [
+   "Exactly one variable",
+   "Any string containing a variable",
+   "A variable with fixed symbols around it",
+   "A single terminal symbol"
+  ],
+  "answer": 0,
+  "explanation": "Context-free means a single variable is rewritten regardless of its surroundings. Rules with context around the variable belong to context-sensitive grammars."
+ },
+ {
+  "node_id": "toc-cfg",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Grammar G is ambiguous. What can you conclude?",
+  "options": [
+   "L(G) is not context-free",
+   "Some string of L(G) has two distinct parse trees",
+   "Every string of L(G) has two parse trees",
+   "L(G) is inherently ambiguous"
+  ],
+  "answer": 1,
+  "explanation": "Ambiguity is a property of the grammar: at least one string has two parse trees. The same language may still have an unambiguous grammar, so L(G) need not be inherently ambiguous."
+ },
+ {
+  "node_id": "toc-cfg-derivation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many leftmost derivations correspond to one parse tree?",
+  "options": [
+   "One per leaf of the tree",
+   "One per variable in the tree",
+   "Exactly one",
+   "At least two"
+  ],
+  "answer": 2,
+  "explanation": "A parse tree fixes which rule expands each variable; always expanding the leftmost variable then fixes the order, giving exactly one leftmost derivation (and one rightmost)."
+ },
+ {
+  "node_id": "toc-cfg-derivation",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A string w has exactly one parse tree in grammar G. How many rightmost derivations of w exist in G?",
+  "options": [
+   "Exactly one",
+   "Possibly several",
+   "Zero",
+   "Exactly two"
+  ],
+  "answer": 0,
+  "explanation": "Rightmost derivations are in one-to-one correspondence with parse trees, just like leftmost ones. Many mixed-order derivations may exist, but only one is rightmost."
+ },
+ {
+  "node_id": "toc-cfg-ambiguity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Is it decidable whether an arbitrary context-free grammar is ambiguous?",
+  "options": [
+   "Yes, after converting to CNF",
+   "Yes, using the CYK algorithm",
+   "Yes, in polynomial time",
+   "No, it is undecidable"
+  ],
+  "answer": 3,
+  "explanation": "Ambiguity of CFGs is undecidable (proved by reduction from Post's correspondence problem). CYK only decides membership of one string."
+ },
+ {
+  "node_id": "toc-cfg-ambiguity",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Consider E → E + E | E * E | id. Which statement is true?",
+  "options": [
+   "It is ambiguous only for strings repeating one operator",
+   "It is ambiguous, so its language is inherently ambiguous",
+   "It is unambiguous because + and * differ",
+   "It is ambiguous: id + id * id has two parse trees"
+  ],
+  "answer": 3,
+  "explanation": "id + id * id can group as (id + id) * id or id + (id * id). The language itself is not inherently ambiguous: a layered E/T/F grammar generates it unambiguously."
+ },
+ {
+  "node_id": "toc-cfg-inherent",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A context-free language is inherently ambiguous when:",
+  "options": [
+   "No DPDA accepts it",
+   "Its complement is not context-free",
+   "Every CFG generating it is ambiguous",
+   "Some CFG generating it is ambiguous"
+  ],
+  "answer": 2,
+  "explanation": "Any CFL has some ambiguous grammar (add a duplicate rule), so that says nothing. Inherent ambiguity means no unambiguous grammar exists at all."
+ },
+ {
+  "node_id": "toc-cfg-inherent",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which language is inherently ambiguous?",
+  "options": [
+   "{w w^R | w ∈ {a,b}*}",
+   "{a^i b^j c^k | i = j}",
+   "{a^i b^j c^k | i = j or j = k}",
+   "{a^n b^n | n ≥ 0}"
+  ],
+  "answer": 2,
+  "explanation": "Strings with i = j = k get two parse trees in every grammar. Even-length palindromes ww^R are not a DCFL but are unambiguous: S → aSa | bSb | ε."
+ },
+ {
+  "node_id": "toc-cfg-cnf",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A grammar in Chomsky normal form derives a string of length 6. How many derivation steps does it take?",
+  "answer": 11,
+  "explanation": "In CNF a string of length n takes 2n − 1 steps: n − 1 uses of A → BC to create n variables, then n uses of A → a. For n = 6: 5 + 6 = 11."
+ },
+ {
+  "node_id": "toc-cfg-cnf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which production is NOT allowed in Chomsky normal form?",
+  "options": [
+   "S → AB",
+   "A → BC",
+   "A → aB",
+   "A → b"
+  ],
+  "answer": 2,
+  "explanation": "CNF allows only A → BC (two variables) or A → a (one terminal). A → aB mixes a terminal with a variable; that shape belongs to Greibach normal form."
+ },
+ {
+  "node_id": "toc-cfg-gnf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which production is in Greibach normal form?",
+  "options": [
+   "A → aBb",
+   "A → Ba",
+   "A → BCa",
+   "A → aBC"
+  ],
+  "answer": 3,
+  "explanation": "GNF rules have the form A → aα: exactly one terminal first, followed only by variables. A → aBb ends with a terminal, so it is not GNF."
+ },
+ {
+  "node_id": "toc-cfg-gnf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For a string of length n ≥ 1, how many derivation steps are needed in CNF and in GNF?",
+  "options": [
+   "n in both",
+   "2n in CNF, n − 1 in GNF",
+   "2n − 1 in CNF, n in GNF",
+   "n in CNF, 2n − 1 in GNF"
+  ],
+  "answer": 2,
+  "explanation": "Each GNF step emits exactly one terminal, so n steps. CNF needs n − 1 binary splits plus n terminal steps = 2n − 1."
+ },
+ {
+  "node_id": "toc-cfg-simplify",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A variable that cannot derive any string of terminals is called:",
+  "options": [
+   "A unit variable",
+   "Non-generating",
+   "Nullable",
+   "Unreachable"
+  ],
+  "answer": 1,
+  "explanation": "Non-generating variables derive no terminal string. Unreachable ones cannot be reached from S; nullable ones derive ε. Both non-generating and unreachable symbols are useless."
+ },
+ {
+  "node_id": "toc-cfg-simplify",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When removing useless symbols from a CFG, which order always works?",
+  "options": [
+   "Non-generating first, then unreachable",
+   "Unreachable first, then non-generating",
+   "Either order gives the same result",
+   "Only unreachable symbols need removing"
+  ],
+  "answer": 0,
+  "explanation": "S → AB | a, A → a: removing non-generating B kills S → AB and makes A unreachable, which the second pass removes. Doing unreachable first leaves the useless A behind."
+ },
+ {
+  "node_id": "toc-cfg-cyk",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a fixed CNF grammar, the CYK algorithm decides membership of a string of length n in time:",
+  "options": [
+   "O(n²)",
+   "O(n log n)",
+   "O(n³)",
+   "O(2^n)"
+  ],
+  "answer": 2,
+  "explanation": "CYK fills a triangular table of O(n²) substrings, and each cell tries O(n) split points, giving O(n³)."
+ },
+ {
+  "node_id": "toc-cfg-cyk",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about the CYK algorithm are true?",
+  "options": [
+   "It works for ambiguous grammars",
+   "It needs the grammar in Chomsky normal form",
+   "It runs in linear time for DCFLs",
+   "It needs the grammar to be LL(1)"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "CYK is bottom-up dynamic programming over any CNF grammar, ambiguous or not, always O(n³). LL(1) and linear time belong to deterministic parsers, not CYK."
+ },
+ {
+  "node_id": "toc-pda",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language is accepted by an NPDA but by no DPDA?",
+  "options": [
+   "{w c w^R | w ∈ {a,b}*}",
+   "{a^n b^n c^n | n ≥ 0}",
+   "{w w^R | w ∈ {a,b}*}",
+   "{a^n b^n | n ≥ 0}"
+  ],
+  "answer": 2,
+  "explanation": "ww^R needs a guess of the middle, so it is CFL but not DCFL. a^n b^n and wcw^R (marked middle) are DCFLs; a^n b^n c^n is not context-free at all."
+ },
+ {
+  "node_id": "toc-pda",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How do deterministic and nondeterministic PDAs compare in power?",
+  "options": [
+   "DPDAs are strictly more powerful",
+   "Both accept exactly the regular languages",
+   "They are equal, like DFAs and NFAs",
+   "NPDAs are strictly more powerful"
+  ],
+  "answer": 3,
+  "explanation": "Unlike finite automata, nondeterminism adds power to PDAs: NPDAs accept all CFLs, DPDAs only the DCFLs, a proper subset (ww^R separates them)."
+ },
+ {
+  "node_id": "toc-pda-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A PDA's next move is determined by:",
+  "options": [
+   "Current state and input symbol only",
+   "The stack top only",
+   "Current state and the whole stack",
+   "Current state, input symbol or ε, and stack top"
+  ],
+  "answer": 3,
+  "explanation": "The transition function takes (state, input symbol or ε, top stack symbol) and gives a new state and a string that replaces the top."
+ },
+ {
+  "node_id": "toc-pda-def",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a single move, a PDA can:",
+  "options": [
+   "Move its input head to the left",
+   "Read a stack symbol below the top",
+   "Write a symbol onto the input",
+   "Replace the top symbol by a string of stack symbols"
+  ],
+  "answer": 3,
+  "explanation": "A PDA sees only the stack top and replaces it by a string (pop = ε, push = longer string). Its input is read-only and left to right."
+ },
+ {
+  "node_id": "toc-pda-acceptance",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For nondeterministic PDAs, acceptance by final state and acceptance by empty stack:",
+  "options": [
+   "Coincide only on regular languages",
+   "Accept the same class of languages",
+   "Differ: final state accepts fewer",
+   "Differ: empty stack accepts fewer"
+  ],
+  "answer": 1,
+  "explanation": "Each NPDA accepting by final state can be converted to one accepting by empty stack and vice versa; both give exactly the CFLs."
+ },
+ {
+  "node_id": "toc-pda-acceptance",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For deterministic PDAs, which statement is true?",
+  "options": [
+   "Empty-stack acceptance gives all CFLs",
+   "Empty-stack acceptance gives only prefix-free DCFLs",
+   "Final state and empty stack are always equivalent",
+   "Final-state acceptance gives only regular languages"
+  ],
+  "answer": 1,
+  "explanation": "A DPDA that empties its stack must stop, so it cannot accept both w and an extension of w. Empty-stack DPDAs accept exactly DCFLs with the prefix property, fewer than final-state DPDAs."
+ },
+ {
+  "node_id": "toc-pda-npda",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why does a PDA for {w w^R | w ∈ {a,b}*} need nondeterminism?",
+  "options": [
+   "It must guess where the middle of the string is",
+   "It needs two stacks",
+   "Its strings have odd length",
+   "It must count up to n²"
+  ],
+  "answer": 0,
+  "explanation": "The PDA pushes the first half and pops while matching the second, but nothing marks the midpoint, so it must guess when to switch."
+ },
+ {
+  "node_id": "toc-pda-npda",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which language is accepted by a DPDA?",
+  "options": [
+   "{a^n b^n} ∪ {a^n b^2n}",
+   "All palindromes over {a,b}",
+   "{w c w^R | w ∈ {a,b}*}, c a middle marker",
+   "{w w^R | w ∈ {a,b}*}"
+  ],
+  "answer": 2,
+  "explanation": "The marker c tells the DPDA exactly when to stop pushing and start popping. Without it (ww^R, palindromes) the middle must be guessed; a^n b^n ∪ a^n b^2n also needs a guess."
+ },
+ {
+  "node_id": "toc-pda-dpda",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Deterministic PDAs (accepting by final state) accept exactly:",
+  "options": [
+   "All context-free languages",
+   "Exactly the unambiguous CFLs",
+   "The DCFLs, a proper subset of CFLs",
+   "Only the regular languages"
+  ],
+  "answer": 2,
+  "explanation": "DPDAs accept the deterministic CFLs, which contain all regular languages but miss some CFLs such as ww^R."
+ },
+ {
+  "node_id": "toc-pda-dpda",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How do DCFLs relate to unambiguous CFLs?",
+  "options": [
+   "They are exactly the same class",
+   "Every DCFL is unambiguous, but not conversely",
+   "Every unambiguous CFL is a DCFL",
+   "Some DCFLs are inherently ambiguous"
+  ],
+  "answer": 1,
+  "explanation": "Every DCFL has an unambiguous (LR(1)) grammar. The converse fails: ww^R has the unambiguous grammar S → aSa | bSb | ε yet is not a DCFL."
+ },
+ {
+  "node_id": "toc-pda-design",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A PDA for {a^n b^n | n ≥ 1} pushes one symbol per a. What should it do on each b?",
+  "options": [
+   "Push two symbols",
+   "Leave the stack unchanged",
+   "Push one symbol",
+   "Pop one symbol"
+  ],
+  "answer": 3,
+  "explanation": "Each b cancels one a by popping. When the bottom marker reappears exactly as input ends, the counts matched and the PDA accepts."
+ },
+ {
+  "node_id": "toc-pda-design",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A PDA for {a^n b^2n | n ≥ 1}. Which stack strategy is correct?",
+  "options": [
+   "Push two symbols per a, pop one per b",
+   "Push one per a, pop one per b",
+   "Push two per a, pop two per b",
+   "Push one per a, pop two per b"
+  ],
+  "answer": 0,
+  "explanation": "There are twice as many b's, so push 2 per a (2n symbols) and pop 1 per b. Popping two per b with one pushed per a would accept a^n b^(n/2) instead."
+ },
+ {
+  "node_id": "toc-pda-two-stack",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A pushdown automaton with two stacks is equivalent in power to:",
+  "options": [
+   "A Turing machine",
+   "A one-stack NPDA",
+   "A DPDA",
+   "A linear bounded automaton"
+  ],
+  "answer": 0,
+  "explanation": "Two stacks simulate a TM tape: one holds the tape left of the head, the other the part right of it. Moving the head pops from one and pushes onto the other."
+ },
+ {
+  "node_id": "toc-pda-two-stack",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does a PDA with three stacks compare with one with two stacks?",
+  "options": [
+   "Three stacks equal an LBA",
+   "Three stacks are strictly more powerful",
+   "Equally powerful; both are Turing-complete",
+   "Two stacks equal a one-stack NPDA"
+  ],
+  "answer": 2,
+  "explanation": "Two stacks already reach Turing machine power, and a TM can simulate any number of stacks, so extra stacks add nothing."
+ },
+ {
+  "node_id": "toc-cfl-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language is NOT context-free?",
+  "options": [
+   "{a^n b^n c^n | n ≥ 0}",
+   "{a^n b^n | n ≥ 0}",
+   "{a^n b^m | n ≤ m}",
+   "{a^n b^m c^m | n, m ≥ 0}"
+  ],
+  "answer": 0,
+  "explanation": "One stack can match one pair of counts. a^n b^n c^n needs a to match b and b to match c, which a single stack cannot do."
+ },
+ {
+  "node_id": "toc-cfl-props",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "{a^n b^n c^n | n ≥ 0} is not context-free. Its complement over {a,b,c} is:",
+  "options": [
+   "Regular",
+   "Not recursive",
+   "Context-free",
+   "Not context-free"
+  ],
+  "answer": 2,
+  "explanation": "The complement is the union of strings not of the form a*b*c* (regular) and strings with #a ≠ #b or #b ≠ #c in that form, each a CFL. A union of CFLs is a CFL."
+ },
+ {
+  "node_id": "toc-cfl-props-pumping",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the pumping lemma for CFLs, a long string is split as uvwxy with:",
+  "options": [
+   "|vwx| ≥ p and |vx| = 0",
+   "|vwx| ≤ p and |vx| ≥ 1",
+   "|uvw| ≤ p and |w| ≥ 1",
+   "|uv| ≤ p and |v| ≥ 1"
+  ],
+  "answer": 1,
+  "explanation": "The pumped window vwx is at most p long, and v, x are not both empty; then uv^i wx^i y ∈ L for all i ≥ 0. |uv| ≤ p is the regular-language version."
+ },
+ {
+  "node_id": "toc-cfl-props-pumping",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A language L satisfies the conditions of the CFL pumping lemma. What follows?",
+  "options": [
+   "L is not context-free",
+   "Nothing definite; L may still not be context-free",
+   "L is context-free",
+   "L is regular"
+  ],
+  "answer": 1,
+  "explanation": "The lemma is a necessary condition only. It can prove a language is not context-free, never that it is; some non-CFLs pass it."
+ },
+ {
+  "node_id": "toc-cfl-props-one-stack",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language is context-free?",
+  "options": [
+   "{a^n b^n c^n d^n | n ≥ 0}",
+   "{a^n b^m c^m | n, m ≥ 0}",
+   "{w w | w ∈ {a,b}*}",
+   "{a^n b^n c^n | n ≥ 0}"
+  ],
+  "answer": 1,
+  "explanation": "Only one pair of counts is matched in a^n b^m c^m (b with c), which one stack handles. The others need several dependencies or copy matching."
+ },
+ {
+  "node_id": "toc-cfl-props-one-stack",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these languages are context-free?",
+  "options": [
+   "{w w | w ∈ {a,b}*}",
+   "{a^n b^n c^m | n, m ≥ 0}",
+   "{a^n b^n c^n | n ≥ 0}",
+   "{w w^R | w ∈ {a,b}*}"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "A stack is last-in-first-out, so it matches reversed copies (ww^R) but not identical copies (ww). a^n b^n c^m needs only one count matched; a^n b^n c^n needs two."
+ },
+ {
+  "node_id": "toc-cfl-props-closure",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Context-free languages are closed under which operation?",
+  "options": [
+   "Complement",
+   "Reversal",
+   "Intersection",
+   "Set difference"
+  ],
+  "answer": 1,
+  "explanation": "Reversing every right-hand side of a CFG gives a grammar for L^R. CFLs are not closed under intersection, complement or difference."
+ },
+ {
+  "node_id": "toc-cfl-props-closure",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which operation on context-free languages can produce a non-context-free language?",
+  "options": [
+   "Intersection of two CFLs",
+   "Concatenation of two CFLs",
+   "Union of two CFLs",
+   "Reversal of a CFL"
+  ],
+  "answer": 0,
+  "explanation": "{a^n b^n c^m} ∩ {a^m b^n c^n} = {a^n b^n c^n}, not context-free. Union, concatenation and reversal are easy grammar constructions."
+ },
+ {
+  "node_id": "toc-cfl-props-dcfl-closure",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which operation do DCFLs fail to be closed under?",
+  "options": [
+   "Union",
+   "Inverse homomorphism",
+   "Complement",
+   "Intersection with a regular language"
+  ],
+  "answer": 0,
+  "explanation": "A DPDA can be complemented and run alongside a DFA, so complement and intersection with regular sets are fine. The union of two DCFLs may need a nondeterministic guess."
+ },
+ {
+  "node_id": "toc-cfl-props-dcfl-closure",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "L1 and L2 are DCFLs and R is regular. Which are guaranteed to be DCFLs?",
+  "options": [
+   "L1 ∪ L2",
+   "L1 ∩ R",
+   "L1 ∩ L2",
+   "The complement of L1"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "DCFLs are closed under complement and intersection with regular sets. {a^n b^n c^m} and {a^m b^n c^n} are DCFLs whose intersection is not even context-free, and union fails too."
+ },
+ {
+  "node_id": "toc-cfl-props-cross-serial",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language is NOT context-free?",
+  "options": [
+   "{a^m b^n | m ≠ n}",
+   "{a^m b^m c^n d^n | m, n ≥ 0}",
+   "{a^m b^n c^n d^m | m, n ≥ 0}",
+   "{a^m b^n c^m d^n | m, n ≥ 0}"
+  ],
+  "answer": 3,
+  "explanation": "In a^m b^n c^m d^n the a–c match and the b–d match cross each other. The other three have nested or side-by-side matches, which a stack handles."
+ },
+ {
+  "node_id": "toc-cfl-props-cross-serial",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is {a^m b^n c^n d^m} context-free while {a^m b^n c^m d^n} is not?",
+  "options": [
+   "A stack handles nested matches, not crossing ones",
+   "The second needs four counters, a stack has two",
+   "The second forces m = n",
+   "The first is actually regular"
+  ],
+  "answer": 0,
+  "explanation": "In a^m b^n c^n d^m the b–c match sits inside the a–d match, so push a's, push b's, pop with c's, pop with d's. In the crossing version the a's are buried under the b's when the c's arrive."
+ },
+ {
+  "node_id": "toc-tm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which problem is undecidable?",
+  "options": [
+   "Whether a CFG generates a given string",
+   "Whether a DFA accepts a given string",
+   "Whether a TM halts on a given input",
+   "Whether a CFG generates any string"
+  ],
+  "answer": 2,
+  "explanation": "The halting problem is the classic undecidable problem. DFA membership, CFG emptiness and CFG membership (CYK) are all decidable."
+ },
+ {
+  "node_id": "toc-tm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Problem P is undecidable. What does that mean?",
+  "options": [
+   "Every instance of P takes exponential time",
+   "P is not even recognisable",
+   "No TM halts on every instance with the right answer",
+   "No TM can answer any instance of P"
+  ],
+  "answer": 2,
+  "explanation": "Undecidable means no single algorithm always halts with the correct answer. Many instances may be easy, and P can still be RE (like the halting problem)."
+ },
+ {
+  "node_id": "toc-re",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A language L is recursive if some Turing machine:",
+  "options": [
+   "Accepts L but may loop on non-members",
+   "Rejects every member of L",
+   "Halts on every input and accepts exactly L",
+   "Halts only on the members of L"
+  ],
+  "answer": 2,
+  "explanation": "Recursive (decidable) languages have a decider: a TM that always halts, accepting members and rejecting non-members. Looping on non-members is allowed only for RE."
+ },
+ {
+  "node_id": "toc-re",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L is recursively enumerable and so is its complement. Then L is:",
+  "options": [
+   "Recursive",
+   "RE but possibly not recursive",
+   "Regular",
+   "Context-free"
+  ],
+  "answer": 0,
+  "explanation": "Run recognisers for L and its complement in parallel; exactly one accepts, so the combined machine always halts. Hence L is recursive."
+ },
+ {
+  "node_id": "toc-re-tm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is part of a single move of a standard Turing machine?",
+  "options": [
+   "Read the input once, left to right",
+   "Move the head only to the right",
+   "Write a symbol and move the head left or right",
+   "Pop the top of a stack"
+  ],
+  "answer": 2,
+  "explanation": "A TM reads the cell under its head, writes a symbol, changes state and moves one cell left or right on its unbounded tape."
+ },
+ {
+  "node_id": "toc-re-tm",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which models recognise exactly the same languages as a standard single-tape TM?",
+  "options": [
+   "Linear bounded automaton",
+   "Nondeterministic TM",
+   "PDA with two stacks",
+   "Multi-tape TM"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Multi-tape and nondeterministic TMs can be simulated by a single-tape TM (only slower), and two stacks simulate a tape. An LBA is restricted to the input length and accepts only CSLs."
+ },
+ {
+  "node_id": "toc-re-recursive",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A decider is a Turing machine that:",
+  "options": [
+   "Accepts every input",
+   "Halts on every input",
+   "Halts only on accepted inputs",
+   "Never rejects any input"
+  ],
+  "answer": 1,
+  "explanation": "A decider always halts, either accepting or rejecting. A language is recursive exactly when some decider accepts it."
+ },
+ {
+  "node_id": "toc-re-recursive",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement is true?",
+  "options": [
+   "Every recursive language is RE",
+   "Some recursive languages are not RE",
+   "Every RE language is recursive",
+   "Every TM accepting a recursive language halts on all inputs"
+  ],
+  "answer": 0,
+  "explanation": "A decider is also a recogniser, so recursive ⊂ RE. But a recursive L can also be accepted by some other TM that loops on non-members; recursive only needs one decider to exist."
+ },
+ {
+  "node_id": "toc-re-re",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "On an input not in L, a recogniser for an RE language L may:",
+  "options": [
+   "Accept",
+   "Only reject",
+   "Only loop forever",
+   "Reject or loop forever"
+  ],
+  "answer": 3,
+  "explanation": "A recogniser must accept exactly the members of L. On non-members it must not accept, but it may either halt and reject or run forever."
+ },
+ {
+  "node_id": "toc-re-re",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "L is recursively enumerable. Which of these must hold?",
+  "options": [
+   "Some TM accepts exactly the strings in L",
+   "Some TM halts on every input and decides L",
+   "The complement of L is RE",
+   "Some unrestricted grammar generates L"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "RE languages are exactly those accepted by TMs and generated by unrestricted (type-0) grammars. The halting problem is RE, yet its complement is not RE and it is not decidable."
+ },
+ {
+  "node_id": "toc-re-complement",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "L is RE but not recursive. Its complement is:",
+  "options": [
+   "Recursive",
+   "Context-free",
+   "Not RE",
+   "RE but not recursive"
+  ],
+  "answer": 2,
+  "explanation": "If the complement were RE too, L would be recursive. So the complement of an RE-but-not-recursive language cannot be RE."
+ },
+ {
+  "node_id": "toc-re-complement",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For a language L, which situations are possible?",
+  "options": [
+   "L is RE and its complement is not RE",
+   "Neither L nor its complement is RE",
+   "L and its complement are both RE but not recursive",
+   "L is recursive and its complement is not RE"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Recursive languages are closed under complement, and L, complement both RE forces recursive. Both non-RE happens (e.g. {⟨M⟩ | L(M) = Σ*}); HALT is RE with non-RE complement."
+ },
+ {
+  "node_id": "toc-re-closure",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "RE languages are NOT closed under:",
+  "options": [
+   "Union",
+   "Intersection",
+   "Kleene star",
+   "Complement"
+  ],
+  "answer": 3,
+  "explanation": "Union, intersection and star of RE languages can be recognised by dovetailing machines. The complement of the halting problem is not RE, so complement fails."
+ },
+ {
+  "node_id": "toc-re-closure",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Recursively enumerable languages are closed under which operations?",
+  "options": [
+   "Set difference",
+   "Intersection",
+   "Union",
+   "Complement"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Run two recognisers alternately for union, or one after another for intersection. Complement fails (HALT), and so does difference, since Σ* − L is a complement."
+ },
+ {
+  "node_id": "toc-re-halting",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The halting problem {⟨M, w⟩ | M halts on w} is:",
+  "options": [
+   "Context-sensitive",
+   "Not RE",
+   "Recursive",
+   "RE but not recursive"
+  ],
+  "answer": 3,
+  "explanation": "Simulating M on w accepts whenever M halts, so it is RE. Diagonalisation shows no decider exists, so it is not recursive."
+ },
+ {
+  "node_id": "toc-re-halting",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about the halting problem HALT are true?",
+  "options": [
+   "The complement of HALT is RE",
+   "HALT is RE",
+   "HALT is recursive",
+   "The complement of HALT is not RE"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "HALT is RE (simulate and accept on halting) but not recursive. If its complement were also RE, HALT would be recursive, so the complement is not RE."
+ },
+ {
+  "node_id": "toc-re-chomsky",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which inclusion chain is correct?",
+  "options": [
+   "CFL ⊂ regular ⊂ CSL ⊂ recursive ⊂ RE",
+   "Regular ⊂ CFL ⊂ recursive ⊂ CSL ⊂ RE",
+   "Regular ⊂ CSL ⊂ CFL ⊂ recursive ⊂ RE",
+   "Regular ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE"
+  ],
+  "answer": 3,
+  "explanation": "Each class strictly contains the previous one: regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE. Every CSL is decided by an LBA, which can be made to always halt."
+ },
+ {
+  "node_id": "toc-re-chomsky",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which language class lies strictly between the CFLs and the recursive languages?",
+  "options": [
+   "Recursively enumerable languages",
+   "Context-sensitive languages",
+   "Deterministic CFLs",
+   "Regular languages"
+  ],
+  "answer": 1,
+  "explanation": "CFL ⊂ CSL ⊂ recursive, each proper. DCFLs and regular languages lie below the CFLs; RE lies above the recursive languages."
+ },
+ {
+  "node_id": "toc-decidability",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which question is decidable for an arbitrary context-free grammar G?",
+  "options": [
+   "Do G and another CFG generate the same language?",
+   "Is G ambiguous?",
+   "Is L(G) = Σ*?",
+   "Is L(G) empty?"
+  ],
+  "answer": 3,
+  "explanation": "Emptiness is decidable by checking whether the start symbol is generating. Universality, ambiguity and equivalence of CFGs are all undecidable."
+ },
+ {
+  "node_id": "toc-decidability",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For which language classes is membership (is w ∈ L?) decidable?",
+  "options": [
+   "Context-free",
+   "Regular",
+   "Recursively enumerable",
+   "Recursive"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "DFAs, CYK and deciders all answer membership and halt. For RE languages a recogniser may loop on non-members, so membership is undecidable (e.g. HALT)."
+ },
+ {
+  "node_id": "toc-decidability-regular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Is equivalence of two DFAs decidable?",
+  "options": [
+   "Only when both languages are finite",
+   "Yes, e.g. minimise both and compare",
+   "Only if both DFAs are already minimal",
+   "No, it is undecidable"
+  ],
+  "answer": 1,
+  "explanation": "Minimal DFAs are unique up to renaming, so minimising and comparing works. Equivalently, test the symmetric difference for emptiness."
+ },
+ {
+  "node_id": "toc-decidability-regular",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "M1 and M2 are DFAs and G is a CFG. Which questions are decidable?",
+  "options": [
+   "Is L(M1) ⊆ L(M2)?",
+   "Is L(M1) = L(M2)?",
+   "Is L(M1) finite?",
+   "Is L(G) = L(M1)?"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Equivalence, finiteness and subset are decidable for regular languages. But L(G) = L(M1) is undecidable: with L(M1) = Σ* it is CFG universality."
+ },
+ {
+  "node_id": "toc-decidability-cfl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which problem is undecidable for context-free grammars?",
+  "options": [
+   "Membership of a string",
+   "Emptiness of L(G)",
+   "Equivalence of two CFGs",
+   "Finiteness of L(G)"
+  ],
+  "answer": 2,
+  "explanation": "Membership (CYK), emptiness and finiteness are decidable for CFGs. Whether two CFGs generate the same language is undecidable."
+ },
+ {
+  "node_id": "toc-decidability-cfl",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For context-free grammars G, G1, G2, which questions are undecidable?",
+  "options": [
+   "Is L(G) = Σ*?",
+   "Is L(G1) ∩ L(G2) empty?",
+   "Is L(G) empty?",
+   "Is a given string w in L(G)?"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Emptiness and membership are decidable for one CFG. Universality and emptiness of an intersection of two CFLs are undecidable, since the intersection need not be context-free."
+ },
+ {
+  "node_id": "toc-decidability-dcfl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Is equivalence of two deterministic PDAs decidable?",
+  "options": [
+   "It is semi-decidable only",
+   "Yes, it is decidable",
+   "No, like CFG equivalence",
+   "Only for empty-stack DPDAs"
+  ],
+  "answer": 1,
+  "explanation": "Sénizergues proved DPDA equivalence decidable (1997), in contrast with the undecidable equivalence of general CFGs or NPDAs."
+ },
+ {
+  "node_id": "toc-decidability-dcfl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is “is L = Σ*?” decidable for a DPDA but not for a CFG?",
+  "options": [
+   "CYK runs faster on DPDAs",
+   "Every DCFL is regular",
+   "DPDAs have fewer states than NPDAs",
+   "DCFLs are closed under complement, so test it for emptiness"
+  ],
+  "answer": 3,
+  "explanation": "Complement the DPDA (still a DPDA) and check emptiness, which is decidable for CFLs. General CFLs are not closed under complement, so this trick fails."
+ },
+ {
+  "node_id": "toc-decidability-recursive",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a recursive language given by a decider, which question is decidable?",
+  "options": [
+   "Is a given string w in L?",
+   "Is L equal to another recursive language?",
+   "Is L finite?",
+   "Is L empty?"
+  ],
+  "answer": 0,
+  "explanation": "Membership is decidable by running the decider on w. Emptiness, finiteness and equivalence are still undecidable, even for machines that always halt."
+ },
+ {
+  "node_id": "toc-decidability-recursive",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "M is a TM known to halt on every input. Is “is L(M) empty?” decidable?",
+  "options": [
+   "No; emptiness stays undecidable",
+   "Only if L(M) is finite",
+   "Yes, run M on every string",
+   "Yes, since M always halts"
+  ],
+  "answer": 0,
+  "explanation": "Running M on infinitely many strings never finishes. For any TM T and input w, a decider can accept n iff T halts on w within n steps; its language is empty iff T never halts."
+ },
+ {
+  "node_id": "toc-decidability-rice",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Rice's theorem shows which property is undecidable?",
+  "options": [
+   "Whether L(M) is regular",
+   "Whether M's start state is accepting",
+   "Whether M's description has even length",
+   "Whether M has more than 5 states"
+  ],
+  "answer": 0,
+  "explanation": "Rice's theorem covers non-trivial properties of the language L(M). State count, encoding length or a particular state are properties of the machine's code and are decidable."
+ },
+ {
+  "node_id": "toc-decidability-rice",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For a Turing machine M, which questions are decidable?",
+  "options": [
+   "Does L(M) contain ε?",
+   "Is L(M) empty?",
+   "Does M's tape alphabet have 3 symbols?",
+   "Does M have exactly 10 states?"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Questions about M's description are decidable by inspection. Emptiness and containing ε are non-trivial properties of L(M), undecidable by Rice's theorem."
+ },
+ {
+  "node_id": "toc-decidability-pcp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Post's correspondence problem (over an alphabet of 2 or more symbols) is:",
+  "options": [
+   "Undecidable",
+   "NP-complete",
+   "Decidable in polynomial time",
+   "Decidable but exponential-time"
+  ],
+  "answer": 0,
+  "explanation": "PCP is undecidable: a TM's computation can be encoded as dominoes whose match exists iff the TM accepts."
+ },
+ {
+  "node_id": "toc-decidability-pcp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "PCP is most often reduced to which problem to show it undecidable?",
+  "options": [
+   "Ambiguity of a CFG",
+   "Membership in a CFG",
+   "Emptiness of a CFG",
+   "Equivalence of two DFAs"
+  ],
+  "answer": 0,
+  "explanation": "From a PCP instance one builds a grammar that is ambiguous iff a match exists. The other three problems are decidable, so nothing undecidable reduces to them."
+ },
+ {
+  "node_id": "toc-reduction",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a reduction A ≤ B, which pair of rules is correct?",
+  "options": [
+   "A decidable ⇒ B decidable; B undecidable ⇒ A decidable",
+   "A undecidable ⇒ B undecidable; B decidable ⇒ A decidable",
+   "B undecidable ⇒ A undecidable; A decidable ⇒ B decidable",
+   "A undecidable ⇒ B decidable; B decidable ⇒ A undecidable"
+  ],
+  "answer": 1,
+  "explanation": "A ≤ B means a solver for B gives a solver for A. So B decidable makes A decidable, and A undecidable forces B undecidable."
+ },
+ {
+  "node_id": "toc-reduction",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A ≤ B means, informally:",
+  "options": [
+   "B must be undecidable",
+   "B is at least as hard as A",
+   "A is at least as hard as B",
+   "A and B are equally hard"
+  ],
+  "answer": 1,
+  "explanation": "Any solver for B solves A via the reduction, so B is at least as hard. A could be much easier; the reduction says nothing in the other direction."
+ },
+ {
+  "node_id": "toc-reduction-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A mapping reduction from A to B is a computable function f such that:",
+  "options": [
+   "w ∈ A ⇒ f(w) ∉ B",
+   "f is a bijection from A onto B",
+   "w ∈ B ⇔ f(w) ∈ A",
+   "w ∈ A ⇔ f(w) ∈ B"
+  ],
+  "answer": 3,
+  "explanation": "f must translate every instance of A, yes or no, into an instance of B with the same answer. It need not be one-to-one or onto."
+ },
+ {
+  "node_id": "toc-reduction-def",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "To prove a new problem B undecidable using reductions, you should reduce:",
+  "options": [
+   "A decidable problem to B",
+   "B to a decidable problem",
+   "B to a known undecidable problem",
+   "A known undecidable problem to B"
+  ],
+  "answer": 3,
+  "explanation": "Showing HALT ≤ B means a decider for B would decide HALT, so B is undecidable. Reducing B to HALT only shows B is no harder than HALT."
+ },
+ {
+  "node_id": "toc-reduction-undecidable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "HALT ≤ B by a computable reduction. What follows?",
+  "options": [
+   "B is undecidable",
+   "B is decidable",
+   "HALT is decidable",
+   "B is not RE"
+  ],
+  "answer": 0,
+  "explanation": "If B were decidable, composing the reduction with B's decider would decide HALT, which is impossible. B may still be RE."
+ },
+ {
+  "node_id": "toc-reduction-undecidable",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "B ≤ HALT by a computable reduction. What follows about B?",
+  "options": [
+   "B is not RE",
+   "B is undecidable",
+   "B is RE, but may well be decidable",
+   "B is NP-complete"
+  ],
+  "answer": 2,
+  "explanation": "Reducing into an undecidable problem proves nothing about hardness: every decidable problem reduces to HALT. It only shows B is RE, since HALT is RE."
+ },
+ {
+  "node_id": "toc-reduction-decidable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A ≤ B and B is decidable. Then A is:",
+  "options": [
+   "Not RE",
+   "Undecidable",
+   "Possibly either",
+   "Decidable"
+  ],
+  "answer": 3,
+  "explanation": "To decide A, compute f(w) and run B's decider on it; this always halts with the right answer."
+ },
+ {
+  "node_id": "toc-reduction-decidable",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A ≤ B and B is undecidable. Then A is:",
+  "options": [
+   "Decidable",
+   "Possibly decidable or undecidable",
+   "Not RE",
+   "Undecidable"
+  ],
+  "answer": 1,
+  "explanation": "The rule runs one way only: B decidable ⇒ A decidable. An undecidable B says nothing about A; even trivial problems reduce to HALT."
+ },
+ {
+  "node_id": "toc-reduction-re-rule",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A ≤ B and B is recursively enumerable. Then A is:",
+  "options": [
+   "Recursive",
+   "RE",
+   "Undecidable",
+   "Not RE"
+  ],
+  "answer": 1,
+  "explanation": "To recognise A, compute f(w) and run B's recogniser; it accepts exactly when w ∈ A. A could be recursive too, but RE is all that is guaranteed."
+ },
+ {
+  "node_id": "toc-reduction-re-rule",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which reduction proves that B is not RE?",
+  "options": [
+   "HALT ≤ B",
+   "B ≤ HALT",
+   "B ≤ complement of HALT",
+   "Complement of HALT ≤ B"
+  ],
+  "answer": 3,
+  "explanation": "The complement of HALT is not RE, and if it reduces to B then B cannot be RE. HALT ≤ B only shows B undecidable, since HALT itself is RE."
+ },
+ {
+  "node_id": "toc-reduction-np",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which problem was the first proved NP-complete (Cook's theorem)?",
+  "options": [
+   "Hamiltonian cycle",
+   "Boolean satisfiability (SAT)",
+   "Vertex cover",
+   "Clique"
+  ],
+  "answer": 1,
+  "explanation": "Cook (and independently Levin) showed SAT is NP-complete. Vertex cover, clique and Hamiltonian cycle were later shown NP-complete by reductions."
+ },
+ {
+  "node_id": "toc-reduction-np",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these problems are NP-complete?",
+  "options": [
+   "3-SAT",
+   "Vertex cover",
+   "2-SAT",
+   "Single-source shortest paths"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "3-SAT and vertex cover are classic NP-complete problems. 2-SAT is solvable in polynomial time (implication graph SCCs), and shortest paths is in P."
+ },
+ {
+  "node_id": "toc-reduction-p-np",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which relationship between P and NP is known?",
+  "options": [
+   "P is a proper subset of NP",
+   "NP ⊆ P",
+   "P ⊆ NP",
+   "P = NP"
+  ],
+  "answer": 2,
+  "explanation": "A deterministic polynomial-time algorithm is also a nondeterministic one, so P ⊆ NP. Whether the inclusion is proper is an open problem."
+ },
+ {
+  "node_id": "toc-reduction-p-np",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "If some NP-complete problem is solved in polynomial time, then:",
+  "options": [
+   "P ≠ NP",
+   "Undecidable problems become decidable",
+   "Only that problem moves into P",
+   "P = NP"
+  ],
+  "answer": 3,
+  "explanation": "Every NP problem reduces to an NP-complete one in polynomial time, so a polynomial algorithm for one gives one for all of NP."
+ },
+ {
+  "node_id": "toc-countable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why must some languages fail to be recursively enumerable?",
+  "options": [
+   "RE is not closed under complement",
+   "TMs are countable but languages are uncountable",
+   "Some languages are infinite",
+   "Every TM has a finite tape"
+  ],
+  "answer": 1,
+  "explanation": "Each TM accepts one language, and there are only countably many TMs, but uncountably many languages over Σ. So most languages have no TM."
+ },
+ {
+  "node_id": "toc-countable",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these sets are uncountable?",
+  "options": [
+   "All strings over {0,1}",
+   "All languages over {0,1}",
+   "All Turing machines",
+   "All infinite binary sequences"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Strings and TMs (finite descriptions) can be listed, so they are countable. Languages (subsets of Σ*) and infinite binary sequences are uncountable by diagonalisation."
+ },
+ {
+  "node_id": "toc-countable-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A set S is countable if:",
+  "options": [
+   "There is an onto map from the reals to S",
+   "S is a subset of the reals",
+   "Every element of S has finite length",
+   "There is a one-to-one map from S into the naturals"
+  ],
+  "answer": 3,
+  "explanation": "Countable means S can be listed as s1, s2, s3, …, i.e. injected into ℕ. Element length is irrelevant: infinite binary sequences are uncountable, and the reals are a subset of themselves."
+ },
+ {
+  "node_id": "toc-countable-def",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement is true?",
+  "options": [
+   "The power set of ℕ is countable",
+   "Every subset of a countable set is countable",
+   "Every infinite set is countable",
+   "A union of two uncountable sets is countable"
+  ],
+  "answer": 1,
+  "explanation": "Restricting a listing of a countable set gives a listing of any subset. Infinite sets like ℝ or the power set of ℕ are uncountable, and adding elements cannot make a set countable."
+ },
+ {
+  "node_id": "toc-countable-strings",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a finite alphabet Σ, the set Σ* of all finite strings is:",
+  "options": [
+   "Countable only if |Σ| = 1",
+   "Countably infinite",
+   "Finite",
+   "Uncountable"
+  ],
+  "answer": 1,
+  "explanation": "List strings by length, and within a length in lexicographic order (shortlex). Every string appears at a finite position, so Σ* is countable and infinite."
+ },
+ {
+  "node_id": "toc-countable-strings",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is the set of all Turing machines countable?",
+  "options": [
+   "There are only finitely many TMs",
+   "Each TM accepts a countable language",
+   "Each TM has a finite description, which is a string",
+   "Each TM uses only a finite tape"
+  ],
+  "answer": 2,
+  "explanation": "Encoding each TM as a finite string maps TMs into Σ*, which is countable. There are infinitely many TMs, and their tapes are unbounded."
+ },
+ {
+  "node_id": "toc-countable-languages",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The set of all languages over the alphabet {a} is:",
+  "options": [
+   "Countably infinite",
+   "Uncountable",
+   "Countable, since Σ has one symbol",
+   "Finite"
+  ],
+  "answer": 1,
+  "explanation": "{a}* is countably infinite, and its power set is uncountable by Cantor's diagonal argument, even with a one-letter alphabet."
+ },
+ {
+  "node_id": "toc-countable-languages",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The set of all regular languages over {0,1} is:",
+  "options": [
+   "Countable",
+   "Finite",
+   "Uncountable, like all languages",
+   "Uncountable"
+  ],
+  "answer": 0,
+  "explanation": "Each regular language is described by a finite DFA or regular expression, which is a finite string; there are countably many. Only the set of all languages is uncountable."
+ },
+ {
+  "node_id": "toc-countable-consequence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The counting argument (countable TMs, uncountable languages) proves that:",
+  "options": [
+   "Some languages are not RE",
+   "Every language is RE",
+   "The halting problem is not RE",
+   "Every RE language is recursive"
+  ],
+  "answer": 0,
+  "explanation": "With more languages than TMs, some language has no recogniser. The halting problem is actually RE, so the counting argument cannot be about it."
+ },
+ {
+  "node_id": "toc-countable-consequence",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Does the counting argument identify a specific non-RE language?",
+  "options": [
+   "Yes, it identifies HALT",
+   "No, because no non-RE language exists",
+   "Yes, it identifies the complement of HALT",
+   "No; it only shows one exists"
+  ],
+  "answer": 3,
+  "explanation": "Counting is non-constructive. To name a specific non-RE language, such as the diagonal language or the complement of HALT, you need diagonalisation or a reduction."
+ },
+ {
+  "node_id": "toc-countable-examples",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which set is countable?",
+  "options": [
+   "The rational numbers",
+   "All infinite binary sequences",
+   "The real numbers in [0, 1]",
+   "The power set of ℕ"
+  ],
+  "answer": 0,
+  "explanation": "Rationals p/q can be listed by walking the p, q grid diagonally. The reals in [0,1], infinite binary sequences and the power set of ℕ are uncountable."
+ },
+ {
+  "node_id": "toc-countable-examples",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these sets are countable?",
+  "options": [
+   "All functions from ℕ to {0,1}",
+   "The integers",
+   "The real numbers",
+   "A countable union of countable sets"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Integers list as 0, 1, −1, 2, −2, …; a countable union of countable sets can be listed diagonally. Functions ℕ → {0,1} are infinite binary sequences, uncountable like the reals."
+ },
+ {
+  "node_id": "toc-closure",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language class is closed under complement?",
+  "options": [
+   "Finite languages",
+   "Recursive languages",
+   "Recursively enumerable languages",
+   "Context-free languages"
+  ],
+  "answer": 1,
+  "explanation": "Swap the accept and reject outcomes of a decider. RE and CFL are not closed under complement, and the complement of a finite language is infinite."
+ },
+ {
+  "node_id": "toc-closure",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these classes are closed under complement?",
+  "options": [
+   "DCFL",
+   "CFL",
+   "RE",
+   "Regular"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Complement a DFA by swapping final states; a DPDA can be complemented too. CFLs are not (no determinism to exploit) and RE is not (HALT's complement is not RE)."
+ },
+ {
+  "node_id": "toc-closure-regular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "L1 and L2 are regular. Then L1 − L2 is:",
+  "options": [
+   "Not necessarily context-free",
+   "Regular only if L2 is finite",
+   "Always regular",
+   "Context-free but maybe not regular"
+  ],
+  "answer": 2,
+  "explanation": "L1 − L2 = L1 ∩ complement(L2), and regular languages are closed under both complement and intersection (product DFA)."
+ },
+ {
+  "node_id": "toc-closure-regular",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L1 ∪ L2 is regular. What can you conclude about L1 and L2?",
+  "options": [
+   "At least one must be regular",
+   "Both must be regular",
+   "Neither need be regular",
+   "Both must be finite"
+  ],
+  "answer": 2,
+  "explanation": "Closure works forwards only. L1 = {a^n b^n} and L2 = its complement are both non-regular, yet L1 ∪ L2 = Σ* is regular."
+ },
+ {
+  "node_id": "toc-closure-cfl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Context-free languages are closed under:",
+  "options": [
+   "Intersection",
+   "Homomorphism",
+   "Complement",
+   "Set difference"
+  ],
+  "answer": 1,
+  "explanation": "Replace each terminal in the grammar by its image string to get a grammar for h(L). Complement, intersection and difference do not preserve CFLs."
+ },
+ {
+  "node_id": "toc-closure-cfl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L1 = {a^n b^n c^m} and L2 = {a^m b^n c^n} (n, m ≥ 0) are CFLs. L1 ∩ L2 is:",
+  "options": [
+   "{a^n b^n c^n}, context-free",
+   "Empty",
+   "{a^n b^n c^n}, not context-free",
+   "Regular"
+  ],
+  "answer": 2,
+  "explanation": "A string in both has #a = #b and #b = #c, so the intersection is a^n b^n c^n, which is not context-free. This is the standard proof that CFLs are not closed under intersection."
+ },
+ {
+  "node_id": "toc-closure-dcfl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "L is a DCFL. Its complement is:",
+  "options": [
+   "Always a DCFL",
+   "Not necessarily context-free",
+   "Always regular",
+   "A CFL but maybe not a DCFL"
+  ],
+  "answer": 0,
+  "explanation": "A DPDA can be modified to always read its whole input, after which swapping accepting and non-accepting states accepts the complement. So DCFLs are closed under complement."
+ },
+ {
+  "node_id": "toc-closure-dcfl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L is a DCFL. Its reversal L^R is:",
+  "options": [
+   "Not necessarily context-free",
+   "Context-free, but not necessarily a DCFL",
+   "Always regular",
+   "Always a DCFL"
+  ],
+  "answer": 1,
+  "explanation": "CFLs are closed under reversal, so L^R is a CFL. DCFLs are not: e.g. {0a^n b^n} ∪ {1a^n b^2n} is a DCFL, but its reversal puts the deciding symbol at the end, forcing a guess."
+ },
+ {
+  "node_id": "toc-closure-csl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Are context-sensitive languages closed under complement?",
+  "options": [
+   "Only deterministic CSLs are",
+   "No, like CFLs",
+   "It is an open problem",
+   "Yes (Immerman–Szelepcsényi theorem)"
+  ],
+  "answer": 3,
+  "explanation": "Immerman and Szelepcsényi proved NSPACE is closed under complement, so the CSLs (nondeterministic linear space) are closed under complement."
+ },
+ {
+  "node_id": "toc-closure-csl",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Context-sensitive languages are closed under which operations?",
+  "options": [
+   "Union",
+   "Intersection",
+   "Arbitrary homomorphism (may erase symbols)",
+   "Complement"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "CSLs are closed under union, intersection and complement. An erasing homomorphism can delete padding symbols and turn a CSL into any RE language, so arbitrary homomorphism fails."
+ },
+ {
+  "node_id": "toc-closure-recursive",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why are recursive languages closed under complement?",
+  "options": [
+   "Every recursive language is finite",
+   "Run two recognisers in parallel",
+   "Use a decider for the halting problem",
+   "Swap the accept and reject outcomes of a decider"
+  ],
+  "answer": 3,
+  "explanation": "A decider always halts, so flipping its answer gives a decider for the complement. For a mere recogniser this fails, since it may loop."
+ },
+ {
+  "node_id": "toc-closure-recursive",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Recursive languages are NOT closed under:",
+  "options": [
+   "Arbitrary homomorphism",
+   "Concatenation",
+   "Intersection",
+   "Complement"
+  ],
+  "answer": 0,
+  "explanation": "An erasing homomorphism can project away a step-count, turning a decidable language into an RE but undecidable one such as HALT. Complement, intersection and concatenation preserve decidability."
+ },
+ {
+  "node_id": "toc-closure-re",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Recursively enumerable languages are closed under:",
+  "options": [
+   "Symmetric difference",
+   "Complement",
+   "Set difference",
+   "Homomorphism"
+  ],
+  "answer": 3,
+  "explanation": "For h(L), guess a preimage and run L's recogniser on it (nondeterminism or dovetailing). Difference and symmetric difference with Σ* give complements, which RE lacks."
+ },
+ {
+  "node_id": "toc-closure-re",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L1 and L2 are RE with recognisers M1, M2. To recognise L1 ∪ L2, a TM should:",
+  "options": [
+   "Run M1 and M2 alternately, one step each",
+   "Run M1 to completion, then M2",
+   "Run M1, then flip its answer",
+   "Give up: RE is not closed under union"
+  ],
+  "answer": 0,
+  "explanation": "M1 may loop forever on a string that M2 accepts, so running M1 first can get stuck. Interleaving steps accepts whenever either machine accepts."
+ },
+ {
+  "node_id": "toc-closure-with-regular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "L is recursive and R is regular. L ∩ R is:",
+  "options": [
+   "Always regular",
+   "Always context-free",
+   "Possibly not RE",
+   "Recursive"
+  ],
+  "answer": 3,
+  "explanation": "R is recursive, and recursive languages are closed under intersection: run both deciders. The result need not be regular or context-free."
+ },
+ {
+  "node_id": "toc-closure-with-regular",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "L is a CFL and R is regular. Which are guaranteed to be context-free?",
+  "options": [
+   "L ∩ R",
+   "L ∪ R",
+   "R − L",
+   "L − R"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A PDA can run a DFA alongside, so L ∩ R and L − R = L ∩ complement(R) are CFLs, and L ∪ R is a union of CFLs. R − L needs complement(L), which may not be context-free."
+ },
+ {
+  "node_id": "toc-classify",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the smallest class containing {a^n b^n | n ≥ 0}?",
+  "options": [
+   "CFL but not DCFL",
+   "Regular",
+   "DCFL",
+   "CSL but not CFL"
+  ],
+  "answer": 2,
+  "explanation": "A DFA cannot count unboundedly, so it is not regular. A DPDA pushes a's and pops on b's with no guessing, so it is a DCFL."
+ },
+ {
+  "node_id": "toc-classify",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the smallest class containing {a^n b^n | 0 ≤ n ≤ 1000}?",
+  "options": [
+   "Context-sensitive",
+   "DCFL but not regular",
+   "Regular",
+   "CFL but not DCFL"
+  ],
+  "answer": 2,
+  "explanation": "This language is finite (1001 strings), and every finite language is regular. The bound n ≤ 1000 removes the need for unbounded counting."
+ },
+ {
+  "node_id": "toc-classify-regular-test",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "{w ∈ {a,b}* | the number of a's in w is divisible by 3} is:",
+  "options": [
+   "Regular",
+   "Not recursive",
+   "CFL but not regular",
+   "CSL but not CFL"
+  ],
+  "answer": 0,
+  "explanation": "A DFA with 3 states tracking #a mod 3 accepts it. Counting modulo a fixed k needs only finite memory."
+ },
+ {
+  "node_id": "toc-classify-regular-test",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which language over {a,b} is regular?",
+  "options": [
+   "Strings where #a − #b is even",
+   "Strings with #a = #b",
+   "{a^n b^n | n ≥ 0}",
+   "Strings with #a > #b"
+  ],
+  "answer": 0,
+  "explanation": "#a − #b is even exactly when #a + #b = |w| is even, so a 2-state DFA works. The others need an unbounded counter."
+ },
+ {
+  "node_id": "toc-classify-cfl-test",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the smallest class containing {a^n b^m | m ≥ n ≥ 0}?",
+  "options": [
+   "CSL but not CFL",
+   "DCFL",
+   "Regular",
+   "CFL but not DCFL"
+  ],
+  "answer": 1,
+  "explanation": "A DPDA pushes each a, pops one per b, and accepts if the a's run out first (extra b's allowed). No guessing is needed; a DFA cannot compare counts."
+ },
+ {
+  "node_id": "toc-classify-cfl-test",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the smallest class containing {a^i b^j c^k | i = j or j = k}?",
+  "options": [
+   "CSL but not CFL",
+   "DCFL",
+   "CFL but not DCFL",
+   "Regular"
+  ],
+  "answer": 2,
+  "explanation": "An NPDA guesses which equality to check, so it is context-free. It is inherently ambiguous, and every DCFL has an unambiguous grammar, so it is not a DCFL."
+ },
+ {
+  "node_id": "toc-classify-csl-test",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which languages are context-sensitive but NOT context-free?",
+  "options": [
+   "{a^(n²) | n ≥ 0}",
+   "{a^n b^n | n ≥ 0}",
+   "{a^n b^n c^n | n ≥ 0}",
+   "{w w^R | w ∈ {a,b}*}"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "a^n b^n c^n needs two matched pairs and a^(n²) has gaps growing too fast for the CFL pumping lemma; an LBA handles both. a^n b^n and ww^R are context-free."
+ },
+ {
+  "node_id": "toc-classify-csl-test",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Compare {ww | w ∈ {a}*} with {ww | w ∈ {a,b}*}.",
+  "options": [
+   "Neither is context-free",
+   "Both are regular",
+   "The first is CFL but not regular",
+   "The first is regular; the second is not a CFL"
+  ],
+  "answer": 3,
+  "explanation": "Over one letter, ww is just a^(2k): even-length strings of a's, which is regular. Over {a,b}, copying needs queue-like matching, so it is context-sensitive but not context-free."
+ },
+ {
+  "node_id": "toc-classify-re-test",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "{⟨M⟩ | M is a TM and L(M) ≠ ∅} is:",
+  "options": [
+   "Not RE",
+   "Context-sensitive",
+   "RE but not recursive",
+   "Recursive"
+  ],
+  "answer": 2,
+  "explanation": "Dovetail M over all inputs and accept when any run accepts, so it is RE. By Rice's theorem non-emptiness is undecidable, so it is not recursive."
+ },
+ {
+  "node_id": "toc-classify-re-test",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "{⟨M⟩ | M is a TM and L(M) = ∅} is:",
+  "options": [
+   "RE but not recursive",
+   "Recursive",
+   "Regular",
+   "Not RE"
+  ],
+  "answer": 3,
+  "explanation": "Its complement (non-emptiness) is RE but not recursive. If both were RE the language would be recursive, so emptiness is not even RE."
+ },
+ {
+  "node_id": "toc-classify-pitfalls",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "L2 is regular and L1 ⊆ L2. Which can L1 be?",
+  "options": [
+   "Not recursively enumerable",
+   "Regular",
+   "Infinite while L2 is finite",
+   "Context-free but not regular"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Every language over Σ is a subset of the regular Σ*, so L1 can be of any class: a^n b^n, or even a non-RE language. A subset of a finite set is finite, though."
+ },
+ {
+  "node_id": "toc-classify-pitfalls",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Each set {a^n b^n} for a fixed n is finite, hence regular. Their union over all n ≥ 0 is:",
+  "options": [
+   "Regular, as each part is finite",
+   "Not regular",
+   "Regular, as a union of regular sets",
+   "Finite"
+  ],
+  "answer": 1,
+  "explanation": "Regular languages are closed under finite union only. The infinite union is {a^n b^n | n ≥ 0}, which is not regular."
+ }
+]

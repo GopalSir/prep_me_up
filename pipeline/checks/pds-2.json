@@ -1,0 +1,2424 @@
+[
+ {
+  "node_id": "pds-linear",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which structure lets you read the i-th element directly in O(1) time, without disturbing the others?",
+  "options": [
+   "Array",
+   "Singly linked list",
+   "Stack",
+   "Queue"
+  ],
+  "answer": 0,
+  "explanation": "An array is contiguous, so A[i] is found from the base address by arithmetic in O(1). A linked list must be walked from the head, and stacks and queues only expose one or two ends."
+ },
+ {
+  "node_id": "pds-linear",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these operations take O(1) time in the worst case?",
+  "options": [
+   "Searching for a key in an unsorted singly linked list",
+   "Reading A[i] from an array",
+   "Deleting a given node of a doubly linked list",
+   "Dequeue from a circular-array queue"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Array indexing, unlinking a known node with prev/next pointers, and moving the front index of a circular queue are all O(1). Searching an unsorted list must scan it: O(n)."
+ },
+ {
+  "node_id": "pds-array-ds",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In row-major order, at what element offset is A[i][j] of an m × n array with 0-based indices?",
+  "options": [
+   "i × m + j",
+   "i × n + j",
+   "j × m + i",
+   "j × n + i"
+  ],
+  "answer": 1,
+  "explanation": "Row-major stores whole rows one after another. Each of the i earlier rows holds n elements (the number of columns), then j more elements precede A[i][j] in its row."
+ },
+ {
+  "node_id": "pds-array-ds",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int A[10][20] (4-byte ints) is stored row-major at base 1000, 0-based. What is the address of A[2][3]?",
+  "options": [
+   "1092",
+   "1128",
+   "1172",
+   "1043"
+  ],
+  "answer": 2,
+  "explanation": "Offset = (2 × 20 + 3) × 4 = 43 × 4 = 172, so 1172. Using the row count 10 instead of the 20 columns gives 1092; the column-major formula gives 1128; forgetting the element size gives 1043."
+ },
+ {
+  "node_id": "pds-array-ds-one-d",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Array A[5..50] starts at address 2000 and each element takes 4 bytes. What is the address of A[10]?",
+  "answer": 2020,
+  "explanation": "Address = base + (i − lower bound) × size = 2000 + (10 − 5) × 4 = 2020."
+ },
+ {
+  "node_id": "pds-array-ds-one-d",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many elements does an array declared A[−3..7] hold?",
+  "options": [
+   "10",
+   "7",
+   "4",
+   "11"
+  ],
+  "answer": 3,
+  "explanation": "Count = upper − lower + 1 = 7 − (−3) + 1 = 11. Forgetting the +1 gives 10, and ignoring the negative lower bound gives 7."
+ },
+ {
+  "node_id": "pds-array-ds-row-major",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language stores 2-D arrays in row-major order?",
+  "options": [
+   "C",
+   "Fortran",
+   "MATLAB",
+   "R"
+  ],
+  "answer": 0,
+  "explanation": "C lays out each row contiguously (row-major). Fortran, MATLAB and R all use column-major order."
+ },
+ {
+  "node_id": "pds-array-ds-row-major",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "An m × n array (m, n ≥ 2, 0-based) is stored row-major. Which pairs of elements sit next to each other in memory?",
+  "options": [
+   "A[i][j] and A[i][j+1]",
+   "A[i][j] and A[i+1][j]",
+   "A[i][n−1] and A[i+1][0]",
+   "A[0][0] and A[1][1]"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "In row-major order the next element is the next column of the same row, and the last element of a row is followed by the first of the next row. A[i+1][j] is n positions away, not adjacent."
+ },
+ {
+  "node_id": "pds-array-ds-col-major",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In column-major order, at what element offset is A[i][j] of an m × n array with 0-based indices?",
+  "options": [
+   "i × n + j",
+   "j × m + i",
+   "j × n + i",
+   "i × m + j"
+  ],
+  "answer": 1,
+  "explanation": "Column-major stores whole columns one after another. Each of the j earlier columns holds m elements (the number of rows), then i more elements precede A[i][j] in its column."
+ },
+ {
+  "node_id": "pds-array-ds-col-major",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 3 × 4 array (0-based) is stored column-major. Which element is stored immediately after A[2][0]?",
+  "options": [
+   "A[2][1]",
+   "A[3][0]",
+   "A[0][1]",
+   "A[1][1]"
+  ],
+  "answer": 2,
+  "explanation": "Column 0 holds A[0][0], A[1][0], A[2][0]; with only 3 rows, the next element starts column 1: A[0][1]. A[2][1] would follow in row-major order, and A[3][0] does not exist."
+ },
+ {
+  "node_id": "pds-array-ds-three-d",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For A[l][m][n] stored row-major with 0-based indices, what is the element offset of A[i][j][k]?",
+  "options": [
+   "(i × n + j) × m + k",
+   "(k × m + j) × l + i",
+   "i × m × n + j × m + k",
+   "(i × m + j) × n + k"
+  ],
+  "answer": 3,
+  "explanation": "Each i-slice holds m × n elements and each row inside it n elements, so offset = i·m·n + j·n + k = (i × m + j) × n + k."
+ },
+ {
+  "node_id": "pds-array-ds-three-d",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int A[2][3][4] is stored row-major, 0-based. What is the element offset of A[1][2][3]?",
+  "options": [
+   "23",
+   "24",
+   "21",
+   "11"
+  ],
+  "answer": 0,
+  "explanation": "Offset = (1 × 3 + 2) × 4 + 3 = 23: the last of the 24 elements, which sit at offsets 0–23. Swapping the inner dimensions gives 21; counting 1-based gives 24."
+ },
+ {
+  "node_id": "pds-array-ds-triangular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many elements must be stored for an n × n lower-triangular matrix, diagonal included?",
+  "options": [
+   "n²",
+   "n(n + 1)/2",
+   "n(n − 1)/2",
+   "n²/2"
+  ],
+  "answer": 1,
+  "explanation": "Row i (0-based) holds i + 1 entries, so the total is 1 + 2 + … + n = n(n + 1)/2. n(n − 1)/2 would leave out the diagonal."
+ },
+ {
+  "node_id": "pds-array-ds-triangular",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4 × 4 lower-triangular matrix (diagonal included) is stored row by row in a 1-D array, 0-based. At which offset is A[3][2]?",
+  "options": [
+   "5",
+   "9",
+   "8",
+   "14"
+  ],
+  "answer": 2,
+  "explanation": "Rows 0, 1, 2 hold 1 + 2 + 3 = 6 entries, so A[3][2] is at 6 + 2 = 8, matching i(i + 1)/2 + j. Using i(i − 1)/2 gives 5; the full row-major offset 3 × 4 + 2 gives 14."
+ },
+ {
+  "node_id": "pds-array-ds-sparse",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the triple (triplet) representation of a sparse matrix, what is stored for each non-zero entry?",
+  "options": [
+   "Only its value",
+   "Its value and row",
+   "Its row and column",
+   "Its row, column and value"
+  ],
+  "answer": 3,
+  "explanation": "Only the non-zero entries are kept, each as (row, column, value), usually with a header giving the matrix size and count of non-zeros."
+ },
+ {
+  "node_id": "pds-array-ds-sparse",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 6 × 6 matrix has 20 non-zero entries. Compare triplets (3 words per non-zero, no header) with the full array.",
+  "options": [
+   "Triplets: 60 words, more than the 36 of the full array",
+   "Triplets: 20 words, less than the 36 of the full array",
+   "Triplets: 40 words, more than the 36 of the full array",
+   "Triplets: 30 words, less than the 36 of the full array"
+  ],
+  "answer": 0,
+  "explanation": "20 × 3 = 60 words versus 6 × 6 = 36. Triplets only save space when fewer than about a third of the entries are non-zero; here the matrix is not sparse enough."
+ },
+ {
+  "node_id": "pds-linked-list",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the worst-case time to search for a key in a singly linked list of n nodes?",
+  "options": [
+   "O(1)",
+   "O(n)",
+   "O(log n)",
+   "O(n log n)"
+  ],
+  "answer": 1,
+  "explanation": "There is no indexing, so the search must follow next pointers one node at a time from the head; in the worst case all n nodes are visited."
+ },
+ {
+  "node_id": "pds-linked-list",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Binary search is run on a sorted singly linked list of n nodes. What is its time complexity?",
+  "options": [
+   "O(log n), as for arrays",
+   "O(log² n)",
+   "O(n): reaching each middle needs a walk",
+   "O(1) per step, so O(log n)"
+  ],
+  "answer": 2,
+  "explanation": "Only O(log n) comparisons happen, but finding each middle means walking n/2 + n/4 + … ≈ n nodes, so the total is O(n), no better than a linear scan."
+ },
+ {
+  "node_id": "pds-linked-list-singly",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A singly linked list keeps only a head pointer. What do inserting at the front and inserting at the end cost?",
+  "options": [
+   "Front O(n), end O(1)",
+   "Both O(1)",
+   "Both O(n)",
+   "Front O(1), end O(n)"
+  ],
+  "answer": 3,
+  "explanation": "At the front you just link the new node to the old head. To insert at the end you must first walk to the last node, which is O(n) without a tail pointer."
+ },
+ {
+  "node_id": "pds-linked-list-singly",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "You are given only a pointer p to a node (not the last one) of a singly linked list, with no head. Can p's value be removed from the list in O(1)?",
+  "options": [
+   "Yes: copy the next node's data into p, then unlink the next node",
+   "No: the predecessor must be found first, O(n)",
+   "Yes: just set p to NULL",
+   "Only if the list is doubly linked"
+  ],
+  "answer": 0,
+  "explanation": "Without the predecessor you cannot unlink p itself, but copying p->next's data into p and unlinking p->next removes p's value in O(1). The trick fails for the last node."
+ },
+ {
+  "node_id": "pds-linked-list-doubly",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To delete a given middle node from a doubly linked list, how many pointers in the neighbouring nodes must change?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "The previous node's next must point to the following node, and the following node's prev must point back to the previous node: two updates, O(1) in total."
+ },
+ {
+  "node_id": "pds-linked-list-doubly",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compared with a singly linked list, which are true of a doubly linked list?",
+  "options": [
+   "Searching for a key becomes O(log n)",
+   "It can delete a given node in O(1)",
+   "It needs an extra pointer per node",
+   "It can be traversed backwards"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The prev pointer costs space but allows O(1) deletion of a known node and backward traversal. Search still has to walk node by node, so it stays O(n)."
+ },
+ {
+  "node_id": "pds-linked-list-circular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a circular singly linked list, what does the last node's next pointer hold?",
+  "options": [
+   "NULL",
+   "Its own address",
+   "The address of the first node",
+   "The address of the second node"
+  ],
+  "answer": 2,
+  "explanation": "Circular lists have no NULL at the end: the last node links back to the first, so a traversal must stop when it returns to its start."
+ },
+ {
+  "node_id": "pds-linked-list-circular",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A circular singly linked list keeps only a tail pointer. Which operations take O(1)?",
+  "options": [
+   "Insert at the front",
+   "Insert at the end",
+   "Delete the first node",
+   "Delete the last node"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The head is tail->next, so both inserts and deleting the first node are O(1). Deleting the last node needs its predecessor, found only by walking the list: O(n)."
+ },
+ {
+  "node_id": "pds-linked-list-reverse",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What are the time and extra space of reversing a singly linked list iteratively with three pointers (prev, cur, next)?",
+  "options": [
+   "O(n) time, O(n) space",
+   "O(n²) time, O(1) space",
+   "O(log n) time, O(1) space",
+   "O(n) time, O(1) space"
+  ],
+  "answer": 3,
+  "explanation": "Each node is visited once and its next pointer flipped to the predecessor; only three pointer variables are used, whatever the length."
+ },
+ {
+  "node_id": "pds-linked-list-reverse",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A singly linked list is reversed with a recursive function (no explicit stack). How much extra space does it use?",
+  "options": [
+   "O(n), for the call stack",
+   "O(1), since no nodes are copied",
+   "O(log n)",
+   "O(n²)"
+  ],
+  "answer": 0,
+  "explanation": "The recursion goes one call deep per node before unwinding, so n stack frames are live at once. Only the iterative three-pointer version is O(1) space."
+ },
+ {
+  "node_id": "pds-linked-list-two-pointer",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A slow pointer moves one node and a fast pointer two nodes per step from the head. Where is the slow pointer when the fast one reaches the end?",
+  "options": [
+   "At the head",
+   "At the middle of the list",
+   "One node before the end",
+   "At the one-third point"
+  ],
+  "answer": 1,
+  "explanation": "Fast covers twice the distance of slow, so when fast has covered the whole list, slow has covered half of it."
+ },
+ {
+  "node_id": "pds-linked-list-two-pointer",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In Floyd's cycle detection on a list that contains a cycle, what is guaranteed about the slow and fast pointers?",
+  "options": [
+   "They meet at the first node of the cycle",
+   "The fast pointer reaches NULL",
+   "They meet at some node inside the cycle",
+   "They meet back at the head"
+  ],
+  "answer": 2,
+  "explanation": "Once both are in the cycle, fast gains one node per step, so they must meet inside it, but not necessarily at its start. Finding the start needs a second phase from the head."
+ },
+ {
+  "node_id": "pds-linked-list-vs-array",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which operation is asymptotically faster on an array than on a linked list?",
+  "options": [
+   "Inserting at the front",
+   "Deleting the first element",
+   "Splicing in a sublist at a known node",
+   "Accessing the k-th element"
+  ],
+  "answer": 3,
+  "explanation": "Arrays reach any index in O(1) by address arithmetic; a list needs O(k) steps. Front insertion and deletion are O(n) on an array (shifting) but O(1) on a list."
+ },
+ {
+  "node_id": "pds-linked-list-vs-array",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Summing n integers is O(n) for both an array and a linked list, yet the array is usually much faster. Why?",
+  "options": [
+   "Contiguous elements give good cache locality",
+   "Array traversal is O(log n)",
+   "Lists need O(n) extra allocation while summing",
+   "Array elements take fewer bits"
+  ],
+  "answer": 0,
+  "explanation": "Both scans are O(n), but array elements sit in consecutive memory so caches prefetch them, while list nodes can be scattered and cause a cache miss per node."
+ },
+ {
+  "node_id": "pds-linked-list-tracing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "List: 1 → 2 → 3 → 4, and p points to node 1. After p->next = p->next->next; what does the list read from node 1?",
+  "options": [
+   "1 → 2 → 4",
+   "1 → 3 → 4",
+   "2 → 3 → 4",
+   "1 → 4"
+  ],
+  "answer": 1,
+  "explanation": "p->next->next is node 3, so node 1 now links to node 3 and node 2 is bypassed (unlinked, though not freed)."
+ },
+ {
+  "node_id": "pds-linked-list-tracing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "To insert node q after node p, code runs p->next = q; and then q->next = p->next;. What happens?",
+  "options": [
+   "q is inserted correctly after p",
+   "q is inserted before p",
+   "q points to itself and the rest of the list is lost",
+   "The list is unchanged"
+  ],
+  "answer": 2,
+  "explanation": "After the first line p->next is already q, so the second line sets q->next = q. The correct order is q->next = p->next; then p->next = q."
+ },
+ {
+  "node_id": "pds-stack",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which task is a natural fit for a stack?",
+  "options": [
+   "Breadth-first search of a graph",
+   "Round-robin CPU scheduling",
+   "Printer job spooling",
+   "Checking that brackets are balanced"
+  ],
+  "answer": 3,
+  "explanation": "Bracket matching needs the most recent unmatched opener first: LIFO. BFS, round-robin and spooling all serve items in arrival order, which is a queue."
+ },
+ {
+  "node_id": "pds-stack",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Keys 1, 2, 3 are pushed in that order, with pops allowed at any time. How many different pop sequences are possible?",
+  "options": [
+   "5",
+   "6",
+   "3",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "Not all 3! = 6 orders work: 3, 1, 2 is impossible. The count is the Catalan number C(6, 3)/4 = 20/4 = 5."
+ },
+ {
+  "node_id": "pds-stack-ops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Starting empty: push 5, push 3, pop, push 7, push 2, pop, pop. What is on top now?",
+  "options": [
+   "7",
+   "5",
+   "3",
+   "2"
+  ],
+  "answer": 1,
+  "explanation": "Stack after each step: [5], [5,3], [5], [5,7], [5,7,2], [5,7], [5]. Only 5 is left."
+ },
+ {
+  "node_id": "pds-stack-ops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An array stack of capacity n uses top = −1 when empty. Which condition means push must fail (overflow)?",
+  "options": [
+   "top == n",
+   "top == 0",
+   "top == n − 1",
+   "top == −1"
+  ],
+  "answer": 2,
+  "explanation": "With 0-based slots 0 … n − 1, the stack is full once top reaches n − 1. top == −1 is the empty (underflow) test, and top == n is never reached."
+ },
+ {
+  "node_id": "pds-stack-brackets",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the stack-based bracket check, a ')' is read while the stack is empty. What does that mean?",
+  "options": [
+   "Balanced so far",
+   "Push ')' and continue",
+   "The string must be reversed",
+   "Unbalanced: a closer has no opener"
+  ],
+  "answer": 3,
+  "explanation": "Every closer must pop a matching opener. An empty stack means there is nothing to match, so the expression is unbalanced right away."
+ },
+ {
+  "node_id": "pds-stack-brackets",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is \"([)]\" balanced?",
+  "options": [
+   "No: ')' arrives while '[' is on top",
+   "Yes: each type has as many openers as closers",
+   "Yes: the stack would end empty",
+   "No: the stack is non-empty at the end"
+  ],
+  "answer": 0,
+  "explanation": "Counts match, but brackets must close in LIFO order. After '(' and '[' are pushed, ')' meets '[' on top, a mismatch, so the check fails there."
+ },
+ {
+  "node_id": "pds-stack-perm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Keys 1, 2, 3, 4 are pushed in order with pops allowed at any time. How many distinct output orders are possible?",
+  "options": [
+   "24",
+   "14",
+   "16",
+   "12"
+  ],
+  "answer": 1,
+  "explanation": "The count is the Catalan number C(2n, n)/(n + 1) = C(8, 4)/5 = 70/5 = 14, not 4! = 24."
+ },
+ {
+  "node_id": "pds-stack-perm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Keys 1, 2, 3, 4 are pushed in order with pops at any time. Which output sequence is impossible?",
+  "options": [
+   "3, 2, 4, 1",
+   "1, 3, 2, 4",
+   "3, 1, 2, 4",
+   "2, 1, 4, 3"
+  ],
+  "answer": 2,
+  "explanation": "To output 3 first, 1 and 2 must be on the stack with 2 on top, so 1 cannot come before 2. The others work, e.g. 3, 2, 4, 1: push 1-3, pop 3, pop 2, push 4, pop 4, pop 1."
+ },
+ {
+  "node_id": "pds-stack-recursion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What data structure does a running program use to manage function calls and returns?",
+  "options": [
+   "A queue",
+   "A priority queue",
+   "A hash table",
+   "A stack"
+  ],
+  "answer": 3,
+  "explanation": "Each call pushes a frame (parameters, locals, return address) and each return pops it: the most recent call finishes first, which is LIFO."
+ },
+ {
+  "node_id": "pds-stack-recursion",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Naive recursive fib(n) makes exponentially many calls. What is the maximum depth of its call stack?",
+  "options": [
+   "O(n)",
+   "O(2ⁿ)",
+   "O(log n)",
+   "O(1)"
+  ],
+  "answer": 0,
+  "explanation": "Calls are made and finished one branch at a time; the deepest chain is fib(n) → fib(n−1) → … → fib(1), about n frames. Total calls and stack depth are different measures."
+ },
+ {
+  "node_id": "pds-stack-two-stacks",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two stacks share an array of size n: stack 1 grows up from index 0 (top1 starts −1), stack 2 grows down from n − 1 (top2 starts n). When does a push fail?",
+  "options": [
+   "When top1 == n/2 − 1",
+   "When top1 + 1 == top2",
+   "When top1 == n − 1",
+   "When top1 == top2"
+  ],
+  "answer": 1,
+  "explanation": "The stacks grow towards each other, so there is no free slot only when the tops are adjacent: top1 + 1 == top2. Overflow happens only when all n slots are used."
+ },
+ {
+  "node_id": "pds-stack-two-stacks",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two stacks grow from opposite ends of one array of 10 slots. Stack A holds 8 elements. How many can stack B push before overflow?",
+  "options": [
+   "5",
+   "0",
+   "2",
+   "10"
+  ],
+  "answer": 2,
+  "explanation": "Growing from opposite ends shares all space: overflow only when the total reaches 10, so B can take 2. Splitting the array into fixed halves would have overflowed A already."
+ },
+ {
+  "node_id": "pds-stack-queue-stacks",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A queue is built from two stacks (push to S1; pop from S2, refilling S2 from S1 when empty). What is the amortised cost per operation?",
+  "options": [
+   "O(n)",
+   "O(log n)",
+   "O(n²)",
+   "O(1)"
+  ],
+  "answer": 3,
+  "explanation": "Each element is pushed to S1 once, moved to S2 once and popped once, so n operations cost O(n) in total: O(1) amortised."
+ },
+ {
+  "node_id": "pds-stack-queue-stacks",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A queue is built from two stacks: enqueue pushes to S1; dequeue pops S2, first moving all of S1 into S2 if S2 is empty. Which are true?",
+  "options": [
+   "A single dequeue can take O(n)",
+   "Every dequeue takes O(n)",
+   "Each element moves from S1 to S2 at most once",
+   "Amortised cost per operation is O(1)"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A dequeue that finds S2 empty moves everything: O(n). But each element is moved only once, so later dequeues are O(1) and the amortised cost is O(1)."
+ },
+ {
+  "node_id": "pds-infix",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the postfix form of a + b * c (usual precedence)?",
+  "options": [
+   "a b c * +",
+   "a b + c *",
+   "+ a * b c",
+   "a b * c +"
+  ],
+  "answer": 0,
+  "explanation": "* binds tighter, so the expression is a + (b * c). Postfix writes the operands of b * c then *, then the outer +: a b c * +. + a * b c is the prefix form."
+ },
+ {
+  "node_id": "pds-infix",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about infix, prefix and postfix are true?",
+  "options": [
+   "Postfix needs no parentheses",
+   "The prefix form is always the reverse of the postfix form",
+   "Infix-to-postfix conversion uses an operator stack",
+   "Postfix evaluation uses an operand stack"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Reversing postfix does not give prefix: a b + reversed is + b a, but the prefix is + a b, since operand order stays the same. The other three are standard facts."
+ },
+ {
+  "node_id": "pds-infix-forms",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the prefix form of a * (b + c)?",
+  "options": [
+   "+ * a b c",
+   "* a + b c",
+   "a b c + *",
+   "* + a b c"
+  ],
+  "answer": 1,
+  "explanation": "The root operator is *, with left operand a and right operand b + c (prefix + b c). Writing operator first: * a + b c. a b c + * is the postfix form."
+ },
+ {
+  "node_id": "pds-infix-forms",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When an infix expression is converted to prefix or postfix, what happens to the order of its operands (a, b, c, …)?",
+  "options": [
+   "Prefix reverses it",
+   "Postfix reverses it",
+   "It stays the same in all three forms",
+   "It changes according to precedence"
+  ],
+  "answer": 2,
+  "explanation": "Only operators move: operands appear left to right in the same order in infix, prefix and postfix. E.g. a − b is − a b and a b −, never b a."
+ },
+ {
+  "node_id": "pds-infix-to-postfix",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the postfix form of a + b * c − d (usual precedence, left associativity)?",
+  "options": [
+   "a b c * d − +",
+   "a b + c * d −",
+   "a b c d − * +",
+   "a b c * + d −"
+  ],
+  "answer": 3,
+  "explanation": "The expression is (a + (b * c)) − d. Postfix of the left part is a b c * +, then d, then −."
+ },
+ {
+  "node_id": "pds-infix-to-postfix",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the postfix form of a − b + c (− and + have equal precedence, left-associative)?",
+  "options": [
+   "a b − c +",
+   "a b c + −",
+   "a b c − +",
+   "− + a b c"
+  ],
+  "answer": 0,
+  "explanation": "Left associativity makes it (a − b) + c, so on reading '+' the stacked '−' is popped first: a b − c +. a b c + − would mean a − (b + c), a different value."
+ },
+ {
+  "node_id": "pds-infix-eval-postfix",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Evaluate the postfix expression 5 3 2 * +",
+  "answer": 11,
+  "explanation": "3 2 * gives 6; then 5 6 + gives 11."
+ },
+ {
+  "node_id": "pds-infix-eval-postfix",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Evaluate the postfix expression 2 8 − 3 *",
+  "options": [
+   "18",
+   "−18",
+   "−22",
+   "22"
+  ],
+  "answer": 1,
+  "explanation": "On −, pop 8 then 2; the second popped (2) is the left operand: 2 − 8 = −6. Then −6 × 3 = −18. Swapping the operands gives 6 × 3 = 18."
+ },
+ {
+  "node_id": "pds-infix-eval-prefix",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Evaluate the prefix expression − 9 * 2 3",
+  "options": [
+   "21",
+   "−3",
+   "3",
+   "15"
+  ],
+  "answer": 2,
+  "explanation": "* 2 3 = 6, then − 9 6 = 9 − 6 = 3. Applying − first, (9 − 2) × 3 = 21, misreads the structure."
+ },
+ {
+  "node_id": "pds-infix-eval-prefix",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Evaluate the prefix expression − 3 10 by scanning right to left with an operand stack.",
+  "options": [
+   "7",
+   "13",
+   "−13",
+   "−7"
+  ],
+  "answer": 3,
+  "explanation": "Push 10, then 3. On −, the first popped (3) is the left operand: 3 − 10 = −7. This is the reverse of postfix, where the second popped is the left operand."
+ },
+ {
+  "node_id": "pds-infix-assoc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With ^ meaning power and right-associative, what is 2 ^ 3 ^ 2?",
+  "options": [
+   "512",
+   "64",
+   "36",
+   "81"
+  ],
+  "answer": 0,
+  "explanation": "Right associativity groups it as 2 ^ (3 ^ 2) = 2 ^ 9 = 512. Grouping left to right, (2 ^ 3) ^ 2 = 64, is the trap."
+ },
+ {
+  "node_id": "pds-infix-assoc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "^ is right-associative. What is the postfix form of a ^ b ^ c?",
+  "options": [
+   "a b ^ c ^",
+   "a b c ^ ^",
+   "^ a ^ b c",
+   "a ^ b c ^"
+  ],
+  "answer": 1,
+  "explanation": "a ^ (b ^ c): b c ^ is computed first, then a with it. In conversion an incoming ^ does not pop a stacked ^. a b ^ c ^ means (a ^ b) ^ c; ^ a ^ b c is the prefix form."
+ },
+ {
+  "node_id": "pds-infix-stack-size",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Converting a + b * c ^ d to postfix with an operator stack, what is the largest number of operators on the stack at once?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "Each new operator has higher precedence than the one on top, so nothing is popped: the stack grows to +, *, ^ (3 operators) before the end flushes it."
+ },
+ {
+  "node_id": "pds-infix-stack-size",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Evaluating the postfix 1 2 + 3 4 + * with an operand stack, what is the largest number of operands on the stack at once?",
+  "options": [
+   "2",
+   "4",
+   "7",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "Stack sizes: 1, 2, then + makes 1; 3 makes 2, 4 makes 3, + makes 2, * makes 1. The peak is 3, reached when 3 and 4 sit above the first sum."
+ },
+ {
+  "node_id": "pds-queue",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which algorithm is built on a queue?",
+  "options": [
+   "Breadth-first search",
+   "Depth-first search",
+   "Undo in a text editor",
+   "Checking balanced brackets"
+  ],
+  "answer": 0,
+  "explanation": "BFS visits nodes in the order they were discovered, which is FIFO. DFS, undo and bracket matching all need the most recent item first: a stack."
+ },
+ {
+  "node_id": "pds-queue",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A circular queue in an array of 8 slots keeps one slot empty to tell full from empty. How many elements can it hold?",
+  "options": [
+   "8",
+   "7",
+   "6",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "With front == rear meaning empty, a completely full array would also have front == rear. Leaving one slot unused makes full ((rear + 1) mod 8 == front) distinct, so capacity is n − 1 = 7."
+ },
+ {
+  "node_id": "pds-queue-ops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Starting empty: enqueue 1, 2, 3, dequeue, enqueue 4, dequeue. Which element is at the front now?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "Queue after each step: [1,2,3], [2,3], [2,3,4], [3,4]. The two dequeues removed 1 and 2, so 3 is at the front."
+ },
+ {
+  "node_id": "pds-queue-ops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Every element of queue Q is dequeued and pushed onto empty stack S; then S is popped until empty, enqueuing each into Q. What happens to Q?",
+  "options": [
+   "Q is unchanged",
+   "Q is sorted",
+   "Only the front and rear swap",
+   "Q is reversed"
+  ],
+  "answer": 3,
+  "explanation": "Elements enter S front first, so the old rear ends on top of S and comes out first. Q is rebuilt in reverse order."
+ },
+ {
+  "node_id": "pds-queue-circular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a circular array queue of size n, what is the new value of rear after an enqueue?",
+  "options": [
+   "(rear + 1) mod n",
+   "rear + 1",
+   "(rear − 1) mod n",
+   "(front + 1) mod n"
+  ],
+  "answer": 0,
+  "explanation": "Indices wrap around: after slot n − 1 the next slot is 0, which the mod n gives. Plain rear + 1 would run off the end of the array."
+ },
+ {
+  "node_id": "pds-queue-circular",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Circular queue, array size 8: front is the index of the first element, rear the index of the next free slot. front = 5, rear = 2. How many elements are stored?",
+  "options": [
+   "3",
+   "5",
+   "4",
+   "6"
+  ],
+  "answer": 1,
+  "explanation": "Count = (rear − front + n) mod n = (2 − 5 + 8) mod 8 = 5: slots 5, 6, 7, 0, 1. Taking |rear − front| = 3 ignores the wrap-around."
+ },
+ {
+  "node_id": "pds-queue-deque",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does an input-restricted deque allow?",
+  "options": [
+   "Deletion at one end only, insertion at both ends",
+   "Insertion and deletion at one end only",
+   "Insertion at one end only, deletion at both ends",
+   "Insertion and deletion at both ends"
+  ],
+  "answer": 2,
+  "explanation": "Input-restricted limits insertion (input) to one end while deletions happen at both. Output-restricted is the reverse; an unrestricted deque allows both at both ends."
+ },
+ {
+  "node_id": "pds-queue-deque",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A deque supports O(1) insert and delete at both ends. Which can it serve as directly, using a subset of those operations?",
+  "options": [
+   "A priority queue with O(1) delete-max",
+   "A stack",
+   "A queue",
+   "A BST with O(1) search"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Using one end for both insert and delete gives a stack; inserting at one end and deleting at the other gives a queue. A deque keeps no order by key, so it cannot find the max or search in O(1)."
+ },
+ {
+  "node_id": "pds-queue-priority",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A priority queue is implemented with a binary heap of n items. What do insert and delete-max cost?",
+  "options": [
+   "O(1) each",
+   "O(n) each",
+   "Insert O(1), delete-max O(n)",
+   "O(log n) each"
+  ],
+  "answer": 3,
+  "explanation": "Insert sifts up and delete-max sifts down along one root-to-leaf path of a complete tree, whose height is O(log n)."
+ },
+ {
+  "node_id": "pds-queue-priority",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A priority queue is kept as an unsorted array. What do insert and delete-max cost?",
+  "options": [
+   "Insert O(1), delete-max O(n)",
+   "Insert O(n), delete-max O(1)",
+   "O(log n) each",
+   "O(1) each"
+  ],
+  "answer": 0,
+  "explanation": "Insert just appends. Delete-max must scan all items to find the largest. A sorted array is the opposite (O(n) insert, O(1) delete-max); only a heap makes both O(log n)."
+ },
+ {
+  "node_id": "pds-queue-linked",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A queue uses a singly linked list with head and tail pointers. Which choice makes both enqueue and dequeue O(1)?",
+  "options": [
+   "Dequeue at the tail, enqueue at the head",
+   "Dequeue at the head, enqueue at the tail",
+   "Both at the head",
+   "Both at the tail"
+  ],
+  "answer": 1,
+  "explanation": "Removing the head and appending after the tail are both O(1). Removing the tail needs its predecessor, which costs O(n) in a singly linked list."
+ },
+ {
+  "node_id": "pds-queue-linked",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A queue is a circular singly linked list with only a rear pointer. What do enqueue and dequeue cost?",
+  "options": [
+   "Enqueue O(1), dequeue O(n)",
+   "Enqueue O(n), dequeue O(1)",
+   "Both O(1), since front = rear->next",
+   "Both O(n)"
+  ],
+  "answer": 2,
+  "explanation": "In a circular list the front is reached from rear in one step, so one pointer suffices: insert after rear and advance it, or unlink rear->next."
+ },
+ {
+  "node_id": "pds-queue-stack-queues",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A stack is built from two queues, where push simply enqueues. With n elements, what does a pop cost?",
+  "options": [
+   "O(1)",
+   "O(log n)",
+   "O(n log n)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "explanation": "The newest element is at the rear, so n − 1 elements must be dequeued into the other queue before the last one can be removed and returned."
+ },
+ {
+  "node_id": "pds-queue-stack-queues",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Queue-from-two-stacks is amortised O(1). For the stack from two queues (pop moves n − 1 items), alternating push and pop on n items costs per pop:",
+  "options": [
+   "O(n), even amortised",
+   "O(1) amortised",
+   "O(log n)",
+   "O(1) worst case"
+  ],
+  "answer": 0,
+  "explanation": "Unlike the two-stack queue, items are moved back and forth again on every pop, so each pop costs n − 1 moves; the costly work does not spread out."
+ },
+ {
+  "node_id": "pds-trees",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many edges does a tree with n nodes have?",
+  "options": [
+   "n − 1",
+   "n",
+   "n + 1",
+   "2n"
+  ],
+  "answer": 0,
+  "explanation": "Every node except the root has exactly one edge to its parent, so there are n − 1 edges."
+ },
+ {
+  "node_id": "pds-trees",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these guarantee O(log n) worst-case search for an arbitrary key among n keys?",
+  "options": [
+   "AVL tree",
+   "BST built by inserting keys in sorted order",
+   "Binary max-heap",
+   "Red-black tree"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "AVL and red-black trees keep height O(log n). A BST built from sorted inserts is a chain (O(n)), and a heap gives no order between siblings' subtrees, so searching it is O(n)."
+ },
+ {
+  "node_id": "pds-binary-tree",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the maximum number of nodes in a binary tree of height 3 (a lone root has height 0)?",
+  "options": [
+   "8",
+   "15",
+   "16",
+   "7"
+  ],
+  "answer": 1,
+  "explanation": "Levels 0–3 hold at most 1 + 2 + 4 + 8 = 15 nodes, i.e. 2^(h+1) − 1."
+ },
+ {
+  "node_id": "pds-binary-tree",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A binary tree has 20 leaves. Which of these is determined by that alone?",
+  "options": [
+   "The total number of nodes: 39",
+   "The height: about log2 20",
+   "The number of two-child nodes: 19",
+   "The number of one-child nodes: 0"
+  ],
+  "answer": 2,
+  "explanation": "n0 = n2 + 1 always, so n2 = 19. But any number of one-child nodes can be added, so the total node count and the height are not fixed."
+ },
+ {
+  "node_id": "pds-binary-tree-leaves",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A binary tree has 9 nodes with two children. How many leaves does it have?",
+  "options": [
+   "9",
+   "8",
+   "18",
+   "10"
+  ],
+  "answer": 3,
+  "explanation": "In every binary tree n0 = n2 + 1, so there are 9 + 1 = 10 leaves."
+ },
+ {
+  "node_id": "pds-binary-tree-leaves",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A binary tree has 5 nodes with two children and 7 nodes with one child. How many nodes does it have in total?",
+  "options": [
+   "18",
+   "12",
+   "17",
+   "24"
+  ],
+  "answer": 0,
+  "explanation": "Leaves = n2 + 1 = 6, whatever the number of one-child nodes. Total = 6 + 7 + 5 = 18. Leaving out the leaves gives 12."
+ },
+ {
+  "node_id": "pds-binary-tree-max-nodes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the maximum number of nodes at level 4 of a binary tree (the root is at level 0)?",
+  "options": [
+   "31",
+   "16",
+   "15",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "Each level can at most double the previous one, so level i holds at most 2^i nodes: 2^4 = 16. 31 is the total for levels 0–4."
+ },
+ {
+  "node_id": "pds-binary-tree-max-nodes",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Suppose a tree with only a root has height 1 (height counts levels). What is the maximum number of nodes in a binary tree of height 4?",
+  "options": [
+   "31",
+   "16",
+   "15",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "Counting levels, height 4 means levels 1–4: 1 + 2 + 4 + 8 = 15 = 2^h − 1. The formula 2^(h+1) − 1 = 31 applies only when a lone root has height 0."
+ },
+ {
+  "node_id": "pds-binary-tree-min-height",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the minimum height of a binary tree with 15 nodes (a lone root has height 0)?",
+  "options": [
+   "4",
+   "2",
+   "14",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "Height 3 holds at most 15 nodes (a perfect tree) and height 2 at most 7, so the minimum is 3 = ⌈log2 16⌉ − 1."
+ },
+ {
+  "node_id": "pds-binary-tree-min-height",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A binary tree has 16 nodes (a lone root has height 0). What is the range of its possible heights?",
+  "options": [
+   "4 to 15",
+   "4 to 16",
+   "3 to 15",
+   "5 to 15"
+  ],
+  "answer": 0,
+  "explanation": "Height 3 holds at most 15 nodes, so 16 need height at least 4. A skewed chain of 16 nodes has height 15, not 16, since height counts edges."
+ },
+ {
+  "node_id": "pds-binary-tree-full-complete",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which describes a complete binary tree (in the heap sense)?",
+  "options": [
+   "Every node has 0 or 2 children",
+   "All levels full except possibly the last, which is filled from the left",
+   "All leaves are at the same depth",
+   "Every subtree's heights differ by at most 1"
+  ],
+  "answer": 1,
+  "explanation": "That is the shape a heap keeps in an array. 0 or 2 children defines a full tree; leaves all at one depth with full levels is a perfect tree."
+ },
+ {
+  "node_id": "pds-binary-tree-full-complete",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Using: full = every node has 0 or 2 children; complete = all levels full except the last, filled from the left; perfect = all levels full. Which are always true?",
+  "options": [
+   "Every complete tree is full",
+   "Every perfect tree is complete",
+   "Every full tree is complete",
+   "Every perfect tree is full"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "A perfect tree satisfies both other definitions. A complete tree can end with a lone left child (so not full), and a full tree can have leaves at uneven depths (so not complete)."
+ },
+ {
+  "node_id": "pds-binary-tree-count-trees",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many different shapes of binary tree have exactly 3 nodes?",
+  "options": [
+   "6",
+   "3",
+   "5",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "The count is the Catalan number C(6, 3)/4 = 5: two straight chains, two zig-zags, and the balanced tree."
+ },
+ {
+  "node_id": "pds-binary-tree-count-trees",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many distinct binary trees have 3 nodes labelled A, B and C, counting both shape and labels?",
+  "options": [
+   "5",
+   "6",
+   "15",
+   "30"
+  ],
+  "answer": 3,
+  "explanation": "Each of the 5 unlabelled shapes can be labelled in 3! = 6 ways, giving 5 × 6 = 30. 5 counts shapes only."
+ },
+ {
+  "node_id": "pds-binary-tree-null-links",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many null child pointers does a binary tree with 10 nodes have?",
+  "options": [
+   "11",
+   "10",
+   "9",
+   "20"
+  ],
+  "answer": 0,
+  "explanation": "There are 2 × 10 = 20 child pointers, and 9 of them are used by the 9 edges, leaving 20 − 9 = 11 null, i.e. n + 1."
+ },
+ {
+  "node_id": "pds-binary-tree-null-links",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A binary tree has n nodes, each with two child pointers. Which are true?",
+  "options": [
+   "There are 2n child pointers in all",
+   "Exactly n − 1 of them are non-null",
+   "The number of null pointers depends on the shape",
+   "Exactly n + 1 of them are null"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Every node but the root is pointed to by exactly one parent pointer, so n − 1 are used and 2n − (n − 1) = n + 1 are null, for any shape."
+ },
+ {
+  "node_id": "pds-binary-tree-k-ary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A full 3-ary tree (every internal node has exactly 3 children) has 10 internal nodes. How many leaves does it have?",
+  "options": [
+   "30",
+   "21",
+   "31",
+   "20"
+  ],
+  "answer": 1,
+  "explanation": "Leaves = (k − 1)i + 1 = 2 × 10 + 1 = 21. The total node count is 3 × 10 + 1 = 31."
+ },
+ {
+  "node_id": "pds-binary-tree-k-ary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A full 4-ary tree has 7 internal nodes. How many nodes does it have in total?",
+  "options": [
+   "22",
+   "28",
+   "29",
+   "35"
+  ],
+  "answer": 2,
+  "explanation": "Every node except the root is one of the 4 children of an internal node: total = 4 × 7 + 1 = 29. Of these, 29 − 7 = 22 are leaves."
+ },
+ {
+  "node_id": "pds-traversal",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the time to do a preorder, inorder or postorder traversal of a binary tree with n nodes?",
+  "options": [
+   "O(log n)",
+   "O(n log n)",
+   "O(n²)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "explanation": "Each node is visited once and each edge followed a constant number of times, so all three depth-first traversals are linear."
+ },
+ {
+  "node_id": "pds-traversal",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Keys are distinct. Which pair of traversals does NOT always fix a unique binary tree?",
+  "options": [
+   "Preorder and postorder",
+   "Inorder and preorder",
+   "Inorder and postorder",
+   "Inorder and level order"
+  ],
+  "answer": 0,
+  "explanation": "Inorder splits the remaining nodes into left and right subtrees. Preorder and postorder only give the root; for a node with one child they cannot tell left from right."
+ },
+ {
+  "node_id": "pds-traversal-preorder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Root A has left child B and right child C; B has children D (left) and E (right). What is the preorder?",
+  "options": [
+   "D B E A C",
+   "A B D E C",
+   "D E B C A",
+   "A B C D E"
+  ],
+  "answer": 1,
+  "explanation": "Preorder visits root, then left subtree, then right: A, then B D E, then C. D B E A C is inorder, D E B C A postorder, A B C D E level order."
+ },
+ {
+  "node_id": "pds-traversal-preorder",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a preorder traversal of a binary tree, the last node visited is always:",
+  "options": [
+   "The rightmost node",
+   "The root's right child",
+   "A leaf",
+   "The deepest node"
+  ],
+  "answer": 2,
+  "explanation": "If the last node had a child, that child would be visited after it. It need not be the rightmost node: if the root has no right child, preorder ends inside the left subtree."
+ },
+ {
+  "node_id": "pds-traversal-inorder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Root A has left child B and right child C; B has children D (left) and E (right). What is the inorder?",
+  "options": [
+   "A B D E C",
+   "D E B C A",
+   "B D E A C",
+   "D B E A C"
+  ],
+  "answer": 3,
+  "explanation": "Inorder visits left subtree, root, right subtree: D B E (the subtree of B), then A, then C."
+ },
+ {
+  "node_id": "pds-traversal-inorder",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The first node in an inorder traversal of a binary tree is always:",
+  "options": [
+   "The leftmost node, which need not be a leaf",
+   "A leaf",
+   "The root's left child",
+   "The root"
+  ],
+  "answer": 0,
+  "explanation": "Inorder starts by going left as far as possible. That node has no left child but may have a right child, so it is not always a leaf."
+ },
+ {
+  "node_id": "pds-traversal-postorder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Root A has left child B and right child C; B has children D (left) and E (right). What is the postorder?",
+  "options": [
+   "D B E A C",
+   "D E B C A",
+   "A B D E C",
+   "E D B C A"
+  ],
+  "answer": 1,
+  "explanation": "Postorder visits left subtree, right subtree, then root: D E B, then C, then A. The root always comes last."
+ },
+ {
+  "node_id": "pds-traversal-postorder",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Reversing a postorder sequence gives which traversal of the same tree?",
+  "options": [
+   "Preorder (root, left, right)",
+   "Inorder",
+   "Root, right, left (mirror preorder)",
+   "Level order"
+  ],
+  "answer": 2,
+  "explanation": "Postorder is left, right, root; reversed it becomes root, right, left. It is not ordinary preorder: for root A with children B and C, postorder B C A reversed is A C B, but preorder is A B C."
+ },
+ {
+  "node_id": "pds-traversal-level",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which data structure does a level-order traversal use?",
+  "options": [
+   "A stack",
+   "A priority queue",
+   "Recursion alone",
+   "A queue"
+  ],
+  "answer": 3,
+  "explanation": "Level order is BFS on the tree: dequeue a node, visit it, enqueue its children left to right, so nodes leave level by level."
+ },
+ {
+  "node_id": "pds-traversal-level",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Root A has children B and C; B has children D and E; C has only a right child F. What is the level order?",
+  "options": [
+   "A B C D E F",
+   "A B D E C F",
+   "D E B F C A",
+   "A C B F E D"
+  ],
+  "answer": 0,
+  "explanation": "Level order goes level by level from the left: A; B, C; D, E, F. A B D E C F is the preorder, which goes deep before wide."
+ },
+ {
+  "node_id": "pds-traversal-reconstruct",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Preorder is A B D E C F and inorder is D B E A F C. Where is F?",
+  "options": [
+   "F is C's right child",
+   "F is C's left child",
+   "F is E's right child",
+   "F is B's right child"
+  ],
+  "answer": 1,
+  "explanation": "A is the root; inorder puts D B E left of A and F C right. In that right part preorder lists C first, so C is its root, and F lies before C in inorder, so F is C's left child."
+ },
+ {
+  "node_id": "pds-traversal-reconstruct",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A binary tree has preorder A B and postorder B A. How many binary trees fit?",
+  "options": [
+   "1",
+   "0",
+   "2",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "A is the root and B its only child, but B could be the left or the right child: both give preorder A B and postorder B A. Inorder would settle it."
+ },
+ {
+  "node_id": "pds-traversal-expr-tree",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the expression tree for (a + b) * c, which node is the root?",
+  "options": [
+   "+",
+   "a",
+   "c",
+   "*"
+  ],
+  "answer": 3,
+  "explanation": "The operator applied last is at the root. The + is done first inside the parentheses, so it is the left child of *, with c as the right child."
+ },
+ {
+  "node_id": "pds-traversal-expr-tree",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which traversal of an expression tree may need parentheses added to keep the expression's meaning?",
+  "options": [
+   "Inorder",
+   "Preorder",
+   "Postorder",
+   "Level order"
+  ],
+  "answer": 0,
+  "explanation": "Preorder and postorder give prefix and postfix, which are never ambiguous. Inorder gives infix: for (a + b) * c it prints a + b * c unless parentheses are added."
+ },
+ {
+  "node_id": "pds-bst",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the worst-case time to search a BST with n nodes (no balancing)?",
+  "options": [
+   "O(log n)",
+   "O(n)",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "answer": 1,
+  "explanation": "Search costs O(height). An unbalanced BST, e.g. from sorted inserts, can be a chain of height n − 1."
+ },
+ {
+  "node_id": "pds-bst",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of every binary search tree with distinct keys?",
+  "options": [
+   "Its inorder traversal is sorted",
+   "Its minimum key is always at a leaf",
+   "Its minimum is the leftmost node",
+   "Its height is O(log n)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The minimum is reached by going left until there is no left child, but that node may still have a right child, so it need not be a leaf. Height is O(log n) only if balanced."
+ },
+ {
+  "node_id": "pds-bst-property",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a BST with distinct keys, where is the largest key?",
+  "options": [
+   "At the root",
+   "At the deepest leaf",
+   "At the rightmost node (follow right links from the root)",
+   "At the last leaf on the bottom level"
+  ],
+  "answer": 2,
+  "explanation": "Every key in a right subtree is larger, so the maximum is found by going right until there is no right child. That node may have a left child."
+ },
+ {
+  "node_id": "pds-bst-property",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Root 10 has left child 5 and right child 15; 5 has a right child 12. Is this a BST?",
+  "options": [
+   "Yes: every node lies between its two children",
+   "No: 15 must be a left child",
+   "Yes: the keys are all distinct",
+   "No: 12 is in 10's left subtree but larger than 10"
+  ],
+  "answer": 3,
+  "explanation": "The BST rule applies to whole subtrees, not just children. 12 > 5 is fine locally, but everything in 10's left subtree must be less than 10."
+ },
+ {
+  "node_id": "pds-bst-search",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "50, 30, 70, 20, 40 are inserted in that order into an empty BST. Where does 40 go?",
+  "options": [
+   "Right child of 30",
+   "Left child of 70",
+   "Right child of 20",
+   "Left child of 50"
+  ],
+  "answer": 0,
+  "explanation": "40 < 50 goes left to 30; 40 > 30 goes right, where the link is null, so 40 becomes 30's right child."
+ },
+ {
+  "node_id": "pds-bst-search",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A BST is searched for 60. Which sequence of visited keys is impossible?",
+  "options": [
+   "50, 80, 55, 70, 60",
+   "90, 40, 80, 30, 60",
+   "40, 90, 50, 70, 60",
+   "100, 20, 75, 65, 60"
+  ],
+  "answer": 1,
+  "explanation": "After 40 the search went right, so every later key must exceed 40; 30 cannot appear. The other sequences keep every key inside the shrinking interval."
+ },
+ {
+  "node_id": "pds-bst-delete",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In standard BST deletion, a node with two children is replaced by which key?",
+  "options": [
+   "Its left child's key",
+   "Its parent's key",
+   "Its inorder successor, the smallest key in its right subtree",
+   "The largest key in its right subtree"
+  ],
+  "answer": 2,
+  "explanation": "The inorder successor (or the inorder predecessor) keeps the BST order: it is larger than everything on the left and smaller than the rest on the right."
+ },
+ {
+  "node_id": "pds-bst-delete",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When a node with two children is deleted, its inorder successor S is removed from its old position. How many children can S have there?",
+  "options": [
+   "Exactly two",
+   "Always none",
+   "At most one, a left child",
+   "At most one, a right child"
+  ],
+  "answer": 3,
+  "explanation": "S is the leftmost node of the right subtree, so it has no left child; it may have a right child, which simply takes S's place."
+ },
+ {
+  "node_id": "pds-bst-height",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Keys 1, 2, …, n are inserted in sorted order into an empty BST. What is its height (a lone root has height 0)?",
+  "options": [
+   "n − 1",
+   "⌊log2 n⌋",
+   "n",
+   "n/2"
+  ],
+  "answer": 0,
+  "explanation": "Every new key is larger than all earlier ones, so it goes right each time, building a chain of n nodes, height n − 1."
+ },
+ {
+  "node_id": "pds-bst-height",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which insertion orders of the keys 1–7 give a BST of height 6 (a lone root has height 0)?",
+  "options": [
+   "1, 2, 3, 4, 5, 6, 7",
+   "7, 6, 5, 4, 3, 2, 1",
+   "4, 1, 2, 3, 5, 6, 7",
+   "1, 7, 2, 6, 3, 5, 4"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Height 6 needs a chain. Sorted and reverse-sorted orders give one; so does the zig-zag 1, 7, 2, 6, 3, 5, 4, where each key falls under the last. Order 4, 1, 2, 3, 5, 6, 7 gives height 3."
+ },
+ {
+  "node_id": "pds-bst-count-bsts",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many different BSTs can be built from 3 distinct keys?",
+  "options": [
+   "6",
+   "5",
+   "3",
+   "1"
+  ],
+  "answer": 1,
+  "explanation": "The number of BSTs on n distinct keys is the Catalan number C(2n, n)/(n + 1); for n = 3 that is 20/4 = 5."
+ },
+ {
+  "node_id": "pds-bst-count-bsts",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The 6 insertion orders of keys 1, 2, 3 produce only 5 different BSTs. Which two orders give the same tree?",
+  "options": [
+   "1, 2, 3 and 3, 2, 1",
+   "1, 3, 2 and 3, 1, 2",
+   "2, 1, 3 and 2, 3, 1",
+   "2, 1, 3 and 1, 2, 3"
+  ],
+  "answer": 2,
+  "explanation": "With 2 first, 1 goes left and 3 goes right whatever their order, giving the same balanced tree. Each of the other orders gives a distinct chain."
+ },
+ {
+  "node_id": "pds-bst-from-preorder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A BST has preorder 30, 20, 10, 25, 40. What is its postorder?",
+  "options": [
+   "10 20 25 40 30",
+   "25 10 20 40 30",
+   "10 25 40 20 30",
+   "10 25 20 40 30"
+  ],
+  "answer": 3,
+  "explanation": "Root 30; keys below 30 (20, 10, 25) form the left subtree with root 20, children 10 and 25; 40 is the right child. Postorder: 10 25 20, then 40, then 30."
+ },
+ {
+  "node_id": "pds-bst-from-preorder",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Keys are distinct. Which single traversal does NOT determine a BST?",
+  "options": [
+   "Inorder",
+   "Preorder",
+   "Postorder",
+   "Level order"
+  ],
+  "answer": 0,
+  "explanation": "The inorder of any BST is just the sorted keys, so every BST on those keys shares it. Preorder, postorder or level order, together with the known inorder, fix the tree."
+ },
+ {
+  "node_id": "pds-bst-succ-pred",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a BST, node x has a right subtree. Where is x's inorder successor?",
+  "options": [
+   "x's right child",
+   "The leftmost node of x's right subtree",
+   "The rightmost node of x's left subtree",
+   "x's parent"
+  ],
+  "answer": 1,
+  "explanation": "The successor is the smallest key larger than x, which is the minimum of the right subtree: go right once, then left as far as possible."
+ },
+ {
+  "node_id": "pds-bst-succ-pred",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "50, 30, 70, 20, 40 are inserted into an empty BST. What is the inorder successor of 40?",
+  "options": [
+   "30",
+   "70",
+   "50",
+   "40 has none"
+  ],
+  "answer": 2,
+  "explanation": "40 is a leaf with no right subtree, so climb to the nearest ancestor whose left subtree holds 40: that is 50. The parent 30 is smaller than 40."
+ },
+ {
+  "node_id": "pds-avl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the worst-case time for search, insert and delete in an AVL tree with n nodes?",
+  "options": [
+   "O(n)",
+   "O(1)",
+   "O(n log n)",
+   "O(log n)"
+  ],
+  "answer": 3,
+  "explanation": "The AVL balance condition keeps the height O(log n), and each operation walks one root-to-leaf path plus O(1) work per rotation."
+ },
+ {
+  "node_id": "pds-avl",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true?",
+  "options": [
+   "Every AVL tree is a complete binary tree",
+   "Every AVL tree is a BST",
+   "A BST shaped as a complete binary tree satisfies the AVL condition",
+   "An AVL tree with n nodes has height O(log n)"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "In a complete tree the subtree heights at any node differ by at most 1, so it is AVL-balanced. The converse fails: AVL trees can have gaps on any level, so they need not be complete."
+ },
+ {
+  "node_id": "pds-avl-balance",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which values may the balance factor height(left) − height(right) take at a node of an AVL tree?",
+  "options": [
+   "−1, 0 or 1",
+   "0 only",
+   "−2 to 2",
+   "0 or 1"
+  ],
+  "answer": 0,
+  "explanation": "AVL allows subtree heights to differ by at most one in either direction. A factor of ±2 triggers a rotation."
+ },
+ {
+  "node_id": "pds-avl-balance",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Three nodes form a chain: the root, its left child, and that child's left child. What is the balance factor at the root?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "answer": 1,
+  "explanation": "The root's left subtree has height 1 (two nodes) and its right subtree is empty (height −1), so the factor is 2. Counting heights by levels instead gives 2 − 0 = 2 as well."
+ },
+ {
+  "node_id": "pds-avl-ll-rr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "30, 20, 10 are inserted into an empty AVL tree. How is the tree rebalanced?",
+  "options": [
+   "Left rotation at 30; 20 becomes the root",
+   "Left-right double rotation; 10 becomes the root",
+   "Right rotation at 30; 20 becomes the root",
+   "No rotation is needed"
+  ],
+  "answer": 2,
+  "explanation": "Inserting 10 into the left subtree of 30's left child is the LL case. A single right rotation at 30 lifts 20 to the root with children 10 and 30."
+ },
+ {
+  "node_id": "pds-avl-ll-rr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "10, 20, 30 are inserted into an empty AVL tree. Which case is it and how is it fixed?",
+  "options": [
+   "RR case, fixed by a single right rotation",
+   "LL case, fixed by a single left rotation",
+   "RL case, fixed by a double rotation",
+   "RR case, fixed by a single left rotation"
+  ],
+  "answer": 3,
+  "explanation": "The new key lands in the right subtree of the right child: RR. The fix rotates the other way, a left rotation at 10, making 20 the root."
+ },
+ {
+  "node_id": "pds-avl-lr-rl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "30, 10, 20 are inserted into an empty AVL tree. Which key is the root after rebalancing?",
+  "options": [
+   "20",
+   "10",
+   "30",
+   "The tree needs no rebalancing"
+  ],
+  "answer": 0,
+  "explanation": "20 lands in the right subtree of 30's left child: the LR case. A left rotation at 10 then a right rotation at 30 lifts 20 to the root."
+ },
+ {
+  "node_id": "pds-avl-lr-rl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "After inserting 30, 10, 20 (the LR case), what happens if only a single right rotation at 30 is applied?",
+  "options": [
+   "The tree is balanced with 20 as root",
+   "10 becomes root, 30 its right child, 20 under 30: still unbalanced",
+   "The tree is balanced with 10 as root",
+   "30 stays the root and the tree is balanced"
+  ],
+  "answer": 1,
+  "explanation": "A single rotation only fixes the outer cases. Here it turns LR into its mirror RL: 10 → 30 → 20 on the right, with balance factor −2 at 10. The double rotation is needed."
+ },
+ {
+  "node_id": "pds-avl-min-nodes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the minimum number of nodes in an AVL tree of height 3 (a lone node has height 0)?",
+  "options": [
+   "8",
+   "15",
+   "7",
+   "5"
+  ],
+  "answer": 2,
+  "explanation": "N(h) = N(h − 1) + N(h − 2) + 1 with N(0) = 1, N(1) = 2: N(2) = 4, N(3) = 7."
+ },
+ {
+  "node_id": "pds-avl-min-nodes",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "If a lone node is said to have height 1, what is the minimum number of nodes in an AVL tree of height 3?",
+  "options": [
+   "7",
+   "3",
+   "5",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "Under this convention N(1) = 1, N(2) = 2, N(3) = N(2) + N(1) + 1 = 4. The answer 7 is for height 3 when a lone node has height 0."
+ },
+ {
+  "node_id": "pds-avl-max-height",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the maximum height of an AVL tree with n nodes, roughly?",
+  "options": [
+   "About 1.44 log2 n",
+   "⌊log2 n⌋, as for a complete tree",
+   "About 2 log2 n",
+   "About n/2"
+  ],
+  "answer": 0,
+  "explanation": "The sparsest AVL trees grow like Fibonacci numbers, which bounds the height by about 1.44 log2 n: more than a complete tree, but still O(log n)."
+ },
+ {
+  "node_id": "pds-avl-max-height",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the maximum height of an AVL tree with 7 nodes (a lone node has height 0)?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "6"
+  ],
+  "answer": 1,
+  "explanation": "Minimum nodes for heights 0–4 are 1, 2, 4, 7, 12. Seven nodes allow height 3 but not 4. Height 2 is the minimum height (a perfect tree), not the maximum."
+ },
+ {
+  "node_id": "pds-avl-cost",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "After an insertion into an AVL tree, how many rebalancing steps are needed at most (a double rotation counts as one)?",
+  "options": [
+   "One rotation per level, O(log n)",
+   "None; insertion never unbalances",
+   "One single or double rotation",
+   "Two double rotations"
+  ],
+  "answer": 2,
+  "explanation": "The rotation at the lowest unbalanced node restores that subtree to its height before the insert, so no ancestor stays unbalanced."
+ },
+ {
+  "node_id": "pds-avl-cost",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "After a deletion from an AVL tree, how many nodes may need a rotation?",
+  "options": [
+   "At most one, as with insertion",
+   "None; deletion never unbalances",
+   "Up to O(n)",
+   "Up to O(log n), along the path to the root"
+  ],
+  "answer": 3,
+  "explanation": "A rotation after deletion can shrink the subtree's height, passing the imbalance upward, so rotations may be needed at every level, unlike insertion."
+ },
+ {
+  "node_id": "pds-heap",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Where is the largest key in a binary max-heap?",
+  "options": [
+   "At the root (index 0 or 1 in the array)",
+   "At the last array position",
+   "At a leaf",
+   "At the root's right child"
+  ],
+  "answer": 0,
+  "explanation": "The max-heap property makes every parent at least as large as its children, so the maximum is at the root."
+ },
+ {
+  "node_id": "pds-heap",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are true of a binary max-heap with n keys?",
+  "options": [
+   "Build-heap takes O(n)",
+   "Searching for an arbitrary key takes O(log n)",
+   "Its shape is a complete binary tree",
+   "Its inorder traversal is sorted"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "A heap orders parent over child only, not left against right, so search is O(n) and inorder is not sorted. Bottom-up build is O(n), and the shape is always complete."
+ },
+ {
+  "node_id": "pds-heap-array",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a heap stored in an array from index 1, which indices hold the children of the node at index 5?",
+  "options": [
+   "11 and 12",
+   "10 and 11",
+   "9 and 10",
+   "6 and 7"
+  ],
+  "answer": 1,
+  "explanation": "With 1-based indexing the children of i are 2i and 2i + 1: 10 and 11. The parent of i is ⌊i/2⌋."
+ },
+ {
+  "node_id": "pds-heap-array",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a heap stored in an array from index 0, what is the parent of index 6?",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "5"
+  ],
+  "answer": 2,
+  "explanation": "0-based: parent of i is ⌊(i − 1)/2⌋ = ⌊5/2⌋ = 2, and the children of 2 are 5 and 6. ⌊6/2⌋ = 3 uses the 1-based formula on 0-based indices."
+ },
+ {
+  "node_id": "pds-heap-insert",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Max-heap array [50, 30, 40, 10, 20]. 45 is inserted. What is the array after insertion?",
+  "options": [
+   "[50, 45, 40, 10, 20, 30]",
+   "[45, 30, 50, 10, 20, 40]",
+   "[50, 30, 40, 10, 20, 45]",
+   "[50, 30, 45, 10, 20, 40]"
+  ],
+  "answer": 3,
+  "explanation": "45 goes to index 5, whose parent is index 2 (40). 45 > 40, so they swap; the new parent is 50 at index 0, which is larger, so it stops."
+ },
+ {
+  "node_id": "pds-heap-insert",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A max-heap holds 15 keys (a perfect tree of height 3). A 16th key is inserted. At most how many swaps can sift-up make?",
+  "options": [
+   "4",
+   "3",
+   "15",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "The 16th key starts a new level, depth 4, so it can climb 4 levels to the root. The old height 3 undercounts by one."
+ },
+ {
+  "node_id": "pds-heap-delete",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Max-heap array [50, 30, 40, 10, 20]. What is the array after one delete-max?",
+  "options": [
+   "[40, 20, 30, 10]",
+   "[40, 30, 20, 10]",
+   "[30, 20, 40, 10]",
+   "[40, 30, 10, 20]"
+  ],
+  "answer": 1,
+  "explanation": "The last key 20 moves to the root: [20, 30, 40, 10]. Its larger child is 40, so they swap: [40, 30, 20, 10]. 20 has no children left, so it stops."
+ },
+ {
+  "node_id": "pds-heap-delete",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "During sift-down in a max-heap, a node holding 5 has children 8 (left) and 12 (right). Which does 5 swap with?",
+  "options": [
+   "8, the left child",
+   "8, the first child larger than 5",
+   "12, the larger child",
+   "Neither; it swaps with the last leaf"
+  ],
+  "answer": 2,
+  "explanation": "Swapping with 8 would put 8 above 12, breaking the heap property. Swapping with the larger child keeps the new parent at least as large as both children."
+ },
+ {
+  "node_id": "pds-heap-build",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the worst-case time to build a binary heap from n keys bottom-up (heapify from the last internal node)?",
+  "options": [
+   "O(n log n)",
+   "O(log n)",
+   "O(n²)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "explanation": "Most nodes are near the bottom and sift down only a little: the sum of heights is O(n), so bottom-up build is linear."
+ },
+ {
+  "node_id": "pds-heap-build",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Building a heap by n successive inserts versus bottom-up heapify: what are the worst-case costs?",
+  "options": [
+   "O(n log n) versus O(n)",
+   "Both O(n)",
+   "Both O(n log n)",
+   "O(n) versus O(n log n)"
+  ],
+  "answer": 0,
+  "explanation": "Each insert may sift up O(log n) levels, and most keys sit deep, so repeated inserts cost O(n log n). Bottom-up heapify sifts down from small heights and totals O(n)."
+ },
+ {
+  "node_id": "pds-heap-min-in-max",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a max-heap of distinct keys, where must the minimum key be?",
+  "options": [
+   "At the last array position",
+   "At a leaf",
+   "At the root's left child",
+   "At depth 1"
+  ],
+  "answer": 1,
+  "explanation": "An internal node is larger than its children, so it cannot be the minimum. The minimum can be at any leaf, not necessarily the last position."
+ },
+ {
+  "node_id": "pds-heap-min-in-max",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the worst-case time to find the minimum key in a max-heap of n keys?",
+  "options": [
+   "O(log n)",
+   "O(1)",
+   "O(n)",
+   "O(n log n)"
+  ],
+  "answer": 2,
+  "explanation": "The minimum may be any of the about n/2 leaves, which have no order among themselves, so all must be checked: O(n). The heap only speeds up finding the maximum."
+ },
+ {
+  "node_id": "pds-heap-kth",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does it cost to find the k largest keys of a max-heap with n keys by doing k delete-max operations?",
+  "options": [
+   "O(k)",
+   "O(n log k)",
+   "O(n)",
+   "O(k log n)"
+  ],
+  "answer": 3,
+  "explanation": "Each delete-max is O(log n), and k of them are done one after another."
+ },
+ {
+  "node_id": "pds-heap-kth",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a max-heap of distinct keys (root at depth 0), where can the 3rd largest key be?",
+  "options": [
+   "At depth 1 or 2",
+   "Only at depth 2",
+   "Only at depth 1",
+   "At any depth"
+  ],
+  "answer": 0,
+  "explanation": "Every ancestor of a key is larger, so the 3rd largest has at most 2 ancestors: depth ≤ 2. It cannot be the root. It could be the root's other child or a child of the 2nd largest."
+ },
+ {
+  "node_id": "pds-heap-d-ary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a 3-ary heap stored from index 0, which indices hold the children of index 2?",
+  "options": [
+   "6, 7 and 8",
+   "7, 8 and 9",
+   "5, 6 and 7",
+   "4, 5 and 6"
+  ],
+  "answer": 1,
+  "explanation": "Children of i are d·i + 1 … d·i + d: 3 × 2 + 1 = 7 up to 3 × 2 + 3 = 9."
+ },
+ {
+  "node_id": "pds-heap-d-ary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What happens when the number of children d of a d-ary heap is increased?",
+  "options": [
+   "Both insert and delete-max get cheaper",
+   "Insert gets costlier and delete-max cheaper",
+   "Insert gets cheaper, but each delete-max level costs more comparisons",
+   "Neither changes; the height stays log2 n"
+  ],
+  "answer": 2,
+  "explanation": "Height falls to log_d n, so sift-up (insert) is O(log_d n). Sift-down must find the largest of d children at each level: O(d log_d n)."
+ },
+ {
+  "node_id": "pds-hashing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A hash table has m slots and holds n keys. What is its load factor α?",
+  "options": [
+   "n/m, the average number of keys per slot",
+   "m/n",
+   "n − m",
+   "n × m"
+  ],
+  "answer": 0,
+  "explanation": "α = n/m. It drives the expected cost: about 1 + α for chaining and about 1/(1 − α) probes for an unsuccessful search with open addressing."
+ },
+ {
+  "node_id": "pds-hashing",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about hashing are true?",
+  "options": [
+   "With chaining, α can exceed 1",
+   "With open addressing, α ≤ 1",
+   "Chaining needs at least n slots for n keys",
+   "Linear probing suffers from primary clustering"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Chains can hold any number of keys, so chaining works even when n > m. Open addressing stores every key in its own slot, so n ≤ m. Linear probing builds long runs (primary clusters)."
+ },
+ {
+  "node_id": "pds-hashing-functions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For the division method h(k) = k mod m, which kind of m is usually recommended?",
+  "options": [
+   "A power of 2, such as 1024",
+   "A prime not close to a power of 2",
+   "Any even number",
+   "A multiple of 10"
+  ],
+  "answer": 1,
+  "explanation": "A prime m makes h depend on all the bits of k and avoids patterns in the keys. Powers of 2 (and of 10) keep only the low-order bits or digits."
+ },
+ {
+  "node_id": "pds-hashing-functions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With h(k) = k mod 16, what does the hash value depend on?",
+  "options": [
+   "All the bits of k",
+   "Only the highest 4 bits of k",
+   "Only the lowest 4 bits of k",
+   "The number of 1-bits in k"
+  ],
+  "answer": 2,
+  "explanation": "k mod 2^4 is just the last 4 bits of k, so keys differing only in higher bits all collide. This is why m = 2^p is a poor choice for the division method."
+ },
+ {
+  "node_id": "pds-hashing-chaining",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With chaining and simple uniform hashing (n keys, m slots), what is the expected time of an unsuccessful search?",
+  "options": [
+   "Θ(1/(1 − α))",
+   "Θ(log n)",
+   "Θ(n)",
+   "Θ(1 + α)"
+  ],
+  "answer": 3,
+  "explanation": "The key hashes to a slot whose chain has expected length α = n/m, and the whole chain is scanned: Θ(1 + α). 1/(1 − α) is the open-addressing figure."
+ },
+ {
+  "node_id": "pds-hashing-chaining",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A table uses chaining with m = 100 slots and n = 50 keys. What is the worst-case search time?",
+  "options": [
+   "Θ(n): all keys may hash to one slot",
+   "Θ(1), since α < 1",
+   "Θ(log n)",
+   "Θ(α)"
+  ],
+  "answer": 0,
+  "explanation": "A low load factor only bounds the expected cost. In the worst case every key lands in the same chain, and a search scans all n of them."
+ },
+ {
+  "node_id": "pds-hashing-linear",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "m = 10, h(k) = k mod 10, linear probing. 12, 22 and 32 are inserted in that order into an empty table. Where does 32 go?",
+  "options": [
+   "Slot 2",
+   "Slot 4",
+   "Slot 3",
+   "Slot 5"
+  ],
+  "answer": 1,
+  "explanation": "12 takes slot 2. 22 hashes to 2, which is taken, so it goes to 3. 32 hashes to 2, finds 2 and 3 taken, and goes to 4."
+ },
+ {
+  "node_id": "pds-hashing-linear",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Linear probing, m = 10, slots 2, 3 and 4 are occupied and the rest empty. With uniform hashing, what is the probability that the next key goes to slot 5?",
+  "options": [
+   "0.1",
+   "0.3",
+   "0.4",
+   "0.5"
+  ],
+  "answer": 2,
+  "explanation": "A key lands in slot 5 if it hashes to 2, 3, 4 or 5: 4 of 10 slots. This is primary clustering: the slot after a run of length L fills with probability (L + 1)/m."
+ },
+ {
+  "node_id": "pds-hashing-quadratic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "m = 7, h(k) = k mod 7, probe i goes to (h(k) + i²) mod 7. 3, 10 and 17 are inserted in that order into an empty table. Where does 17 go?",
+  "options": [
+   "Slot 5",
+   "Slot 4",
+   "Slot 6",
+   "Slot 0"
+  ],
+  "answer": 3,
+  "explanation": "All three hash to 3. 3 takes slot 3; 10 tries 3, then 3 + 1 = 4. 17 tries 3, 4, then 3 + 4 = 7 mod 7 = 0, which is free."
+ },
+ {
+  "node_id": "pds-hashing-quadratic",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Quadratic probing avoids primary clustering. Which problem remains?",
+  "options": [
+   "Secondary clustering: keys with the same home slot share one probe sequence",
+   "Primary clustering, unchanged",
+   "Keys with different home slots share one probe sequence",
+   "No clustering of any kind remains"
+  ],
+  "answer": 0,
+  "explanation": "The probe sequence depends only on h(k), so keys that collide at the home slot keep colliding. Double hashing fixes this by making the step size depend on the key."
+ },
+ {
+  "node_id": "pds-hashing-double",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In double hashing, which slot is examined on probe i (i = 0, 1, 2, …)?",
+  "options": [
+   "(h1(k) + i) mod m",
+   "(h1(k) + i·h2(k)) mod m",
+   "(h1(k) + i²) mod m",
+   "(h1(k) · h2(k) + i) mod m"
+  ],
+  "answer": 1,
+  "explanation": "A second hash function sets the step size, so keys with the same h1 usually follow different sequences. h1 + i is linear probing and h1 + i² quadratic."
+ },
+ {
+  "node_id": "pds-hashing-double",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Double hashing uses (h1(k) + i·h2(k)) mod m. Which requirements or good practices apply?",
+  "options": [
+   "h2(k) must never be 0",
+   "h2 should equal h1",
+   "h2(k) should be coprime to m so every slot can be probed",
+   "m a power of 2 with h2(k) always even"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "If h2(k) = 0 the key probes one slot forever. If h2(k) shares a factor with m, only part of the table is reached; even steps with m = 2^p visit at most half the slots."
+ },
+ {
+  "node_id": "pds-hashing-expected",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Open addressing with uniform hashing and load factor α = 0.5. About how many probes does an unsuccessful search take?",
+  "answer": 2,
+  "explanation": "The expected number of probes is 1/(1 − α) = 1/(1 − 0.5) = 2."
+ },
+ {
+  "node_id": "pds-hashing-expected",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Open addressing with uniform hashing. α rises from 0.5 to 0.9. About how many probes does an unsuccessful search now take?",
+  "options": [
+   "About 1.8",
+   "About 3",
+   "About 10",
+   "About 9"
+  ],
+  "answer": 2,
+  "explanation": "1/(1 − 0.9) = 10, five times the 2 probes at α = 0.5. The cost grows sharply, not in proportion to α, as the table nears full."
+ },
+ {
+  "node_id": "pds-hashing-deletion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In open addressing, why is a deleted slot marked (a tombstone) instead of simply emptied?",
+  "options": [
+   "To save memory",
+   "So chains can be shortened",
+   "Because the hash function changes after deletion",
+   "An empty slot would stop later searches before keys placed past it"
+  ],
+  "answer": 3,
+  "explanation": "A search stops at the first empty slot. If a slot in the middle of a probe sequence were emptied, keys inserted further along it would become unreachable."
+ },
+ {
+  "node_id": "pds-hashing-deletion",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Linear probing: a slot is marked DELETED (a tombstone). Which are true?",
+  "options": [
+   "A search continues past it",
+   "A search stops there as if the slot were empty",
+   "Tables with chaining need the same marks",
+   "An insertion may reuse it"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Searches skip tombstones so keys further along are still found, and inserts may store a new key there. Chaining just unlinks the node from its list; no marks are needed."
+ },
+ {
+  "node_id": "pds-hashing-collisions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two keys are hashed independently and uniformly into 10 slots. What is the probability that they collide?",
+  "options": [
+   "0.1",
+   "0.01",
+   "0.2",
+   "0.5"
+  ],
+  "answer": 0,
+  "explanation": "Whatever slot the first key takes, the second lands in the same one with probability 1/10."
+ },
+ {
+  "node_id": "pds-hashing-collisions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two keys are hashed independently and uniformly into 4 slots. What is the expected number of empty slots?",
+  "options": [
+   "2",
+   "2.25",
+   "2.5",
+   "1.75"
+  ],
+  "answer": 1,
+  "explanation": "Each slot stays empty with probability (3/4)² = 9/16, so the expectation is 4 × 9/16 = 2.25. The answer 2 assumes the keys never collide."
+ }
+]

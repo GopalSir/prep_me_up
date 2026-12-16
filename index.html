@@ -1,95 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#111113" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>GATE CSE 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=202612160736" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="description" content="GATE CSE 2027 practice as a map: every concept is a tile you light up by answering quick questions on your phone.">
+  <title>GATE Island · GATE CSE 2027</title>
+  <link rel="stylesheet" href="style.css?v=202612161645">
 </head>
 <body>
-  <header id="topbar">
-    <div class="top-row">
-      <h1 id="subject"></h1>
+  <canvas id="map" aria-label="Map of GATE CSE concepts. Tap a tile to answer its questions."></canvas>
+
+  <header id="top">
+    <div class="brand">GATE Island</div>
+    <div class="stats">
+      <span id="stat-lit" title="Concepts lit up">0 / 0</span>
+      <span id="stat-streak" title="Days in a row with a correct answer">0 day streak</span>
     </div>
-    <nav id="crumbs" aria-label="Path"></nav>
   </header>
 
-  <main id="stage" tabindex="0" aria-label="Concept map">
-    <div id="world">
-      <svg id="edges" aria-hidden="true"></svg>
-    </div>
-  </main>
+  <button id="recenter" class="fab" type="button" aria-label="Show the whole map" title="Show the whole map">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
 
-  <!-- one-time hint, shown on the first layer -->
-  <aside id="tab-hint" hidden role="status" aria-live="polite">
-    <div class="tab-hint-row">
-      <span class="label">Questions</span>
-      <button id="tab-hint-close" class="close-x" aria-label="Dismiss">×</button>
-    </div>
-    <p id="tab-hint-text"></p>
-    <div class="tab-hint-steps"><span>Easy</span><span>Medium</span><span>Hard</span><span>Hide</span></div>
-  </aside>
+  <section id="sheet" class="sheet" hidden aria-live="polite"></section>
+  <section id="panel" class="panel" hidden></section>
 
-  <!-- keyboard: one-line status -->
-  <footer id="status">
-    <span><kbd>↵</kbd> open</span>
-    <span><kbd>←</kbd><kbd>→</kbd> siblings</span>
-    <span><kbd>↑</kbd> parent</span>
-    <span><kbd>Tab</kbd> question</span>
-    <span><kbd>1</kbd>–<kbd>4</kbd> answer</span>
-    <span class="push" id="status-progress"></span>
-  </footer>
-
-  <!-- touch: docked controls (swipes also work) -->
-  <nav id="controls" aria-label="Navigation">
-    <button id="btn-prev" aria-label="Previous sibling">
-      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <button id="btn-up" aria-label="Parent">
-      <svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
-    </button>
-    <button id="btn-go" class="primary">Open</button>
-    <button id="btn-q" class="q-btn" aria-label="Show question">Q</button>
-    <button id="btn-next" aria-label="Next sibling">
-      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
+  <nav id="tabs" aria-label="Sections">
+    <button type="button" data-tab="island" class="on">Island</button>
+    <button type="button" data-tab="solve">Solve</button>
+    <button type="button" data-tab="recall">Recall<span class="dot" hidden></span></button>
+    <button type="button" data-tab="challenge">Challenge</button>
   </nav>
 
-  <!-- recall: 2 questions from the last 48 hours, before the map on a new day -->
-  <div id="recall" hidden role="dialog" aria-modal="true" aria-labelledby="recall-title">
-    <div class="recall-shell">
-      <div class="recall-head">
-        <span class="label">Recall</span>
-        <span id="recall-count" class="mono-dim"></span>
-        <button id="recall-close" class="close-x" aria-label="Close recall">×</button>
-      </div>
-      <h2 id="recall-title"></h2>
-      <div id="recall-node" class="recall-node"></div>
-      <div id="recall-body"></div>
-      <div class="recall-actions">
-        <button id="recall-next" class="btn-solid" disabled>Next</button>
-      </div>
-    </div>
-  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="crash" hidden><b>Something broke.</b> Reload the page. <span></span></div>
 
-  <!-- loading / empty / error -->
-  <div id="state" data-kind="loading" role="status" aria-live="polite">
-    <div class="state-box">
-      <div class="label">Loading</div>
-      <h2>Fetching subject data</h2>
-      <p>Reading <code>data.js</code> and saved progress.</p>
-      <div class="loading-bar"><span></span></div>
-    </div>
-  </div>
-
-  <script src="data.js?v=202612160736" onerror="window.__dataLoadError = true"></script>
-  <script src="app.js?v=202612160736"></script>
+  <script src="data.js?v=202612161645"></script>
+  <script src="vendor/qrcode.js?v=202612161645"></script>
+  <script src="app.js?v=202612161645"></script>
 </body>
 </html>

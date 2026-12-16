@@ -1,0 +1,2120 @@
+[
+ {
+  "node_id": "cn-network",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which layer moves packets from a source host to a destination host across many interconnected networks, choosing routes on the way?",
+  "options": [
+   "Network layer",
+   "Data link layer",
+   "Transport layer",
+   "Session layer"
+  ],
+  "answer": 0,
+  "explanation": "The network layer (IP) does host-to-host delivery across networks: addressing plus routing and forwarding. The data link layer works only within one link; the transport layer works end to end between processes."
+ },
+ {
+  "node_id": "cn-network",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about the service the IPv4 network layer gives are true?",
+  "options": [
+   "It delivers data to a process using port numbers",
+   "It is best effort: datagrams may be lost or reordered",
+   "It is connectionless: no setup before sending",
+   "It guarantees in-order delivery of datagrams"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "IP is a connectionless, best-effort service with no delivery or ordering guarantee. Ordering and reliability come from TCP, and port-based process-to-process delivery is the transport layer's job, not IP's."
+ },
+ {
+  "node_id": "cn-ip-addressing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many total IPv4 addresses (including network and broadcast) does a /20 block contain?",
+  "options": [
+   "2048",
+   "4096",
+   "1024",
+   "4094"
+  ],
+  "answer": 1,
+  "explanation": "A /20 leaves 32 − 20 = 12 host bits, so the block has 2^12 = 4096 addresses. 4094 would be the usable host count after removing the network and broadcast addresses."
+ },
+ {
+  "node_id": "cn-ip-addressing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A router is attached to three different networks. In IPv4, what is an IP address actually assigned to?",
+  "options": [
+   "The router as a whole, so it has one",
+   "Each running process on the router",
+   "Each network interface, so the router has three",
+   "The router's MAC hardware, fixed at manufacture"
+  ],
+  "answer": 2,
+  "explanation": "IP addresses belong to interfaces, not to boxes. A router with three interfaces on three networks has three IP addresses, one in each network's prefix."
+ },
+ {
+  "node_id": "cn-ip-addressing-format",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In dotted-decimal IPv4 notation, what range can each of the four numbers take?",
+  "options": [
+   "0 to 127",
+   "1 to 256",
+   "0 to 1023",
+   "0 to 255"
+  ],
+  "answer": 3,
+  "explanation": "An IPv4 address is 32 bits written as four 8-bit bytes. Each byte holds 0 to 255 (2^8 = 256 values)."
+ },
+ {
+  "node_id": "cn-ip-addressing-format",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which of these is a valid IPv4 address in dotted-decimal form?",
+  "options": [
+   "172.16.0.255",
+   "192.168.1.256",
+   "10.0.300.1",
+   "8.8.8.8.8"
+  ],
+  "answer": 0,
+  "explanation": "172.16.0.255 has four bytes, each ≤ 255, so it is valid (ending in 255 does not make it invalid by itself). 256 and 300 exceed a byte, and 8.8.8.8.8 has five parts."
+ },
+ {
+  "node_id": "cn-ip-addressing-classes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Under classful addressing, which class does 150.10.5.1 belong to?",
+  "options": [
+   "Class A",
+   "Class B",
+   "Class C",
+   "Class D"
+  ],
+  "answer": 1,
+  "explanation": "150 is 10010110 in binary; a leading 10 means Class B (first octet 128–191), with a default /16 prefix."
+ },
+ {
+  "node_id": "cn-ip-addressing-classes",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these addresses are Class D (multicast) addresses?",
+  "options": [
+   "239.255.0.1",
+   "240.0.0.1",
+   "223.1.1.1",
+   "224.0.0.5"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Class D starts with 1110: first octet 224–239. 240 starts with 1111, which is Class E (reserved), and 223 starts with 110, which is Class C."
+ },
+ {
+  "node_id": "cn-ip-addressing-cidr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many addresses does a CIDR block with prefix /22 contain?",
+  "options": [
+   "512",
+   "2048",
+   "1024",
+   "4096"
+  ],
+  "answer": 2,
+  "explanation": "A /22 has 32 − 22 = 10 host bits, giving 2^10 = 1024 addresses."
+ },
+ {
+  "node_id": "cn-ip-addressing-cidr",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A /26 block must start at a multiple of its size. Which of these are valid /26 blocks?",
+  "options": [
+   "10.0.0.192/26",
+   "10.0.0.64/26",
+   "10.0.0.160/26",
+   "10.0.0.96/26"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "A /26 holds 64 addresses, so its last octet must start at 0, 64, 128 or 192. 64 and 192 qualify; 96 and 160 are multiples of 32, not 64, so they fall in the middle of a /26."
+ },
+ {
+  "node_id": "cn-ip-addressing-special",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the address 127.0.0.1 used for?",
+  "options": [
+   "Limited broadcast on the local network",
+   "Default route",
+   "This host before it has an address",
+   "Loopback to the host itself"
+  ],
+  "answer": 3,
+  "explanation": "The 127.0.0.0/8 block is loopback: packets sent to 127.0.0.1 never leave the host. 0.0.0.0 means this host, 255.255.255.255 is limited broadcast."
+ },
+ {
+  "node_id": "cn-ip-addressing-special",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "In the network 192.168.5.0/24, which addresses cannot be assigned to a host?",
+  "options": [
+   "192.168.5.128",
+   "192.168.5.1",
+   "192.168.5.0",
+   "192.168.5.255"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Host bits all 0 (.0) name the network and all 1 (.255) is the broadcast. In a /24, .128 is an ordinary host address; it would only be special in a smaller subnet such as a /25."
+ },
+ {
+  "node_id": "cn-ip-addressing-private",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is one of the three private IPv4 ranges?",
+  "options": [
+   "10.0.0.0/8",
+   "100.0.0.0/8",
+   "192.0.0.0/16",
+   "172.0.0.0/8"
+  ],
+  "answer": 0,
+  "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They are not routed on the public Internet; NAT translates them."
+ },
+ {
+  "node_id": "cn-ip-addressing-private",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these addresses are private?",
+  "options": [
+   "172.32.0.1",
+   "172.31.200.1",
+   "10.255.0.1",
+   "192.169.0.1"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "172.16.0.0/12 covers only 172.16 to 172.31, so 172.32.0.1 is public. 10.0.0.0/8 covers all of 10.x.x.x. The private 192 range is 192.168.x.x only, so 192.169.0.1 is public."
+ },
+ {
+  "node_id": "cn-ip-addressing-ipv6",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How long is an IPv6 address?",
+  "options": [
+   "64 bits",
+   "128 bits",
+   "32 bits",
+   "256 bits"
+  ],
+  "answer": 1,
+  "explanation": "IPv6 addresses are 128 bits, written as eight groups of four hex digits, with :: abbreviating a run of zero groups."
+ },
+ {
+  "node_id": "cn-ip-addressing-ipv6",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements correctly describe IPv6 compared with IPv4?",
+  "options": [
+   "The header carries a header checksum",
+   "A header length field counts 4-byte words",
+   "The base header has a fixed size of 40 bytes",
+   "Routers do not fragment packets"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "IPv6 has a fixed 40-byte base header, so it needs no header length field, drops the header checksum, and lets only the source fragment (routers send ICMPv6 Packet Too Big instead)."
+ },
+ {
+  "node_id": "cn-subnetting",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which prefix length is the same as the subnet mask 255.255.255.192?",
+  "options": [
+   "/27",
+   "/25",
+   "/26",
+   "/28"
+  ],
+  "answer": 2,
+  "explanation": "192 is 11000000, so the mask is 24 + 2 = 26 one-bits: /26."
+ },
+ {
+  "node_id": "cn-subnetting",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "200.1.1.0/24 is split by borrowing 3 host bits (subnet zero allowed). How many subnets and usable hosts per subnet?",
+  "options": [
+   "8 subnets, 32 hosts each",
+   "6 subnets, 30 hosts each",
+   "3 subnets, 62 hosts each",
+   "8 subnets, 30 hosts each"
+  ],
+  "answer": 3,
+  "explanation": "Borrowing 3 bits gives 2^3 = 8 subnets, leaving 5 host bits: 2^5 − 2 = 30 usable hosts. 32 forgets the network and broadcast addresses; 6 is the old convention that excluded the all-0 and all-1 subnets."
+ },
+ {
+  "node_id": "cn-subnetting-mask",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Host 172.16.45.130 has mask 255.255.255.192. What is its network address?",
+  "options": [
+   "172.16.45.128",
+   "172.16.45.64",
+   "172.16.45.192",
+   "172.16.45.130"
+  ],
+  "answer": 0,
+  "explanation": "AND the last octet: 130 = 10000010 and 192 = 11000000 give 10000000 = 128. The network is 172.16.45.128."
+ },
+ {
+  "node_id": "cn-subnetting-mask",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Host 10.1.37.5 has mask 255.255.240.0. What is its network address?",
+  "options": [
+   "10.1.37.0",
+   "10.1.32.0",
+   "10.1.36.0",
+   "10.1.16.0"
+  ],
+  "answer": 1,
+  "explanation": "The mask cuts inside the third octet: 37 = 00100101 AND 240 = 11110000 gives 00100000 = 32, and the last octet becomes 0. Copying 37 treats it like a /24 mask."
+ },
+ {
+  "node_id": "cn-subnetting-hosts",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many usable host addresses does a /28 subnet have?",
+  "options": [
+   "16",
+   "15",
+   "14",
+   "30"
+  ],
+  "answer": 2,
+  "explanation": "A /28 has 4 host bits: 2^4 = 16 addresses, minus network and broadcast = 14 usable hosts."
+ },
+ {
+  "node_id": "cn-subnetting-hosts",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many usable host addresses does a /23 subnet have?",
+  "options": [
+   "254",
+   "512",
+   "1022",
+   "510"
+  ],
+  "answer": 3,
+  "explanation": "A /23 has 32 − 23 = 9 host bits: 2^9 = 512 addresses, minus 2 = 510. 254 wrongly treats it like a /24 because the mask ends in .254.0."
+ },
+ {
+  "node_id": "cn-subnetting-subnets",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A /24 network is divided into equal /28 subnets. How many subnets result?",
+  "answer": 16,
+  "explanation": "Going from /24 to /28 borrows 4 bits, so there are 2^4 = 16 subnets of 16 addresses each."
+ },
+ {
+  "node_id": "cn-subnetting-subnets",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A /24 must be split into equal subnets, each holding at least 50 hosts. What is the largest number of subnets possible?",
+  "options": [
+   "4",
+   "5",
+   "2",
+   "8"
+  ],
+  "answer": 0,
+  "explanation": "50 hosts need 6 host bits (2^6 − 2 = 62; 5 bits give only 30). That makes each subnet a /26, and a /24 holds 4 of them. 256 ÷ 50 ≈ 5 ignores that subnets come in powers of 2."
+ },
+ {
+  "node_id": "cn-subnetting-range",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the broadcast address of 192.168.10.64/26?",
+  "options": [
+   "192.168.10.128",
+   "192.168.10.127",
+   "192.168.10.126",
+   "192.168.10.255"
+  ],
+  "answer": 1,
+  "explanation": "A /26 has 64 addresses, so the block runs 64 to 127. The broadcast sets all host bits to 1: .127. The last usable host is .126."
+ },
+ {
+  "node_id": "cn-subnetting-range",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the last usable host address in 10.0.0.32/27?",
+  "options": [
+   "10.0.0.63",
+   "10.0.0.64",
+   "10.0.0.62",
+   "10.0.0.61"
+  ],
+  "answer": 2,
+  "explanation": "A /27 holds 32 addresses, so the block is .32 to .63. .63 is the broadcast, so the last usable host is .62; .64 already belongs to the next block."
+ },
+ {
+  "node_id": "cn-subnetting-vlsm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In VLSM, why are the largest subnets usually allocated first?",
+  "options": [
+   "Larger subnets need lower router priority",
+   "Routers can only store prefixes in decreasing order",
+   "Smaller subnets cannot use the first addresses",
+   "Each block must align to its own size; big ones first avoid gaps"
+  ],
+  "answer": 3,
+  "explanation": "Every block must start at a multiple of its own size. Placing the largest blocks first keeps every later, smaller block aligned without leaving unusable holes or overlaps."
+ },
+ {
+  "node_id": "cn-subnetting-vlsm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A VLSM subnet must hold exactly 64 usable hosts. What is the longest prefix (smallest subnet) that works?",
+  "options": [
+   "/25",
+   "/26",
+   "/24",
+   "/27"
+  ],
+  "answer": 0,
+  "explanation": "A /26 has 64 addresses but only 62 usable after network and broadcast. 64 hosts need 7 host bits: /25 gives 126 usable."
+ },
+ {
+  "node_id": "cn-subnetting-supernet",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which single prefix exactly aggregates 200.1.0.0/24, 200.1.1.0/24, 200.1.2.0/24 and 200.1.3.0/24?",
+  "options": [
+   "200.1.0.0/23",
+   "200.1.0.0/22",
+   "200.1.0.0/21",
+   "200.1.0.0/16"
+  ],
+  "answer": 1,
+  "explanation": "Four contiguous /24s, starting at a multiple of 4 in the third octet, combine into one block 2 bits shorter: /22. /21 would also include 200.1.4–7, which are not ours."
+ },
+ {
+  "node_id": "cn-subnetting-supernet",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Can 200.1.1.0/24 and 200.1.2.0/24 be combined into a single /23?",
+  "options": [
+   "Yes, as 200.1.1.0/23",
+   "Yes, as 200.1.0.0/23",
+   "No: a /23 must start at an even third octet",
+   "Yes, as 200.1.2.0/23"
+  ],
+  "answer": 2,
+  "explanation": "A /23 spans two /24s starting at an even third octet: 0–1, 2–3 and so on. 1 and 2 are adjacent but fall in different /23s, so no single /23 covers exactly these two."
+ },
+ {
+  "node_id": "cn-subnetting-lpm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Routes: 10.0.0.0/8 → A, 10.1.0.0/16 → B, 10.1.2.0/24 → C, 0.0.0.0/0 → D. Where does a packet to 10.1.2.9 go?",
+  "options": [
+   "A",
+   "B",
+   "D",
+   "C"
+  ],
+  "answer": 3,
+  "explanation": "All four entries match 10.1.2.9, so the router picks the longest prefix, /24, and forwards via C."
+ },
+ {
+  "node_id": "cn-subnetting-lpm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Routes: 10.1.0.0/16 → A and 10.1.2.0/23 → B. Where does a packet to 10.1.3.5 go?",
+  "options": [
+   "B",
+   "A",
+   "Dropped: no entry matches",
+   "Split between A and B"
+  ],
+  "answer": 0,
+  "explanation": "10.1.2.0/23 covers 10.1.2.0 to 10.1.3.255, so 10.1.3.5 matches both entries. The /23 is longer than the /16, so B wins. The third octet 3 ≠ 2 tempts people to rule B out."
+ },
+ {
+  "node_id": "cn-ip-packet",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What are the minimum and maximum sizes of an IPv4 header?",
+  "options": [
+   "20 and 40 bytes",
+   "20 and 60 bytes",
+   "8 and 20 bytes",
+   "40 and 60 bytes"
+  ],
+  "answer": 1,
+  "explanation": "The fixed part is 20 bytes; options can add up to 40 more. The 4-bit header length field counts 4-byte words, so 15 × 4 = 60 bytes is the maximum."
+ },
+ {
+  "node_id": "cn-ip-packet",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A router (no NAT) forwards an IPv4 datagram without fragmenting it. Which header fields does it change?",
+  "options": [
+   "Header checksum",
+   "Total length",
+   "Source address",
+   "TTL"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "The router decrements TTL, and because the header changed it recomputes the header checksum. Addresses stay the same without NAT, and total length changes only if the datagram is fragmented."
+ },
+ {
+  "node_id": "cn-ip-packet-header",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An IPv4 header has HLEN = 5. How long is the header?",
+  "options": [
+   "5 bytes",
+   "40 bytes",
+   "20 bytes",
+   "10 bytes"
+  ],
+  "answer": 2,
+  "explanation": "HLEN counts 4-byte words, so 5 × 4 = 20 bytes, the minimum header with no options."
+ },
+ {
+  "node_id": "cn-ip-packet-header",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the most option data an IPv4 header can carry?",
+  "options": [
+   "60 bytes",
+   "15 bytes",
+   "44 bytes",
+   "40 bytes"
+  ],
+  "answer": 3,
+  "explanation": "HLEN maxes out at 15 words = 60 bytes. The fixed part takes 20, leaving 40 bytes for options. 60 is the whole header, not the options."
+ },
+ {
+  "node_id": "cn-ip-packet-total-length",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "An IPv4 datagram has total length 1500 and HLEN 5. How many bytes of data does it carry?",
+  "answer": 1480,
+  "explanation": "Total length counts header plus data. HLEN 5 means a 20-byte header, so data = 1500 − 20 = 1480 bytes."
+ },
+ {
+  "node_id": "cn-ip-packet-total-length",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With a 20-byte header, what is the most data a single IPv4 datagram can carry?",
+  "options": [
+   "65,515 bytes",
+   "65,535 bytes",
+   "65,536 bytes",
+   "65,495 bytes"
+  ],
+  "answer": 0,
+  "explanation": "The 16-bit total length field allows at most 65,535 bytes, and it includes the header. Subtracting 20 header bytes leaves 65,515 bytes of data."
+ },
+ {
+  "node_id": "cn-ip-packet-ttl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A router decrements an IPv4 packet's TTL to 0. What does it do?",
+  "options": [
+   "Forwards it with TTL reset to 64",
+   "Drops it and sends ICMP time exceeded to the source",
+   "Returns it to the previous router",
+   "Drops it silently with no message"
+  ],
+  "answer": 1,
+  "explanation": "TTL stops packets looping forever. When it reaches 0 the router discards the packet and reports back to the source with an ICMP time-exceeded message."
+ },
+ {
+  "node_id": "cn-ip-packet-ttl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A host sends a packet with TTL = 3 along a path of many routers. Each router decrements TTL and drops the packet if it reaches 0. How many routers forward it?",
+  "options": [
+   "3; the fourth router drops it",
+   "3; the destination drops it",
+   "2; the third router drops it",
+   "1; the second router drops it"
+  ],
+  "answer": 2,
+  "explanation": "Router 1 makes TTL 2 and forwards, router 2 makes it 1 and forwards, router 3 makes it 0 and drops it. So only 2 routers forward it."
+ },
+ {
+  "node_id": "cn-ip-packet-frag-fields",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which IPv4 header field lets the destination tell which fragments belong to the same original datagram?",
+  "options": [
+   "Fragment offset",
+   "TTL",
+   "Header checksum",
+   "Identification"
+  ],
+  "answer": 3,
+  "explanation": "All fragments of a datagram carry the same Identification value (with the same source, destination and protocol). The offset only places a fragment within the datagram."
+ },
+ {
+  "node_id": "cn-ip-packet-frag-fields",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A datagram is split into three fragments. Which statements are true?",
+  "options": [
+   "The DF bit is set on all three fragments",
+   "All three carry the same Identification value",
+   "The first fragment has offset 0 and MF = 0",
+   "MF is 1 on the first two and 0 on the last"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Fragments share the Identification. MF = 1 means more fragments follow, so only the last has MF = 0. The first has offset 0 but MF = 1. DF set would have forbidden fragmenting in the first place."
+ },
+ {
+  "node_id": "cn-ip-packet-offset",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An IPv4 fragment has fragment offset field = 100. At which byte of the original data does it start?",
+  "options": [
+   "800",
+   "100",
+   "400",
+   "1600"
+  ],
+  "answer": 0,
+  "explanation": "The offset counts 8-byte units, so 100 × 8 = 800: the fragment's data begins at byte 800 of the original payload."
+ },
+ {
+  "node_id": "cn-ip-packet-offset",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An IPv4 packet has fragment offset 0 and MF = 0. What is it?",
+  "options": [
+   "The first fragment of a datagram",
+   "A complete, unfragmented datagram",
+   "The last fragment of a datagram",
+   "A corrupted fragment"
+  ],
+  "answer": 1,
+  "explanation": "Offset 0 means it starts at byte 0, and MF = 0 means nothing follows, so it is the whole datagram. A first fragment has offset 0 but MF = 1; a last one has MF = 0 but offset > 0."
+ },
+ {
+  "node_id": "cn-ip-packet-fragmenting",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Where are the fragments of an IPv4 datagram reassembled?",
+  "options": [
+   "At the next router",
+   "At every router on the path",
+   "Only at the destination host",
+   "At the router before a larger-MTU link"
+  ],
+  "answer": 2,
+  "explanation": "IPv4 fragments travel independently and may take different routes, so only the final destination reassembles them. Routers never reassemble."
+ },
+ {
+  "node_id": "cn-ip-packet-fragmenting",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A link has MTU 1000 bytes and the IPv4 header is 20 bytes. How much data can each non-last fragment carry?",
+  "options": [
+   "980 bytes",
+   "1000 bytes",
+   "984 bytes",
+   "976 bytes"
+  ],
+  "answer": 3,
+  "explanation": "MTU − header = 980, but offsets count 8-byte units, so non-last fragments must carry a multiple of 8. The largest multiple of 8 ≤ 980 is 976."
+ },
+ {
+  "node_id": "cn-ip-packet-checksum",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does the IPv4 header checksum cover?",
+  "options": [
+   "The header only",
+   "The header and the data",
+   "The data only",
+   "The header plus the TCP/UDP header"
+  ],
+  "answer": 0,
+  "explanation": "The IPv4 checksum protects only the IP header. Data integrity is left to transport (TCP/UDP) checksums."
+ },
+ {
+  "node_id": "cn-ip-packet-checksum",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why must every router recompute the IPv4 header checksum?",
+  "options": [
+   "Routers re-encrypt the payload",
+   "The TTL changes at each hop, so the header changes",
+   "Each router appends its own address",
+   "The destination address changes at each hop"
+  ],
+  "answer": 1,
+  "explanation": "Each router decrements TTL, which changes the header, so the old checksum no longer matches. The destination address stays the same along the path (without NAT)."
+ },
+ {
+  "node_id": "cn-ip-packet-protocol",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An IPv4 header has protocol field = 6. What does the payload contain?",
+  "options": [
+   "A UDP datagram",
+   "An ICMP message",
+   "A TCP segment",
+   "An IGMP message"
+  ],
+  "answer": 2,
+  "explanation": "Common protocol numbers: 1 = ICMP, 6 = TCP, 17 = UDP. So 6 means the payload is a TCP segment."
+ },
+ {
+  "node_id": "cn-ip-packet-protocol",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How are ICMP messages carried?",
+  "options": [
+   "Inside UDP datagrams on port 1",
+   "Inside TCP segments",
+   "Directly in Ethernet frames, with no IP",
+   "Directly in IP datagrams, protocol number 1"
+  ],
+  "answer": 3,
+  "explanation": "ICMP is often listed as a network-layer protocol, but its messages travel as the payload of IP datagrams with protocol field 1. They use no UDP or TCP."
+ },
+ {
+  "node_id": "cn-routing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which pairing of routing approach and algorithm is correct?",
+  "options": [
+   "Distance vector: Bellman-Ford; link state: Dijkstra",
+   "Distance vector: Dijkstra; link state: Bellman-Ford",
+   "Both use Dijkstra",
+   "Both use Bellman-Ford"
+  ],
+  "answer": 0,
+  "explanation": "Distance vector (e.g. RIP) uses the distributed Bellman-Ford update; link state (e.g. OSPF) floods the full map and each router runs Dijkstra."
+ },
+ {
+  "node_id": "cn-routing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which kind of routing can suffer from the count-to-infinity problem?",
+  "options": [
+   "Link state, e.g. OSPF",
+   "Distance vector, e.g. RIP",
+   "Both equally",
+   "Neither"
+  ],
+  "answer": 1,
+  "explanation": "In distance vector, routers only see neighbours' distances, so after a failure two routers can keep raising each other's costs. Link state routers have the full map and recompute directly, so they avoid it."
+ },
+ {
+  "node_id": "cn-routing-dv",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Router X has neighbours A (link cost 2) and B (link cost 5). A says its distance to Y is 7; B says 3. What is X's distance to Y?",
+  "options": [
+   "9",
+   "3",
+   "8",
+   "7"
+  ],
+  "answer": 2,
+  "explanation": "Bellman-Ford: D(X, Y) = min(2 + 7, 5 + 3) = min(9, 8) = 8, via B."
+ },
+ {
+  "node_id": "cn-routing-dv",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In distance vector routing, what does each router send, and to whom?",
+  "options": [
+   "Its own link costs, to every router",
+   "Its whole distance table, to every router",
+   "Its own link costs, to neighbours only",
+   "Its whole distance table, to neighbours only"
+  ],
+  "answer": 3,
+  "explanation": "DV routers send their whole distance vector, but only to directly connected neighbours. Flooding your own link costs to every router is what link state does."
+ },
+ {
+  "node_id": "cn-routing-count-inf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the count-to-infinity problem?",
+  "options": [
+   "After a failure, routers slowly raise each other's distances",
+   "Routing tables grow without limit as networks join",
+   "TTL counts up instead of down",
+   "Packets loop until their TTL reaches infinity"
+  ],
+  "answer": 0,
+  "explanation": "In distance vector, after a link fails a router may believe a neighbour's stale route, which in turn depends on it, so their distances increase step by step towards infinity."
+ },
+ {
+  "node_id": "cn-routing-count-inf",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about distance vector routing are true?",
+  "options": [
+   "Poison reverse prevents count-to-infinity in every topology",
+   "Good news (lower cost) spreads fast; bad news slowly",
+   "Split horizon stops loops between two routers",
+   "Link state routing suffers from it just as much"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Split horizon and poison reverse fix two-node loops but not loops through three or more routers. Lower costs propagate quickly while increases creep up, which is count-to-infinity. Link state avoids it."
+ },
+ {
+  "node_id": "cn-routing-ls",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In link state routing, how does each router build its routes?",
+  "options": [
+   "It takes neighbours' distance tables and uses Bellman-Ford",
+   "It learns the full topology by flooding and runs Dijkstra",
+   "It copies a central server's routing table",
+   "It picks paths by AS policy"
+  ],
+  "answer": 1,
+  "explanation": "Each router floods its own link costs to every router, so all routers get the complete map. Each then runs Dijkstra locally to get shortest paths. OSPF works this way."
+ },
+ {
+  "node_id": "cn-routing-ls",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does a link state advertisement contain?",
+  "options": [
+   "Its distances to every destination",
+   "Its whole routing table",
+   "The router's own link costs to its neighbours",
+   "The full AS path to each destination"
+  ],
+  "answer": 2,
+  "explanation": "An LSA describes only the sender's directly attached links and their costs; it is flooded to everyone. Distances to all destinations is a distance vector; full AS paths is BGP."
+ },
+ {
+  "node_id": "cn-routing-compare",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Compared with distance vector, which is an advantage of link state routing?",
+  "options": [
+   "Less memory per router",
+   "No flooding of messages",
+   "Messages go only to neighbours",
+   "Faster convergence without count-to-infinity"
+  ],
+  "answer": 3,
+  "explanation": "Link state converges quickly and avoids count-to-infinity because every router has the full map. The price is more memory and the flooding of link state packets."
+ },
+ {
+  "node_id": "cn-routing-compare",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements comparing distance vector (DV) and link state (LS) are true?",
+  "options": [
+   "DV routers know the full network topology",
+   "DV floods its messages to every router",
+   "LS does not suffer from count-to-infinity",
+   "LS needs more memory: each router stores the full topology"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "LS routers store the whole map (more memory) and avoid count-to-infinity. DV routers know only distances via neighbours, not the topology, and talk only to neighbours rather than flooding."
+ },
+ {
+  "node_id": "cn-routing-bgp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What kind of routing protocol is BGP?",
+  "options": [
+   "Path vector, between autonomous systems",
+   "Link state, within an autonomous system",
+   "Distance vector, within an autonomous system",
+   "Link state, between autonomous systems"
+  ],
+  "answer": 0,
+  "explanation": "BGP is the Internet's inter-AS protocol. It is path vector: advertisements carry the full list of ASes on the route, and routes are chosen by policy."
+ },
+ {
+  "node_id": "cn-routing-bgp",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about BGP are true?",
+  "options": [
+   "Each BGP router runs Dijkstra on the full Internet map",
+   "A router rejects a route whose AS path already contains its own AS",
+   "Route choice is driven by policy, not only shortest cost",
+   "It always picks the route with fewest router hops"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Carrying the whole AS path lets BGP detect loops: seeing your own AS means a loop. Selection follows policy (and AS path length as a tie-breaker), not router hop count, and BGP never builds a full Internet map."
+ },
+ {
+  "node_id": "cn-routing-hierarchy",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is an inter-AS (exterior) routing protocol?",
+  "options": [
+   "OSPF",
+   "BGP",
+   "RIP",
+   "IS-IS"
+  ],
+  "answer": 1,
+  "explanation": "BGP routes between autonomous systems. OSPF, RIP and IS-IS are interior protocols, used inside a single AS."
+ },
+ {
+  "node_id": "cn-routing-hierarchy",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about hierarchical (intra-AS vs inter-AS) routing is correct?",
+  "options": [
+   "Every router runs OSPF over the whole Internet map",
+   "RIP is used between ASes and BGP inside them",
+   "Inside an AS cost matters most; between ASes, policy",
+   "An AS may only run BGP internally"
+  ],
+  "answer": 2,
+  "explanation": "Splitting the Internet into ASes keeps tables manageable. Inside an AS, protocols like OSPF and RIP optimise path cost; between ASes, BGP follows business policy."
+ },
+ {
+  "node_id": "cn-icmp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which ICMP messages does ping use?",
+  "options": [
+   "Time exceeded and echo reply",
+   "Destination unreachable and redirect",
+   "Router solicitation and advertisement",
+   "Echo request and echo reply"
+  ],
+  "answer": 3,
+  "explanation": "Ping sends ICMP echo requests; a reachable host answers with echo replies, and the time between them gives the RTT."
+ },
+ {
+  "node_id": "cn-icmp",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these tools or protocols rely on ICMP messages?",
+  "options": [
+   "ARP",
+   "traceroute",
+   "DHCP",
+   "ping"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Ping uses echo request/reply; traceroute relies on ICMP time-exceeded replies from routers. DHCP runs over UDP and ARP sits directly on the link layer; neither uses ICMP."
+ },
+ {
+  "node_id": "cn-icmp-icmp-errors",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A router has no route for a packet's destination. Which ICMP message does it send to the source?",
+  "options": [
+   "Destination unreachable",
+   "Time exceeded",
+   "Redirect",
+   "Echo reply"
+  ],
+  "answer": 0,
+  "explanation": "When a router cannot deliver a packet (no route, host or port unreachable) it returns destination unreachable. Time exceeded is for TTL reaching 0."
+ },
+ {
+  "node_id": "cn-icmp-icmp-errors",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A packet larger than the next link's MTU arrives with the DF bit set. What does the router send back?",
+  "options": [
+   "Time exceeded",
+   "Destination unreachable (fragmentation needed)",
+   "Parameter problem",
+   "Redirect"
+  ],
+  "answer": 1,
+  "explanation": "DF forbids fragmenting, so the router must drop the packet and send ICMP destination unreachable with code 'fragmentation needed and DF set'. Path MTU discovery relies on this."
+ },
+ {
+  "node_id": "cn-icmp-ping",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does ping test?",
+  "options": [
+   "The bandwidth of the path",
+   "The list of routers on the path",
+   "Whether a host is reachable, and the round-trip time",
+   "Whether a TCP port is open"
+  ],
+  "answer": 2,
+  "explanation": "Ping sends ICMP echo requests and times the echo replies, showing reachability and RTT. Listing routers is traceroute's job."
+ },
+ {
+  "node_id": "cn-icmp-ping",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Ping reports time = 40 ms. What does this number measure?",
+  "options": [
+   "The one-way delay to the host",
+   "The time for the host to process the request",
+   "The link's transmission time only",
+   "The round-trip time to the host and back"
+  ],
+  "answer": 3,
+  "explanation": "Ping timestamps the echo request and measures until the echo reply returns, so it is a round-trip time. The one-way delay is not measured directly."
+ },
+ {
+  "node_id": "cn-icmp-traceroute",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Traceroute sends its first probes with TTL = 1. Who replies, and with what?",
+  "options": [
+   "The first router, with ICMP time exceeded",
+   "The destination, with an echo reply",
+   "The first router, with an echo reply",
+   "The DNS server, with the router's name"
+  ],
+  "answer": 0,
+  "explanation": "The first router decrements TTL to 0, drops the probe and returns ICMP time exceeded, revealing its address. Raising TTL by 1 each round reveals the next hop."
+ },
+ {
+  "node_id": "cn-icmp-traceroute",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Unix traceroute sends UDP probes to an unlikely port. How does it know it has reached the destination?",
+  "options": [
+   "The host returns ICMP time exceeded",
+   "The host returns ICMP port unreachable",
+   "The host returns a UDP reply",
+   "The last router sends a redirect"
+  ],
+  "answer": 1,
+  "explanation": "The destination does not decrement TTL to 0, so no time exceeded comes back. Instead no process listens on the odd port, so it returns ICMP port unreachable, which ends the trace."
+ },
+ {
+  "node_id": "cn-icmp-dhcp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In what order are the four DHCP messages exchanged?",
+  "options": [
+   "Request, Offer, Discover, Acknowledge",
+   "Discover, Request, Offer, Acknowledge",
+   "Discover, Offer, Request, Acknowledge",
+   "Offer, Discover, Request, Acknowledge"
+  ],
+  "answer": 2,
+  "explanation": "DORA: the client broadcasts Discover, servers reply with Offers, the client Requests one offer, and the server Acknowledges it."
+ },
+ {
+  "node_id": "cn-icmp-dhcp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A new host with no IP address sends DHCP Discover. What are the source and destination IP addresses?",
+  "options": [
+   "Source 0.0.0.0, destination the DHCP server's IP",
+   "Source 127.0.0.1, destination 255.255.255.255",
+   "Source its last-used IP, destination the router",
+   "Source 0.0.0.0, destination 255.255.255.255"
+  ],
+  "answer": 3,
+  "explanation": "The host has no address yet, so it uses 0.0.0.0 as source, and it does not know the server, so it broadcasts to 255.255.255.255 (UDP 68 → 67)."
+ },
+ {
+  "node_id": "cn-icmp-nat",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does a NAT router's translation table map?",
+  "options": [
+   "Private IP and port ↔ public IP and port",
+   "Private IP ↔ MAC address",
+   "Domain name ↔ public IP",
+   "Public IP ↔ next-hop router"
+  ],
+  "answer": 0,
+  "explanation": "NAT rewrites outgoing (private address, port) to (public address, new port) and stores the pair so replies to that public port go back to the right inside host."
+ },
+ {
+  "node_id": "cn-icmp-nat",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Hosts sit behind a NAT router with one public IP and no extra configuration. Which of these fails?",
+  "options": [
+   "An inside host browsing a website",
+   "An outside host starting a connection to an inside server",
+   "An inside host sending a DNS query",
+   "An inside host getting replies to its own requests"
+  ],
+  "answer": 1,
+  "explanation": "NAT creates table entries only for connections started from inside. An unsolicited incoming connection has no entry, so it fails unless port forwarding is set up."
+ },
+ {
+  "node_id": "cn-transport",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What kind of delivery does the transport layer provide?",
+  "options": [
+   "Process to process, using port numbers",
+   "Host to host, using IP addresses",
+   "Hop to hop, using MAC addresses",
+   "Network to network, using routing tables"
+  ],
+  "answer": 0,
+  "explanation": "The network layer delivers to a host; the transport layer then delivers to the right process on that host, identified by port numbers."
+ },
+ {
+  "node_id": "cn-transport",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which services does TCP provide that UDP does not?",
+  "options": [
+   "Port numbers for multiplexing",
+   "A checksum for error detection",
+   "Reliable, in-order delivery",
+   "Congestion control"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Both TCP and UDP have port numbers and a checksum. Only TCP adds reliability, ordering, flow control and congestion control."
+ },
+ {
+  "node_id": "cn-tcp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which description fits TCP?",
+  "options": [
+   "Connectionless, unreliable datagrams",
+   "Connection-oriented, reliable byte stream",
+   "Connection-oriented, keeps message boundaries",
+   "Connectionless, reliable message delivery"
+  ],
+  "answer": 1,
+  "explanation": "TCP sets up a connection with a handshake and delivers a reliable, ordered stream of bytes. It does not preserve the sender's message boundaries."
+ },
+ {
+  "node_id": "cn-tcp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How are sequence numbers used in the two directions of one TCP connection?",
+  "options": [
+   "Both directions share one sequence space",
+   "Both sides always start at sequence 0",
+   "Each direction has its own independent numbers",
+   "They count segments, not bytes"
+  ],
+  "answer": 2,
+  "explanation": "TCP is full duplex: each side picks its own initial sequence number (usually random, not 0) and numbers the bytes it sends. The other direction is numbered separately."
+ },
+ {
+  "node_id": "cn-tcp-handshake",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A client's SYN carries sequence number 100. What sequence number does its first data byte get?",
+  "options": [
+   "100",
+   "102",
+   "0",
+   "101"
+  ],
+  "answer": 3,
+  "explanation": "The SYN consumes one sequence number, so data starts at ISN + 1 = 101."
+ },
+ {
+  "node_id": "cn-tcp-handshake",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The client's SYN has seq = 500; the server picks ISN 900. What does the SYN-ACK carry?",
+  "options": [
+   "seq 900, ack 501",
+   "seq 501, ack 900",
+   "seq 900, ack 500",
+   "seq 901, ack 501"
+  ],
+  "answer": 0,
+  "explanation": "The server uses its own ISN as seq (900). Its ACK is the next byte it expects from the client; the SYN used up 500, so ack = 501."
+ },
+ {
+  "node_id": "cn-tcp-close",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which side of a TCP connection waits in TIME_WAIT, and for how long?",
+  "options": [
+   "The side that closes last, for 2 × MSL",
+   "The side that closes first, for 2 × MSL",
+   "Both sides, for 1 MSL",
+   "The side that closes first, for 1 RTT"
+  ],
+  "answer": 1,
+  "explanation": "The active closer sends the final ACK and then waits 2 × MSL, so it can resend that ACK if the other FIN is retransmitted and so old segments die out."
+ },
+ {
+  "node_id": "cn-tcp-close",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A sends FIN and B acknowledges it, but B has not sent its own FIN. Which statements are true?",
+  "options": [
+   "A must still accept data from B",
+   "The connection is fully closed",
+   "B can still send data to A",
+   "A can still send new data to B"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "This is a half-close: A has finished sending, but the B → A direction stays open until B sends its own FIN. A must keep receiving (and ACKing) B's data."
+ },
+ {
+  "node_id": "cn-tcp-header",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What are the minimum and maximum sizes of a TCP header?",
+  "options": [
+   "8 and 20 bytes",
+   "20 and 40 bytes",
+   "20 and 60 bytes",
+   "40 and 60 bytes"
+  ],
+  "answer": 2,
+  "explanation": "The fixed TCP header is 20 bytes. A 4-bit header length field counts 4-byte words, so with options it can reach 15 × 4 = 60 bytes. 8 bytes is UDP."
+ },
+ {
+  "node_id": "cn-tcp-header",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these fields are in the TCP header?",
+  "options": [
+   "Urgent pointer",
+   "TTL",
+   "Segment length",
+   "Window size"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "TCP has ports, seq, ack, header length, flags, window, checksum and urgent pointer. It has no length field (UDP does; IP's total length gives the size), and TTL is in the IP header."
+ },
+ {
+  "node_id": "cn-tcp-seq",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A TCP segment has seq = 1000 and carries 500 bytes. If it arrives in order, what ACK number does the receiver send?",
+  "options": [
+   "1499",
+   "1001",
+   "1000",
+   "1500"
+  ],
+  "answer": 3,
+  "explanation": "The segment holds bytes 1000 to 1499. TCP ACKs name the next byte expected: 1500."
+ },
+ {
+  "node_id": "cn-tcp-seq",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A receiver has got bytes 1–100 and 201–300; bytes 101–200 were lost. What ACK number does it send?",
+  "options": [
+   "101",
+   "301",
+   "201",
+   "100"
+  ],
+  "answer": 0,
+  "explanation": "TCP ACKs are cumulative: they name the first missing byte. Bytes 201–300 arrived out of order, so the ACK stays at 101 until the gap is filled."
+ },
+ {
+  "node_id": "cn-tcp-wrap",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "TCP sequence numbers cover 2^32 bytes. On a link sending 2^30 bytes per second, how many seconds until they wrap around?",
+  "answer": 4,
+  "explanation": "Wrap time = sequence space ÷ rate = 2^32 ÷ 2^30 = 2^2 = 4 seconds."
+ },
+ {
+  "node_id": "cn-tcp-wrap",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For TCP sequence numbers to be safe without timestamps, how must the wrap-around time compare?",
+  "options": [
+   "It must exceed the round-trip time",
+   "It must exceed the maximum segment lifetime",
+   "It must exceed the retransmission timeout",
+   "It must be less than the maximum segment lifetime"
+  ],
+  "answer": 1,
+  "explanation": "If numbers wrap before an old segment expires, a delayed duplicate could carry a valid-looking number. So wrap time must exceed the MSL; fast links break this and need TCP timestamps."
+ },
+ {
+  "node_id": "cn-tcp-flow",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A TCP receiver has a 4000-byte buffer holding 1500 bytes the application has not read yet. What window does it advertise (bytes)?",
+  "answer": 2500,
+  "explanation": "The advertised receive window is the free buffer space: 4000 − 1500 = 2500 bytes."
+ },
+ {
+  "node_id": "cn-tcp-flow",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A TCP receiver advertises a window of 0. What does the sender do?",
+  "options": [
+   "Closes the connection",
+   "Waits forever for a window update",
+   "Stops sending data but sends small probe segments",
+   "Halves its congestion window"
+  ],
+  "answer": 2,
+  "explanation": "A zero window pauses data, but the window update could be lost, causing deadlock. So the sender's persist timer sends tiny probe segments until the receiver reports space."
+ },
+ {
+  "node_id": "cn-tcp-rto",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "EstimatedRTT = 100 ms, a new SampleRTT = 200 ms and α = 0.125. What is the new EstimatedRTT (ms)?",
+  "answer": 112.5,
+  "explanation": "EstimatedRTT = (1 − α)·Est + α·Sample = 0.875 × 100 + 0.125 × 200 = 87.5 + 25 = 112.5 ms."
+ },
+ {
+  "node_id": "cn-tcp-rto",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "TCP's retransmission timeout is 2 s and a segment times out. What is the timeout for the retransmission?",
+  "options": [
+   "2 s",
+   "3 s",
+   "Recomputed from the latest RTT sample",
+   "4 s"
+  ],
+  "answer": 3,
+  "explanation": "After a timeout TCP doubles the RTO (exponential backoff) instead of using the RTT formula, since there is no fresh sample. So 2 s becomes 4 s."
+ },
+ {
+  "node_id": "cn-tcp-states",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A client has sent SYN and is waiting for SYN-ACK. Which TCP state is it in?",
+  "options": [
+   "SYN_SENT",
+   "SYN_RCVD",
+   "LISTEN",
+   "ESTABLISHED"
+  ],
+  "answer": 0,
+  "explanation": "After sending SYN the client is in SYN_SENT. SYN_RCVD is the server's state after receiving a SYN and replying; LISTEN is a server waiting for any SYN."
+ },
+ {
+  "node_id": "cn-tcp-states",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A side receives a FIN while it still has data to send, and ACKs it. Which state does it enter?",
+  "options": [
+   "FIN_WAIT_1",
+   "CLOSE_WAIT",
+   "TIME_WAIT",
+   "LAST_ACK"
+  ],
+  "answer": 1,
+  "explanation": "The passive closer goes to CLOSE_WAIT after ACKing the peer's FIN, then to LAST_ACK when it sends its own FIN. FIN_WAIT and TIME_WAIT belong to the side that closed first."
+ },
+ {
+  "node_id": "cn-congestion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How does TCP's congestion window grow in slow start and in congestion avoidance?",
+  "options": [
+   "+1 MSS per RTT; then doubles per RTT",
+   "Doubles per RTT in both phases",
+   "Doubles per RTT; then +1 MSS per RTT",
+   "+1 MSS per RTT in both phases"
+  ],
+  "answer": 2,
+  "explanation": "Slow start grows cwnd exponentially (doubling each RTT) up to the threshold; congestion avoidance then grows it linearly by 1 MSS per RTT."
+ },
+ {
+  "node_id": "cn-congestion",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "TCP keeps a congestion window (cwnd) and a receive window (rwnd). What does each protect?",
+  "options": [
+   "cwnd: the receiver's buffer; rwnd: the network",
+   "Both protect the receiver's buffer",
+   "Both protect the network",
+   "cwnd: the network; rwnd: the receiver's buffer"
+  ],
+  "answer": 3,
+  "explanation": "Congestion control (cwnd) stops the sender overloading routers in the network; flow control (rwnd) stops it overflowing the receiver's buffer. The sender obeys the smaller."
+ },
+ {
+  "node_id": "cn-congestion-slow-start",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "cwnd starts at 1 MSS in slow start with a high threshold and no losses. What is cwnd after 3 RTTs?",
+  "options": [
+   "8 MSS",
+   "4 MSS",
+   "3 MSS",
+   "16 MSS"
+  ],
+  "answer": 0,
+  "explanation": "Slow start doubles cwnd each RTT: 1 → 2 → 4 → 8 MSS after 3 RTTs."
+ },
+ {
+  "node_id": "cn-congestion-slow-start",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In slow start, cwnd grows by 1 MSS for each what?",
+  "options": [
+   "RTT, so it grows linearly",
+   "ACK received, so it doubles every RTT",
+   "Timeout, so it grows on losses",
+   "Segment sent, acknowledged or not"
+  ],
+  "answer": 1,
+  "explanation": "Each ACK adds 1 MSS. A full window of ACKs arrives every RTT, so cwnd doubles per RTT. Despite the name, slow start is exponential growth; +1 MSS per RTT is congestion avoidance."
+ },
+ {
+  "node_id": "cn-congestion-avoidance",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "cwnd is 10 MSS and above the threshold. With no loss, what is cwnd after one more RTT?",
+  "options": [
+   "20 MSS",
+   "10 MSS",
+   "11 MSS",
+   "15 MSS"
+  ],
+  "answer": 2,
+  "explanation": "In congestion avoidance cwnd grows additively by 1 MSS per RTT: 10 → 11."
+ },
+ {
+  "node_id": "cn-congestion-avoidance",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The threshold is 8 MSS and slow start has just brought cwnd to 8 MSS. With no loss, what is cwnd after the next RTT?",
+  "options": [
+   "16 MSS",
+   "8 MSS",
+   "12 MSS",
+   "9 MSS"
+  ],
+  "answer": 3,
+  "explanation": "Once cwnd reaches the threshold, TCP switches to congestion avoidance, adding 1 MSS per RTT: 8 → 9. Doubling to 16 would ignore the threshold."
+ },
+ {
+  "node_id": "cn-congestion-timeout",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A timeout occurs when cwnd = 20 MSS. What are the new threshold and cwnd?",
+  "options": [
+   "Threshold 10, cwnd 1 MSS",
+   "Threshold 20, cwnd 1 MSS",
+   "Threshold 10, cwnd 10 MSS",
+   "Threshold 5, cwnd 1 MSS"
+  ],
+  "answer": 0,
+  "explanation": "On a timeout the threshold becomes half the current window (10) and cwnd restarts at 1 MSS in slow start."
+ },
+ {
+  "node_id": "cn-congestion-timeout",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In TCP Reno, a timeout (not duplicate ACKs) occurs when cwnd = 16 MSS. What is the new cwnd?",
+  "options": [
+   "8 MSS",
+   "1 MSS",
+   "4 MSS",
+   "16 MSS"
+  ],
+  "answer": 1,
+  "explanation": "Reno's fast recovery applies only to triple duplicate ACKs. A timeout is treated as severe congestion in both Tahoe and Reno: threshold 8, cwnd back to 1 MSS."
+ },
+ {
+  "node_id": "cn-congestion-triple-dup",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does fast retransmit do when the sender receives three duplicate ACKs?",
+  "options": [
+   "Waits for the timeout, then resends",
+   "Resends the whole window",
+   "Resends the missing segment before its timer expires",
+   "Closes and reopens the connection"
+  ],
+  "answer": 2,
+  "explanation": "Three duplicate ACKs strongly suggest one segment was lost while later ones arrived, so the sender resends that segment at once instead of waiting for the timeout."
+ },
+ {
+  "node_id": "cn-congestion-triple-dup",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "TCP Reno gets three duplicate ACKs when cwnd = 16 MSS. Assume cwnd is set equal to the new threshold. What are the threshold and cwnd?",
+  "options": [
+   "Threshold 8, cwnd 1 MSS",
+   "Threshold 16, cwnd 8 MSS",
+   "Threshold 4, cwnd 4 MSS",
+   "Threshold 8, cwnd 8 MSS"
+  ],
+  "answer": 3,
+  "explanation": "Reno halves on triple duplicate ACKs: threshold = 8 and cwnd = 8, continuing in congestion avoidance without slow start. Dropping cwnd to 1 is what a timeout (or Tahoe) does."
+ },
+ {
+  "node_id": "cn-congestion-tahoe-reno",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "On three duplicate ACKs, what does TCP Tahoe set cwnd to?",
+  "options": [
+   "1 MSS",
+   "Half the old cwnd",
+   "The old cwnd",
+   "Half the threshold"
+  ],
+  "answer": 0,
+  "explanation": "Tahoe treats any loss, timeout or triple duplicate ACK, the same: threshold = half cwnd and cwnd = 1 MSS, back into slow start."
+ },
+ {
+  "node_id": "cn-congestion-tahoe-reno",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about TCP Tahoe and Reno are true?",
+  "options": [
+   "Reno sets cwnd to 1 MSS on a timeout",
+   "Tahoe sets cwnd to 1 MSS on triple duplicate ACKs",
+   "Reno restarts from 1 MSS on triple duplicate ACKs",
+   "Tahoe uses fast recovery"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Both drop to 1 MSS on a timeout. On triple duplicate ACKs Tahoe also drops to 1, while Reno halves cwnd (fast recovery). Fast recovery is Reno's addition; Tahoe has only fast retransmit."
+ },
+ {
+  "node_id": "cn-congestion-send-window",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "cwnd = 12 KB and the receiver advertises rwnd = 8 KB. How much unacknowledged data may the sender have outstanding?",
+  "options": [
+   "12 KB",
+   "8 KB",
+   "20 KB",
+   "4 KB"
+  ],
+  "answer": 1,
+  "explanation": "The sender's window is min(cwnd, rwnd) = min(12, 8) = 8 KB."
+ },
+ {
+  "node_id": "cn-congestion-send-window",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "cwnd = 10 MSS, rwnd = 20 MSS, and 4 MSS are already sent but unacknowledged. How many more MSS can be sent now?",
+  "options": [
+   "10",
+   "16",
+   "6",
+   "20"
+  ],
+  "answer": 2,
+  "explanation": "The window is min(10, 20) = 10 MSS, and 4 MSS of it are in flight, so 10 − 4 = 6 more can be sent."
+ },
+ {
+  "node_id": "cn-congestion-tracing",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "cwnd starts at 1 MSS and the threshold is 16 MSS, with no losses. After how many RTTs does cwnd first reach 16 MSS?",
+  "answer": 4,
+  "explanation": "Slow start doubles each RTT: 1 → 2 → 4 → 8 → 16, which takes 4 RTTs."
+ },
+ {
+  "node_id": "cn-congestion-tracing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "cwnd starts at 1 MSS, the threshold is 8 MSS, and there are no losses. What is cwnd after 6 RTTs?",
+  "options": [
+   "64 MSS",
+   "12 MSS",
+   "10 MSS",
+   "11 MSS"
+  ],
+  "answer": 3,
+  "explanation": "Slow start: 1 → 2 → 4 → 8 after 3 RTTs. Then congestion avoidance adds 1 per RTT: 9, 10, 11 after RTTs 4, 5 and 6. Doubling all the way (64) ignores the threshold."
+ },
+ {
+  "node_id": "cn-udp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How long is a UDP header?",
+  "options": [
+   "8 bytes",
+   "20 bytes",
+   "4 bytes",
+   "12 bytes"
+  ],
+  "answer": 0,
+  "explanation": "UDP's header has just four 2-byte fields: source port, destination port, length and checksum, 8 bytes in total."
+ },
+ {
+  "node_id": "cn-udp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which socket calls does a TCP server make that a UDP server does not?",
+  "options": [
+   "bind",
+   "listen and accept",
+   "socket",
+   "recvfrom and sendto"
+  ],
+  "answer": 1,
+  "explanation": "Both TCP and UDP servers call socket and bind. Only TCP has connections, so only a TCP server calls listen and accept. UDP servers use recvfrom and sendto directly."
+ },
+ {
+  "node_id": "cn-udp-udp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these fields is part of the UDP header?",
+  "options": [
+   "Sequence number",
+   "Window size",
+   "Length",
+   "Acknowledgement number"
+  ],
+  "answer": 2,
+  "explanation": "The UDP header holds source port, destination port, length and checksum. Sequence, acknowledgement and window fields belong to TCP."
+ },
+ {
+  "node_id": "cn-udp-udp",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these does UDP provide?",
+  "options": [
+   "Error detection with a checksum",
+   "Congestion control",
+   "Delivery to processes by port number",
+   "Retransmission of lost datagrams"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "UDP adds only port multiplexing and a checksum on top of IP. It has no retransmission, ordering, flow control or congestion control; the application must handle those if needed."
+ },
+ {
+  "node_id": "cn-udp-uses",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these normally uses UDP?",
+  "options": [
+   "HTTP",
+   "SMTP",
+   "FTP",
+   "DNS queries"
+  ],
+  "answer": 3,
+  "explanation": "DNS queries are short request-reply exchanges, so they use UDP port 53 and avoid a handshake. HTTP, SMTP and FTP need reliable transfer and run over TCP."
+ },
+ {
+  "node_id": "cn-udp-uses",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why do VoIP and live streaming usually prefer UDP over TCP?",
+  "options": [
+   "Late data is useless, so retransmission adds only delay",
+   "UDP guarantees in-order delivery",
+   "UDP has a stronger checksum than TCP",
+   "UDP encrypts the audio automatically"
+  ],
+  "answer": 0,
+  "explanation": "For real-time audio, a packet retransmitted after its playout time is useless, and TCP's retransmissions and congestion backoff add delay. UDP gives low delay and the application tolerates some loss."
+ },
+ {
+  "node_id": "cn-udp-ports",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many bits is a TCP or UDP port number?",
+  "options": [
+   "8",
+   "16",
+   "32",
+   "48"
+  ],
+  "answer": 1,
+  "explanation": "Port numbers are 16 bits (0–65535); 0–1023 are the well-known ports."
+ },
+ {
+  "node_id": "cn-udp-ports",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two clients both connect to a web server's port 80. How does the server's TCP tell their segments apart?",
+  "options": [
+   "By the destination port alone",
+   "It cannot; the second must wait",
+   "By the 4-tuple, including source IP and port",
+   "By the IP Identification field"
+  ],
+  "answer": 2,
+  "explanation": "A TCP connection is identified by (source IP, source port, destination IP, destination port). Both use destination port 80, but their source address or port differs, so each gets its own socket."
+ },
+ {
+  "node_id": "cn-udp-server",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In what order does a TCP server call these socket functions?",
+  "options": [
+   "socket, listen, bind, accept",
+   "bind, socket, accept, listen",
+   "socket, accept, bind, listen",
+   "socket, bind, listen, accept"
+  ],
+  "answer": 3,
+  "explanation": "The server creates a socket, binds it to its port, marks it as listening, then calls accept to wait for a client connection."
+ },
+ {
+  "node_id": "cn-udp-server",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does accept() return on a TCP server?",
+  "options": [
+   "A new socket for that client; the old one keeps listening",
+   "The same listening socket, now connected",
+   "Only the client's IP address",
+   "Nothing; it never blocks"
+  ],
+  "answer": 0,
+  "explanation": "accept blocks until a connection arrives and returns a new connected socket for that client. The original listening socket stays open for more clients."
+ },
+ {
+  "node_id": "cn-udp-client",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which client-side socket call performs the TCP three-way handshake?",
+  "options": [
+   "bind",
+   "connect",
+   "listen",
+   "socket"
+  ],
+  "answer": 1,
+  "explanation": "connect sends the SYN and returns once the handshake completes. socket only creates the endpoint; listen and bind are typical server calls."
+ },
+ {
+  "node_id": "cn-udp-client",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does a TCP client usually not call bind before connect?",
+  "options": [
+   "Clients cannot have port numbers",
+   "bind would start the handshake twice",
+   "The OS picks a free ephemeral port during connect",
+   "The server assigns the client's port"
+  ],
+  "answer": 2,
+  "explanation": "A client does not need a fixed port, so the operating system assigns a temporary (ephemeral) local port automatically when connect is called."
+ },
+ {
+  "node_id": "cn-token-bucket",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a token bucket with token rate r and bucket size b, what do r and b control?",
+  "options": [
+   "r: largest burst; b: average rate",
+   "r: peak output rate; b: buffer for packets",
+   "Both set the constant output rate",
+   "r: long-term average rate; b: largest burst"
+  ],
+  "answer": 3,
+  "explanation": "Tokens arrive at rate r, so over long periods traffic averages at most r. The bucket can store up to b tokens, which limits how big a burst can be."
+ },
+ {
+  "node_id": "cn-token-bucket",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is the maximum burst length b / (M − r) and not b / M, at peak rate M?",
+  "options": [
+   "Tokens keep arriving at r during the burst",
+   "The bucket refills completely at the start",
+   "M already includes the bucket size",
+   "Some packets are dropped during the burst"
+  ],
+  "answer": 0,
+  "explanation": "During the burst the bucket drains at M but refills at r, so it empties at the net rate M − r. The full bucket of b tokens lasts b / (M − r) seconds."
+ },
+ {
+  "node_id": "cn-token-bucket-token",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A token bucket is already full. What happens to newly arriving tokens?",
+  "options": [
+   "They are queued until there is room",
+   "They are discarded",
+   "They are used to send packets at once",
+   "The bucket size grows to hold them"
+  ],
+  "answer": 1,
+  "explanation": "A bucket holds at most b tokens. Tokens arriving when it is full are thrown away, which is what caps the burst size at b."
+ },
+ {
+  "node_id": "cn-token-bucket-token",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Ignoring any peak-rate limit, what is the most data a token bucket (rate r, size b) can let through in any interval of t seconds?",
+  "options": [
+   "r·t",
+   "b",
+   "b + r·t",
+   "b − r·t"
+  ],
+  "answer": 2,
+  "explanation": "It can start with a full bucket (b) and gains r·t more tokens during the interval, so up to b + r·t. r·t alone forgets the saved-up burst."
+ },
+ {
+  "node_id": "cn-token-bucket-burst",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Token bucket: b = 4 MB, r = 1 MB/s, peak rate M = 3 MB/s. How many seconds can a full-rate burst last?",
+  "answer": 2,
+  "explanation": "S = b ÷ (M − r) = 4 ÷ (3 − 1) = 2 seconds."
+ },
+ {
+  "node_id": "cn-token-bucket-burst",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Token bucket: b = 6 MB, r = 2 MB/s, peak M = 5 MB/s, starting full. How much data goes out during the peak-rate burst?",
+  "options": [
+   "6 MB",
+   "4 MB",
+   "12 MB",
+   "10 MB"
+  ],
+  "answer": 3,
+  "explanation": "The burst lasts S = 6 ÷ (5 − 2) = 2 s, and data sent = M × S = 5 × 2 = 10 MB. It exceeds b because tokens keep arriving during the burst."
+ },
+ {
+  "node_id": "cn-token-bucket-leaky",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the output rate of a leaky bucket?",
+  "options": [
+   "A fixed constant rate, whatever the input",
+   "Equal to the input rate",
+   "Bursts up to the bucket size",
+   "Twice the input rate"
+  ],
+  "answer": 0,
+  "explanation": "A leaky bucket drains at a constant rate however bursty the input is, so its output is perfectly smooth."
+ },
+ {
+  "node_id": "cn-token-bucket-leaky",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A packet arrives at a leaky bucket whose buffer is already full. What happens?",
+  "options": [
+   "It is sent at once at a higher rate",
+   "The packet is discarded",
+   "It borrows saved tokens to go out",
+   "The buffer grows to hold it"
+  ],
+  "answer": 1,
+  "explanation": "A leaky bucket has a finite queue and a fixed output rate. Overflowing input is dropped; there are no tokens to save up for bursts."
+ },
+ {
+  "node_id": "cn-token-bucket-compare",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which shaper lets a host that has been idle send a burst faster than its average rate?",
+  "options": [
+   "Leaky bucket",
+   "Both",
+   "Token bucket",
+   "Neither"
+  ],
+  "answer": 2,
+  "explanation": "An idle token bucket collects up to b tokens, which it can spend in a burst. A leaky bucket always outputs at its fixed rate, so idle time earns nothing."
+ },
+ {
+  "node_id": "cn-token-bucket-compare",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements comparing the token bucket and the leaky bucket are true?",
+  "options": [
+   "A full token bucket discards arriving packets",
+   "The token bucket lets an idle host save up for a burst",
+   "The leaky bucket's output never exceeds its fixed rate",
+   "The leaky bucket outputs bursts up to its bucket size"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Token buckets bank permission for bursts; leaky buckets emit at a constant rate and never burst. A full token bucket discards new tokens, not packets."
+ },
+ {
+  "node_id": "cn-app",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which transport protocol and port do ordinary DNS queries use?",
+  "options": [
+   "UDP port 53",
+   "TCP port 53",
+   "UDP port 67",
+   "TCP port 80"
+  ],
+  "answer": 0,
+  "explanation": "DNS queries are short request-reply exchanges, so they normally go over UDP port 53. TCP 53 is used for zone transfers; UDP 67 is DHCP; TCP 80 is HTTP."
+ },
+ {
+  "node_id": "cn-app",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which application protocol sends its control information on a separate connection from its data (out-of-band)?",
+  "options": [
+   "HTTP",
+   "FTP",
+   "SMTP",
+   "DNS"
+  ],
+  "answer": 1,
+  "explanation": "FTP keeps commands on a control connection (port 21) and moves files over separate data connections. HTTP and SMTP send commands and data on the same connection (in-band)."
+ },
+ {
+  "node_id": "cn-app-dns",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which DNS record types map a host name directly to an IP address?",
+  "options": [
+   "NS",
+   "A",
+   "MX",
+   "AAAA"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "A records give an IPv4 address and AAAA records an IPv6 address. MX names a domain's mail server and NS names its authoritative name server; both give host names, not addresses."
+ },
+ {
+  "node_id": "cn-app-dns",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "DNS normally uses UDP port 53. When does it switch to TCP port 53?",
+  "options": [
+   "For every recursive query",
+   "For MX record lookups",
+   "For zone transfers between name servers",
+   "For reverse (address-to-name) lookups"
+  ],
+  "answer": 2,
+  "explanation": "Zone transfers copy a whole zone between primary and secondary servers and need reliable bulk transfer, so they use TCP. Ordinary queries, recursive or not, use UDP."
+ },
+ {
+  "node_id": "cn-app-http",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With non-persistent HTTP and no parallel connections, how many RTTs does fetching a page with 3 small embedded images take (ignore transmission time)?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": "Each of the 4 objects (page + 3 images) needs its own TCP connection: 1 RTT for setup and 1 RTT for request and response, so 4 × 2 = 8 RTTs."
+ },
+ {
+  "node_id": "cn-app-http",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Same page with 3 small images, but now persistent HTTP without pipelining. How many RTTs (ignore transmission time)?",
+  "options": [
+   "5",
+   "8",
+   "4",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "One connection setup (1 RTT) plus the base page (1 RTT), then each image needs 1 more RTT on the same connection: 2 + 3 = 5. 3 would need pipelining."
+ },
+ {
+  "node_id": "cn-app-smtp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which protocol does a desktop mail client use to retrieve mail from its own mail server?",
+  "options": [
+   "SMTP",
+   "IMAP",
+   "SNMP",
+   "FTP"
+  ],
+  "answer": 1,
+  "explanation": "SMTP only pushes mail towards servers. To pull mail from the mailbox, a client uses POP3 (port 110) or IMAP (port 143)."
+ },
+ {
+  "node_id": "cn-app-smtp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Alice sends mail from her desktop client via her mail server to Bob's mail server. Which protocols carry it on the two hops?",
+  "options": [
+   "SMTP, then POP3",
+   "POP3, then SMTP",
+   "SMTP, then SMTP",
+   "IMAP, then SMTP"
+  ],
+  "answer": 2,
+  "explanation": "Both hops push mail: client to Alice's server, and Alice's server to Bob's, so both use SMTP. POP3 or IMAP appears only when Bob pulls the mail from his own server."
+ },
+ {
+  "node_id": "cn-app-ftp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which TCP port does FTP use for its control connection?",
+  "options": [
+   "20",
+   "22",
+   "23",
+   "21"
+  ],
+  "answer": 3,
+  "explanation": "FTP commands go over the control connection on port 21. Port 20 is the classic active-mode data port; 22 is SSH and 23 Telnet."
+ },
+ {
+  "node_id": "cn-app-ftp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In one FTP session a user downloads 3 files (active mode, one data connection per file). How many TCP connections are opened in total?",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "The control connection stays open for the whole session, and each file gets its own new data connection: 1 + 3 = 4."
+ },
+ {
+  "node_id": "cn-app-others",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which protocol uses TCP port 22?",
+  "options": [
+   "Telnet",
+   "SSH",
+   "SMTP",
+   "FTP control"
+  ],
+  "answer": 1,
+  "explanation": "SSH uses port 22. Telnet is 23, SMTP 25 and FTP control 21."
+ },
+ {
+  "node_id": "cn-app-others",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which protocol runs over UDP port 69?",
+  "options": [
+   "FTP",
+   "SNMP",
+   "TFTP",
+   "Telnet"
+  ],
+  "answer": 2,
+  "explanation": "TFTP (trivial FTP) uses UDP port 69. FTP uses TCP 21/20, SNMP uses UDP 161, and Telnet uses TCP 23."
+ },
+ {
+  "node_id": "cn-app-transport-choice",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these application protocols runs over UDP?",
+  "options": [
+   "SMTP",
+   "SSH",
+   "HTTP",
+   "SNMP"
+  ],
+  "answer": 3,
+  "explanation": "SNMP sends small management requests over UDP (port 161). SMTP, SSH and HTTP need reliable streams and use TCP."
+ },
+ {
+  "node_id": "cn-app-transport-choice",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these protocols are carried over UDP?",
+  "options": [
+   "Telnet",
+   "TFTP",
+   "BGP",
+   "RIP"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "RIP (port 520) and TFTP (port 69) use UDP. BGP runs over TCP port 179 because its updates must arrive reliably, and Telnet uses TCP port 23."
+ },
+ {
+  "node_id": "cn-app-security",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Alice digitally signs a message. Which key does she sign with?",
+  "options": [
+   "Alice's private key",
+   "Alice's public key",
+   "Bob's public key",
+   "A shared symmetric key"
+  ],
+  "answer": 0,
+  "explanation": "A signature is made with the signer's private key, which only she has, and anyone verifies it with her public key."
+ },
+ {
+  "node_id": "cn-app-security",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Alice wants only Bob to be able to read her message using public-key encryption. Which key does she encrypt with?",
+  "options": [
+   "Bob's private key",
+   "Bob's public key",
+   "Alice's private key",
+   "Alice's public key"
+  ],
+  "answer": 1,
+  "explanation": "For confidentiality, encrypt with the receiver's public key so only the receiver's private key can decrypt. Encrypting with Alice's private key gives a signature, which anyone can read."
+ }
+]

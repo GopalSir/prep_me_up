@@ -1,0 +1,1545 @@
+[
+ {
+  "node_id": "pds",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which data structure removes elements in last-in, first-out (LIFO) order?",
+  "options": [
+   "Queue",
+   "Binary heap",
+   "Stack",
+   "Deque used as a queue"
+  ],
+  "answer": 2,
+  "explanation": "A stack pushes and pops at the same end, so the most recently inserted element leaves first (LIFO). A queue is FIFO; a heap removes by priority."
+ },
+ {
+  "node_id": "pds",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are guaranteed in an array-based max-heap?",
+  "options": [
+   "The largest key is at the root",
+   "Every parent is ≥ each of its children",
+   "The array is sorted in descending order",
+   "The smallest key is at the last index"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "The heap property only orders each parent against its children, which puts the maximum at the root. Siblings and different subtrees are unordered, so the array need not be sorted and the minimum can be at any leaf."
+ },
+ {
+  "node_id": "pds-c",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a typical C program, where does memory returned by malloc come from?",
+  "options": [
+   "The heap",
+   "The call stack",
+   "The code (text) segment",
+   "CPU registers"
+  ],
+  "answer": 0,
+  "explanation": "malloc allocates from the heap; that memory lives until free is called. Local (auto) variables live on the stack, and the text segment holds the program's instructions."
+ },
+ {
+  "node_id": "pds-c",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these exist for the entire run of a C program?",
+  "options": [
+   "Global variables",
+   "static local variables",
+   "auto local variables",
+   "Function parameters"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Globals and static locals have static storage duration: they live for the whole run. auto locals and parameters are created on each call and destroyed when the block or function exits."
+ },
+ {
+  "node_id": "pds-pointers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int a[5]; int *p = a; Which expression has the same value as a[3]?",
+  "options": [
+   "*p + 3",
+   "p + 3",
+   "&p[3]",
+   "*(p + 3)"
+  ],
+  "answer": 3,
+  "explanation": "a[i] means *(a + i), and p points to a[0], so *(p + 3) is a[3]. *p + 3 is a[0] + 3; p + 3 and &p[3] are addresses, not the value."
+ },
+ {
+  "node_id": "pds-pointers",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "int *p holds address 1000 and sizeof(int) is 4. What address does p + 1 hold?",
+  "answer": 1004,
+  "explanation": "Pointer arithmetic moves in units of the pointed-to type: p + 1 advances by sizeof(int) = 4 bytes, giving 1004, not 1001."
+ },
+ {
+  "node_id": "pds-pointers-deref",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int x = 2; int *p = &x; *p = 7; What is the value of x now?",
+  "options": [
+   "2",
+   "7",
+   "The address of x",
+   "Undefined"
+  ],
+  "answer": 1,
+  "explanation": "p holds x's address, so *p names x itself. Assigning 7 to *p writes 7 into x."
+ },
+ {
+  "node_id": "pds-pointers-deref",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "int x = 5, *p = &x; Which expressions have the value 5?",
+  "options": [
+   "*&x",
+   "*p",
+   "&*p",
+   "p"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "*&x takes x's address then dereferences it, giving x. *p is x. &*p cancels to p, which is an address, and p itself is an address, not 5."
+ },
+ {
+  "node_id": "pds-pointers-arith",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int a[10]; int *p = &a[2], *q = &a[7]; With 4-byte int, what is q − p?",
+  "options": [
+   "20",
+   "7",
+   "5",
+   "10"
+  ],
+  "answer": 2,
+  "explanation": "Subtracting two pointers into the same array gives the number of elements between them, 7 − 2 = 5, not the byte distance 20."
+ },
+ {
+  "node_id": "pds-pointers-arith",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "int *p, *q both point into the same array. Which expressions are valid C?",
+  "options": [
+   "p + 2",
+   "q − p",
+   "p + q",
+   "p < q"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "You can add an integer to a pointer, subtract two pointers into one array, and compare them. Adding two pointers is meaningless and does not compile."
+ },
+ {
+  "node_id": "pds-pointers-ptr-ptr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int x = 1, *p = &x, **q = &p; Which expression gives the value of x?",
+  "options": [
+   "**q",
+   "&p",
+   "*q",
+   "q"
+  ],
+  "answer": 0,
+  "explanation": "q holds p's address, so *q is p and **q is *p, which is x. *q is an address (p), and &p and q are both p's address."
+ },
+ {
+  "node_id": "pds-pointers-ptr-ptr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A function must make the caller's int *p point to newly malloc'd memory. What must the caller pass?",
+  "options": [
+   "&*p",
+   "p",
+   "*p",
+   "&p"
+  ],
+  "answer": 3,
+  "explanation": "C passes by value, so passing p only gives the callee a copy of the pointer. Passing &p (an int **) lets the callee assign *pp = malloc(...), changing the caller's p. &*p is just p."
+ },
+ {
+  "node_id": "pds-pointers-null-dangling",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int *f(void) { int x = 5; return &x; } What happens if the caller dereferences the returned pointer?",
+  "options": [
+   "It safely reads 5",
+   "Undefined behaviour: the pointer dangles",
+   "A guaranteed compile-time error",
+   "A memory leak occurs"
+  ],
+  "answer": 1,
+  "explanation": "x is an auto local whose lifetime ends when f returns, so the pointer refers to dead storage. Dereferencing it is undefined behaviour; compilers may only warn."
+ },
+ {
+  "node_id": "pds-pointers-null-dangling",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "p = malloc(100); p = malloc(200); with no free between them. What has happened?",
+  "options": [
+   "p is now a dangling pointer",
+   "A NULL dereference",
+   "The first block is leaked",
+   "A double free"
+  ],
+  "answer": 2,
+  "explanation": "The only pointer to the first 100-byte block was overwritten, so that block can never be freed: a leak. p itself points to valid new memory, so it does not dangle."
+ },
+ {
+  "node_id": "pds-pointers-func-ptr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which declares f as a pointer to a function taking an int and returning an int?",
+  "options": [
+   "int (*f)(int);",
+   "int *f(int);",
+   "int f(*int);",
+   "int *(f)(int);"
+  ],
+  "answer": 0,
+  "explanation": "The parentheses in (*f) bind * to f first, making f a pointer, then (int) makes it a pointer to a function. int *f(int) and int *(f)(int) both declare a function returning int *."
+ },
+ {
+  "node_id": "pds-pointers-func-ptr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does int *f(int); declare?",
+  "options": [
+   "A pointer to a function returning int",
+   "An array of int pointers",
+   "A pointer to int named f",
+   "A function taking int and returning int *"
+  ],
+  "answer": 3,
+  "explanation": "() binds tighter than *, so f is first a function taking int; the * belongs to the return type, int *. To get a function pointer you need int (*f)(int)."
+ },
+ {
+  "node_id": "pds-pointers-declarations",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does int (*a)[5]; declare?",
+  "options": [
+   "An array of 5 pointers to int",
+   "A pointer to an array of 5 ints",
+   "A function returning int *",
+   "A pointer to a pointer to int"
+  ],
+  "answer": 1,
+  "explanation": "The parentheses make a a pointer first; the [5] then says it points to an array of 5 ints. Without them, int *a[5] is an array of 5 int pointers."
+ },
+ {
+  "node_id": "pds-pointers-declarations",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With 8-byte pointers and 4-byte int, what is sizeof(a) for int *a[5]?",
+  "options": [
+   "8",
+   "20",
+   "40",
+   "5"
+  ],
+  "answer": 2,
+  "explanation": "[] binds tighter than *, so a is an array of 5 pointers: 5 × 8 = 40 bytes. 20 would be an array of 5 ints; 8 would be a single pointer like int (*a)[5]."
+ },
+ {
+  "node_id": "pds-pointers-const",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "const int *p = &x; Which statement is allowed?",
+  "options": [
+   "p = &y;",
+   "*p = 5;",
+   "(*p)++;",
+   "*p += 1;"
+  ],
+  "answer": 0,
+  "explanation": "const int *p makes the pointed-to int read-only through p, so any write via *p is rejected. The pointer itself is not const, so p = &y is fine."
+ },
+ {
+  "node_id": "pds-pointers-const",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which declarations make the pointer itself unchangeable (p cannot be reassigned)?",
+  "options": [
+   "const int *p = &x;",
+   "int const *p = &x;",
+   "int *const p = &x;",
+   "const int *const p = &x;"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "const placed after the * applies to the pointer. const int * and int const * are the same thing: a modifiable pointer to a read-only int."
+ },
+ {
+  "node_id": "pds-arrays",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "char s[] = \"abc\"; char *p = s; With 8-byte pointers, what is sizeof(s) + sizeof(p)?",
+  "answer": 12,
+  "explanation": "sizeof(s) is the whole array including '\\0': 4 bytes. sizeof(p) is the pointer's size: 8. Total 12."
+ },
+ {
+  "node_id": "pds-arrays",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "int a[5]; int *p = a; Which statements are legal C?",
+  "options": [
+   "p = a + 1;",
+   "a = p;",
+   "p++;",
+   "a++;"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "An array name is not a modifiable lvalue, so it cannot be assigned or incremented. p is an ordinary pointer variable and can be changed freely."
+ },
+ {
+  "node_id": "pds-arrays-decay",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int a[10]; In the expression a + 1, what is a converted to?",
+  "options": [
+   "The value a[0]",
+   "A copy of the whole array",
+   "A pointer to the whole array",
+   "A pointer to a[0]"
+  ],
+  "answer": 3,
+  "explanation": "In most expressions an array name decays to a pointer to its first element, so a + 1 points to a[1]. Only with sizeof and & does it stay an array."
+ },
+ {
+  "node_id": "pds-arrays-decay",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "int a[10]; with 4-byte int. Which are TRUE?",
+  "options": [
+   "sizeof(a) is 40",
+   "&a + 1 is 40 bytes past a",
+   "a and &a have different types",
+   "a + 1 is 40 bytes past a"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "sizeof and & do not decay a: sizeof(a) is 40, and &a is an int (*)[10], so &a + 1 skips the whole 40-byte array. a decays to int *, so a + 1 is only 4 bytes ahead."
+ },
+ {
+  "node_id": "pds-arrays-indexing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Since a[i] is defined as *(a + i), what does 2[a] mean in C?",
+  "options": [
+   "A compile-time error",
+   "The same as a[2]",
+   "*a + 2",
+   "The address of a[2]"
+  ],
+  "answer": 1,
+  "explanation": "2[a] is *(2 + a), and addition commutes, so it is identical to *(a + 2), which is a[2]."
+ },
+ {
+  "node_id": "pds-arrays-indexing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int a[5]; a[5] = 1; What does C guarantee about this statement?",
+  "options": [
+   "A compile-time error",
+   "A runtime bounds exception",
+   "Nothing: it is undefined behaviour",
+   "It wraps around and writes a[0]"
+  ],
+  "answer": 2,
+  "explanation": "C performs no bounds checking. a[5] is one past the end; writing it is undefined behaviour, which may silently corrupt other data."
+ },
+ {
+  "node_id": "pds-arrays-strings",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "char s[10] = \"hi\"; What are strlen(s) and sizeof(s)?",
+  "options": [
+   "2 and 10",
+   "2 and 3",
+   "3 and 10",
+   "10 and 10"
+  ],
+  "answer": 0,
+  "explanation": "strlen counts characters before the '\\0': 2. sizeof gives the declared array size: 10 bytes, regardless of the string stored."
+ },
+ {
+  "node_id": "pds-arrays-strings",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "char s[] = {'a', 'b', 'c'}; What does strlen(s) do?",
+  "options": [
+   "Returns 3",
+   "Returns 4",
+   "Returns 0",
+   "Undefined: there is no '\\0'"
+  ],
+  "answer": 3,
+  "explanation": "A brace list of chars adds no terminator, so s is 3 bytes with no '\\0'. strlen keeps reading past the array: undefined behaviour. \"abc\" would add the '\\0'."
+ },
+ {
+  "node_id": "pds-arrays-literals",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "char s[] = \"abc\"; Which is TRUE?",
+  "options": [
+   "s points to read-only storage",
+   "s is a 4-byte modifiable array",
+   "sizeof(s) is 3",
+   "s can be reassigned to another string"
+  ],
+  "answer": 1,
+  "explanation": "char s[] = \"abc\" copies the literal into a new 4-byte array (including '\\0') that you may modify. An array name cannot be reassigned."
+ },
+ {
+  "node_id": "pds-arrays-literals",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "char *p = \"abc\"; p[0] = 'x'; What happens?",
+  "options": [
+   "p now points to \"xbc\"",
+   "Compile error: p is const",
+   "Undefined behaviour: the literal is read-only",
+   "Only a private copy changes"
+  ],
+  "answer": 2,
+  "explanation": "p points directly at the string literal, which may be in read-only memory. Modifying it compiles in C but is undefined behaviour (often a crash). char s[] = \"abc\" would be safe."
+ },
+ {
+  "node_id": "pds-arrays-two-d",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int a[3][4] starts at address 1000, with 4-byte int. What is the address of a[1][2]?",
+  "options": [
+   "1024",
+   "1020",
+   "1028",
+   "1012"
+  ],
+  "answer": 0,
+  "explanation": "C stores rows one after another. a[1][2] is element 1 × 4 + 2 = 6, at 1000 + 6 × 4 = 1024. 1028 would be the column-major answer."
+ },
+ {
+  "node_id": "pds-arrays-two-d",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int a[3][4] starts at address 1000, with 4-byte int. What address does a + 1 hold?",
+  "options": [
+   "1004",
+   "1012",
+   "1048",
+   "1016"
+  ],
+  "answer": 3,
+  "explanation": "a decays to a pointer to its first row, an int[4] of 16 bytes, so a + 1 skips one whole row: 1016. 1004 would be a[0] + 1."
+ },
+ {
+  "node_id": "pds-arrays-params",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "void f(int a[]) — inside f, what is the type of the parameter a?",
+  "options": [
+   "int[], a full copy of the array",
+   "int *",
+   "int (*)[]",
+   "const int *"
+  ],
+  "answer": 1,
+  "explanation": "An array parameter is adjusted to a pointer to its element type, so int a[] is really int *a. No copy of the array is made."
+ },
+ {
+  "node_id": "pds-arrays-params",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "void f(int a[10]) on a system with 8-byte pointers and 4-byte int. Inside f, which are TRUE?",
+  "options": [
+   "a has type int *",
+   "sizeof(a) equals sizeof(int *)",
+   "a++ is legal",
+   "sizeof(a) is 40"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The [10] is ignored: the parameter is just int *a. So sizeof(a) is 8, not 40, and a is an ordinary pointer variable that may be incremented."
+ },
+ {
+  "node_id": "pds-functions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How does C pass arguments to functions?",
+  "options": [
+   "By reference",
+   "By value-result",
+   "By value only",
+   "By name"
+  ],
+  "answer": 2,
+  "explanation": "C always copies argument values into parameters. To let a callee change a caller's variable you pass its address, but the address itself is still passed by value."
+ },
+ {
+  "node_id": "pds-functions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "void f(int *p) { p = NULL; }  int x; int *q = &x; f(q); What is q after the call?",
+  "options": [
+   "Still &x",
+   "NULL",
+   "Undefined",
+   "A dangling pointer"
+  ],
+  "answer": 0,
+  "explanation": "f receives a copy of q. Setting that copy to NULL does not touch the caller's q. To change q itself, f would need an int ** (pass &q)."
+ },
+ {
+  "node_id": "pds-functions-by-value",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "void inc(int x) { x++; }  int a = 3; inc(a); What is a now?",
+  "options": [
+   "4",
+   "0",
+   "Undefined",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "inc increments its own copy x; the caller's a is unaffected and stays 3."
+ },
+ {
+  "node_id": "pds-functions-by-value",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "void sw(int a, int b) { int t = a; a = b; b = t; }  x = 1, y = 2; sw(x, y); What are x and y?",
+  "options": [
+   "x = 2, y = 1",
+   "x = 1, y = 2",
+   "x = 2, y = 2",
+   "x = 1, y = 1"
+  ],
+  "answer": 1,
+  "explanation": "sw swaps its own copies a and b, which vanish on return. x and y are unchanged. A working swap in C needs pointers: sw(&x, &y)."
+ },
+ {
+  "node_id": "pds-functions-by-address",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To call swap(&x, &y) on two ints in C, how must swap's parameters be declared?",
+  "options": [
+   "int a, int b",
+   "int &a, int &b",
+   "int *a, int *b",
+   "int **a, int **b"
+  ],
+  "answer": 2,
+  "explanation": "&x is an int *, so the parameters are int *. swap then exchanges *a and *b. int & reference parameters exist only in C++."
+ },
+ {
+  "node_id": "pds-functions-by-address",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "void f(int *p) { *p = *p + 1; p = p + 1; }  int x = 5; f(&x); What is x?",
+  "options": [
+   "6",
+   "5",
+   "Undefined",
+   "7"
+  ],
+  "answer": 0,
+  "explanation": "*p = *p + 1 writes 6 into x. Then p = p + 1 changes only f's local copy of the pointer, which does not affect x."
+ },
+ {
+  "node_id": "pds-functions-by-reference",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "C++: void f(int &r) { r = 9; }  int x = 1; f(x); What is x?",
+  "options": [
+   "1",
+   "Undefined",
+   "Compile error",
+   "9"
+  ],
+  "answer": 3,
+  "explanation": "r is a reference, an alias for x itself, so assigning r writes x. x becomes 9."
+ },
+ {
+  "node_id": "pds-functions-by-reference",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "C++: void f(int &a, int &b) { a = a + 1; b = b + 1; }  int x = 1; f(x, x); What is x?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "Both a and b are aliases of x. a = a + 1 makes x 2; b = b + 1 then reads the updated x and makes it 3. Thinking of a and b as separate copies gives the wrong 2."
+ },
+ {
+  "node_id": "pds-functions-value-result",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Under call by value-result, when is the caller's variable updated?",
+  "options": [
+   "At every assignment to the parameter",
+   "Never",
+   "Once, when the callee returns",
+   "Only at the moment of the call"
+  ],
+  "answer": 2,
+  "explanation": "Value-result copies the argument in at the call, works on a local copy, and copies the final value back to the caller's variable when the callee returns."
+ },
+ {
+  "node_id": "pds-functions-value-result",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f(a, b) { a = a + 1; b = b + 10; }  x = 1; f(x, x); Value-result, copy-back left to right (a, then b). Final x?",
+  "options": [
+   "11",
+   "12",
+   "2",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "a and b each start at 1; a becomes 2, b becomes 11. Copy-back writes x = 2, then x = 11. By reference both would alias x, giving 12."
+ },
+ {
+  "node_id": "pds-functions-by-name",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Under call by name, the argument expression is:",
+  "options": [
+   "Evaluated once before the call",
+   "Copied in and copied back out",
+   "Evaluated once at return",
+   "Re-evaluated at every use of the parameter"
+  ],
+  "answer": 3,
+  "explanation": "Call by name substitutes the argument expression for the parameter, so every use re-evaluates it in the caller's environment, including any side effects."
+ },
+ {
+  "node_id": "pds-functions-by-name",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f(p) { return p + p; } called as f(i++) with i = 1, call by name, left-to-right evaluation. What does f return?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "1"
+  ],
+  "answer": 1,
+  "explanation": "Each use of p re-evaluates i++: first gives 1 (i becomes 2), second gives 2 (i becomes 3). 1 + 2 = 3. Call by value would evaluate once and return 2."
+ },
+ {
+  "node_id": "pds-functions-eval-order",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In C, for the call f(g(), h()), which is called first?",
+  "options": [
+   "g, always",
+   "h, always",
+   "Unspecified: the compiler may choose",
+   "Both run concurrently"
+  ],
+  "answer": 2,
+  "explanation": "C does not specify the order in which function arguments are evaluated, so a compiler may call g or h first. Code must not depend on it."
+ },
+ {
+  "node_id": "pds-functions-eval-order",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements have a well-defined result in C? (i, j, a, b, x are ints)",
+  "options": [
+   "f(i++, i++);",
+   "i = i++ + 1;",
+   "x = a && b++;",
+   "j = (i++, i++);"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "&& and the comma operator have sequence points, so their operands run in a fixed order. f(i++, i++) and i = i++ + 1 modify i twice without sequencing: undefined behaviour."
+ },
+ {
+  "node_id": "pds-recursion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int f(int n) { if (n == 0) return 0; return n + f(n - 1); } What is f(4)?",
+  "options": [
+   "10",
+   "4",
+   "24",
+   "9"
+  ],
+  "answer": 0,
+  "explanation": "f(4) = 4 + 3 + 2 + 1 + 0 = 10. 24 would be the factorial, which multiplies instead of adds."
+ },
+ {
+  "node_id": "pds-recursion",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "int f(int n) { if (n <= 1) return 1; return f(n-1) + f(n-2); } How many calls to f happen in total for f(3), counting f(3) itself?",
+  "answer": 5,
+  "explanation": "f(3) calls f(2) and f(1); f(2) calls f(1) and f(0). Calls: f(3), f(2), f(1), f(0), f(1) = 5. f(1) is called twice."
+ },
+ {
+  "node_id": "pds-recursion-base",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int f(int n) { return n * f(n - 1); } What happens when f(3) is called?",
+  "options": [
+   "It returns 6",
+   "It returns 0",
+   "It fails to compile",
+   "It recurses without end (stack overflow)"
+  ],
+  "answer": 3,
+  "explanation": "There is no base case, so every call makes another call and none ever returns. The stack eventually overflows. Factorial needs if (n <= 1) return 1."
+ },
+ {
+  "node_id": "pds-recursion-base",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "int f(int n) { if (n == 0) return 1; return f(n - 2); } Which calls terminate?",
+  "options": [
+   "f(4)",
+   "f(5)",
+   "f(0)",
+   "f(−2)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Each call moves n down by 2, so only non-negative even n reaches 0. f(5) goes 5, 3, 1, −1, … and skips the base case; f(−2) moves away from it."
+ },
+ {
+  "node_id": "pds-recursion-stack",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "f(n) calls f(n − 1) until f(0), which returns without recursing. When f(5) is called, what is the maximum number of f frames on the stack at once?",
+  "answer": 6,
+  "explanation": "f(5), f(4), f(3), f(2), f(1) and f(0) are all alive when f(0) runs: 6 frames, one per call in the chain."
+ },
+ {
+  "node_id": "pds-recursion-stack",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The naive fib(n) calls fib(n−1) and fib(n−2). What is its maximum recursion depth?",
+  "options": [
+   "Θ(2^n)",
+   "Θ(n)",
+   "Θ(log n)",
+   "Θ(n²)"
+  ],
+  "answer": 1,
+  "explanation": "The total number of calls is exponential, but they are not all on the stack together. The deepest chain is fib(n) → fib(n−1) → … → fib(1), so the depth is Θ(n)."
+ },
+ {
+  "node_id": "pds-recursion-trace",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "void p(int n) { if (n > 0) { p(n - 1); printf(\"%d\", n); } } What does p(3) print?",
+  "options": [
+   "321",
+   "3210",
+   "123",
+   "0123"
+  ],
+  "answer": 2,
+  "explanation": "The print comes after the recursive call, so it runs as the calls return: p(1) prints first, then p(2), then p(3). Output: 123."
+ },
+ {
+  "node_id": "pds-recursion-trace",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "void p(int n) { if (n > 0) { printf(\"%d\", n); p(n - 1); printf(\"%d\", n); } } What does p(2) print?",
+  "options": [
+   "2112",
+   "21",
+   "1221",
+   "2121"
+  ],
+  "answer": 0,
+  "explanation": "p(2) prints 2, calls p(1) which prints 1, calls p(0) (nothing), prints 1; then p(2) prints 2 again. Output: 2112."
+ },
+ {
+  "node_id": "pds-recursion-recurrence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Naive fib calls fib(n−1) and fib(n−2) for n ≥ 2. Which recurrence gives C(n), the total number of calls for fib(n)?",
+  "options": [
+   "C(n) = C(n−1) + 1",
+   "C(n) = C(n−1) + C(n−2)",
+   "C(n) = 2C(n−1)",
+   "C(n) = C(n−1) + C(n−2) + 1"
+  ],
+  "answer": 3,
+  "explanation": "fib(n) itself is one call, plus all calls made by fib(n−1) and by fib(n−2). The +1 counts the current call; leaving it out counts only the leaves."
+ },
+ {
+  "node_id": "pds-recursion-recurrence",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int f(int n) { if (n <= 1) return 1; return f(n/2) + f(n/2); } What is its running time?",
+  "options": [
+   "Θ(log n)",
+   "Θ(n)",
+   "Θ(n log n)",
+   "Θ(n²)"
+  ],
+  "answer": 1,
+  "explanation": "Both calls are made, so T(n) = 2T(n/2) + O(1), which solves to Θ(n). Θ(log n) is the trap: that needs one call, e.g. 2 * f(n/2)."
+ },
+ {
+  "node_id": "pds-recursion-tail",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which function is tail recursive?",
+  "options": [
+   "int f(int n) { return n == 0 ? 0 : 1 + f(n - 1); }",
+   "int f(int n) { return n == 0 ? 1 : n * f(n - 1); }",
+   "int f(int n, int a) { return n == 0 ? a : f(n - 1, a + 1); }",
+   "int f(int n) { return n < 2 ? n : f(n - 1) + f(n - 2); }"
+  ],
+  "answer": 2,
+  "explanation": "In the accumulator version the recursive call's result is returned directly, with nothing left to do. The others still add or multiply after the call returns."
+ },
+ {
+  "node_id": "pds-recursion-tail",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); } Is the recursive call a tail call?",
+  "options": [
+   "No, the multiply happens after it returns",
+   "Yes, it is in the last statement",
+   "Yes, since only one call is made",
+   "Only when n is positive"
+  ],
+  "answer": 0,
+  "explanation": "A tail call must be the very last action. Here n * … must still be computed after fact(n − 1) returns, so the frame is still needed. Being on the last line is not enough."
+ },
+ {
+  "node_id": "pds-recursion-static-in-rec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int f(int n) { static int c = 0; c++; if (n > 0) f(n - 1); return c; } First call f(3). What does it return?",
+  "options": [
+   "1",
+   "0",
+   "3",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "c is shared by all calls. f(3), f(2), f(1), f(0) each increment it, so c is 4 when f(3) returns c. An auto c would give 1."
+ },
+ {
+  "node_id": "pds-recursion-static-in-rec",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int f(int n) { static int x = 10; x--; return n == 0 ? x : f(n - 1); } f(2) is called twice. What does the second call return?",
+  "options": [
+   "7",
+   "4",
+   "9",
+   "10"
+  ],
+  "answer": 1,
+  "explanation": "The static is initialised once. First f(2): x goes 9, 8, 7 and returns 7. Second f(2) continues from 7: 6, 5, 4, returning 4."
+ },
+ {
+  "node_id": "pds-scope",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int f(void) { static int n = 0; return ++n; } What does the third call to f return?",
+  "options": [
+   "1",
+   "0",
+   "3",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "n is initialised once and keeps its value between calls: 1, then 2, then 3."
+ },
+ {
+  "node_id": "pds-scope",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int x = 1; void g(void) { int x = 2; { int x = 3; } printf(\"%d\", x); } What does g() print?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "Garbage"
+  ],
+  "answer": 0,
+  "explanation": "The x = 3 lives only in the inner block and is gone after it. At the printf, the nearest visible x is g's local x = 2, which hides the global."
+ },
+ {
+  "node_id": "pds-scope-auto",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When is an auto local variable created and destroyed?",
+  "options": [
+   "At program start; at program exit",
+   "At compile time; never",
+   "At its first use; at program exit",
+   "On each entry to its block; on exit from it"
+  ],
+  "answer": 3,
+  "explanation": "auto (the default for locals) gives automatic storage: a fresh variable each time the block is entered, destroyed when the block exits."
+ },
+ {
+  "node_id": "pds-scope-auto",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "void f(void) { int c = 0; c++; printf(\"%d\", c); } f() is called three times. What is printed?",
+  "options": [
+   "123",
+   "111",
+   "000",
+   "012"
+  ],
+  "answer": 1,
+  "explanation": "c is auto, so each call creates a new c set to 0 and increments it to 1. A static c would print 123."
+ },
+ {
+  "node_id": "pds-scope-static-local",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What are the lifetime and scope of a static local variable?",
+  "options": [
+   "Lifetime: whole run; scope: whole file",
+   "Lifetime: its block; scope: whole file",
+   "Lifetime: whole run; scope: its block",
+   "Lifetime: its block; scope: its block"
+  ],
+  "answer": 2,
+  "explanation": "static on a local gives it static storage (it lives for the whole run) but does not change its scope: it is still visible only in its block."
+ },
+ {
+  "node_id": "pds-scope-static-local",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "void f(void) { static int c; c = 0; c++; printf(\"%d\", c); } f() is called three times. What is printed?",
+  "options": [
+   "111",
+   "123",
+   "012",
+   "000"
+  ],
+  "answer": 0,
+  "explanation": "c = 0 here is an assignment, not an initialiser, so it runs on every call and resets c. Only static int c = 0; (initialisation) runs once."
+ },
+ {
+  "node_id": "pds-scope-static-global",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "At file scope, static int count; means count is:",
+  "options": [
+   "Re-initialised on every function call",
+   "Shared with other files via extern",
+   "Stored on the stack",
+   "Visible only within its own source file"
+  ],
+  "answer": 3,
+  "explanation": "static at file scope gives internal linkage: the name is private to that source file, and other files cannot reach it with extern."
+ },
+ {
+  "node_id": "pds-scope-static-global",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are TRUE about the keyword static?",
+  "options": [
+   "At file scope it limits the name to that file",
+   "Inside a function it gives a variable whole-run lifetime",
+   "At file scope it changes lifetime from automatic to static",
+   "A static function can be called by name from other files"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "File-scope variables already live for the whole run, so static there only changes linkage. Inside a function it changes lifetime. A static function is private to its file."
+ },
+ {
+  "node_id": "pds-scope-extern",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does extern int n; at file scope do?",
+  "options": [
+   "Defines n and allocates storage",
+   "Declares n as defined elsewhere, no storage",
+   "Makes n private to this file",
+   "Initialises n to zero"
+  ],
+  "answer": 1,
+  "explanation": "extern declares a name with external linkage without allocating it; the actual definition (int n; or int n = 5;) must exist in some file."
+ },
+ {
+  "node_id": "pds-scope-extern",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "File A has static int n = 5; File B has extern int n; and uses n. What happens?",
+  "options": [
+   "B sees 5",
+   "B sees 0",
+   "Link error: no external definition of n",
+   "Compile error in file A"
+  ],
+  "answer": 2,
+  "explanation": "static gives A's n internal linkage, so it is invisible to the linker from B. B's extern n has no matching external definition, so linking fails."
+ },
+ {
+  "node_id": "pds-scope-register",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which operation is NOT allowed on a register variable in C?",
+  "options": [
+   "Taking its address with &",
+   "Assigning to it",
+   "Reading its value",
+   "Using it as a loop counter"
+  ],
+  "answer": 0,
+  "explanation": "A register variable may be kept in a CPU register, which has no memory address, so C forbids applying & to it. Everything else is allowed."
+ },
+ {
+  "node_id": "pds-scope-register",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does declaring register int r; guarantee?",
+  "options": [
+   "r will be kept in a CPU register",
+   "r keeps its value between calls",
+   "r is zero-initialised",
+   "Only that &r is not allowed; placement is a hint"
+  ],
+  "answer": 3,
+  "explanation": "register is only a hint; the compiler may ignore it. The one hard rule is that the address of r cannot be taken."
+ },
+ {
+  "node_id": "pds-scope-shadowing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int x = 10; int main(void) { int x = 20; printf(\"%d\", x); } What is printed?",
+  "options": [
+   "10",
+   "20",
+   "30",
+   "Compile error"
+  ],
+  "answer": 1,
+  "explanation": "The local x declared in main hides the global x inside main's body, so printf sees 20. Redeclaring in an inner scope is legal."
+ },
+ {
+  "node_id": "pds-scope-shadowing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int i = 5; for (int i = 0; i < 3; i++) { } printf(\"%d\", i); What is printed (C99)?",
+  "options": [
+   "3",
+   "0",
+   "5",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "The loop's i is declared in the for statement and exists only inside the loop; it shadows the outer i. After the loop, the outer i is still 5."
+ },
+ {
+  "node_id": "pds-scope-init",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which variables are zero-initialised by default?",
+  "options": [
+   "A global int g;",
+   "static int s; inside a function",
+   "int a; inside main",
+   "static int arr[5]; at file scope"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Objects with static storage (globals and statics) are zero-initialised. An automatic local like int a; inside main holds an indeterminate (garbage) value."
+ },
+ {
+  "node_id": "pds-scope-init",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int *p; at file scope and int *q; inside main, both never assigned. What are their values?",
+  "options": [
+   "p is NULL; q is indeterminate",
+   "Both are NULL",
+   "Both are indeterminate",
+   "p is indeterminate; q is NULL"
+  ],
+  "answer": 0,
+  "explanation": "p has static storage, so it is zero-initialised, which for a pointer means NULL. q is automatic and holds garbage until assigned."
+ },
+ {
+  "node_id": "pds-structs",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which statement about structs and unions in C is TRUE?",
+  "options": [
+   "Struct members share one storage area",
+   "A union's size is the sum of its members",
+   "Both lay members out one after another",
+   "Union members share one storage area"
+  ],
+  "answer": 3,
+  "explanation": "A union overlays all members at the same address, so its size is that of the largest member. A struct gives each member its own space, so its size is at least the sum."
+ },
+ {
+  "node_id": "pds-structs",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "4-byte int aligned to 4, 1-byte char. struct s { int a; char b; }; union u { int a; char b; }; sizeof(struct s) and sizeof(union u)?",
+  "options": [
+   "5 and 4",
+   "8 and 4",
+   "8 and 5",
+   "5 and 1"
+  ],
+  "answer": 1,
+  "explanation": "The struct holds 4 + 1 = 5 bytes, padded to a multiple of 4: 8. The union only needs its largest member, the 4-byte int: 4."
+ },
+ {
+  "node_id": "pds-structs-struct-size",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "1-byte char, 4-byte int aligned to 4. What is sizeof(struct { char a; int b; char c; })?",
+  "options": [
+   "6",
+   "8",
+   "12",
+   "9"
+  ],
+  "answer": 2,
+  "explanation": "a takes 1 byte plus 3 padding so b starts at offset 4; b ends at 8; c takes byte 8; the total is rounded up to a multiple of 4: 12."
+ },
+ {
+  "node_id": "pds-structs-struct-size",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Same rules (1-byte char, 4-byte int aligned to 4). What is sizeof(struct { int b; char a; char c; })?",
+  "options": [
+   "8",
+   "6",
+   "12",
+   "10"
+  ],
+  "answer": 0,
+  "explanation": "b uses bytes 0-3, a and c use 4 and 5, then the size rounds up to a multiple of 4: 8. Reordering members cut the size from 12 to 8."
+ },
+ {
+  "node_id": "pds-structs-union-size",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "char 1, int 4, double 8 bytes (double aligned to 8). What is sizeof(union { char c; int i; double d; })?",
+  "options": [
+   "13",
+   "4",
+   "16",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": "All members start at the same address, so the union needs only its largest member, the 8-byte double. 13 would be the struct-style sum."
+ },
+ {
+  "node_id": "pds-structs-union-size",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "4-byte int aligned to 4. What is sizeof(union { char c[10]; int i; })?",
+  "options": [
+   "10",
+   "12",
+   "14",
+   "16"
+  ],
+  "answer": 1,
+  "explanation": "The largest member is 10 bytes, but the union must be aligned for int, so its size rounds up to the next multiple of 4: 12."
+ },
+ {
+  "node_id": "pds-structs-access",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "struct P { int x; } s, *p = &s; Which expressions access the member x?",
+  "options": [
+   "s.x",
+   "p->x",
+   "(*p).x",
+   "*p.x"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Use . on a struct and -> on a pointer; p->x is (*p).x. *p.x parses as *(p.x), which is invalid because p is a pointer, not a struct."
+ },
+ {
+  "node_id": "pds-structs-access",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "p points to a struct with member x. Why is *p.x wrong?",
+  "options": [
+   "-> is required for every struct access",
+   "* binds tighter than '.', so it means (*p).x",
+   "'.' binds tighter than *, so it means *(p.x)",
+   "It is fine; it is the same as p->x"
+  ],
+  "answer": 2,
+  "explanation": ". is a postfix operator and binds tighter than unary *, so *p.x tries p.x first, which fails since p is a pointer. Write (*p).x or p->x."
+ },
+ {
+  "node_id": "pds-structs-self-ref",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which are valid members inside the definition of struct node?",
+  "options": [
+   "struct node *next;",
+   "struct node *kids[4];",
+   "struct node child;",
+   "int data;"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Inside its own definition struct node is incomplete, but pointers to it (alone or in an array) have a known size. A member of type struct node itself is not allowed."
+ },
+ {
+  "node_id": "pds-structs-self-ref",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why can struct node not contain a member of type struct node (not a pointer)?",
+  "options": [
+   "Its size would be infinite",
+   "C forbids any nested struct",
+   "Pointers to it would dangle",
+   "A struct tag cannot be reused"
+  ],
+  "answer": 0,
+  "explanation": "A struct node holding a struct node would have to hold another, and so on forever: the type is incomplete and has no finite size. Nesting a different struct type is fine."
+ },
+ {
+  "node_id": "pds-structs-typedef",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "After typedef struct node Node; which declares a pointer to a struct node?",
+  "options": [
+   "Node p;",
+   "struct Node *p;",
+   "typedef Node *p;",
+   "Node *p;"
+  ],
+  "answer": 3,
+  "explanation": "Node is now another name for struct node, so Node *p is a pointer to it. struct Node *p would name a different, unrelated tag Node."
+ },
+ {
+  "node_id": "pds-structs-typedef",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "typedef int *IP; IP a, b; What are the types of a and b?",
+  "options": [
+   "a is int *, b is int",
+   "Both int *",
+   "Both int",
+   "a is int, b is int *"
+  ],
+  "answer": 1,
+  "explanation": "typedef creates a real type name, so IP applies fully to every declarator: both are int *. With #define IP int *, the line would expand to int *a, b, making b a plain int."
+ },
+ {
+  "node_id": "pds-structs-bitfields",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "struct { unsigned x : 3; } s; What range of values can s.x hold?",
+  "options": [
+   "0 to 3",
+   "0 to 8",
+   "0 to 7",
+   "−4 to 3"
+  ],
+  "answer": 2,
+  "explanation": "An unsigned 3-bit field holds 2^3 = 8 values: 0 to 7."
+ },
+ {
+  "node_id": "pds-structs-bitfields",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "struct { unsigned f : 4; } s; Which of these is NOT allowed?",
+  "options": [
+   "p = &s.f;",
+   "s.f = 9;",
+   "s.f++;",
+   "printf(\"%u\", s.f);"
+  ],
+  "answer": 0,
+  "explanation": "A bit-field need not start on a byte boundary, so C forbids taking its address. Assigning, incrementing and reading it are all fine (9 fits in 4 bits)."
+ },
+ {
+  "node_id": "pds-control",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int i, c = 0; for (i = 1; i < 100; i *= 2) c++; What is c?",
+  "options": [
+   "6",
+   "50",
+   "99",
+   "7"
+  ],
+  "answer": 3,
+  "explanation": "i takes 1, 2, 4, 8, 16, 32, 64: seven values below 100. Then i = 128 ends the loop. Doubling gives about log2(n) iterations."
+ },
+ {
+  "node_id": "pds-control",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int x = 0; if (x = 0) printf(\"A\"); else printf(\"B\"); What is printed?",
+  "options": [
+   "A",
+   "B",
+   "AB",
+   "Nothing"
+  ],
+  "answer": 1,
+  "explanation": "x = 0 is an assignment, not a comparison; its value is 0, which is false, so the else branch prints B."
+ },
+ {
+  "node_id": "pds-control-loops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "for (i = 16; i > 0; i /= 2) — how many times does the loop body run?",
+  "options": [
+   "4",
+   "16",
+   "5",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "i takes 16, 8, 4, 2, 1: five values. Then 1 / 2 = 0 stops the loop."
+ },
+ {
+  "node_id": "pds-control-loops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int i = 0; while (i < 5); i++; What happens?",
+  "options": [
+   "It loops forever",
+   "The body runs 5 times",
+   "The body runs once",
+   "Compile error"
+  ],
+  "answer": 0,
+  "explanation": "The ; right after while(...) is an empty loop body. i never changes inside it, so i < 5 stays true forever; i++ is never reached."
+ },
+ {
+  "node_id": "pds-control-switch",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "x = 2; switch (x) { case 1: printf(\"a\"); case 2: printf(\"b\"); case 3: printf(\"c\"); break; default: printf(\"d\"); } Output?",
+  "options": [
+   "b",
+   "abc",
+   "bcd",
+   "bc"
+  ],
+  "answer": 3,
+  "explanation": "Control jumps to case 2, prints b, falls through into case 3 (no break), prints c, then break leaves the switch before default."
+ },
+ {
+  "node_id": "pds-control-switch",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "x = 5; switch (x) { default: printf(\"d\"); case 1: printf(\"a\"); break; case 2: printf(\"b\"); } Output?",
+  "options": [
+   "d",
+   "da",
+   "dab",
+   "Nothing"
+  ],
+  "answer": 1,
+  "explanation": "No case matches, so control jumps to default wherever it is written. It prints d, falls through into case 1 and prints a, then breaks."
+ },
+ {
+  "node_id": "pds-control-short-circuit",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int a = 0, b = 0; if (a && ++b) { } What is b afterwards?",
+  "options": [
+   "1",
+   "Undefined",
+   "0",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "a is 0 (false), so && already knows the result is false and never evaluates ++b. b stays 0."
+ },
+ {
+  "node_id": "pds-control-short-circuit",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int i = 1, j = 1; int k = i++ || j++; What are i, j, k?",
+  "options": [
+   "2, 1, 1",
+   "2, 2, 1",
+   "1, 1, 1",
+   "2, 1, 2"
+  ],
+  "answer": 0,
+  "explanation": "i++ yields the old value 1 (true) and makes i 2. || stops at the first true operand, so j++ never runs. k is the logical result, 1."
+ },
+ {
+  "node_id": "pds-control-inc-dec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "int x = 5; int y = x++; int z = ++x; What are y and z?",
+  "options": [
+   "6 and 6",
+   "6 and 7",
+   "5 and 6",
+   "5 and 7"
+  ],
+  "answer": 3,
+  "explanation": "y = x++ takes the old value 5, then x becomes 6. z = ++x first makes x 7, then assigns 7."
+ },
+ {
+  "node_id": "pds-control-inc-dec",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements have undefined behaviour in C? (i, j are ints, a is an int array)",
+  "options": [
+   "i = i++;",
+   "a[i] = i++;",
+   "i = i + 1;",
+   "j = i++ + i++;"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Modifying i and also reading or modifying it elsewhere in the same expression without a sequence point is undefined. i = i + 1 modifies i only once, so it is fine."
+ },
+ {
+  "node_id": "pds-control-operators",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the value of 2 + 3 * 4 % 5 in C?",
+  "options": [
+   "0",
+   "4",
+   "5",
+   "14"
+  ],
+  "answer": 1,
+  "explanation": "* and % share a level above + and group left to right: 3 * 4 = 12, 12 % 5 = 2, then 2 + 2 = 4."
+ },
+ {
+  "node_id": "pds-control-operators",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "int x = 1, y = 2; How does x & y == 2 parse, and is it true?",
+  "options": [
+   "(x & y) == 2, which is false",
+   "(x & y) == 2, which is true",
+   "x & (y == 2), which is true",
+   "x & (y == 2), which is false"
+  ],
+  "answer": 2,
+  "explanation": "== binds tighter than bitwise &, so it is x & (y == 2) = 1 & 1 = 1, true. Reading it as (x & y) == 2 gives 0 == 2, false."
+ },
+ {
+  "node_id": "pds-control-int-div",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In C99, what are −7 / 2 and −7 % 2?",
+  "options": [
+   "−3 and −1",
+   "−4 and 1",
+   "−3 and 1",
+   "−4 and −1"
+  ],
+  "answer": 0,
+  "explanation": "Integer division truncates toward zero: −3.5 becomes −3. The remainder satisfies (a/b)*b + a%b = a, so −7 % 2 = −1, taking the dividend's sign."
+ },
+ {
+  "node_id": "pds-control-int-div",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these expressions evaluate to 2.5?",
+  "options": [
+   "5 / 2",
+   "5.0 / 2",
+   "(double)5 / 2",
+   "(double)(5 / 2)"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "If either operand is floating, division is floating: 5.0 / 2 and (double)5 / 2 give 2.5. 5 / 2 is integer division, 2, and casting that result afterwards gives 2.0."
+ },
+ {
+  "node_id": "pds-control-macros",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "#define SQ(x) x*x  What does SQ(2+1) evaluate to?",
+  "options": [
+   "9",
+   "6",
+   "7",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "The macro pastes text: SQ(2+1) becomes 2+1*2+1, which is 2 + 2 + 1 = 5. Writing ((x)*(x)) would give 9."
+ },
+ {
+  "node_id": "pds-control-macros",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "#define DBL(x) (x)+(x)  What does 3 * DBL(2) evaluate to?",
+  "options": [
+   "12",
+   "8",
+   "10",
+   "6"
+  ],
+  "answer": 1,
+  "explanation": "It expands to 3 * (2)+(2) = 6 + 2 = 8. The arguments are parenthesised, but the whole body is not; ((x)+(x)) would give 12."
+ }
+]

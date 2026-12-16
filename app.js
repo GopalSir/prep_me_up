@@ -1,265 +1,610 @@
+// GATE Island: every concept of the GATE CSE syllabus is a hex tile. Answer a tile's
+// Concept Check, Trap Check or past-year question to light it up. Progress lives in
+// localStorage; nothing is sent anywhere. Zero dependencies apart from vendor/qrcode.js.
+"use strict";
+
 (() => {
-  "use strict";
-
-  // =========================================================
-  // Loading / empty / error states
-  // =========================================================
-  const stateEl = document.getElementById("state");
-  function showState(kind, label, title, body, detail) {
-    stateEl.hidden = false;
-    stateEl.classList.remove("fade");
-    stateEl.dataset.kind = kind;
-    const box = document.createElement("div");
-    box.className = "state-box";
-    box.innerHTML = `<div class="label"></div><h2></h2><p></p>`;
-    box.querySelector(".label").textContent = label;
-    box.querySelector("h2").textContent = title;
-    box.querySelector("p").innerHTML = body;
-    if (detail) {
-      const pre = document.createElement("pre");
-      pre.textContent = detail;
-      box.appendChild(pre);
-    }
-    stateEl.replaceChildren(box);
+  // ---------------------------------------------------------------- crash banner
+  const crash = document.getElementById("crash");
+  function showCrash(msg) {
+    crash.hidden = false;
+    crash.querySelector("span").textContent = String(msg || "");
   }
-  function hideState() {
-    stateEl.classList.add("fade");
-    setTimeout(() => { stateEl.hidden = true; }, 300);
-  }
-  const stateVisible = () => !stateEl.hidden && !stateEl.classList.contains("fade");
+  window.addEventListener("error", e => showCrash(e.message));
+  window.addEventListener("unhandledrejection", e => showCrash(e.reason && e.reason.message));
+  if (!window.SUBJECT || !window.SUBJECT.root) { showCrash("data.js is missing or broken."); return; }
 
-  const LEVELS = ["easy", "medium", "hard"];
-  const LEVEL_NAME = { easy: "Easy", medium: "Medium", hard: "Hard" };
-  const LEVEL_SHORT = { easy: "Easy", medium: "Med", hard: "Hard" };
-  const PENDING = "pending"; // qLevel of a topic whose questions are not in yet
-
-  // Returns a description of the first problem in the subject data, or null.
-  function validateSubject(subject) {
-    if (window.__dataLoadError) return "data.js failed to load (missing file or wrong path).";
-    if (!subject || typeof subject !== "object") return "window.SUBJECT is not defined. data.js must set window.SUBJECT = { name, root }.";
-    if (!subject.root || typeof subject.root !== "object") return "SUBJECT.root is missing.";
-    const ids = new Set();
-    let problem = null;
-    (function check(t, where) {
-      if (problem) return;
-      if (typeof t.term !== "string" || !t.term.trim()) { problem = `${where}: "term" must be a non-empty string.`; return; }
-      const at = `${where} › ${t.term}`;
-      if (!t.id) { problem = `${at}: every node needs an "id" (progress is saved by id).`; return; }
-      if (ids.has(t.id)) { problem = `${at}: duplicate id "${t.id}".`; return; }
-      ids.add(t.id);
-      if (t.a != null && !Array.isArray(t.a)) { problem = `${at}: "a" must be an array of child terms.`; return; }
-      if (t.questions) {
-        for (const lvl of LEVELS) {
-          const q = t.questions[lvl];
-          if (!q) { problem = `${at}: questions.${lvl} is missing.`; return; }
-          if (!["MCQ", "MSQ", "NAT"].includes(q.type)) { problem = `${at}: questions.${lvl}.type must be MCQ, MSQ or NAT.`; return; }
-          if (typeof q.q !== "string" || !q.q.trim()) { problem = `${at}: questions.${lvl}.q is empty.`; return; }
-          if (q.type === "NAT") {
-            if (typeof q.answer !== "number") { problem = `${at}: questions.${lvl}.answer must be a number.`; return; }
-          } else {
-            const n = Array.isArray(q.options) ? q.options.length : 0;
-            if (n < 2 || n > 4) { problem = `${at}: questions.${lvl}.options must have 2–4 entries.`; return; }
-            const ans = q.type === "MCQ" ? [q.answer] : q.answer;
-            if (!Array.isArray(ans) || !ans.length || ans.some(a => !Number.isInteger(a) || a < 0 || a >= n)) {
-              problem = `${at}: questions.${lvl}.answer is out of range for ${n} options.`; return;
-            }
-          }
-        }
-      }
-      (t.a || []).forEach((child, i) => check(child || {}, `${at} › a[${i}]`));
-    })(subject.root, "root");
-    return problem;
+  // ---------------------------------------------------------------- helpers
+  const $ = id => document.getElementById(id);
+  function mk(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
   }
-
-  const dataProblem = validateSubject(window.SUBJECT);
-  if (dataProblem) {
-    showState("error", "Error", "Can't open this subject",
-      "The subject data has a problem. Fix it in <code>pipeline/</code>, run <code>python3 pipeline/build_data.py</code>, and reload.", dataProblem);
-    return;
-  }
-  if (!(window.SUBJECT.root.a || []).length) {
-    showState("empty", "Empty", `${window.SUBJECT.root.term} has no subtopics yet`,
-      "Add child concepts under the root in <code>pipeline/graph.json</code>, then run <code>python3 pipeline/build_data.py</code>.");
-    return;
-  }
-  window.addEventListener("error", e => {
-    showState("error", "Error", "Something broke", "Reload the page. If it keeps happening, check the browser console.", String(e.message || e));
-  });
-
-  // =========================================================
-  // Constants & storage
-  // =========================================================
-  const STORAGE_KEY = "gate_explorer_progress_v2";
-  const RECALL_WINDOW_MS = 48 * 60 * 60 * 1000; // recall draws from the last 48 hours
-  const RECALL_COUNT = 2;
-  const H_GAP_DESKTOP = 34, H_GAP_PHONE = 10;
-  const V_GAP_DESKTOP = 78, V_GAP_PHONE = 56;
-  const GRID_GAP = 32; // vertical gap between wrapped rows of sibling cards
-  const SPRING_K = 140;
-  const SPRING_D = 2 * Math.sqrt(SPRING_K); // critically damped
-  const SWIPE_MIN = 40;
-
-  let NODE_W = 268, Q_W = 420, H_GAP = H_GAP_DESKTOP, V_GAP = V_GAP_DESKTOP;
-  const isTouch = window.matchMedia("(pointer: coarse)").matches;
-  document.documentElement.classList.toggle("touch", isTouch);
-  const params = new URLSearchParams(window.location.search);
-  let appMode = params.get("mode") === "live" ? "live" : "explore";
-
-  function loadProgress() {
-    try {
-      const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (p && p.nodes) return { nodes: p.nodes, meta: p.meta || {} };
-    } catch { /* fall through */ }
-    return { nodes: {}, meta: {} };
-  }
-  const progress = loadProgress();
-  function saveProgress() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { /* quota or private mode */ }
-  }
-  function dayKey(d = new Date()) {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function dayKey(t = Date.now()) {
+    const d = new Date(t);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
-  function startOfToday() {
-    const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime();
+  function hash(s) { // FNV-1a, 32 bit, base 36: short stable ids for challenge links
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(36);
+  }
+  function rng(seed) { // small deterministic PRNG for tile textures
+    let s = seed >>> 0 || 1;
+    return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) ^ Math.imul(s ^ (s >>> 13), 3266489917)) >>> 0) / 4294967296;
+  }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  let toastTimer = 0;
+  function toast(msg, ms = 2200) {
+    const t = $("toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, ms);
   }
 
-  // =========================================================
-  // DOM
-  // =========================================================
-  const $ = id => document.getElementById(id);
-  const stage = $("stage"), world = $("world"), edges = $("edges"), crumbs = $("crumbs");
-  const btnPrev = $("btn-prev"), btnNext = $("btn-next"), btnUp = $("btn-up"), btnGo = $("btn-go"), btnQ = $("btn-q");
-  const tabHint = $("tab-hint"), tabHintText = $("tab-hint-text");
-  const recallEl = $("recall"), recallBody = $("recall-body"), recallNextBtn = $("recall-next");
-  const SVG_NS = "http://www.w3.org/2000/svg";
+  // ---------------------------------------------------------------- data
+  const TIERS = ["concept", "trap", "pyq"];
+  const TIER_NAME = { concept: "Concept Check", trap: "Trap Check", pyq: "Past-year" };
+  const TIER_KEY = { concept: "c", trap: "t", pyq: "p" };
+  const SUBJECT_HUES = ["#6f9a4b", "#b39a4a", "#5d8c6c", "#8aa63f", "#a07a4f", "#7f925a", "#4f8a7f", "#9a8f5f", "#a68f62"];
 
-  $("subject").textContent = window.SUBJECT.name || "";
-  document.title = window.SUBJECT.name || "GATE Concept Explorer";
+  const nodes = [];          // every non-hub node, DFS order
+  const byId = new Map();
+  const subjects = [];       // depth-1 nodes
+  const questions = [];      // { id, hid, node, tier, d }
+  const byHid = new Map();
 
-  function mk(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
+  (function index(root) {
+    function walk(d, parent, depth, subj) {
+      const n = { id: d.id, term: d.term, d, parent, depth, kids: [], subj, qs: [] };
+      if (depth === 1) { subj = subjects.length; n.subj = subj; subjects.push(n); }
+      if (depth > 0) { nodes.push(n); byId.set(n.id, n); }
+      for (const tier of ["concept", "trap"]) {
+        const c = d.checks && d.checks[tier];
+        if (c) addQ(n, tier, `${n.id}:${tier}`, c);
+      }
+      if (d.questions) for (const lvl of ["easy", "medium", "hard"]) {
+        if (d.questions[lvl]) addQ(n, "pyq", `${n.id}:pyq:${lvl}`, d.questions[lvl]);
+      }
+      for (const k of d.a || []) n.kids.push(walk(k, depth > 0 ? n : null, depth + 1, subj));
+      return n;
+    }
+    function addQ(n, tier, id, d) {
+      const q = { id, hid: hash(id), node: n, tier, d };
+      if (byHid.has(q.hid)) console.warn("question id collision", id, byHid.get(q.hid).id);
+      byHid.set(q.hid, q);
+      questions.push(q); n.qs.push(q);
+    }
+    walk(root, null, 0, -1);
+  })(window.SUBJECT.root);
+
+  function pathOf(n) { const p = []; for (let x = n; x; x = x.parent) p.unshift(x); return p; }
+  function crumb(n, sep = " › ") { return pathOf(n).map(x => x.term).join(sep); }
+  const hasTier = (n, tier) => n.qs.some(q => q.tier === tier);
+
+  // ---------------------------------------------------------------- progress
+  const KEY = "gate_island_v1";
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+  S.n = S.n || {}; S.q = S.q || {}; S.log = S.log || []; S.days = S.days || {};
+  S.solve = S.solve || null; S.flags = S.flags || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode: keep in memory */ } }
+
+  function level(n) {
+    const s = S.n[n.id];
+    if (!s) return 0;
+    return s.p ? 3 : s.t ? 2 : s.c ? 1 : 0;
+  }
+  function tierDone(n, tier) { const s = S.n[n.id]; return !!(s && s[TIER_KEY[tier]]); }
+
+  function record(q, ok) {
+    const n = q.node;
+    const before = level(n);
+    const s = S.n[n.id] || (S.n[n.id] = { r: 0, w: 0 });
+    if (ok) { s[TIER_KEY[q.tier]] = 1; s.r++; S.q[q.hid] = 1; } else { s.w++; }
+    s.at = Date.now();
+    S.log.push({ h: q.hid, n: n.id, ok: ok ? 1 : 0, t: s.at });
+    if (S.log.length > 1500) S.log.splice(0, S.log.length - 1500);
+    if (ok) { const k = dayKey(); S.days[k] = (S.days[k] || 0) + 1; }
+    save();
+    const after = level(n);
+    if (after > before) { pulse(n); if (before === 0) toast(`Lit up: ${n.term}`); }
+    updateStats();
+    draw();
   }
 
-  // =========================================================
-  // Model
-  // =========================================================
-  let uid = 0;
-  const allNodes = [];
+  function streak() {
+    let d = new Date(); let count = 0;
+    if (!S.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (S.days[dayKey(d)]) { count++; d.setDate(d.getDate() - 1); }
+    return count;
+  }
+  function litCount(list = nodes) { return list.reduce((a, n) => a + (level(n) > 0 ? 1 : 0), 0); }
+  const subjNodes = subjects.map(() => []);
+  for (const n of nodes) subjNodes[n.subj].push(n);
+  function subjPct(i) { return Math.round(100 * litCount(subjNodes[i]) / subjNodes[i].length); }
 
-  function buildTerm(d, parent, index) {
-    const saved = progress.nodes[d.id] || {};
-    const n = {
-      id: uid++, slug: d.id, parent, index,
-      depth: parent ? parent.depth + 1 : 0,
-      tag: d.tag || "", title: d.term || "", text: d.note || "", promptQ: d.q || "",
-      questions: d.questions || null,
-      hub: !!d.hub,                    // grouping card (GATE CSE 2026): never has questions
-      children: [],
-      expanded: false, liveRevealed: false,
-      seen: !!saved.seen, studiedAt: saved.studiedAt || 0,
-      results: saved.q || {},          // { easy: { status: "right" | "wrong", at } }
-      qLevel: null,                    // open question level, or null
-      session: {},                     // per-level answer state for this visit
-      el: null, card: null, qEl: null, path: null,
-      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, shown: false, h: 0, w: 0, cw: NODE_W, gridRow: -1, gridCol: 0,
-    };
-    allNodes.push(n);
-    n.children = (d.a || []).map((c, i) => buildTerm(c, n, i));
-    return n;
+  function updateStats() {
+    $("stat-lit").textContent = `${litCount()} / ${nodes.length} lit`;
+    const st = streak();
+    const el = $("stat-streak");
+    el.textContent = `${st} day streak`;
+    el.classList.toggle("hot", st > 0);
+    document.querySelector('#tabs .dot').hidden = !recallAvailable();
   }
 
-  const root = buildTerm(window.SUBJECT.root, null, 0);
-  const questionTotal = allNodes.filter(n => n.questions).length * LEVELS.length;
-  let focus = root;
-  let levelY = [], levelH = [];
-  const cam = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 1, ts: 1, zoom: 1 }; // zoom = the student's pinch/wheel zoom
-
-  function persistNode(n) {
-    progress.nodes[n.slug] = { seen: n.seen, studiedAt: n.studiedAt, q: n.results };
-    saveProgress();
-  }
-  // Focusing a node counts as exploring it: it enters the 48-hour recall pool.
-  function markStudied(n) {
-    n.seen = true;
-    n.studiedAt = Date.now();
-    persistNode(n);
-  }
-  function markSeen(n) {
-    if (n.seen) return;
-    n.seen = true;
-    persistNode(n);
-  }
-  function recordResult(n, level, correct) {
-    n.results = { ...n.results, [level]: { status: correct ? "right" : "wrong", at: Date.now() } };
-    persistNode(n);
-  }
-
-  // The map shows the focus and its neighbourhood, never the whole explored tree, so every
-  // card fits on screen: the path from the root, the focus's siblings (when the row fits),
-  // and the focus's children once it is open. Other explored branches stay expanded in the
-  // data and reappear when the student walks back into them.
-  let showSiblings = true;
-  function shownKids(n) {
-    if (n === focus) return n.expanded ? n.children : [];
-    if (n === focus.parent) return showSiblings ? n.children : [focus];
-    if (isOnFocusPath(n)) { for (let c = focus; c; c = c.parent) if (c.parent === n) return [c]; }
-    return [];
-  }
-  function visibleNodes() {
-    const out = [];
-    (function walk(n) { out.push(n); shownKids(n).forEach(walk); })(root);
+  // ---------------------------------------------------------------- layout
+  // Flat-top hexes, radius 1 world unit. Every chapter is its own island: the chapter tile in the
+  // middle, its topics and concepts spiralling out in depth-first order so neighbours stay close.
+  // Chapters sit in a ring around their subject's landmark tile; subjects form a 3-column grid.
+  const SQ3 = Math.sqrt(3);
+  const TILT = 0.62;
+  const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+  function spiral(k) {
+    const out = [[0, 0]];
+    for (let ring = 1; out.length < k; ring++) {
+      let q = -ring, r = ring; // start at direction 4 times ring
+      for (let side = 0; side < 6 && out.length < k; side++) {
+        for (let step = 0; step < ring && out.length < k; step++) {
+          out.push([q, r]);
+          q += DIRS[side][0]; r += DIRS[side][1];
+        }
+      }
+    }
     return out;
   }
-  function isOnFocusPath(n) {
-    for (let p = focus; p; p = p.parent) if (p === n) return true;
-    return false;
+  const ringsFor = k => { let r = 0; while (1 + 3 * r * (r + 1) < k) r++; return r; };
+  const tiles = [];      // { n, x, y, rad, h0, seed }
+  const bridges = [];    // { x1, y1, x2, y2 }
+  const clusters = [];   // { n, x, y, ext }
+  const subjMeta = [];   // { x, y, ext }
+  (function layout() {
+    const ext = [];
+    const plans = subjects.map(s => {
+      const chs = s.kids.map(ch => {
+        const list = [];
+        (function dfs(n) { list.push(n); n.kids.forEach(dfs); })(ch);
+        return { ch, list, rc: ringsFor(list.length) };
+      });
+      const m = chs.length;
+      let D = 0;
+      for (const c of chs) D = Math.max(D, (c.rc + 1) * SQ3 + 2.4);
+      if (m > 1) {
+        const chord = 2 * Math.sin(Math.PI / m);
+        for (let i = 0; i < m; i++) {
+          const a = chs[i], b = chs[(i + 1) % m];
+          D = Math.max(D, ((a.rc + b.rc + 1) * SQ3 + 2.2) / chord);
+        }
+      }
+      const e = D + (Math.max(...chs.map(c => c.rc)) + 1) * SQ3;
+      ext.push(e);
+      return { s, chs, D, e };
+    });
+    const cell = 2 * Math.max(...ext) + 3;
+    const cols = innerWidth < innerHeight ? 2 : 3; // portrait phones get a taller grid that fills the screen
+    plans.forEach((p, i) => {
+      const cx = (i % cols) * cell + (cols === 2 && i === plans.length - 1 && plans.length % 2 ? cell / 2 : 0);
+      const cy = Math.floor(i / cols) * cell * (cols === 2 ? 1.05 : 0.86);
+      subjMeta.push({ x: cx, y: cy, ext: p.e });
+      tiles.push({ n: p.s, si: i, x: cx, y: cy, rad: 1.3, h0: 0.8 });
+      const m = p.chs.length;
+      p.chs.forEach((c, j) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * j) / m;
+        const ox = cx + p.D * Math.cos(ang), oy = cy + p.D * Math.sin(ang);
+        clusters.push({ n: c.ch, x: ox, y: oy, ext: (c.rc + 1) * SQ3 });
+        bridges.push({ x1: cx, y1: cy, x2: ox, y2: oy });
+        const cells = spiral(c.list.length);
+        c.list.forEach((n, k) => {
+          const [q, r] = cells[k];
+          tiles.push({ n, x: ox + 1.5 * q * 1.04, y: oy + SQ3 * (r + q / 2) * 1.04, rad: 0.94, h0: n === c.ch ? 0.5 : 0.3, si: i });
+        });
+      });
+    });
+    for (const t of tiles) { t.seed = parseInt(hash(t.n.id), 36); t.n.tile = t; t.pulse = 0; }
+    tiles.sort((a, b) => a.y - b.y || a.x - b.x); // painter's order: back rows first
+  })();
+  const world = (() => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const t of tiles) { x0 = Math.min(x0, t.x - 1.5); x1 = Math.max(x1, t.x + 1.5); y0 = Math.min(y0, t.y - 1.5); y1 = Math.max(y1, t.y + 1.5); }
+    return { x0, y0, x1, y1 };
+  })();
+
+  // ---------------------------------------------------------------- canvas, camera
+  const canvas = $("map");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  const cam = { x: 0, y: 0, z: 10 };
+  let zMin = 2, zMax = 110;
+  let fly = null;            // { from, to, t0, dur }
+  let selected = null;
+  let dirty = true;
+
+  function viewTop() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 48; }
+  function viewBottom() {
+    const sheet = $("sheet");
+    const tabs = $("tabs").getBoundingClientRect().top;
+    if (!sheet.hidden && innerWidth < 900) return Math.min(tabs, sheet.getBoundingClientRect().top);
+    return tabs;
   }
-  function isHiddenInLiveMode(n) {
-    return appMode === "live" && !!n.parent && !n.parent.liveRevealed;
+  function viewCenterY() { return (viewTop() + viewBottom()) / 2; }
+  function proj(wx, wy, h) {
+    return [(wx - cam.x) * cam.z + W / 2, ((wy - cam.y) * TILT - h) * cam.z + viewCenterYCache];
+  }
+  let viewCenterYCache = 0;
+  function unproj(sx, sy) { return [(sx - W / 2) / cam.z + cam.x, (sy - viewCenterYCache) / (cam.z * TILT) + cam.y]; }
+
+  function fitAll() {
+    const ww = world.x1 - world.x0, wh = (world.y1 - world.y0) * TILT;
+    const avail = (viewBottom() - viewTop()) - 40;
+    const z = Math.min((W - 24) / ww, avail / wh);
+    return { x: (world.x0 + world.x1) / 2, y: (world.y0 + world.y1) / 2, z };
+  }
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+    W = innerWidth; H = innerHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    viewCenterYCache = viewCenterY();
+    const f = fitAll();
+    zMin = f.z * 0.85;
+    cam.z = clamp(cam.z, zMin, zMax);
+    draw();
+  }
+  function flyTo(x, y, z, dur = 450) {
+    z = clamp(z, zMin, zMax);
+    if (reduceMotion.matches) { cam.x = x; cam.y = y; cam.z = z; fly = null; draw(); return; }
+    fly = { from: { ...cam }, to: { x, y, z }, t0: performance.now(), dur };
+    draw();
+  }
+  function flyToTile(t, z) { flyTo(t.x, t.y, z == null ? Math.max(cam.z, 38) : z); }
+
+  // ---------------------------------------------------------------- drawing
+  function hexToRgb(h) { const v = parseInt(h.slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; }
+  const SLATE = [38, 44, 53];
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const shade = (c, k) => c.map(v => Math.round(v * k));
+  const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const HUES = SUBJECT_HUES.map(hexToRgb);
+  function topColor(t) {
+    const lv = level(t.n);
+    const hue = HUES[t.n.subj % HUES.length];
+    const k = [0.3, 0.6, 0.9, 0.95][lv];
+    return mix(SLATE, hue, k);
+  }
+  const CORNER = [0, 1, 2, 3, 4, 5].map(i => [Math.cos(i * Math.PI / 3), Math.sin(i * Math.PI / 3)]);
+
+  function pulse(n) { if (n.tile) { n.tile.pulse = performance.now(); draw(); } }
+  function draw() { dirty = true; }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (fly) {
+      const k = clamp((now - fly.t0) / fly.dur, 0, 1);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      cam.x = fly.from.x + (fly.to.x - fly.from.x) * e;
+      cam.y = fly.from.y + (fly.to.y - fly.from.y) * e;
+      cam.z = fly.from.z * Math.pow(fly.to.z / fly.from.z, e);
+      if (k >= 1) fly = null;
+      dirty = true;
+    }
+    let pulsing = false;
+    for (const t of tiles) if (t.pulse && now - t.pulse < 1100) { pulsing = true; break; }
+    if (!dirty && !pulsing) return;
+    dirty = false;
+    render(now);
   }
 
-  // =========================================================
-  // Sizing
-  // =========================================================
-  function applySizing() {
-    const vw = stage.clientWidth;
-    const phone = vw < 640;
-    // On phones, three sibling cards (the most any node has) fit side by side; long titles wrap.
-    NODE_W = phone
-      ? Math.floor((vw - 16 - 2 * H_GAP_PHONE) / 3)
-      : Math.round(Math.max(150, Math.min(210, vw * 0.42)));
-    Q_W = Math.round(Math.min(420, vw - 24));
-    H_GAP = phone ? H_GAP_PHONE : H_GAP_DESKTOP;
-    V_GAP = phone ? V_GAP_PHONE : V_GAP_DESKTOP;
-    document.documentElement.style.setProperty("--node-w", NODE_W + "px");
+  function render(now) {
+    viewCenterYCache = viewCenterY();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = "#0e1116";
+    ctx.fillRect(0, 0, W, H);
+    const z = cam.z;
+    const rs = 0.94 * z; // on-screen tile radius
+
+    // water shimmer: a faint grid of short strokes, fixed to the world
+    if (z > 6) {
+      ctx.strokeStyle = "rgba(120,150,180,0.05)";
+      ctx.lineWidth = 1;
+      const step = 6;
+      const [ax, ay] = unproj(0, 0), [bx, by] = unproj(W, H);
+      ctx.beginPath();
+      for (let gx = Math.floor(ax / step) * step; gx < bx; gx += step) {
+        for (let gy = Math.floor(ay / step) * step; gy < by; gy += step) {
+          const o = ((gx * 7 + gy * 13) % 5) - 2.5;
+          const [sx, sy] = proj(gx + o * 0.4, gy, 0);
+          ctx.moveTo(sx, sy); ctx.lineTo(sx + z * 0.8, sy);
+        }
+      }
+      ctx.stroke();
+    }
+
+    // bridges from each subject landmark to its chapter islands
+    ctx.strokeStyle = "rgba(214,200,160,0.30)";
+    ctx.lineWidth = Math.max(1, z * 0.08);
+    ctx.lineCap = "round";
+    for (const b of bridges) {
+      const [x1, y1] = proj(b.x1, b.y1, 0), [x2, y2] = proj(b.x2, b.y2, 0);
+      const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12, my = (y1 + y2) / 2 - (x2 - x1) * 0.12;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke();
+    }
+
+    const labelled = rs >= 30;
+    const labelQ = [];
+    for (const t of tiles) {
+      const r = t.rad * z;
+      const lv = level(t.n);
+      let h = t.h0 + (lv === 3 ? 0.18 : 0) + (t === selected ? 0.12 : 0);
+      const pz = t.pulse ? clamp(1 - (now - t.pulse) / 1100, 0, 1) : 0;
+      h += pz * 0.25;
+      const [cx, cy] = proj(t.x, t.y, 0);
+      if (cx < -r * 2 || cx > W + r * 2 || cy < -r * 2 - h * z || cy > H + r * 2) continue;
+      const top = CORNER.map(([ux, uy]) => [cx + ux * r, cy + (uy * t.rad * TILT - h) * z]);
+      const bot = CORNER.map(([ux, uy]) => [cx + ux * r, cy + (uy * t.rad * TILT + 0.12) * z]);
+      const col = topColor(t);
+
+      // shadow on the water
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.beginPath();
+      bot.forEach(([x, y], i) => { const X = x + r * 0.08, Y = y + r * 0.1; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+      ctx.fill();
+
+      // cliff walls: the three edges facing the viewer
+      if (z > 2.5) {
+        const wallK = [0.62, 0.5, 0.4];
+        for (let e = 0; e < 3; e++) {
+          ctx.fillStyle = rgb(shade(col, wallK[e] * (lv ? 1 : 0.85)));
+          ctx.beginPath();
+          ctx.moveTo(top[e][0], top[e][1]); ctx.lineTo(top[e + 1][0], top[e + 1][1]);
+          ctx.lineTo(bot[e + 1][0], bot[e + 1][1]); ctx.lineTo(bot[e][0], bot[e][1]);
+          ctx.closePath(); ctx.fill();
+        }
+      }
+
+      // top face
+      ctx.beginPath();
+      top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.closePath();
+      ctx.fillStyle = rgb(col);
+      ctx.fill();
+
+      // texture: trees on lit land, pebbles on dark land
+      if (rs > 9) {
+        const rand = rng(t.seed);
+        const count = Math.min(14, Math.floor(rs / 4));
+        const dark = rgb(shade(col, lv ? 0.72 : 0.8));
+        const light = rgb(mix(col, [255, 255, 255], 0.12));
+        for (let i = 0; i < count; i++) {
+          const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * 0.78;
+          const px = cx + Math.cos(a) * d * r, py = cy + (Math.sin(a) * d * t.rad * TILT - h) * z;
+          if (labelled && Math.abs(py - (cy - h * z)) < r * 0.32) continue; // keep the label clear
+          const s = (0.05 + rand() * 0.06) * r;
+          ctx.fillStyle = rand() < 0.3 ? light : dark;
+          ctx.beginPath(); ctx.ellipse(px, py, s, s * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // rim: past-year cleared glows orange; selection is a bright outline
+      if (lv === 3 || pz > 0 || t === selected) {
+        ctx.save();
+        ctx.beginPath();
+        top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.closePath();
+        if (lv === 3) {
+          ctx.shadowColor = "rgba(255,107,61,0.9)"; ctx.shadowBlur = Math.min(18, r * 0.5);
+          ctx.strokeStyle = "#ff6b3d"; ctx.lineWidth = Math.max(1.5, r * 0.07); ctx.stroke();
+        }
+        if (pz > 0) {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = `rgba(255,255,255,${0.9 * pz})`; ctx.lineWidth = Math.max(2, r * 0.12 * pz); ctx.stroke();
+        }
+        if (t === selected) {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = Math.max(2, r * 0.06); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (labelled) labelQ.push([t, cx, cy - h * z, r, col]);
+    }
+    for (const a of labelQ) tileLabel(...a);
+    labelQ.length = 0;
+
+    // chapter and subject labels when tiles are too small to carry their own
+    if (!labelled) {
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (rs >= 5) {
+        const fs = clamp(rs * 0.75, 10, 14);
+        ctx.font = `600 ${fs}px ${getFont()}`;
+        for (const c of clusters) {
+          const [x, y] = proj(c.x, c.y, 0);
+          const yy = y - (c.ext * TILT + 0.6) * cam.z;
+          pill(`${c.n.term}`, x, yy, fs);
+        }
+      }
+      const fs = clamp(rs * 2.2, 12, 22);
+      ctx.font = `700 ${fs}px ${getFont()}`;
+      subjects.forEach((s, i) => {
+        const t = s.tile;
+        const [x, y] = proj(t.x, t.y, t.h0);
+        const label = `${s.term}  ${subjPct(i)}%`;
+        let f = rs < 5 ? fs : Math.max(12, fs * 0.8);
+        const maxW = Math.max(80, subjMeta[i].ext * 1.9 * cam.z);
+        ctx.font = `700 ${f}px ${getFont()}`;
+        while (f > 9 && ctx.measureText(label).width > maxW) { f -= 0.5; ctx.font = `700 ${f}px ${getFont()}`; }
+        pill(label, x, rs < 5 ? y - f * 1.1 : y - rs * 1.4 - f, f, true);
+      });
+    }
+  }
+  let fontCache = "";
+  function getFont() { return fontCache || (fontCache = getComputedStyle(document.body).fontFamily); }
+  function pill(text, x, y, fs, strong) {
+    const w = ctx.measureText(text).width + fs * 0.9, h = fs * 1.6;
+    ctx.fillStyle = strong ? "rgba(14,17,22,0.85)" : "rgba(14,17,22,0.7)";
+    roundRect(x - w / 2, y - h / 2, w, h, 4); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = strong ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.8)";
+    ctx.fillText(text, x, y + 0.5);
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function tileLabel(t, cx, cy, r, col) {
+    const maxW = r * 1.55;
+    let fs = clamp(r * 0.24, 9, 15);
+    const words = t.n.term.split(/\s+/);
+    let lines;
+    for (; fs >= 8; fs -= 0.5) {
+      ctx.font = `600 ${fs}px ${getFont()}`;
+      lines = [];
+      let cur = "";
+      for (const w of words) {
+        const next = cur ? cur + " " + w : w;
+        if (ctx.measureText(next).width <= maxW) cur = next;
+        else { if (cur) lines.push(cur); cur = w; }
+      }
+      if (cur) lines.push(cur);
+      if (lines.length <= 3 && lines.every(l => ctx.measureText(l).width <= maxW)) break;
+    }
+    if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] += "…"; }
+    const lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2];
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const lh = fs * 1.15, y0 = cy - (lines.length - 1) * lh / 2;
+    lines.forEach((l, i) => {
+      ctx.fillStyle = lum > 120 ? "rgba(20,22,18,0.6)" : "rgba(0,0,0,0.55)";
+      ctx.fillText(l, cx + 0.5, y0 + i * lh + 1);
+      ctx.fillStyle = lum > 120 ? "#fbfaf4" : "rgba(255,255,255,0.88)";
+      ctx.fillText(l, cx, y0 + i * lh);
+    });
   }
 
-  // =========================================================
-  // Questions (shared by the map and the recall dialog)
-  // =========================================================
-  function freshState() { return { sel: [], value: "", done: false, correct: null }; }
-  function sessionFor(n, level) {
-    if (!n.session[level]) n.session[level] = freshState();
-    return n.session[level];
-  }
-  function typeLabel(q) {
-    return q.type === "MSQ" ? "select all that apply" : q.type === "NAT" ? "numerical answer" : "one answer";
-  }
-  function answerText(q) {
-    if (q.type === "NAT") return String(q.answer);
-    const ans = q.type === "MCQ" ? [q.answer] : q.answer;
-    return ans.map(i => "ABCD"[i]).join(", ");
+  function hitTile(sx, sy) {
+    const z = cam.z;
+    for (let i = tiles.length - 1; i >= 0; i--) {
+      const t = tiles[i];
+      const lv = level(t.n);
+      const h = t.h0 + (lv === 3 ? 0.18 : 0) + (t === selected ? 0.12 : 0);
+      const [cx, cy] = proj(t.x, t.y, 0);
+      const dx = (sx - cx) / (t.rad * z), dy = ((sy - cy) / z + h) / (t.rad * TILT);
+      // inside a flat-top unit hexagon (top face), or on its visible cliff
+      const inHex = (x, y) => Math.abs(y) <= SQ3 / 2 && Math.abs(x) * SQ3 / 2 + Math.abs(y) / 2 <= SQ3 / 2;
+      if (inHex(dx, dy)) return t;
+      if (dy > 0 && dy * t.rad * TILT <= h + 0.12 + SQ3 / 2 * t.rad * TILT && Math.abs(dx) <= 1 && inHex(dx, Math.min(dy - (h + 0.12) / (t.rad * TILT), SQ3 / 2))) {
+        if (inHex(dx, clamp(dy - (h / (t.rad * TILT)), -SQ3 / 2, SQ3 / 2))) return t;
+      }
+    }
+    return null;
   }
 
-  // A stem is plain text with kept line breaks. A run of lines with " | " and no code
-  // punctuation is a table: one cell per "|"-separated column, the first line being the header.
+  // ---------------------------------------------------------------- input
+  const pointers = new Map();
+  let gesture = null;
+  canvas.addEventListener("pointerdown", e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    fly = null;
+    if (pointers.size === 1) {
+      gesture = { kind: "pan", x0: e.clientX, y0: e.clientY, cam0: { ...cam }, t0: performance.now(), moved: false };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      gesture = { kind: "pinch", d0: Math.hypot(a.x - b.x, a.y - b.y), z0: cam.z, w: unproj(mx, my), moved: true };
+    }
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!gesture) return;
+    if (gesture.kind === "pan" && pointers.size === 1) {
+      const dx = e.clientX - gesture.x0, dy = e.clientY - gesture.y0;
+      if (!gesture.moved && Math.hypot(dx, dy) > 6) { gesture.moved = true; canvas.classList.add("dragging"); }
+      if (gesture.moved) {
+        cam.x = gesture.cam0.x - dx / cam.z;
+        cam.y = gesture.cam0.y - dy / (cam.z * TILT);
+        clampCam(); draw();
+      }
+    } else if (gesture.kind === "pinch" && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      cam.z = clamp(gesture.z0 * d / gesture.d0, zMin, zMax);
+      cam.x = gesture.w[0] - (mx - W / 2) / cam.z;
+      cam.y = gesture.w[1] - (my - viewCenterYCache) / (cam.z * TILT);
+      clampCam(); draw();
+    }
+  });
+  function endPointer(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    canvas.classList.remove("dragging");
+    if (gesture && gesture.kind === "pan" && !gesture.moved && e.type === "pointerup" && performance.now() - gesture.t0 < 600) {
+      tap(e.clientX, e.clientY);
+    }
+    if (pointers.size === 1) {
+      const [p] = [...pointers.values()];
+      gesture = { kind: "pan", x0: p.x, y0: p.y, cam0: { ...cam }, t0: 0, moved: true };
+    } else if (pointers.size === 0) gesture = null;
+  }
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    fly = null;
+    const k = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016));
+    zoomAt(e.clientX, e.clientY, cam.z * k);
+  }, { passive: false });
+  function zoomAt(sx, sy, z) {
+    const [wx, wy] = unproj(sx, sy);
+    cam.z = clamp(z, zMin, zMax);
+    cam.x = wx - (sx - W / 2) / cam.z;
+    cam.y = wy - (sy - viewCenterYCache) / (cam.z * TILT);
+    clampCam(); draw();
+  }
+  function clampCam() {
+    cam.x = clamp(cam.x, world.x0, world.x1);
+    cam.y = clamp(cam.y, world.y0, world.y1);
+  }
+  window.addEventListener("keydown", e => {
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    const step = 80 / cam.z;
+    if (e.key === "Escape") { if (!$("panel").hidden) setTab("island"); else closeSheet(); }
+    else if (!$("panel").hidden) return;
+    else if (e.key === "ArrowLeft") { cam.x -= step; draw(); }
+    else if (e.key === "ArrowRight") { cam.x += step; draw(); }
+    else if (e.key === "ArrowUp") { cam.y -= step / TILT; draw(); }
+    else if (e.key === "ArrowDown") { cam.y += step / TILT; draw(); }
+    else if (e.key === "+" || e.key === "=") zoomAt(W / 2, viewCenterYCache, cam.z * 1.25);
+    else if (e.key === "-") zoomAt(W / 2, viewCenterYCache, cam.z / 1.25);
+    else return;
+    e.preventDefault();
+  });
+  $("recenter").addEventListener("click", () => { closeSheet(); const f = fitAll(); flyTo(f.x, f.y, f.z); });
+
+  function tap(sx, sy) {
+    const t = hitTile(sx, sy);
+    if (!t) { closeSheet(); return; }
+    const rs = 0.94 * cam.z;
+    if (rs < 12) { // zoomed far out: first bring that whole subject island into view
+      const m = subjMeta[t.si], avail = (viewBottom() - viewTop()) - 24;
+      flyTo(m.x, m.y, Math.min((W - 16) / (2 * m.ext), avail / (2 * m.ext * TILT)) * 1.05);
+      return;
+    }
+    openNode(t.n);
+  }
+
+  // ---------------------------------------------------------------- question renderer
   const TABLE_ROW = /^[^;{}()=|]*( \| [^;{}()=|]*)+$/;
   function stemEl(text) {
     const box = mk("div", "q-stem");
-    const lines = text.split("\n");
+    const lines = String(text).split("\n");
     for (let i = 0; i < lines.length;) {
       if (!TABLE_ROW.test(lines[i])) {
         const run = [];
@@ -274,831 +619,529 @@
         for (const cell of lines[i].split("|")) tr.append(mk(r ? "td" : "th", null, cell.trim()));
         table.append(tr);
       }
-      wrap.append(table);
-      box.append(wrap);
+      wrap.append(table); box.append(wrap);
     }
     return box;
   }
-
-  // ctx: { level, onAnswered(correct), rerender(), onTab(back) }
-  function renderQuestion(container, q, st, ctx) {
-    container.replaceChildren();
+  function badge(q) {
+    const b = mk("span", `badge ${q.tier}`, q.tier === "pyq" ? (q.d.source || "Past-year") : TIER_NAME[q.tier]);
+    return b;
+  }
+  // Renders q into box. done(ok) runs once, after the student answers.
+  function renderQ(box, q, done, opts = {}) {
+    box.replaceChildren();
     const head = mk("div", "q-head");
-    head.append(mk("span", "q-level", LEVEL_NAME[ctx.level]), mk("span", "q-type", typeLabel(q)));
-    const src = mk("a", "q-source", `${q.source} ↗`);
-    src.href = q.url; src.target = "_blank"; src.rel = "noopener";
-    src.title = "Open the original question";
-    head.append(src);
-    container.append(head, stemEl(q.q));
-
-    if (q.type === "NAT") {
-      const row = mk("div", "q-nat");
-      const input = mk("input");
-      input.type = "text"; input.inputMode = "decimal"; input.autocomplete = "off";
-      input.placeholder = "Your answer"; input.value = st.value; input.disabled = st.done;
-      input.setAttribute("aria-label", "Numerical answer");
-      if (st.done) input.classList.add(st.correct ? "correct" : "wrong");
-      const btn = mk("button", "q-check", "Check");
-      btn.disabled = st.done;
-      input.addEventListener("input", () => { st.value = input.value; });
-      input.addEventListener("keydown", e => {
-        if (e.key === "Enter") { e.preventDefault(); checkNAT(q, st, ctx); }
-        else if (e.key === "Tab") { e.preventDefault(); input.blur(); ctx.onTab(e.shiftKey); }
-        else if (e.key === "Escape") { input.blur(); }
-        e.stopPropagation();
-      });
-      btn.addEventListener("click", () => checkNAT(q, st, ctx));
-      row.append(input, btn);
-      container.append(row);
+    head.append(badge(q), mk("span", "q-meta", q.d.type === "MSQ" ? "one or more correct" : q.d.type === "NAT" ? "type the number" : "one correct"));
+    if (q.tier === "pyq" && q.d.url) {
+      const a = mk("a", null, "source ↗"); a.href = q.d.url; a.target = "_blank"; a.rel = "noopener";
+      const m = mk("span", "q-meta"); m.append(a); head.append(m);
+    }
+    box.append(head);
+    if (opts.topic) box.append(mk("p", "q-topic", crumb(q.node)));
+    box.append(stemEl(q.d.q));
+    const verdict = mk("div", "verdict"); verdict.hidden = true;
+    let answered = false;
+    function finish(ok) {
+      if (answered) return;
+      answered = true;
+      verdict.hidden = false;
+      verdict.className = `verdict ${ok ? "ok" : "no"}`;
+      verdict.replaceChildren(mk("b", null, ok ? "Correct" : `Not quite. Answer: ${answerText(q)}`), mk("p", null, q.d.why || ""));
+      record(q, ok);
+      done(ok);
+    }
+    if (q.d.type === "NAT") {
+      const row = mk("div", "nat");
+      const input = mk("input"); input.type = "text"; input.inputMode = "decimal"; input.autocomplete = "off";
+      input.placeholder = "Your answer"; input.setAttribute("aria-label", "Numerical answer");
+      const go = mk("button", "btn primary", "Check"); go.type = "button";
+      const check = () => {
+        const v = parseFloat(input.value.replace(",", "."));
+        if (Number.isNaN(v)) { input.focus(); return; }
+        const ok = Math.abs(v - q.d.answer) <= (q.d.tol || 0) + 1e-9;
+        input.classList.add(ok ? "correct" : "wrong"); input.disabled = true; go.disabled = true;
+        finish(ok);
+      };
+      go.addEventListener("click", check);
+      input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+      row.append(input, go); box.append(row);
     } else {
-      const opts = mk("div", "q-options");
-      q.options.forEach((text, i) => {
-        const b = mk("button", "opt");
-        b.append(mk("span", "opt-key", `[${i + 1}]`), mk("span", null, text));
-        const correctSet = q.type === "MCQ" ? [q.answer] : q.answer;
-        if (st.done) {
+      const list = mk("div", "opts");
+      const multi = q.d.type === "MSQ";
+      const picked = new Set();
+      const btns = q.d.options.map((o, i) => {
+        const b = mk("button", "opt"); b.type = "button";
+        b.append(mk("span", "k", "ABCD"[i]), mk("span", null, o));
+        b.addEventListener("click", () => {
+          if (answered) return;
+          if (!multi) { picked.add(i); reveal(); return; }
+          picked.has(i) ? picked.delete(i) : picked.add(i);
+          b.classList.toggle("sel", picked.has(i));
+          check.disabled = picked.size === 0;
+        });
+        list.append(b); return b;
+      });
+      box.append(list);
+      const key = multi ? q.d.answer : [q.d.answer];
+      function reveal() {
+        btns.forEach((b, i) => {
           b.disabled = true;
-          if (correctSet.includes(i)) b.classList.add("correct");
-          else if (st.sel.includes(i)) b.classList.add("wrong");
-        } else if (st.sel.includes(i)) {
-          b.classList.add("selected");
-        }
-        b.addEventListener("click", () => chooseOption(q, st, i, ctx));
-        opts.append(b);
-      });
-      container.append(opts);
-      if (q.type === "MSQ" && !st.done) {
-        const row = mk("div", "q-msq-row");
-        row.append(mk("span", "mono-dim", isTouch ? "Tap every correct option" : "1–4 toggle · ↵ check"));
-        const btn = mk("button", "q-check", "Check");
-        btn.disabled = !st.sel.length;
-        btn.addEventListener("click", () => checkMSQ(q, st, ctx));
-        row.append(btn);
-        container.append(row);
-      }
-    }
-
-    if (st.done) {
-      const why = mk("div", `q-why ${st.correct ? "right" : "wrong"}`);
-      why.append(mk("strong", null, st.correct ? "Correct. " : "Not quite. "), document.createTextNode(q.why));
-      if (!st.correct) why.append(mk("span", "q-key", `Answer: ${answerText(q)}`));
-      container.append(why);
-    }
-  }
-
-  function chooseOption(q, st, i, ctx) {
-    if (st.done || q.type === "NAT" || i >= q.options.length) return;
-    if (q.type === "MCQ") {
-      st.sel = [i];
-      finish(st, ctx, i === q.answer);
-    } else {
-      st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i];
-      ctx.rerender();
-    }
-  }
-  function checkMSQ(q, st, ctx) {
-    if (st.done || !st.sel.length) return;
-    const a = [...q.answer].sort().join(), s = [...st.sel].sort().join();
-    finish(st, ctx, a === s);
-  }
-  function checkNAT(q, st, ctx) {
-    if (st.done) return;
-    const v = parseFloat(String(st.value).replace(",", "."));
-    if (Number.isNaN(v)) return;
-    finish(st, ctx, Math.abs(v - q.answer) <= (q.tol || 0) + 1e-9);
-  }
-  function finish(st, ctx, correct) {
-    st.done = true;
-    st.correct = correct;
-    ctx.onAnswered(correct);
-    ctx.rerender();
-  }
-
-  // Keys shared by the map's open question and the recall dialog.
-  // Returns true when the key was used.
-  function questionKey(e, q, st, ctx, container) {
-    if (/^[1-4]$/.test(e.key) && q.type !== "NAT") { chooseOption(q, st, Number(e.key) - 1, ctx); return true; }
-    if (q.type === "NAT" && !st.done && /^[0-9.\-]$/.test(e.key)) {
-      const input = container.querySelector("input");
-      if (input) input.focus(); // the key then types into the input
-      return "typed";
-    }
-    if (e.key === "Enter" && q.type === "MSQ" && !st.done && st.sel.length) { checkMSQ(q, st, ctx); return true; }
-    return false;
-  }
-
-  // =========================================================
-  // Node elements
-  // =========================================================
-  function ensureEl(n) {
-    if (n.el) return;
-    const el = mk("div", "node");
-    const card = mk("div", "card");
-
-    // Default view is a pure concept map: the topic name only.
-    card.append(mk("div", "title", n.title));
-    if (n.promptQ) { // asked aloud in 1:1 live mode only (hidden by CSS otherwise)
-      const pr = mk("div", "prompt");
-      pr.append(mk("span", "prompt-key", "Q"), document.createTextNode(n.promptQ));
-      card.append(pr);
-    }
-    el.append(card);
-    world.append(el);
-
-    el.addEventListener("click", e => {
-      if (e.target.closest(".qpanel")) return;
-      if (isHiddenInLiveMode(n)) { setFocus(n.parent, true); enter(); }
-      else if (focus === n) enter();
-      else setFocus(n);
-    });
-    card.addEventListener("animationend", e => {
-      if (e.target !== card) return;
-      card.classList.remove("revealing", "bump");
-      card.style.animationDelay = "";
-    });
-
-    n.el = el; n.card = card;
-
-    if (n.parent) {
-      n.x = n.parent.x;
-      n.y = n.parent.y + n.parent.h * 0.5;
-      const path = document.createElementNS(SVG_NS, "path");
-      edges.appendChild(path);
-      n.path = path;
-    }
-  }
-
-  // The open question lives inside the node card; the card widens to fit it.
-  function renderQPanel(n) {
-    if (!n.el) return;
-    if (!n.qLevel) {
-      if (n.qEl) { n.qEl.remove(); n.qEl = null; }
-      return;
-    }
-    if (!n.qEl) {
-      n.qEl = mk("div", "qpanel");
-      ["click", "touchstart", "touchmove", "touchend"].forEach(type =>
-        n.qEl.addEventListener(type, e => e.stopPropagation(), { passive: true }));
-      n.card.append(n.qEl);
-    }
-    const level = n.qLevel;
-    if (level === PENDING) {
-      n.qEl.replaceChildren(mk("p", "q-pending",
-        "No past-year question for this topic yet. Its three questions are still being checked against the papers."));
-      return;
-    }
-    renderQuestion(n.qEl, n.questions[level], sessionFor(n, level), {
-      level,
-      onAnswered: correct => recordResult(n, level, correct),
-      rerender: () => { renderQPanel(n); refresh(); revealWhy(n); },
-      onTab: back => cycleQuestion(back),
-    });
-  }
-
-  // When a capped question panel scrolls, bring the explanation into view after answering.
-  function revealWhy(n) {
-    const why = n.qEl && n.qEl.querySelector(".q-why");
-    if (!why || n.qEl.scrollHeight <= n.qEl.clientHeight) return;
-    const offset = (why.getBoundingClientRect().top - n.qEl.getBoundingClientRect().top) / (cam.s || 1);
-    n.qEl.scrollTo({ top: n.qEl.scrollTop + offset - 8, behavior: "smooth" });
-  }
-
-  function cycleQuestion(back = false) {
-    const n = focus;
-    if (!n.questions && !n.hub && !isHiddenInLiveMode(n)) { // empty state: say so instead of doing nothing
-      n.qLevel = n.qLevel ? null : PENDING;
-      dismissTabHint();
-      renderQPanel(n);
-      refresh();
-      return;
-    }
-    if (!n.questions || isHiddenInLiveMode(n)) { bump(n); return; }
-    const i = n.qLevel ? LEVELS.indexOf(n.qLevel) : (back ? LEVELS.length : -1);
-    const next = back ? i - 1 : i + 1;
-    n.qLevel = next >= 0 && next < LEVELS.length ? LEVELS[next] : null;
-    dismissTabHint();
-    renderQPanel(n);
-    refresh();
-  }
-  function closeQuestion(n) {
-    if (!n.qLevel) return;
-    n.qLevel = null;
-    renderQPanel(n);
-  }
-
-  // =========================================================
-  // Layout (tidy top-down tree, per-node widths)
-  // =========================================================
-  function layout() {
-    showSiblings = true;
-    layoutPass();
-    // Siblings next to an open focus (or an open question) can make the map wider than the
-    // screen; then show only the focus's own branch.
-    if (focus.parent && root.w > (stage.clientWidth - 16) / cam.zoom) {
-      showSiblings = false;
-      layoutPass();
-    }
-    syncShown();
-  }
-  // Show cards that entered the view (growing out of their parent) and hide ones that left it.
-  function syncShown() {
-    const vis = new Set(visibleNodes());
-    for (const n of allNodes) {
-      if (!n.el) continue;
-      const on = vis.has(n);
-      if (on && !n.shown) {
-        n.el.style.display = "";
-        if (n.path) n.path.style.display = "";
-        if (n.parent) { n.x = n.parent.x; n.y = n.parent.y + n.parent.h * 0.5; n.vx = n.vy = 0; }
-        n.a = 0;
-      } else if (!on) {
-        n.el.style.display = "none";
-        if (n.path) n.path.style.display = "none";
-      }
-      n.shown = on;
-    }
-  }
-  function layoutPass() {
-    const vis = visibleNodes();
-    vis.forEach(ensureEl);
-    vis.forEach(n => { if (!n.shown) { n.el.style.display = ""; } });
-    vis.forEach(n => {
-      n.cw = n.qLevel ? Q_W : NODE_W;
-      n.el.style.width = n.cw + "px";
-      n.el.classList.toggle("asked", n.expanded);
-      n.el.classList.toggle("qopen", !!n.qLevel);
-      n.el.classList.toggle("hidden", isHiddenInLiveMode(n));
-    });
-    vis.forEach(n => { if (n.qLevel) capQuestionHeight(n); });
-    vis.forEach(n => { n.h = n.el.offsetHeight; });
-
-    // A row of cards with nothing shown below them wraps into a grid when it is wider than
-    // the screen (e.g. the nine subjects under the root on a phone).
-    const maxCols = Math.max(1, Math.floor(((stage.clientWidth - 16) / cam.zoom + H_GAP) / (NODE_W + H_GAP)));
-    (function width(n) {
-      const kids = shownKids(n);
-      n.grid = null;
-      kids.forEach(c => { c.gridRow = -1; });
-      if (!kids.length) return (n.w = n.cw);
-      const wrap = kids.length > maxCols && kids.every(c => !shownKids(c).length && c.cw === NODE_W);
-      if (wrap) {
-        const cols = maxCols, rows = Math.ceil(kids.length / cols);
-        const rowH = [];
-        kids.forEach((c, i) => {
-          c.w = c.cw; c.gridRow = Math.floor(i / cols); c.gridCol = i % cols;
-          rowH[c.gridRow] = Math.max(rowH[c.gridRow] || 0, c.h);
+          if (key.includes(i)) b.classList.add("correct");
+          else if (picked.has(i)) b.classList.add("wrong");
         });
-        const rowTop = [0];
-        for (let r = 1; r < rows; r++) rowTop[r] = rowTop[r - 1] + rowH[r - 1] + GRID_GAP;
-        n.grid = { cols, rows, rowTop, height: rowTop[rows - 1] + rowH[rows - 1] };
-        return (n.w = Math.max(n.cw, cols * NODE_W + (cols - 1) * H_GAP));
+        const ok = picked.size === key.length && key.every(i => picked.has(i));
+        if (check) check.hidden = true;
+        finish(ok);
       }
-      let s = 0;
-      kids.forEach((c, i) => { s += width(c) + (i ? H_GAP : 0); });
-      return (n.w = Math.max(n.cw, s));
-    })(root);
-
-    levelH = [];
-    vis.forEach(n => {
-      const h = n.gridRow >= 0 ? n.parent.grid.height : n.h;
-      levelH[n.depth] = Math.max(levelH[n.depth] || 0, h);
-    });
-    levelY = [0];
-    for (let d = 1; d < levelH.length; d++) levelY[d] = levelY[d - 1] + levelH[d - 1] + V_GAP;
-
-    (function place(n, cx) {
-      n.tx = cx;
-      n.ty = levelY[n.depth];
-      const kids = shownKids(n);
-      if (!kids.length) return;
-      if (n.grid) {
-        const { cols, rowTop } = n.grid;
-        kids.forEach((c, i) => {
-          const inRow = Math.min(cols, kids.length - c.gridRow * cols); // last row may be short
-          const rowW = inRow * NODE_W + (inRow - 1) * H_GAP;
-          c.tx = cx - rowW / 2 + c.gridCol * (NODE_W + H_GAP) + NODE_W / 2;
-          c.ty = levelY[c.depth] + rowTop[c.gridRow];
-        });
-        return;
+      var check = null;
+      if (multi) {
+        box.append(mk("div", "msq-note", "Select every correct option, then check."));
+        const row = mk("div", "row");
+        check = mk("button", "btn primary", "Check"); check.type = "button"; check.disabled = true;
+        check.addEventListener("click", reveal);
+        row.append(check); box.append(row);
       }
-      const total = kids.reduce((s, c, i) => s + c.w + (i ? H_GAP : 0), 0);
-      let x = cx - total / 2;
-      kids.forEach(c => { place(c, x + c.w / 2); x += c.w + H_GAP; });
-    })(root, 0);
-  }
-
-  // The part of the stage not covered by the top bar and the bottom dock/status bar.
-  function safeArea() {
-    const sr = stage.getBoundingClientRect();
-    let top = $("crumbs").getBoundingClientRect().bottom + 8;
-    let bottom = sr.bottom - 8;
-    for (const id of ["controls", "status"]) {
-      const el = $(id);
-      if (getComputedStyle(el).display !== "none") bottom = Math.min(bottom, el.getBoundingClientRect().top - 8);
     }
-    return { top: top - sr.top, bottom: bottom - sr.top };
+    box.append(verdict);
   }
-  function anchorY() { return stage.clientHeight * (stage.clientWidth < 640 ? 0.4 : 0.44); }
-  // The focused card's on-screen scale (the focused, closed card grows 3%).
-  function cardScale(n) { return n.qLevel ? 1 : 1.03; }
-  // Camera scale: the student's zoom, but never so large that the focused card is wider than the screen.
-  function viewScale(n) {
-    let w = n.cw * cardScale(n);
-    // When the focused card is open, its whole row of children must fit across the screen too.
-    if (!n.qLevel && n.expanded && n.children.length) w = Math.max(w, n.w || 0);
-    return Math.min(cam.zoom, (stage.clientWidth - 16) / w);
-  }
-  // An open question that is taller than the free screen space scrolls inside its card.
-  function capQuestionHeight(n) {
-    if (!n.qEl) return;
-    n.qEl.style.maxHeight = "";
-    const safe = safeArea();
-    const avail = (safe.bottom - safe.top) / viewScale(n);
-    const over = n.el.offsetHeight - avail;
-    if (over > 0) n.qEl.style.maxHeight = Math.max(140, n.qEl.offsetHeight - over) + "px";
+  function answerText(q) {
+    if (q.d.type === "NAT") return String(q.d.answer) + (q.d.tol ? ` (±${q.d.tol})` : "");
+    const key = q.d.type === "MSQ" ? q.d.answer : [q.d.answer];
+    return key.map(i => "ABCD"[i]).join(", ");
   }
 
-  function updateCameraTarget() {
-    const s = viewScale(focus);
-    cam.ts = s;
-    // Centre the visible neighbourhood when it fits across the screen, so siblings on both
-    // sides stay whole; otherwise centre the focused card.
-    let minX = Infinity, maxX = -Infinity;
-    for (const n of visibleNodes()) { minX = Math.min(minX, n.tx - n.cw / 2); maxX = Math.max(maxX, n.tx + n.cw / 2); }
-    const fits = (maxX - minX) * s <= stage.clientWidth - 16;
-    cam.tx = fits ? (minX + maxX) / 2 : focus.tx;
-    let cy = focus.ty + focus.h / 2;
-    if (!focus.qLevel && focus.expanded && focus.children.length && levelY[focus.depth + 1] != null) {
-      const childMid = levelY[focus.depth + 1] + levelH[focus.depth + 1] / 2;
-      cy += (childMid - cy) * 0.42;
-    }
-    // Keep the whole focused card between the top bar and the dock; if it cannot fit, pin its top.
-    const safe = safeArea(), a = anchorY();
-    const h = focus.h * cardScale(focus);
-    const pinTop = focus.ty - (safe.top - a) / s;          // camera y that puts the card's top at safe.top
-    const pinBottom = focus.ty + h - (safe.bottom - a) / s; // camera y that puts the card's bottom at safe.bottom
-    cam.ty = h * s > safe.bottom - safe.top ? pinTop : Math.min(pinTop, Math.max(pinBottom, cy));
+  // ---------------------------------------------------------------- island sheet
+  const sheet = $("sheet");
+  let sheetNode = null;
+  function openNode(n, tier) {
+    selected = n.tile; sheetNode = n;
+    sheet.hidden = false; document.body.classList.add("sheet-open");
+    renderSheet(n, tier);
+    viewCenterYCache = viewCenterY();
+    flyToTile(n.tile);
   }
-
-  // =========================================================
-  // View state
-  // =========================================================
-  function actionLabel(n) {
-    if (!n.children.length) return null;
-    if (appMode === "live") {
-      if (!n.expanded) return n.promptQ ? "Ask question" : "Show branches";
-      if (!n.liveRevealed) return "Reveal answers";
-      return "Go deeper";
-    }
-    return n.expanded ? "Go deeper" : `Open (${n.children.length})`;
+  function refocus() { // keep the selected tile in view above the sheet after its height changes
+    requestAnimationFrame(() => { if (selected) { viewCenterYCache = viewCenterY(); flyToTile(selected, cam.z); } });
   }
-
-  function updateClasses() {
-    for (const n of visibleNodes()) {
-      const focused = n === focus;
-      n.el.classList.toggle("focused", focused);
-      n.el.classList.toggle("dim", !focused && !isOnFocusPath(n) && n.parent !== focus && n.parent !== focus.parent);
-      if (n.path) n.path.classList.toggle("active", isOnFocusPath(n) || n.parent === focus);
-
-    }
-    renderCrumbs();
-    renderControls();
-    renderStats();
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true; document.body.classList.remove("sheet-open");
+    selected = null; sheetNode = null;
+    viewCenterYCache = viewCenterY();
+    draw();
   }
-
-  function renderCrumbs() {
-    const chain = [];
-    for (let p = focus; p; p = p.parent) chain.unshift(p);
-    crumbs.replaceChildren();
-    chain.forEach((n, i) => {
-      if (i) crumbs.append(mk("span", "sep", "›"));
-      const b = mk("button", n === focus ? "current" : "", n.title);
-      b.title = n.title;
-      b.addEventListener("click", () => setFocus(n));
+  function nextQuestionFor(n, tier) {
+    const list = n.qs.filter(q => q.tier === tier);
+    return list.find(q => !S.q[q.hid]) || list[Math.floor(Math.random() * list.length)];
+  }
+  function renderSheet(n, tier) {
+    sheet.replaceChildren();
+    const head = mk("div", "sheet-head");
+    const left = mk("div");
+    const crumbs = mk("div", "crumbs");
+    pathOf(n).slice(0, -1).forEach((p, i) => {
+      if (i) crumbs.append(" › ");
+      const b = mk("button", null, p.term); b.type = "button";
+      b.addEventListener("click", () => openNode(p));
       crumbs.append(b);
     });
-    crumbs.scrollLeft = crumbs.scrollWidth;
-  }
+    left.append(crumbs, mk("h2", "node-title", n.term));
+    const x = mk("button", "close", "×"); x.type = "button"; x.setAttribute("aria-label", "Close");
+    x.addEventListener("click", closeSheet);
+    head.append(left, x);
+    sheet.append(head);
 
-  function renderControls() {
-    const label = actionLabel(focus);
-    btnGo.textContent = label || "Leaf concept";
-    btnGo.disabled = !label;
-    btnUp.disabled = !focus.parent;
-    btnPrev.disabled = btnNext.disabled = !focus.parent;
-    btnQ.textContent = focus.qLevel && focus.qLevel !== PENDING ? LEVEL_SHORT[focus.qLevel] : "Q";
-    btnQ.disabled = focus.hub;
-  }
+    const tiers = mk("div", "tiers");
+    for (const tr of TIERS) {
+      const b = mk("button", `tier ${tr}`); b.type = "button";
+      const has = hasTier(n, tr);
+      const done = tierDone(n, tr);
+      b.classList.toggle("done", done);
+      b.disabled = !has;
+      b.append(mk("span", "t-name", TIER_NAME[tr]),
+        mk("span", "t-state", !has ? (tr === "pyq" ? "none here" : "coming") : done ? "cleared" : tr === "concept" ? "easy" : tr === "trap" ? "medium" : "hard"));
+      b.addEventListener("click", () => { renderSheet(n, tr); sheet.scrollTop = 0; });
+      tiers.append(b);
+    }
+    sheet.append(tiers);
 
-  function renderStats() {
-    const seen = allNodes.filter(n => n.seen).length;
-    const right = allNodes.reduce((s, n) => s + LEVELS.filter(l => n.results[l] && n.results[l].status === "right").length, 0);
-    $("status-progress").textContent = `seen ${seen}/${allNodes.length} · solved ${right}/${questionTotal}`;
-  }
-
-  function refresh() {
-    layout();
-    updateClasses();
-    updateCameraTarget();
-    kick();
-  }
-
-  // =========================================================
-  // Navigation
-  // =========================================================
-  function setFocus(n, quiet = false) {
-    if (!n) return;
-    if (focus !== n) closeQuestion(focus);
-    focus = n;
-    markStudied(n);
-    if (!quiet) maybeShowTabHint(n);
-    refresh();
-  }
-
-  function enter() {
-    const n = focus;
-    if (!n.children.length) { bump(n); return; }
-    if (appMode === "live") {
-      if (!n.expanded) { n.expanded = true; n.liveRevealed = false; refresh(); return; }
-      if (!n.liveRevealed) {
-        n.liveRevealed = true;
-        n.children.forEach((c, i) => {
-          markSeen(c);
-          c.card.classList.remove("revealing");
-          void c.card.offsetWidth;
-          c.card.style.animationDelay = i * 80 + "ms";
-          c.card.classList.add("revealing");
-        });
-        refresh();
-        return;
+    const body = mk("div");
+    body.style.marginTop = "16px";
+    sheet.append(body);
+    if (tier) {
+      const q = nextQuestionFor(n, tier);
+      renderQ(body, q, ok => {
+        const row = mk("div", "row");
+        const nextTier = TIERS.find(t => t !== tier && hasTier(n, t) && !tierDone(n, t));
+        if (nextTier) {
+          const b = mk("button", "btn primary grow", `${TIER_NAME[nextTier]} →`); b.type = "button";
+          b.addEventListener("click", () => renderSheet(n, nextTier));
+          row.append(b);
+        }
+        const nn = nextNode(n);
+        if (nn) {
+          const b = mk("button", `btn ${nextTier ? "" : "primary"} grow`, `Next: ${nn.term}`); b.type = "button";
+          b.addEventListener("click", () => openNode(nn, TIERS.find(t => hasTier(nn, t) && !tierDone(nn, t))));
+          row.append(b);
+        }
+        if (!ok) {
+          const b = mk("button", "btn", "Back"); b.type = "button";
+          b.addEventListener("click", () => renderSheet(n));
+          row.append(b);
+        }
+        body.append(row);
+        renderTiersState(tiers, n);
+        refocus();
+      });
+      refocus();
+    }
+    if (!tier && n.kids.length) {
+      sheet.append(mk("div", "kids-label", `Inside · ${litCount(n.kids)}/${n.kids.length} lit`));
+      const kids = mk("div", "kids");
+      for (const k of n.kids) {
+        const b = mk("button", `kid l${level(k)}`, k.term); b.type = "button";
+        b.addEventListener("click", () => openNode(k));
+        kids.append(b);
       }
-      setFocus(n.children[0]);
+      sheet.append(kids);
+    }
+    if (!tier && !n.qs.length) sheet.append(mk("p", "empty", "Questions for this concept are still being written and checked."));
+  }
+  function renderTiersState(tiers, n) {
+    [...tiers.children].forEach((b, i) => {
+      const tr = TIERS[i];
+      const done = tierDone(n, tr);
+      b.classList.toggle("done", done);
+      if (done) b.lastChild.textContent = "cleared";
+    });
+  }
+  // The next concept to visit: first unlit child, else the next unlit node after this one in map order.
+  function nextNode(n) {
+    const kid = n.kids.find(k => level(k) === 0 && k.qs.length);
+    if (kid) return kid;
+    const i = nodes.indexOf(n);
+    for (let j = i + 1; j < nodes.length; j++) if (nodes[j].subj === n.subj && level(nodes[j]) === 0 && nodes[j].qs.length) return nodes[j];
+    return null;
+  }
+
+  // ---------------------------------------------------------------- panels
+  const panel = $("panel");
+  let tab = "island";
+  function setTab(name) {
+    tab = name;
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+    if (name === "island") { panel.hidden = true; panel.replaceChildren(); draw(); return; }
+    closeSheet();
+    panel.hidden = false;
+    panel.scrollTop = 0;
+    if (name === "solve") renderSolve();
+    if (name === "recall") renderRecall();
+    if (name === "challenge") renderChallenge();
+  }
+  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  function shell(title, sub) {
+    panel.replaceChildren();
+    const inner = mk("div", "panel-in");
+    inner.append(mk("h1", null, title));
+    if (sub) inner.append(mk("p", "sub", sub));
+    panel.append(inner);
+    return inner;
+  }
+
+  // A run of questions with a progress bar, then a result screen.
+  function runSession(title, list, onEnd) {
+    const results = [];
+    const litBefore = litCount();
+    let i = 0;
+    const inner = shell(title);
+    const prog = mk("div", "progress");
+    const bar = mk("div", "bar"); const fill = mk("i"); bar.append(fill);
+    const count = mk("span");
+    prog.append(count, bar);
+    const box = mk("div");
+    inner.append(prog, box);
+    function step() {
+      if (i >= list.length) return end();
+      count.textContent = `${i + 1}/${list.length}`;
+      fill.style.width = `${(100 * i) / list.length}%`;
+      const q = list[i];
+      renderQ(box, q, ok => {
+        results.push({ q, ok });
+        const row = mk("div", "row");
+        const b = mk("button", "btn primary grow", i + 1 < list.length ? "Next" : "See result"); b.type = "button";
+        b.addEventListener("click", () => { i++; step(); panel.scrollTop = 0; });
+        row.append(b); box.append(row);
+        b.focus({ preventScroll: true });
+      }, { topic: true });
+    }
+    function end() {
+      fill.style.width = "100%";
+      const right = results.filter(r => r.ok).length;
+      const res = shell(title);
+      const score = mk("p", "score", String(right)); score.append(mk("small", null, ` / ${results.length}`));
+      res.append(score);
+      const gained = litCount() - litBefore;
+      res.append(mk("p", "sub", gained > 0 ? `${gained} new concept${gained > 1 ? "s" : ""} lit up on your island.` : "No new tiles this time. Every correct answer still counts toward your streak."));
+      const lst = mk("div", "result-list");
+      for (const r of results) {
+        const d = mk("div");
+        d.append(mk("span", `m ${r.ok ? "ok" : "no"}`, r.ok ? "✓" : "✗"), mk("span", null, `${r.q.node.term} · ${TIER_NAME[r.q.tier]}`));
+        d.style.cursor = "pointer";
+        d.addEventListener("click", () => { setTab("island"); openNode(r.q.node); });
+        lst.append(d);
+      }
+      res.append(lst);
+      const row = mk("div", "row");
+      res.append(row);
+      if (onEnd) onEnd(res, row, right, results.length);
+      const isl = mk("button", "btn grow", "Show my island"); isl.type = "button";
+      isl.addEventListener("click", () => setTab("island"));
+      row.append(isl);
+    }
+    step();
+  }
+
+  // ---- Solve
+  const SOLVE_N = [5, 10, 20];
+  function solveCfg() {
+    if (!S.solve) S.solve = { subs: Object.fromEntries(subjects.map((_, i) => [i, "concept"])), n: 10 };
+    return S.solve;
+  }
+  function subjectPicker(container, sel, withTier) {
+    const list = mk("div", "subj-list");
+    subjects.forEach((s, i) => {
+      const row = mk("div", "subj");
+      const on = sel[i] != null;
+      row.classList.toggle("on", on);
+      const tick = mk("button", "tick", on ? "✓" : ""); tick.type = "button";
+      tick.setAttribute("aria-label", `${s.term}: ${on ? "included" : "excluded"}`);
+      const name = mk("span", "name", s.term);
+      const toggle = () => {
+        if (sel[i] != null) delete sel[i]; else sel[i] = "concept";
+        save(); container.replaceChildren(); subjectPicker(container, sel, withTier);
+      };
+      tick.addEventListener("click", toggle); name.addEventListener("click", toggle);
+      row.append(tick, name, mk("span", "pct", `${subjPct(i)}%`));
+      if (withTier) {
+        const seg = mk("div", "seg");
+        for (const [tier, label] of [["concept", "E"], ["trap", "M"], ["pyq", "H"]]) {
+          const b = mk("button", sel[i] === tier ? "on" : "", label); b.type = "button";
+          b.title = TIER_NAME[tier];
+          b.addEventListener("click", () => { sel[i] = tier; save(); container.replaceChildren(); subjectPicker(container, sel, withTier); });
+          seg.append(b);
+        }
+        row.append(seg);
+      }
+      list.append(row);
+    });
+    container.append(list);
+  }
+  function segRow(values, cur, fmt, onPick) {
+    const seg = mk("div", "seg");
+    for (const v of values) {
+      const b = mk("button", v === cur ? "on" : "", fmt(v)); b.type = "button";
+      b.addEventListener("click", () => onPick(v));
+      seg.append(b);
+    }
+    return seg;
+  }
+  function pickQuestions(sel, n) {
+    const pools = Object.entries(sel).map(([i, tier]) => {
+      i = +i;
+      const want = tier === "mixed" ? null : tier;
+      let pool = questions.filter(q => q.node.subj === i && (!want || q.tier === want));
+      if (want === "pyq" && pool.length < 3) pool = pool.concat(questions.filter(q => q.node.subj === i && q.tier === "trap"));
+      const fresh = shuffle(pool.filter(q => !tierDone(q.node, q.tier)));
+      const old = shuffle(pool.filter(q => tierDone(q.node, q.tier)));
+      return fresh.concat(old);
+    }).filter(p => p.length);
+    const out = [], used = new Set();
+    for (let k = 0; out.length < n && pools.some(p => p.length); k++) {
+      const p = pools[k % pools.length];
+      while (p.length) { const q = p.shift(); if (!used.has(q.node.id)) { used.add(q.node.id); out.push(q); break; } }
+    }
+    return shuffle(out);
+  }
+  function renderSolve() {
+    const cfg = solveCfg();
+    const inner = shell("Solve", "Pick subjects and a level for each. E is a Concept Check, M a Trap Check, H a past-year question (few topics have one yet; those fall back to M).");
+    inner.append(mk("div", "label", "Subjects"));
+    const box = mk("div"); inner.append(box);
+    subjectPicker(box, cfg.subs, true);
+    inner.append(mk("div", "label", "Questions"));
+    const nRow = mk("div");
+    const drawN = () => nRow.replaceChildren(segRow(SOLVE_N, cfg.n, v => String(v), v => { cfg.n = v; save(); drawN(); }));
+    drawN(); inner.append(nRow);
+    const row = mk("div", "row");
+    const go = mk("button", "btn primary grow", "Start"); go.type = "button";
+    go.addEventListener("click", () => {
+      const list = pickQuestions(cfg.subs, cfg.n);
+      if (!list.length) { toast("Pick at least one subject."); return; }
+      runSession("Solve", list, (res, r) => {
+        const again = mk("button", "btn primary grow", "Another round"); again.type = "button";
+        again.addEventListener("click", renderSolve);
+        r.append(again);
+      });
+    });
+    row.append(go); inner.append(row);
+  }
+
+  // ---- Recall: 2 questions on concepts touched 6-48 hours ago (wrong ones first), else your weakest.
+  function recallPick() {
+    const now = Date.now();
+    const recent = new Map();
+    for (const e of S.log) {
+      if (now - e.t > 48 * 3600e3 || now - e.t < 6 * 3600e3) continue;
+      const r = recent.get(e.n) || { wrong: 0, last: null };
+      if (!e.ok) r.wrong++;
+      r.last = e; recent.set(e.n, r);
+    }
+    let cands = [...recent.entries()].sort((a, b) => b[1].wrong - a[1].wrong || Math.random() - 0.5).map(([id, r]) => ({ n: byId.get(id), h: r.last.h }));
+    if (cands.length < 2) {
+      const weak = Object.entries(S.n).filter(([id, s]) => s.w > 0 && byId.has(id) && !cands.some(c => c.n.id === id))
+        .sort((a, b) => (b[1].w - b[1].r) - (a[1].w - a[1].r)).map(([id]) => ({ n: byId.get(id) }));
+      cands = cands.concat(weak);
+    }
+    if (cands.length < 2) {
+      const any = Object.keys(S.n).filter(id => byId.has(id) && !cands.some(c => c.n.id === id)).map(id => ({ n: byId.get(id) }));
+      cands = cands.concat(shuffle(any));
+    }
+    return cands.slice(0, 2).map(c => {
+      const prev = c.h && byHid.get(c.h);
+      if (prev && !S.q[prev.hid]) return prev;
+      const other = c.n.qs.find(q => !S.q[q.hid]);
+      return other || prev || c.n.qs[0];
+    }).filter(Boolean);
+  }
+  function recallAvailable() {
+    const now = Date.now();
+    return S.flags.recall !== dayKey() && S.log.some(e => now - e.t > 6 * 3600e3);
+  }
+  function renderRecall() {
+    if (!Object.keys(S.n).length) {
+      const inner = shell("Recall", "Two quick questions a day on what you touched in the last two days.");
+      inner.append(mk("p", "empty", "Nothing to recall yet. Answer a few tiles on the island or run a Solve round, then come back tomorrow."));
       return;
     }
-    if (!n.expanded) {
-      n.expanded = true;
-      n.liveRevealed = true;
-      n.children.forEach(markSeen);
-      refresh();
-    } else {
-      setFocus(n.children[0]);
+    if (!recallAvailable()) {
+      const inner = shell("Recall", "Two quick questions a day on what you touched in the last two days.");
+      inner.append(mk("p", "empty", S.flags.recall === dayKey() ? "Today's recall is done. Next one tomorrow." : "Recall opens once your answers are a few hours old. Come back later today or tomorrow."));
+      const row = mk("div", "row");
+      const b = mk("button", "btn grow", "Do two more anyway"); b.type = "button";
+      b.addEventListener("click", startRecall);
+      row.append(b); inner.append(row);
+      return;
     }
+    startRecall();
+  }
+  function startRecall() {
+    const list = recallPick();
+    if (!list.length) { setTab("island"); return; }
+    runSession("Recall", list, () => { S.flags.recall = dayKey(); save(); updateStats(); });
   }
 
-  function sibling(dir) {
-    const p = focus.parent;
-    if (!p) { bump(focus); return; }
-    const i = focus.index + dir;
-    setFocus(i < 0 || i >= p.children.length ? p : p.children[i]);
+  // ---- Challenge: a fixed set of questions in a link and a QR code. No server: each player sees their own score.
+  function challengeUrl(hids, by) {
+    const base = location.href.split("#")[0];
+    return `${base}#c=${hids.join(".")}${by ? `&by=${encodeURIComponent(by)}` : ""}`;
   }
-  function up() {
-    if (focus.parent) setFocus(focus.parent);
-    else bump(focus);
+  function renderChallenge() {
+    const cfg = S.chal || (S.chal = { subs: Object.fromEntries(subjects.map((_, i) => [i, "mixed"])), n: 10, tier: "mixed", by: "" });
+    const inner = shell("Challenge", "Make a set of questions, send the link or QR code to a friend, and both play the same set.");
+    inner.append(mk("div", "label", "Subjects"));
+    const box = mk("div"); inner.append(box);
+    subjectPicker(box, cfg.subs, false);
+    inner.append(mk("div", "label", "Level"));
+    const tRow = mk("div");
+    const drawT = () => tRow.replaceChildren(segRow(["concept", "trap", "mixed"], cfg.tier, v => ({ concept: "Concept", trap: "Trap", mixed: "Mixed" })[v], v => { cfg.tier = v; save(); drawT(); }));
+    drawT(); inner.append(tRow);
+    inner.append(mk("div", "label", "Questions"));
+    const nRow = mk("div");
+    const drawN = () => nRow.replaceChildren(segRow([5, 10, 15], cfg.n, v => String(v), v => { cfg.n = v; save(); drawN(); }));
+    drawN(); inner.append(nRow);
+    inner.append(mk("div", "label", "Your name (optional)"));
+    const name = mk("input"); name.className = "link-box"; name.maxLength = 20; name.value = cfg.by || "";
+    name.placeholder = "Shown to your friend"; name.style.height = "40px";
+    name.addEventListener("input", () => { cfg.by = name.value.trim(); save(); });
+    inner.append(name);
+    const row = mk("div", "row");
+    const go = mk("button", "btn primary grow", "Create challenge"); go.type = "button";
+    go.addEventListener("click", () => {
+      const sel = {};
+      for (const k of Object.keys(cfg.subs)) sel[k] = cfg.tier;
+      const list = pickQuestions(sel, cfg.n);
+      if (!list.length) { toast("Pick at least one subject."); return; }
+      showChallenge(list.map(q => q.hid), cfg.by);
+    });
+    row.append(go); inner.append(row);
   }
-  function bump(n) {
-    if (!n.card) return;
-    n.card.classList.remove("bump");
-    void n.card.offsetWidth;
-    n.card.classList.add("bump");
-    if (isTouch && navigator.vibrate) navigator.vibrate(15);
+  function showChallenge(hids, by) {
+    const url = challengeUrl(hids, by);
+    const inner = shell("Challenge ready", `${hids.length} questions. Your friend scans the code or opens the link and plays the same set.`);
+    const qr = mk("div", "qr");
+    try {
+      const code = qrcode(0, "M"); code.addData(url); code.make();
+      qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) { qr.textContent = "QR code unavailable: share the link below."; }
+    inner.append(qr, mk("div", "link-box", url));
+    const row = mk("div", "row");
+    const share = mk("button", "btn grow", navigator.share ? "Share link" : "Copy link"); share.type = "button";
+    share.addEventListener("click", async () => {
+      const text = `${by ? by + " challenges you" : "Try this GATE CSE challenge"}: ${hids.length} questions.`;
+      try {
+        if (navigator.share) await navigator.share({ title: "GATE Island challenge", text, url });
+        else { await navigator.clipboard.writeText(url); toast("Link copied"); }
+      } catch { /* share sheet dismissed */ }
+    });
+    const play = mk("button", "btn primary grow", "Play it yourself"); play.type = "button";
+    play.addEventListener("click", () => playChallenge(hids, by, true));
+    row.append(share, play); inner.append(row);
   }
-
-  // =========================================================
-  // First-layer Tab hint (shown until the student uses it once)
-  // =========================================================
-  function maybeShowTabHint(n) {
-    if (n.depth !== 1 || progress.meta.tabHintSeen || !tabHint.hidden || !n.questions) return;
-    tabHintText.textContent = isTouch
-      ? "Tap Q to reveal a question on this concept. Keep tapping to step up the difficulty; the fourth tap hides it."
-      : "Press Tab to reveal a question on this concept. Keep pressing Tab to step up the difficulty; the fourth press hides it.";
-    tabHint.hidden = false;
+  function playChallenge(hids, by, own) {
+    const list = hids.map(h => byHid.get(h)).filter(Boolean);
+    if (!list.length) { const inner = shell("Challenge"); inner.append(mk("p", "empty", "This challenge link has no questions this version of the app knows. Ask for a fresh link.")); return; }
+    runSession(own ? "Your challenge" : by ? `${by}'s challenge` : "Challenge", list, (res, row, right, total) => {
+      const msg = `I scored ${right}/${total} on ${own ? "my" : by ? by + "'s" : "this"} GATE CSE challenge. Beat it:`;
+      const url = challengeUrl(hids, own ? (S.chal && S.chal.by) : by);
+      const b = mk("button", "btn primary grow", "Share my score"); b.type = "button";
+      b.addEventListener("click", async () => {
+        try {
+          if (navigator.share) await navigator.share({ title: "GATE Island challenge", text: msg, url });
+          else { await navigator.clipboard.writeText(`${msg} ${url}`); toast("Score and link copied"); }
+        } catch { /* dismissed */ }
+      });
+      row.append(b);
+    });
   }
-  function dismissTabHint() {
-    if (!tabHint.hidden) tabHint.hidden = true;
-    if (!progress.meta.tabHintSeen) { progress.meta.tabHintSeen = true; saveProgress(); }
-  }
-
-  // =========================================================
-  // Recall: 2 questions from what was explored in the last 48 hours
-  // =========================================================
-  const recall = { open: false, gate: false, items: [], idx: 0 };
-
-  function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a;
-  }
-  function recallPool() {
-    const now = Date.now();
-    return allNodes.filter(n => n.questions && n.studiedAt && now - n.studiedAt <= RECALL_WINDOW_MS);
-  }
-  function pickRecall() {
-    const pool = shuffle(recallPool());
-    const picks = [];
-    // one random question per node first, then extra levels if fewer nodes than questions
-    for (const n of pool) {
-      if (picks.length >= RECALL_COUNT) break;
-      picks.push({ n, level: LEVELS[Math.floor(Math.random() * LEVELS.length)] });
-    }
-    for (const n of pool) {
-      for (const level of shuffle(LEVELS)) {
-        if (picks.length >= RECALL_COUNT) break;
-        if (!picks.some(p => p.n === n && p.level === level)) picks.push({ n, level });
-      }
-    }
-    return picks.map(p => ({ ...p, st: freshState() }));
-  }
-  // A new day with exploration from an earlier day inside the window, and no recall done today.
-  function needsRecallGate() {
-    if (progress.meta.lastRecall === dayKey()) return false;
-    const now = Date.now(), today0 = startOfToday();
-    return allNodes.some(n => n.questions && n.studiedAt && n.studiedAt < today0 && now - n.studiedAt <= RECALL_WINDOW_MS);
-  }
-
-  function openRecall(gate) {
-    recall.items = pickRecall();
-    if (gate && !recall.items.length) return false;
-    recall.open = true;
-    recall.gate = gate;
-    recall.idx = 0;
-    closeQuestion(focus);
-    recallEl.classList.toggle("gate", gate);
-    recallEl.hidden = false;
-    dismissTabHintVisualOnly();
-    renderRecall();
+  function incomingChallenge() {
+    const m = location.hash.match(/^#c=([0-9a-z.]+)(?:&by=([^&]*))?/);
+    if (!m) return false;
+    const hids = m[1].split(".").filter(Boolean).slice(0, 30);
+    const by = m[2] ? decodeURIComponent(m[2]).slice(0, 20) : "";
+    history.replaceState(null, "", location.pathname + location.search);
+    tab = "challenge";
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === "challenge"));
+    panel.hidden = false;
+    const known = hids.filter(h => byHid.has(h));
+    const inner = shell(by ? `${by} challenged you` : "You've been challenged", `${known.length} questions from the GATE CSE syllabus. Answer them in your head; no pen needed.`);
+    const row = mk("div", "row");
+    const go = mk("button", "btn primary grow", "Start"); go.type = "button";
+    go.addEventListener("click", () => playChallenge(hids, by, false));
+    row.append(go); inner.append(row);
     return true;
   }
-  function dismissTabHintVisualOnly() { tabHint.hidden = true; }
 
-  function renderRecall() {
-    const { items, idx, gate } = recall;
-    $("recall-title").textContent = gate
-      ? "Before the map: two questions from what you explored in the last 48 hours"
-      : "Two questions from what you explored in the last 48 hours";
-    if (!items.length) {
-      $("recall-count").textContent = "";
-      $("recall-node").textContent = "";
-      recallBody.replaceChildren(mk("p", "q-stem", "Nothing explored in the last 48 hours yet. Open a few concepts on the map first."));
-      recallNextBtn.disabled = false;
-      recallNextBtn.textContent = "Back to the map";
-      return;
-    }
-    const item = items[idx];
-    $("recall-count").textContent = `${idx + 1} / ${items.length}`;
-    $("recall-node").textContent = `${item.n.title} · ${LEVEL_NAME[item.level]}`;
-    const panel = mk("div", "qpanel");
-    renderQuestion(panel, item.n.questions[item.level], item.st, {
-      level: item.level,
-      onAnswered: correct => { recordResult(item.n, item.level, correct); updateClasses(); },
-      rerender: renderRecall,
-      onTab: () => {},
-    });
-    recallBody.replaceChildren(panel);
-    recallNextBtn.disabled = !item.st.done;
-    recallNextBtn.textContent = idx < items.length - 1 ? "Next question" : gate ? "Open the map" : "Done";
+  // ---------------------------------------------------------------- start
+  window.addEventListener("resize", resize);
+  resize();
+  Object.assign(cam, fitAll());
+  updateStats();
+  requestAnimationFrame(frame);
+  if (!incomingChallenge() && !S.flags.hint) {
+    toast("Tap an island to zoom in, tap a tile to answer. Pinch or scroll to zoom.", 5000);
+    canvas.addEventListener("pointerdown", () => { $("toast").hidden = true; }, { once: true });
+    S.flags.hint = 1; save();
   }
-
-  function recallNext() {
-    if (!recall.items.length) { closeRecall(); return; }
-    if (!recall.items[recall.idx].st.done) return;
-    if (recall.idx < recall.items.length - 1) { recall.idx++; renderRecall(); return; }
-    progress.meta.lastRecall = dayKey();
-    saveProgress();
-    closeRecall();
-  }
-  function closeRecall() {
-    if (recall.gate && recall.items.length && recall.idx < recall.items.length - 1) return; // the gate must be completed
-    if (recall.gate && recall.items.length && !recall.items[recall.idx].st.done) return;
-    recall.open = false;
-    recallEl.hidden = true;
-    refresh();
-    stage.focus({ preventScroll: true });
-  }
-
-  function recallKey(e) {
-    if (!recall.items.length) {
-      if (e.key === "Enter" || e.key === "Escape") { closeRecall(); e.preventDefault(); }
-      return;
-    }
-    const item = recall.items[recall.idx];
-    const q = item.n.questions[item.level];
-    const ctx = { level: item.level, onAnswered: c => recordResult(item.n, item.level, c), rerender: renderRecall, onTab: () => {} };
-    if (e.key === "Tab") { e.preventDefault(); return; }
-    const used = questionKey(e, q, item.st, ctx, recallBody);
-    if (used === "typed") return;
-    if (used) { e.preventDefault(); return; }
-    if (e.key === "Enter" && item.st.done) { recallNext(); e.preventDefault(); return; }
-    if (e.key === "Escape" && !recall.gate) { closeRecall(); e.preventDefault(); }
-  }
-
-  // =========================================================
-  // Input
-  // =========================================================
-  window.addEventListener("keydown", e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (stateVisible()) return;
-    if (e.target && e.target.tagName === "INPUT") return; // answer inputs handle their own keys
-    if (recall.open) { recallKey(e); return; }
-
-    if (e.key === "Tab") { e.preventDefault(); cycleQuestion(e.shiftKey); return; }
-
-    if (focus.qLevel && focus.qLevel !== PENDING) {
-      const level = focus.qLevel;
-      const q = focus.questions[level];
-      const st = sessionFor(focus, level);
-      const n = focus;
-      const ctx = {
-        level, onAnswered: c => recordResult(n, level, c),
-        rerender: () => { renderQPanel(n); refresh(); revealWhy(n); }, onTab: back => cycleQuestion(back),
-      };
-      const used = questionKey(e, q, st, ctx, n.qEl);
-      if (used === "typed") return;
-      if (used) { e.preventDefault(); return; }
-      if (e.key === "Escape") { closeQuestion(n); refresh(); e.preventDefault(); return; }
-    }
-
-    if (e.target && e.target.tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
-    switch (e.key) {
-      case "Enter": case " ": case "ArrowDown": enter(); break;
-      case "ArrowRight": sibling(+1); break;
-      case "ArrowLeft": sibling(-1); break;
-      case "ArrowUp": up(); break;
-      case "Home": setFocus(root); break;
-      case "Escape": dismissTabHint(); break;
-      default: return;
-    }
-    e.preventDefault();
-  });
-
-  // buttons should not keep keyboard focus (Enter would re-press them)
-  document.querySelectorAll("#topbar button, #controls button, #tab-hint button").forEach(b =>
-    b.addEventListener("mousedown", e => e.preventDefault()));
-
-  btnPrev.addEventListener("click", () => sibling(-1));
-  btnNext.addEventListener("click", () => sibling(+1));
-  btnUp.addEventListener("click", up);
-  btnGo.addEventListener("click", enter);
-  btnQ.addEventListener("click", () => cycleQuestion(false));
-  $("tab-hint-close").addEventListener("click", dismissTabHint);
-  $("recall-close").addEventListener("click", () => { if (!recall.gate) closeRecall(); });
-  recallNextBtn.addEventListener("click", recallNext);
-
-  // touch: swipe left/right → siblings, up → open/deeper, down → parent; pinch → zoom
-  let touchStart = null, pinch = null;
-  stage.addEventListener("touchstart", e => {
-    if (e.touches.length === 2) {
-      pinch = { d: touchDist(e.touches), s: cam.zoom };
-      touchStart = null;
-    } else if (e.touches.length === 1 && !pinch) {
-      touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now() };
-    }
-  }, { passive: true });
-  stage.addEventListener("touchmove", e => {
-    if (pinch && e.touches.length === 2) {
-      e.preventDefault();
-      cam.zoom = clampZoom(pinch.s * touchDist(e.touches) / pinch.d);
-      updateCameraTarget();
-      kick();
-    }
-  }, { passive: false });
-  stage.addEventListener("touchend", e => {
-    if (pinch) { if (e.touches.length === 0) { pinch = null; refresh(); } return; }
-    if (!touchStart) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
-    const fast = performance.now() - touchStart.t < 600;
-    touchStart = null;
-    if (!fast || Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_MIN) return; // a tap: let click handle it
-    if (Math.abs(dx) > Math.abs(dy)) sibling(dx < 0 ? +1 : -1);
-    else if (dy < 0) enter();
-    else up();
-  });
-  function touchDist(ts) { return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY); }
-  function clampZoom(s) { return Math.min(1.6, Math.max(0.6, s)); } // no zooming out until text is unreadable
-
-  stage.addEventListener("wheel", e => {
-    e.preventDefault();
-    cam.zoom = clampZoom(cam.zoom * Math.exp(-e.deltaY * 0.0012));
-    refresh();
-  }, { passive: false });
-
-  let resizeTimer = 0;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { applySizing(); refresh(); }, 80);
-  });
-
-  // =========================================================
-  // Spring animation loop
-  // =========================================================
-  let running = false, last = 0;
-  function kick() {
-    if (running) return;
-    running = true;
-    last = performance.now();
-    requestAnimationFrame(tick);
-  }
-  function spring(o, key, vkey, target, dt) {
-    const acc = (target - o[key]) * SPRING_K - o[vkey] * SPRING_D;
-    o[vkey] += acc * dt;
-    o[key] += o[vkey] * dt;
-    return Math.abs(target - o[key]) > 0.05 || Math.abs(o[vkey]) > 0.05;
-  }
-  function ease(cur, target, dt, rate) { return cur + (target - cur) * (1 - Math.exp(-dt * rate)); }
-
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  function tick(now) {
-    // A frame's timestamp can be slightly earlier than the performance.now() taken in kick();
-    // skip such a frame instead of letting it stop the loop with nothing moved.
-    if (now <= last) { requestAnimationFrame(tick); return; }
-    let frame = Math.min(0.05, (now - last) / 1000);
-    const dtFrame = Math.max(frame, 1 / 240);
-    last = now;
-    const vis = visibleNodes();
-    let moving = false;
-
-    while (frame > 0) { // fixed sub-steps keep the spring stable on slow frames
-      const dt = Math.min(frame, 1 / 120);
-      frame -= dt;
-      for (const n of vis) {
-        moving = spring(n, "x", "vx", n.tx, dt) || moving;
-        moving = spring(n, "y", "vy", n.ty, dt) || moving;
-      }
-      moving = spring(cam, "x", "vx", cam.tx, dt) || moving;
-      moving = spring(cam, "y", "vy", cam.ty, dt) || moving;
-    }
-    for (const n of vis) {
-      const ft = n === focus ? 1 : 0;
-      n.a = ease(n.a, 1, dtFrame, 9);
-      n.f = ease(n.f, ft, dtFrame, 12);
-      if (1 - n.a > 0.002 || Math.abs(ft - n.f) > 0.002) moving = true;
-    }
-    cam.s = ease(cam.s, cam.ts, dtFrame, 12);
-    if (Math.abs(cam.s - cam.ts) > 0.0005) moving = true;
-    if (reduceMotion.matches) { // the system asks for no animation: jump straight to the end state
-      for (const n of vis) { n.x = n.tx; n.y = n.ty; n.vx = n.vy = 0; n.a = 1; n.f = n === focus ? 1 : 0; }
-      cam.x = cam.tx; cam.y = cam.ty; cam.vx = cam.vy = 0; cam.s = cam.ts;
-      moving = false;
-    }
-
-    const vw = stage.clientWidth;
-    world.style.transform = `translate(${vw / 2 - cam.x * cam.s}px, ${anchorY() - cam.y * cam.s}px) scale(${cam.s})`;
-
-    for (const n of vis) {
-      const sc = 0.84 + 0.16 * n.a + (n.qLevel ? 0 : 0.03 * n.f);
-      n.el.style.transform = `translate(${n.x - n.cw / 2}px, ${n.y}px) scale(${sc})`;
-      n.el.style.opacity = n.a;
-      n.el.style.zIndex = n === focus ? 2 : 1;
-      if (n.path) {
-        const p = n.parent;
-        const x1 = p.x, y1 = p.y + p.h * (0.84 + 0.16 * p.a + (p.qLevel ? 0 : 0.03 * p.f));
-        const x2 = n.x, y2 = n.y;
-        if (n.gridRow >= 0 && p.grid) {
-          // grid: a bus line under the parent, a trunk down the gap left of the middle
-          // column, and a short bus above each row, so no line runs behind a card
-          const g = p.grid;
-          const bus0 = y1 + V_GAP / 2;
-          if (n.gridRow === 0) {
-            n.path.setAttribute("d", `M${x1},${y1} V${bus0} H${x2} V${y2}`);
-          } else {
-            const trunk = g.cols % 2 ? x1 - (NODE_W + H_GAP) / 2 : x1; // a gap between columns
-            const busR = y2 - GRID_GAP / 2;
-            n.path.setAttribute("d", `M${x1},${y1} V${bus0} H${trunk} V${busR} H${x2} V${y2}`);
-          }
-        } else {
-          const my = (y1 + y2) / 2;
-          n.path.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
-        }
-        n.path.style.opacity = n.a;
-      }
-    }
-
-    if (moving) requestAnimationFrame(tick);
-    else running = false;
-  }
-
-  // =========================================================
-  // Boot (after fonts, so card heights are measured correctly)
-  // =========================================================
-  function boot() {
-    document.documentElement.classList.toggle("live", appMode === "live");
-    applySizing();
-    markSeen(root);
-    if (appMode === "explore") {
-      root.expanded = true;
-      root.liveRevealed = true;
-      root.children.forEach(markSeen);
-    }
-    layout();
-    updateClasses();
-    updateCameraTarget();
-    cam.x = cam.tx; cam.y = cam.ty; cam.s = cam.ts;
-    root.x = root.tx; root.y = root.ty;
-    kick();
-    stage.focus({ preventScroll: true });
-    if (needsRecallGate()) openRecall(true);
-    hideState();
-  }
-  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fontsReady, new Promise(r => setTimeout(r, 2500))]).then(boot);
+  // Test hook for tools/render_check.js (read-only view of the layout).
+  window.__island = { tiles, cam, proj: (t) => proj(t.x, t.y, t.h0), openNode: id => openNode(byId.get(id)), setTab, nodes, questions };
 })();

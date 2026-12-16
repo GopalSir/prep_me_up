@@ -1,0 +1,1828 @@
+[
+ {
+  "node_id": "compiler",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What distinguishes a compiler from an interpreter?",
+  "options": [
+   "It executes source statements one at a time",
+   "It translates the whole program into target code before it runs",
+   "It only checks the program for syntax errors",
+   "It converts machine code back into source code"
+  ],
+  "answer": 1,
+  "explanation": "A compiler translates the entire source program into an equivalent target program, which is run later. An interpreter executes the source directly, statement by statement."
+ },
+ {
+  "node_id": "compiler",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these phases belong to the analysis part (front end) of a compiler?",
+  "options": [
+   "Target code generation",
+   "Semantic analysis",
+   "Syntax analysis",
+   "Lexical analysis"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Analysis (front end) = lexical, syntax and semantic analysis, which break the source into pieces and check it. Target code generation is synthesis (back end) and depends on the machine."
+ },
+ {
+  "node_id": "cd-front",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does the lexical analysis phase hand to the parser?",
+  "options": [
+   "A parse tree",
+   "A stream of tokens",
+   "Three-address code",
+   "An annotated syntax tree"
+  ],
+  "answer": 1,
+  "explanation": "The lexer reads characters and groups them into tokens such as id, number and operators; the parser then builds the tree from this token stream."
+ },
+ {
+  "node_id": "cd-front",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is lexical analysis usually kept separate from parsing?",
+  "options": [
+   "Tokens need a context-free grammar to recognise",
+   "A simpler design, and tokens can be scanned fast with a DFA",
+   "The parser cannot access the symbol table",
+   "Lexing must happen after code optimisation"
+  ],
+  "answer": 1,
+  "explanation": "Tokens are regular, so a fast DFA recognises them, and the parser's grammar becomes simpler without whitespace and comments. Tokens do not need a CFG; that is the tempting mix-up."
+ },
+ {
+  "node_id": "cd-phases",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which is the usual order of compiler phases?",
+  "options": [
+   "Syntax → Lexical → Semantic → Optimisation → Intermediate code → Code generation",
+   "Lexical → Semantic → Syntax → Intermediate code → Code generation → Optimisation",
+   "Lexical → Syntax → Semantic → Intermediate code → Optimisation → Code generation",
+   "Lexical → Syntax → Intermediate code → Semantic → Code generation → Optimisation"
+  ],
+  "answer": 2,
+  "explanation": "Characters become tokens, tokens become a tree, the tree is checked for meaning, then translated to intermediate code, optimised, and finally turned into target code."
+ },
+ {
+  "node_id": "cd-phases",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which compiler phase can be skipped entirely and the compiler still produces correct target code?",
+  "options": [
+   "Code optimisation",
+   "Semantic analysis",
+   "Syntax analysis",
+   "Code generation"
+  ],
+  "answer": 0,
+  "explanation": "Optimisation only makes correct code faster or smaller; without it the code is still correct. Every other listed phase is needed to understand or produce the program."
+ },
+ {
+  "node_id": "cd-phases-lexical",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which task is performed by the lexical analyser?",
+  "options": [
+   "Checking the types of operands",
+   "Building the parse tree",
+   "Removing comments and white space",
+   "Allocating registers"
+  ],
+  "answer": 2,
+  "explanation": "The lexer groups characters into tokens and discards comments and white space. Type checking is semantic analysis, tree building is parsing, and register allocation is code generation."
+ },
+ {
+  "node_id": "cd-phases-lexical",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For the C statement  int x = 10 20;  which phase first reports an error?",
+  "options": [
+   "Lexical analysis",
+   "Syntax analysis",
+   "Semantic analysis",
+   "Code generation"
+  ],
+  "answer": 1,
+  "explanation": "Every piece (int, x, =, 10, 20, ;) is a valid token, so the lexer is happy. Two constants in a row break the grammar, which the parser detects."
+ },
+ {
+  "node_id": "cd-phases-syntax",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which formalism does the syntax analyser use to describe valid program structure?",
+  "options": [
+   "Regular expressions",
+   "A finite automaton",
+   "Three-address code",
+   "A context-free grammar"
+  ],
+  "answer": 3,
+  "explanation": "Parsers check token sequences against a context-free grammar, which can express nesting such as balanced parentheses. Regular expressions and finite automata describe tokens."
+ },
+ {
+  "node_id": "cd-phases-syntax",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which check cannot be done by a context-free parser alone and is left to semantic analysis?",
+  "options": [
+   "Every variable is declared before it is used",
+   "Parentheses are balanced",
+   "Every if has a condition in the right place",
+   "Each binary operator has two operands"
+  ],
+  "answer": 0,
+  "explanation": "Declare-before-use needs to match a name with an earlier declaration, which is not context-free; the symbol table handles it. Balanced brackets and statement shape are context-free."
+ },
+ {
+  "node_id": "cd-phases-semantic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which error is caught during semantic analysis?",
+  "options": [
+   "A missing semicolon",
+   "Adding an integer to a structure",
+   "An illegal character such as @",
+   "Unbalanced braces"
+  ],
+  "answer": 1,
+  "explanation": "Adding an int to a struct is a type error, found by semantic analysis. A missing semicolon and unbalanced braces are syntax errors; an illegal character is a lexical error."
+ },
+ {
+  "node_id": "cd-phases-semantic",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are checked by the semantic analyser of a C compiler?",
+  "options": [
+   "Type compatibility of operands",
+   "A function called with the wrong number of arguments",
+   "Division by zero in x / y where y is read at run time",
+   "Use of an undeclared identifier"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Argument counts, operand types and declarations are compile-time meaning checks. Division by zero with a value read at run time cannot be known while compiling; it is a run-time error."
+ },
+ {
+  "node_id": "cd-phases-ir",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why do compilers generate a machine-independent intermediate code?",
+  "options": [
+   "It runs faster than the final machine code",
+   "It removes the need for a parser",
+   "One front end can be reused for many targets, and optimisation can be machine-independent",
+   "It is required for lexical analysis"
+  ],
+  "answer": 2,
+  "explanation": "An intermediate form separates front end from back end: a new machine needs only a new back end, and machine-independent optimisations work on the shared form."
+ },
+ {
+  "node_id": "cd-phases-ir",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are intermediate representations used inside a compiler?",
+  "options": [
+   "Relocatable machine code",
+   "Postfix notation",
+   "Syntax tree or DAG",
+   "Three-address code"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Three-address code, postfix notation and syntax trees or DAGs are classic intermediate forms. Relocatable machine code is target output from the back end, not an intermediate representation."
+ },
+ {
+  "node_id": "cd-phases-optimise",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which property must every code optimisation preserve?",
+  "options": [
+   "The program's meaning (its observable output)",
+   "The exact number of instructions",
+   "The original order of all instructions",
+   "The number of temporaries used"
+  ],
+  "answer": 0,
+  "explanation": "An optimisation is only legal if the program computes the same results. Instruction count, order and temporaries are exactly what optimisations are allowed to change."
+ },
+ {
+  "node_id": "cd-phases-optimise",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about the code optimisation phase is true?",
+  "options": [
+   "Every optimisation reduces both running time and code size",
+   "Machine-independent optimisation works on the intermediate code",
+   "It runs before semantic analysis",
+   "It may change the output if that makes the program faster"
+  ],
+  "answer": 1,
+  "explanation": "Machine-independent optimisations transform intermediate code. Some optimisations trade space for time (loop unrolling grows code), and none may change the output."
+ },
+ {
+  "node_id": "cd-phases-codegen",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which tasks belong to the code generation phase?",
+  "options": [
+   "Instruction selection",
+   "Recognising tokens",
+   "Register allocation",
+   "Type checking"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The code generator picks target instructions and decides which values live in registers. Tokens are recognised by the lexer and types are checked by semantic analysis."
+ },
+ {
+  "node_id": "cd-phases-codegen",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which phase depends most on the target machine's instruction set?",
+  "options": [
+   "Intermediate code generation",
+   "Lexical analysis",
+   "Semantic analysis",
+   "Code generation"
+  ],
+  "answer": 3,
+  "explanation": "Code generation emits actual machine instructions and uses the machine's registers. Intermediate code is tempting but is designed to be machine-independent."
+ },
+ {
+  "node_id": "cd-phases-symtab",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which data structure is most commonly used to implement a compiler's symbol table for fast lookup?",
+  "options": [
+   "Hash table",
+   "Queue",
+   "Binary heap",
+   "Circular buffer"
+  ],
+  "answer": 0,
+  "explanation": "Names are looked up constantly, so a hash table giving near-constant-time insert and lookup is the usual choice."
+ },
+ {
+  "node_id": "cd-phases-symtab",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are typically stored in a symbol-table entry for a variable?",
+  "options": [
+   "Its current run-time value",
+   "Its type",
+   "Its name",
+   "Its scope"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The symbol table holds compile-time facts: name, type, scope and storage location. A variable's run-time value changes while the program runs and is not known to the compiler."
+ },
+ {
+  "node_id": "cd-phases-errors",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A missing semicolon at the end of a C statement is which kind of error?",
+  "options": [
+   "Lexical error",
+   "Syntax error",
+   "Semantic error",
+   "Logical error"
+  ],
+  "answer": 1,
+  "explanation": "All the tokens are valid, but the token sequence does not fit the grammar, so the parser reports a syntax error."
+ },
+ {
+  "node_id": "cd-phases-errors",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these errors can a C compiler detect at compile time?",
+  "options": [
+   "A missing semicolon",
+   "Writing a - b where a + b was intended",
+   "An illegal character such as @ in the source",
+   "Assigning a structure to an int variable"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Lexical, syntax and semantic errors are caught at compile time. Writing - instead of + is a logical error: the program is valid, just wrong, so no compiler can catch it."
+ },
+ {
+  "node_id": "cd-lexical",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How are the token patterns of a lexical analyser usually specified?",
+  "options": [
+   "Context-free grammars",
+   "Attribute grammars",
+   "Regular expressions",
+   "Three-address code"
+  ],
+  "answer": 2,
+  "explanation": "Tokens such as identifiers and numbers are regular languages, so they are written as regular expressions and compiled into a DFA."
+ },
+ {
+  "node_id": "cd-lexical",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which of these is NOT a job of the lexical analyser?",
+  "options": [
+   "Checking that brackets are balanced",
+   "Removing comments",
+   "Recognising keywords",
+   "Tracking line numbers for error messages"
+  ],
+  "answer": 0,
+  "explanation": "Balanced brackets need unbounded nesting, which is not regular; the parser checks it. Stripping comments, recognising keywords and counting lines are all lexer jobs."
+ },
+ {
+  "node_id": "cd-lexical-tokens",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a lexeme?",
+  "options": [
+   "The category of a token, such as identifier",
+   "The regular expression describing a token",
+   "The actual character sequence in the source that matches a token",
+   "A node in the parse tree"
+  ],
+  "answer": 2,
+  "explanation": "In count = 0, the text count is a lexeme; its token is identifier, and the pattern is the regular expression for identifiers."
+ },
+ {
+  "node_id": "cd-lexical-tokens",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For the C statement  int total = 0;  which statements are correct?",
+  "options": [
+   "int is a lexeme of a keyword token",
+   "0 is a token class and constant is its lexeme",
+   "total is a lexeme of the token identifier",
+   "= is the lexeme of an operator token"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Lexemes are the actual text (total, int, =, 0); tokens are the classes (identifier, keyword, operator, constant). Calling 0 a token class with constant as its lexeme swaps the two."
+ },
+ {
+  "node_id": "cd-lexical-count",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many tokens does a C lexer produce for:  a = b + 12;",
+  "answer": 6,
+  "explanation": "a, =, b, +, 12 and ; give 6 tokens. Spaces produce no tokens."
+ },
+ {
+  "node_id": "cd-lexical-count",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "How many tokens does a C lexer produce for:  printf(\"x = %d\", x); /* show x */",
+  "answer": 7,
+  "explanation": "printf, (, the whole string \"x = %d\", the comma, x, ) and ; give 7. A string literal is one token however many characters it holds, and the comment produces none."
+ },
+ {
+  "node_id": "cd-lexical-longest",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Using the longest-match rule, how does a C lexer split  x+++y ?",
+  "options": [
+   "x  +  ++  y",
+   "x  ++  +  y",
+   "x  +  +  +  y",
+   "It reports a lexical error"
+  ],
+  "answer": 1,
+  "explanation": "After x, the longest operator starting at the first + is ++, so that is taken first; the remaining + is a single plus. The result parses as (x++) + y."
+ },
+ {
+  "node_id": "cd-lexical-longest",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a C-like language where keyword rules are listed before the identifier rule, how is the input  iffy  tokenised?",
+  "options": [
+   "Keyword if, then identifier fy",
+   "Keyword if, then keyword fy",
+   "A lexical error",
+   "One identifier: iffy"
+  ],
+  "answer": 3,
+  "explanation": "Longest match comes first: iffy matches the identifier pattern with 4 characters, while if matches only 2. Rule order breaks ties only between equal-length matches, as with the input if."
+ },
+ {
+  "node_id": "cd-lexical-regex-fa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A lexer generator such as Lex turns the token regular expressions into what, to run at scan time?",
+  "options": [
+   "A pushdown automaton",
+   "An LR parsing table",
+   "A DFA (built through an NFA)",
+   "A Turing machine"
+  ],
+  "answer": 2,
+  "explanation": "Lex combines the regular expressions into an NFA and converts it into a single DFA, which scans the input in time linear in its length."
+ },
+ {
+  "node_id": "cd-lexical-regex-fa",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these can a lexer built purely from regular expressions recognise?",
+  "options": [
+   "Floating-point constants",
+   "Non-nested /* ... */ comments",
+   "Identifiers",
+   "Comments nested to any depth"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Identifiers, numbers and flat comments are regular. Comments nested to arbitrary depth need counting, like balanced brackets, which no finite automaton can do."
+ },
+ {
+  "node_id": "cd-lexical-buffering",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why does the two-buffer input scheme put a sentinel (eof) character at the end of each buffer half?",
+  "options": [
+   "To mark where each token ends",
+   "To store the lexeme for the symbol table",
+   "To let the parser backtrack",
+   "So one test per character covers both end-of-buffer and the character check"
+  ],
+  "answer": 3,
+  "explanation": "Without sentinels the lexer must test for end-of-buffer and then test the character. With a sentinel, only reading eof triggers the extra end-of-buffer check."
+ },
+ {
+  "node_id": "cd-lexical-buffering",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With the buffer-pair scheme where each half holds N characters, what must stay within N to avoid overwriting needed input?",
+  "options": [
+   "The total number of tokens in the file",
+   "The number of lines in the file",
+   "The lexeme length plus the lookahead distance",
+   "Only the lookahead distance, however long the lexeme"
+  ],
+  "answer": 2,
+  "explanation": "A half is reloaded only after the other is used up, so the lexeme being scanned plus the characters looked ahead must fit within N. It is not just the lookahead: a long lexeme uses up space too."
+ },
+ {
+  "node_id": "cd-toolchain",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "After preprocessing, in what order do these tools usually process a C program until it runs?",
+  "options": [
+   "Assembler → Compiler → Loader → Linker",
+   "Compiler → Linker → Assembler → Loader",
+   "Compiler → Assembler → Linker → Loader",
+   "Linker → Compiler → Assembler → Loader"
+  ],
+  "answer": 2,
+  "explanation": "The compiler emits assembly, the assembler makes object files, the linker joins them into an executable, and the loader puts it in memory to run."
+ },
+ {
+  "node_id": "cd-toolchain",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which pairings of a task with the tool that does it are correct?",
+  "options": [
+   "Macro expansion: before compilation",
+   "Assigning label addresses in pass 1: loader",
+   "Resolving symbols across object files: linker",
+   "Handling forward references: two-pass assembler"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Macros expand before compilation, the linker resolves cross-file symbols, and a two-pass assembler handles forward references. Assigning label addresses is the assembler's pass 1, not the loader's job."
+ },
+ {
+  "node_id": "cd-toolchain-two-pass",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which of these are done in pass 1 of a two-pass assembler?",
+  "options": [
+   "Generating the final object code",
+   "Building the symbol table of labels",
+   "Resolving calls to external library functions",
+   "Assigning addresses using the location counter"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Pass 1 walks the code with the location counter and records each label's address. Pass 2 generates object code using that table; external symbols are left for the linker."
+ },
+ {
+  "node_id": "cd-toolchain-two-pass",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the main reason an assembler makes two passes over the source?",
+  "options": [
+   "A label may be used before it is defined",
+   "To optimise the generated code",
+   "To link library routines",
+   "To expand each macro twice"
+  ],
+  "answer": 0,
+  "explanation": "Forward references: a jump to a label further down needs its address, which pass 1 discovers. It has nothing to do with optimisation or linking."
+ },
+ {
+  "node_id": "cd-toolchain-one-pass",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the main advantage of a one-pass assembler over a two-pass one?",
+  "options": [
+   "It needs no symbol table",
+   "It never meets forward references",
+   "It reads the source only once, so it is faster",
+   "It produces smaller object code"
+  ],
+  "answer": 2,
+  "explanation": "A one-pass assembler saves a full second scan of the source. It still needs a symbol table, and it handles forward references by back-patching."
+ },
+ {
+  "node_id": "cd-toolchain-one-pass",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A one-pass assembler meets  JMP L  before label L is defined. What does it do?",
+  "options": [
+   "Leaves the address blank, records it, and patches it when L is defined",
+   "Stops with an undefined-symbol error",
+   "Rescans the whole source in a second pass",
+   "Leaves the address for the linker to fill in"
+  ],
+  "answer": 0,
+  "explanation": "It keeps a list of places that use L and back-patches them once L's address is known. The linker only resolves symbols defined in other modules, not local labels."
+ },
+ {
+  "node_id": "cd-toolchain-linker",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What are the two main jobs of a linker?",
+  "options": [
+   "Symbol resolution and relocation",
+   "Lexical analysis and parsing",
+   "Expanding macros and removing comments",
+   "Scheduling processes and paging memory"
+  ],
+  "answer": 0,
+  "explanation": "The linker matches each external reference with its definition in another object file or library, and adjusts addresses so the combined code fits together."
+ },
+ {
+  "node_id": "cd-toolchain-linker",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A C program calls a function that is declared in a header but defined nowhere. Which stage reports the error?",
+  "options": [
+   "The linker",
+   "The compiler",
+   "The loader",
+   "The preprocessor"
+  ],
+  "answer": 0,
+  "explanation": "The declaration satisfies the compiler, which just leaves an external reference. Only the linker, finding no definition in any object file or library, reports an undefined reference."
+ },
+ {
+  "node_id": "cd-toolchain-loader",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the main job of a loader?",
+  "options": [
+   "Combine object files into one executable",
+   "Place the executable in memory, adjust addresses, and start it",
+   "Translate assembly into machine code",
+   "Expand macro calls"
+  ],
+  "answer": 1,
+  "explanation": "The loader brings the program into main memory, relocates addresses if needed for where it lands, and transfers control to it. Combining object files is the linker's job."
+ },
+ {
+  "node_id": "cd-toolchain-loader",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which loader can place a program at any free address in memory?",
+  "options": [
+   "An absolute loader",
+   "A relocating loader",
+   "A bootstrap loader",
+   "A macro loader"
+  ],
+  "answer": 1,
+  "explanation": "A relocating loader adjusts address-sensitive fields for the actual load address. An absolute loader copies code to the fixed address chosen when it was assembled."
+ },
+ {
+  "node_id": "cd-toolchain-static-dynamic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which statement describes dynamic linking?",
+  "options": [
+   "Library code is copied into the executable at link time",
+   "Library code is expanded inline by the preprocessor",
+   "Library code is resolved at load or run time from shared libraries",
+   "Library code is compiled together with the source"
+  ],
+  "answer": 2,
+  "explanation": "With dynamic linking the executable only records which shared library it needs; the code is found at load or run time. Copying it into the executable is static linking."
+ },
+ {
+  "node_id": "cd-toolchain-static-dynamic",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compared with static linking, which are true of dynamic linking?",
+  "options": [
+   "Executables are smaller",
+   "A fixed library reaches programs without relinking them",
+   "The library is no longer needed at run time",
+   "There is no load-time or run-time linking cost"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Shared code stays out of each executable and updates once for all users. But the library must be present at run time, and resolving symbols at load or run time costs some time."
+ },
+ {
+  "node_id": "cd-toolchain-macro",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When are macro calls expanded?",
+  "options": [
+   "At run time, each time the macro is called",
+   "By the linker, after compilation",
+   "By the loader, when the program is loaded",
+   "Before assembly or compilation, by text substitution"
+  ],
+  "answer": 3,
+  "explanation": "The macro processor replaces each call with the macro body before translation, so no call happens at run time. That is the difference from a function."
+ },
+ {
+  "node_id": "cd-toolchain-macro",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "In C,  #define SQ(x) x*x  . What is the value of  SQ(2+3) ?",
+  "answer": 11,
+  "explanation": "Text substitution gives 2+3*2+3, and * binds tighter, so 2 + 6 + 3 = 11, not 25. Macros substitute text, not values; writing ((x)*(x)) avoids this."
+ },
+ {
+  "node_id": "cd-parsing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which derivation does a top-down (LL) parser construct?",
+  "options": [
+   "Rightmost derivation",
+   "Rightmost derivation in reverse",
+   "Leftmost derivation",
+   "Leftmost derivation in reverse"
+  ],
+  "answer": 2,
+  "explanation": "A top-down parser starts from the start symbol and always expands the leftmost variable, matching input left to right: a leftmost derivation."
+ },
+ {
+  "node_id": "cd-parsing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which derivation does a bottom-up (shift-reduce) parser trace?",
+  "options": [
+   "Rightmost derivation in reverse",
+   "Leftmost derivation in reverse",
+   "Leftmost derivation",
+   "Rightmost derivation"
+  ],
+  "answer": 0,
+  "explanation": "Reading input left to right and reducing handles undoes a rightmost derivation step by step, ending at the start symbol. Leftmost in reverse is the common mix-up."
+ },
+ {
+  "node_id": "cd-grammar",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does eliminating left recursion from  A → Aa | b  give?",
+  "options": [
+   "A → aA',  A' → bA' | ε",
+   "A → bA | a",
+   "A → bA',  A' → aA' | ε",
+   "A → Ab',  A' → a | ε"
+  ],
+  "answer": 2,
+  "explanation": "A → Aα | β becomes A → βA', A' → αA' | ε. Here α = a and β = b, so both grammars generate b followed by any number of a's."
+ },
+ {
+  "node_id": "cd-grammar",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about grammar transformations for top-down parsing are true?",
+  "options": [
+   "After removing left recursion and left factoring, a grammar may still not be LL(1)",
+   "Removing left recursion changes the language generated",
+   "Left factoring keeps the language unchanged",
+   "Left factoring alone makes any ambiguous grammar LL(1)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Both transformations preserve the language. They help, but do not guarantee LL(1): an ambiguous grammar stays ambiguous and can never be LL(1)."
+ },
+ {
+  "node_id": "cd-grammar-left-rec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why must left recursion be removed before writing a recursive-descent parser?",
+  "options": [
+   "Left recursion makes the grammar ambiguous",
+   "The procedure for A calls itself without consuming input and loops forever",
+   "Left-recursive grammars cannot express arithmetic",
+   "Left recursion causes reduce-reduce conflicts"
+  ],
+  "answer": 1,
+  "explanation": "For A → Aα, procedure A first calls A again on the same input, recursing without end. Left recursion is not the same as ambiguity."
+ },
+ {
+  "node_id": "cd-grammar-left-rec",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is left recursion a problem for LR (bottom-up) parsers?",
+  "options": [
+   "Yes; LR parsers also loop forever on it",
+   "No; LR parsers handle left recursion without trouble",
+   "Only for SLR parsers",
+   "Only if the grammar also has ε-rules"
+  ],
+  "answer": 1,
+  "explanation": "Left recursion troubles top-down parsers only. LR parsers handle it naturally, and left-recursive rules like E → E + T keep the LR stack small."
+ },
+ {
+  "node_id": "cd-grammar-indirect",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which grammar is left-recursive even though no rule has the form X → X…?",
+  "options": [
+   "S → aA,  A → Sb | c",
+   "S → Aa | b,  A → Sc | d",
+   "S → Ab,  A → cS | d",
+   "S → bA,  A → aS | ε"
+  ],
+  "answer": 1,
+  "explanation": "S ⇒ Aa ⇒ Sca, so S derives a form starting with S: indirect left recursion. In the others, every path back to S first produces a terminal."
+ },
+ {
+  "node_id": "cd-grammar-indirect",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The standard algorithm that removes all left recursion (ordering variables and substituting) is guaranteed to work only if the grammar has no…",
+  "options": [
+   "cycles (A ⇒+ A) and no ε-productions",
+   "terminals at the start of any rule",
+   "more than two variables",
+   "right-recursive rules"
+  ],
+  "answer": 0,
+  "explanation": "Aho-Ullman's algorithm assumes no cycles and no ε-productions; these can be removed first. Right recursion and terminals are harmless."
+ },
+ {
+  "node_id": "cd-grammar-left-factor",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does left factoring  A → ab | ac  give?",
+  "options": [
+   "A → bA',  A' → a | c",
+   "A → aA',  A' → b | c",
+   "A → aA',  A' → bA' | ε",
+   "A → ab,  A → ac'"
+  ],
+  "answer": 1,
+  "explanation": "The common prefix a is pulled out, and the choice between b and c is deferred to A', so one lookahead symbol can decide."
+ },
+ {
+  "node_id": "cd-grammar-left-factor",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which grammar needs left factoring (rather than left-recursion removal) before predictive parsing?",
+  "options": [
+   "S → Sa | b",
+   "S → aS | b",
+   "S → iEtS | iEtSeS | a",
+   "S → (S) | x"
+  ],
+  "answer": 2,
+  "explanation": "Two S-rules share the prefix iEtS, so one lookahead cannot choose. S → Sa | b is left-recursive, a different problem; S → aS | b and S → (S) | x already start with distinct terminals."
+ },
+ {
+  "node_id": "cd-grammar-ambiguity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When is a context-free grammar ambiguous?",
+  "options": [
+   "Some string has two different parse trees",
+   "Some string has two different derivations",
+   "It contains left recursion",
+   "It contains ε-productions"
+  ],
+  "answer": 0,
+  "explanation": "Ambiguity means two parse trees (equivalently two leftmost derivations) for one string. Any string can have many derivations that differ only in the order of expansion, so that is not enough."
+ },
+ {
+  "node_id": "cd-grammar-ambiguity",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Rewrite the ambiguous grammar  E → E + E | E * E | id  so that * binds tighter than + and both are left-associative.",
+  "options": [
+   "E → T + E | T,  T → F * T | F,  F → id",
+   "E → E * T | T,  T → T + F | F,  F → id",
+   "E → E + E | T,  T → T * T | id",
+   "E → E + T | T,  T → T * F | F,  F → id"
+  ],
+  "answer": 3,
+  "explanation": "Lower precedence goes on the upper level (+ in E, * in T), and left recursion gives left associativity. T + E and F * T make the operators right-associative, putting * in E reverses precedence, and E → E + E stays ambiguous."
+ },
+ {
+  "node_id": "cd-grammar-dangling-else",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In  if a then if b then s1 else s2 , which if does the else belong to under the usual rule?",
+  "options": [
+   "The outer if a",
+   "The inner if b",
+   "Both if statements",
+   "Neither; it is a syntax error"
+  ],
+  "answer": 1,
+  "explanation": "The standard convention matches each else with the nearest unmatched then, so the else belongs to if b."
+ },
+ {
+  "node_id": "cd-grammar-dangling-else",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For  S → iEtS | iEtSeS | a , what conflict does the dangling else cause in an LR table, and how is it usually resolved?",
+  "options": [
+   "Reduce-reduce, resolved by the earlier rule",
+   "Shift-reduce, resolved in favour of reduce",
+   "No conflict arises in an LR table",
+   "Shift-reduce, resolved in favour of shift"
+  ],
+  "answer": 3,
+  "explanation": "With iEtS on the stack and e next, the parser can reduce by S → iEtS or shift e. Choosing shift attaches the else to the nearest if, the usual meaning."
+ },
+ {
+  "node_id": "cd-first-follow",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "FIRST and FOLLOW sets are used directly to build which parsing tables?",
+  "options": [
+   "Only operator-precedence tables",
+   "Only CLR(1) tables",
+   "Symbol tables",
+   "LL(1) predictive tables and SLR(1) tables"
+  ],
+  "answer": 3,
+  "explanation": "LL(1) entries use FIRST(α), plus FOLLOW(A) for nullable α; SLR places reduce actions on FOLLOW(A). CLR uses per-item lookaheads instead of FOLLOW."
+ },
+ {
+  "node_id": "cd-first-follow",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Given  S → AB,  A → a | ε,  B → b , what is FIRST(S)?",
+  "options": [
+   "{a, b}",
+   "{a}",
+   "{a, b, ε}",
+   "{a, ε}"
+  ],
+  "answer": 0,
+  "explanation": "FIRST(A) = {a, ε}; since A can vanish, FIRST(B) = {b} is added. B cannot vanish, so ε is not in FIRST(S)."
+ },
+ {
+  "node_id": "cd-first-follow-first",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Given  E → T E',  E' → + T E' | ε,  T → ( E ) | id , what is FIRST(E)?",
+  "options": [
+   "{(, id}",
+   "{+, (, id}",
+   "{(, id, ε}",
+   "{+, ε}"
+  ],
+  "answer": 0,
+  "explanation": "FIRST(E) = FIRST(T) because T cannot derive ε, and T starts with ( or id. The + belongs to FIRST(E') only."
+ },
+ {
+  "node_id": "cd-first-follow-first",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Given  A → B C,  B → b | ε,  C → c | ε , what is FIRST(A)?",
+  "options": [
+   "{b}",
+   "{b, c, ε}",
+   "{b, ε}",
+   "{b, c}"
+  ],
+  "answer": 1,
+  "explanation": "FIRST(B) minus ε gives b; B can vanish, so add c from C; C can vanish too, so A ⇒ ε and ε joins the set."
+ },
+ {
+  "node_id": "cd-first-follow-follow",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Given  S → A B,  A → x,  B → y | z , what is FOLLOW(A)?",
+  "options": [
+   "{x}",
+   "{$}",
+   "{y, z}",
+   "{y, z, $}"
+  ],
+  "answer": 2,
+  "explanation": "A is followed by B, so FOLLOW(A) gets FIRST(B) = {y, z}. B is not nullable, so FOLLOW(S) = {$} is not added."
+ },
+ {
+  "node_id": "cd-first-follow-follow",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Given  S → a A B,  A → c,  B → b | ε , with S the start symbol, what is FOLLOW(A)?",
+  "options": [
+   "{b}",
+   "{b, ε}",
+   "{b, $}",
+   "{$}"
+  ],
+  "answer": 2,
+  "explanation": "FIRST(B) minus ε gives b. Since B can vanish, A can also end S, so FOLLOW(S) = {$} is added. ε is never in a FOLLOW set."
+ },
+ {
+  "node_id": "cd-first-follow-nullable",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Given  S → A B,  A → a | ε,  B → b | ε,  C → c , which variables are nullable?",
+  "options": [
+   "A",
+   "S",
+   "B",
+   "C"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "A and B each have an ε-rule. S → AB is nullable because both A and B are. C only derives c."
+ },
+ {
+  "node_id": "cd-first-follow-nullable",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Given  S → A B,  A → ε,  B → b , is S nullable?",
+  "options": [
+   "Yes, because A derives ε",
+   "Yes, nullability depends only on the first symbol",
+   "It cannot be determined",
+   "No, because B cannot derive ε"
+  ],
+  "answer": 3,
+  "explanation": "A body is nullable only if every symbol in it is nullable. A vanishes but B always yields b, so S never derives ε."
+ },
+ {
+  "node_id": "cd-first-follow-no-eps-follow",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which symbol can never appear in a FOLLOW set?",
+  "options": [
+   "$",
+   "A keyword terminal",
+   "ε",
+   "An operator terminal"
+  ],
+  "answer": 2,
+  "explanation": "FOLLOW(A) lists terminals that can appear right after A, plus $ for end of input. ε is not a symbol that can follow anything."
+ },
+ {
+  "node_id": "cd-first-follow-no-eps-follow",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Given  S → a A,  A → b | ε , with S the start symbol, what is FOLLOW(A)?",
+  "options": [
+   "{$}",
+   "{ε}",
+   "{b}",
+   "{b, $}"
+  ],
+  "answer": 0,
+  "explanation": "A ends the body of S, so FOLLOW(A) includes FOLLOW(S) = {$}; nothing else follows A. A being nullable puts ε in FIRST(A), never in FOLLOW(A); b is in FIRST(A)."
+ },
+ {
+  "node_id": "cd-ll",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What do the letters in LL(1) stand for?",
+  "options": [
+   "Left-to-right scan, Leftmost derivation, 1 lookahead symbol",
+   "Left-to-right scan, Leftmost derivation in reverse, 1 lookahead symbol",
+   "Leftmost derivation, Left recursion allowed, 1 lookahead symbol",
+   "Left-to-right scan, Last-in stack, 1 lookahead symbol"
+  ],
+  "answer": 0,
+  "explanation": "LL(1) parsers read input left to right, build a leftmost derivation, and decide each expansion from one symbol of lookahead."
+ },
+ {
+  "node_id": "cd-ll",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An LL(1) parsing table has a cell with two productions. What can you conclude?",
+  "options": [
+   "The grammar is ambiguous",
+   "The parser must backtrack on every input",
+   "The input string has a syntax error",
+   "The grammar is not LL(1)"
+  ],
+  "answer": 3,
+  "explanation": "A multiply-defined cell means exactly that the grammar is not LL(1). It need not be ambiguous: an unambiguous grammar can need more lookahead or be left-recursive."
+ },
+ {
+  "node_id": "cd-ll-table",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For the rules  A → aB | c , where do they go in the LL(1) table?",
+  "options": [
+   "A → aB in [A, B];  A → c in [A, c]",
+   "Both in [A, a]",
+   "Both in every column of FOLLOW(A)",
+   "A → aB in [A, a];  A → c in [A, c]"
+  ],
+  "answer": 3,
+  "explanation": "A rule A → α goes in [A, t] for each terminal t in FIRST(α). FIRST(aB) = {a} and FIRST(c) = {c}. Table columns are terminals, never variables like B."
+ },
+ {
+  "node_id": "cd-ll-table",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Given  S → A b,  A → a | ε , in which cell does the rule  A → ε  go?",
+  "options": [
+   "[A, a]",
+   "[A, ε]",
+   "[A, b]",
+   "[A, $]"
+  ],
+  "answer": 2,
+  "explanation": "An ε-rule goes under every terminal in FOLLOW(A). A is always followed by b, so FOLLOW(A) = {b}. There is no ε column, and $ does not follow A here."
+ },
+ {
+  "node_id": "cd-ll-condition",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For  A → α | β  where neither side can derive ε, what must hold for LL(1)?",
+  "options": [
+   "FOLLOW(α) and FOLLOW(β) are disjoint",
+   "FIRST(α) equals FIRST(β)",
+   "α and β have the same length",
+   "FIRST(α) and FIRST(β) are disjoint"
+  ],
+  "answer": 3,
+  "explanation": "With one lookahead the parser must tell the two rules apart, so no terminal may start both. FOLLOW matters only when one side can derive ε."
+ },
+ {
+  "node_id": "cd-ll-condition",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is  S → A a,  A → a | ε  LL(1)?",
+  "options": [
+   "No: a is in FIRST(a) and also in FOLLOW(A)",
+   "Yes: the FIRST sets of A's two rules are disjoint",
+   "No: the grammar is left-recursive",
+   "Yes: the grammar is unambiguous"
+  ],
+  "answer": 0,
+  "explanation": "A → ε goes under FOLLOW(A) = {a}, and A → a also goes under a, so cell [A, a] has two rules. Disjoint FIRST sets are not enough when one rule is nullable."
+ },
+ {
+  "node_id": "cd-ll-not-ll1",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which grammar is not LL(1)?",
+  "options": [
+   "S → a S | b",
+   "S → a S b | c",
+   "S → ( S ) | x",
+   "S → S a | b"
+  ],
+  "answer": 3,
+  "explanation": "S → Sa | b is left-recursive: b is in FIRST of both rules, so cell [S, b] gets two entries. The others start their rules with distinct terminals."
+ },
+ {
+  "node_id": "cd-ll-not-ll1",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "Some grammars are LL(2) but not LL(1)",
+   "A left-recursive grammar can be LL(1)",
+   "Every LL(1) grammar is unambiguous",
+   "Every unambiguous grammar is LL(1)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "An LL(1) parser makes a unique choice at each step, so the grammar is unambiguous; the converse fails (unambiguous left-recursive grammars are not LL(1)). Grammars whose rules share one-symbol prefixes may need two lookahead symbols."
+ },
+ {
+  "node_id": "cd-ll-predictive",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a table-driven predictive parser, the top of stack is terminal a and the current input is also a. What happens?",
+  "options": [
+   "Look up the table entry [a, a]",
+   "Push a onto the stack again",
+   "Report an error",
+   "Pop a and advance the input"
+  ],
+  "answer": 3,
+  "explanation": "Matching terminals are popped and the input pointer moves on. Table lookups are only for a variable on top of the stack."
+ },
+ {
+  "node_id": "cd-ll-predictive",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a basic predictive parser without error recovery, the top of stack is variable A, the input is b, and cell [A, b] is blank. What happens?",
+  "options": [
+   "A is popped and parsing continues",
+   "An error is reported",
+   "b is skipped and the next input is tried",
+   "The parser backtracks to an earlier choice"
+  ],
+  "answer": 1,
+  "explanation": "A blank cell means no rule of A can start with b, so the input is rejected. Popping or skipping are error-recovery tricks, and predictive parsers never backtrack."
+ },
+ {
+  "node_id": "cd-ll-recursive-descent",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How is a recursive-descent parser organised?",
+  "options": [
+   "One procedure for each terminal",
+   "A single loop driven by an LR table",
+   "One procedure for each variable of the grammar",
+   "One procedure for each parse-tree node"
+  ],
+  "answer": 2,
+  "explanation": "Each variable A gets a procedure that chooses one of A's rules and calls the procedures for its variables and matches its terminals in order."
+ },
+ {
+  "node_id": "cd-ll-recursive-descent",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about recursive-descent parsing is true?",
+  "options": [
+   "It always needs backtracking",
+   "For an LL(1) grammar it can choose each rule by lookahead, with no backtracking",
+   "It works only for left-recursive grammars",
+   "It is a bottom-up parsing method"
+  ],
+  "answer": 1,
+  "explanation": "A predictive recursive-descent parser picks the rule from the next token when the grammar is LL(1). Backtracking versions exist but are not required, and left recursion breaks it."
+ },
+ {
+  "node_id": "cd-lr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What do the letters in LR(k) stand for?",
+  "options": [
+   "Left-to-right scan, Rightmost derivation, k stack symbols",
+   "Left-to-right scan, Rightmost derivation in reverse, k lookahead",
+   "Leftmost derivation, Right recursion, k lookahead",
+   "Left-to-right scan, Recursive descent, k lookahead"
+  ],
+  "answer": 1,
+  "explanation": "An LR parser scans input left to right and builds a rightmost derivation in reverse, deciding shifts and reductions with k lookahead symbols."
+ },
+ {
+  "node_id": "cd-lr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For the same grammar, how do the numbers of parser states compare?",
+  "options": [
+   "LR(0) < SLR(1) < LALR(1) < CLR(1)",
+   "LR(0) = SLR(1) = LALR(1) ≤ CLR(1)",
+   "SLR(1) > LALR(1) = CLR(1)",
+   "CLR(1) ≤ LALR(1) = SLR(1)"
+  ],
+  "answer": 1,
+  "explanation": "SLR uses the LR(0) states, and LALR merges CLR states with equal cores back to that same count. CLR can have many more. Power grows LR(0) to CLR, but state count does not."
+ },
+ {
+  "node_id": "cd-lr-items",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many LR(0) items does the production  A → a b c  give?",
+  "answer": 4,
+  "explanation": "The dot can stand in 4 places: ·abc, a·bc, ab·c and abc·. A body of length n gives n + 1 items."
+ },
+ {
+  "node_id": "cd-lr-items",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many LR(0) items does the production  A → ε  give?",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "It gives no item until ε is removed"
+  ],
+  "answer": 1,
+  "explanation": "The only item is A → · , which is both the start and the complete item. A body of length 0 gives 0 + 1 = 1 item."
+ },
+ {
+  "node_id": "cd-lr-lr0",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When does an LR(0) parser reduce by A → α?",
+  "options": [
+   "In any state containing A → α·, whatever the next input",
+   "Only when the next input is in FOLLOW(A)",
+   "Only when the next input is in the item's lookahead set",
+   "Only when the input is fully read"
+  ],
+  "answer": 0,
+  "explanation": "LR(0) uses no lookahead to decide reductions: a complete item means reduce. Using FOLLOW is SLR, and per-item lookaheads are CLR or LALR."
+ },
+ {
+  "node_id": "cd-lr-lr0",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which LR(0) item set has a conflict?",
+  "options": [
+   "{ A → a·b,  B → a·c }",
+   "{ A → a·,  B → a·b }",
+   "{ A → ·a,  B → ·b }",
+   "{ A → ab· }"
+  ],
+  "answer": 1,
+  "explanation": "A complete item A → a· plus an item that shifts b gives a shift-reduce conflict in LR(0). Two shift items never conflict, and a lone complete item just reduces."
+ },
+ {
+  "node_id": "cd-lr-slr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In an SLR(1) parser, on which lookaheads is reduce by A → α placed?",
+  "options": [
+   "Every terminal in FIRST(A)",
+   "Every terminal of the grammar",
+   "Only the end marker $",
+   "Every terminal in FOLLOW(A)"
+  ],
+  "answer": 3,
+  "explanation": "SLR refines LR(0) by reducing only when the next symbol can legally follow A. Its states are the LR(0) item sets."
+ },
+ {
+  "node_id": "cd-lr-slr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A state has items  A → a·  and  B → a·b , and FOLLOW(A) = {c, $}. What happens in the SLR(1) table?",
+  "options": [
+   "Shift-reduce conflict on b",
+   "No conflict: shift on b, reduce on c and $",
+   "Reduce-reduce conflict on c",
+   "Shift-reduce conflict on $"
+  ],
+  "answer": 1,
+  "explanation": "LR(0) would conflict here, but SLR reduces only on FOLLOW(A) = {c, $}, and the shift is on b, which is not in that set."
+ },
+ {
+  "node_id": "cd-lr-clr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In CLR(1), a state contains the item  [A → α·, a] . When does the parser reduce by A → α?",
+  "options": [
+   "On every symbol in FOLLOW(A)",
+   "On every input symbol",
+   "Only at the end of input",
+   "Only when the next input symbol is a"
+  ],
+  "answer": 3,
+  "explanation": "Each LR(1) item carries its own lookahead, and the reduction is placed only under that symbol. Reducing on all of FOLLOW(A) is SLR."
+ },
+ {
+  "node_id": "cd-lr-clr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How do the CLR(1) reduce lookaheads for a rule of A relate to FOLLOW(A)?",
+  "options": [
+   "They are always a subset of FOLLOW(A)",
+   "They are always a superset of FOLLOW(A)",
+   "They always equal FOLLOW(A)",
+   "They equal FIRST(A)"
+  ],
+  "answer": 0,
+  "explanation": "An item's lookahead is a symbol that can follow A in that particular context, so it lies in FOLLOW(A) but may be a smaller set. This precision is why CLR handles grammars SLR cannot."
+ },
+ {
+  "node_id": "cd-lr-lalr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How is an LALR(1) parser obtained from the CLR(1) automaton?",
+  "options": [
+   "Merge states that have the same core (LR(0) items), uniting lookaheads",
+   "Drop all lookaheads and use FOLLOW sets",
+   "Split each state by its lookahead symbol",
+   "Remove all states with ε-items"
+  ],
+  "answer": 0,
+  "explanation": "States whose items differ only in lookaheads are merged, which brings the count down to the LR(0) number. Using FOLLOW instead would be SLR."
+ },
+ {
+  "node_id": "cd-lr-lalr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A grammar's CLR(1) table has no conflicts. Merging states to build LALR(1) can introduce which conflicts?",
+  "options": [
+   "Only shift-reduce conflicts",
+   "Both shift-reduce and reduce-reduce",
+   "No conflicts at all",
+   "Only reduce-reduce conflicts"
+  ],
+  "answer": 3,
+  "explanation": "Shift actions depend only on the core, so a shift-reduce conflict after merging would already exist in one of the CLR states. Uniting lookaheads can make two reductions share a symbol."
+ },
+ {
+  "node_id": "cd-lr-conflicts",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a reduce-reduce conflict?",
+  "options": [
+   "Two different reductions are possible on the same lookahead",
+   "A shift and a reduction are possible on the same lookahead",
+   "A state has two shift moves on different symbols",
+   "The parser reduces twice in a row"
+  ],
+  "answer": 0,
+  "explanation": "Reduce-reduce means the parser cannot choose which rule to reduce by. Shift and reduce on the same symbol is a shift-reduce conflict."
+ },
+ {
+  "node_id": "cd-lr-conflicts",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about LR conflicts are true?",
+  "options": [
+   "Any conflict proves the grammar is ambiguous",
+   "Shift-shift is a third kind of LR conflict",
+   "Two complete items in one LR(0) state give a reduce-reduce conflict in LR(0)",
+   "A state whose items all shift can never have a conflict"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "LR(0) reduces on any input, so two complete items clash. Shifts go to one goto state per symbol, so shift-shift is never a conflict. Unambiguous grammars can also have conflicts, e.g. when they need more lookahead."
+ },
+ {
+  "node_id": "cd-lr-power",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which ordering of LR parser power (classes of grammars handled) is correct?",
+  "options": [
+   "SLR(1) ⊂ LR(0) ⊂ LALR(1) ⊂ CLR(1)",
+   "LR(0) ⊂ LALR(1) ⊂ SLR(1) ⊂ CLR(1)",
+   "LR(0) ⊂ SLR(1) ⊂ CLR(1) ⊂ LALR(1)",
+   "LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1)"
+  ],
+  "answer": 3,
+  "explanation": "SLR adds FOLLOW-based lookahead to LR(0), LALR uses sharper merged lookaheads, and CLR keeps exact per-item lookaheads, the most powerful of the four."
+ },
+ {
+  "node_id": "cd-lr-power",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "Every SLR(1) grammar is LALR(1)",
+   "Every LR(1) grammar is LL(1)",
+   "Every LL(1) grammar is LR(1)",
+   "Every LL(1) grammar is LALR(1)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "LL(1) ⊂ LR(1) and SLR(1) ⊂ LALR(1). But some LL(1) grammars are not LALR(1), a classic trap, and many LR(1) grammars, such as left-recursive ones, are not LL(1)."
+ },
+ {
+  "node_id": "cd-lr-handle",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a handle in bottom-up parsing?",
+  "options": [
+   "Any substring that matches the body of some rule",
+   "The leftmost terminal of the input",
+   "A substring matching a rule's body whose reduction is one step of the reverse rightmost derivation",
+   "The start symbol of the grammar"
+  ],
+  "answer": 2,
+  "explanation": "A handle is not just any match of a body: reducing it must lead back towards the start symbol along the rightmost derivation. Reducing a wrong match can get stuck."
+ },
+ {
+  "node_id": "cd-lr-handle",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a shift-reduce parser, where does the handle always appear when it is reduced?",
+  "options": [
+   "At the bottom of the stack",
+   "Anywhere inside the stack",
+   "On top of the stack",
+   "At the front of the remaining input"
+  ],
+  "answer": 2,
+  "explanation": "Because the parser traces a rightmost derivation in reverse, the handle is always at the top of the stack, never buried inside it. That is why a stack suffices."
+ },
+ {
+  "node_id": "cd-op-prec",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Operator-precedence parsing is which kind of parsing?",
+  "options": [
+   "Top-down predictive",
+   "Recursive descent with backtracking",
+   "Top-down with one lookahead table",
+   "Bottom-up (shift-reduce)"
+  ],
+  "answer": 3,
+  "explanation": "An operator-precedence parser shifts and reduces, using precedence relations between terminals to decide when the handle on the stack is complete."
+ },
+ {
+  "node_id": "cd-op-prec",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Can an operator-precedence parser handle the ambiguous grammar  E → E + E | E * E | id ?",
+  "options": [
+   "No; ambiguous grammars can never be parsed",
+   "Only after left recursion is removed",
+   "Yes; precedence and associativity relations resolve the ambiguity",
+   "Only if ε-rules are added first"
+  ],
+  "answer": 2,
+  "explanation": "The relations say * beats + and both are left-associative, which fixes one grouping for every expression. This is a classic use of operator-precedence parsing on an ambiguous grammar."
+ },
+ {
+  "node_id": "cd-op-prec-op-grammar",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which of these grammars are operator grammars?",
+  "options": [
+   "E → E + E | id",
+   "S → a S b | c",
+   "S → a S | ε",
+   "E → E A E | id,  A → + | *"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "An operator grammar has no ε-rules and no two adjacent variables in any body. E A E puts variables side by side, and S → ε is an ε-rule."
+ },
+ {
+  "node_id": "cd-op-prec-op-grammar",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is  S → S A S | a,  A → + | *  an operator grammar?",
+  "options": [
+   "No, but substituting A gives S → S+S | S*S | a, which is one",
+   "Yes, because A only derives terminals",
+   "No, and it cannot be converted into one",
+   "Yes, because it has no ε-rules"
+  ],
+  "answer": 0,
+  "explanation": "S A S has adjacent variables, so it fails the definition even though A only yields operators. Replacing A by its terminals removes the adjacency without changing the language."
+ },
+ {
+  "node_id": "cd-op-prec-relations",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The topmost terminal on the stack is a, the next input is b, and a ⋗ b. What does the parser do?",
+  "options": [
+   "Shift b",
+   "Reduce",
+   "Accept",
+   "Report an error"
+  ],
+  "answer": 1,
+  "explanation": "a ⋗ b means a takes precedence, so the handle ending at a is complete and is reduced. ⋖ or ≐ means shift; a blank entry means error."
+ },
+ {
+  "node_id": "cd-op-prec-relations",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about operator-precedence relations is true?",
+  "options": [
+   "a ⋖ b always implies b ⋗ a",
+   "Every pair of terminals has exactly one relation",
+   "For left-associative +, the relation is + ≐ +",
+   "Two terminals may have no relation; a blank entry means error"
+  ],
+  "answer": 3,
+  "explanation": "These are not arithmetic comparisons: for example + ⋖ ( and also ( ⋖ +, and some pairs (like id id) have no relation at all. For left-associative +, + ⋗ +."
+ },
+ {
+  "node_id": "cd-op-prec-assoc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "If ^ is right-associative, how does  a ^ b ^ c  group?",
+  "options": [
+   "(a ^ b) ^ c",
+   "(a ^ c) ^ b",
+   "It is ambiguous",
+   "a ^ (b ^ c)"
+  ],
+  "answer": 3,
+  "explanation": "Right associativity groups from the right, so the rightmost ^ is applied first: a ^ (b ^ c)."
+ },
+ {
+  "node_id": "cd-op-prec-assoc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The topmost stack terminal is ^ (right-associative) and the next input is ^. What relation and action apply?",
+  "options": [
+   "^ ⋖ ^, so shift",
+   "^ ⋗ ^, so reduce",
+   "^ ≐ ^, so shift and later reduce both",
+   "No relation, so error"
+  ],
+  "answer": 0,
+  "explanation": "For a right-associative operator, the later ^ must be grouped first, so the parser shifts. A left-associative operator such as - gives - ⋗ - and reduces instead."
+ },
+ {
+  "node_id": "cd-op-prec-eval",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Suppose + has higher precedence than *, and both are left-associative. What is the value of  2 * 3 + 4 ?",
+  "answer": 14,
+  "explanation": "With + binding tighter, the expression groups as 2 * (3 + 4) = 2 * 7 = 14, not the usual 10."
+ },
+ {
+  "node_id": "cd-op-prec-eval",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "Suppose - (subtraction) is right-associative. What is the value of  10 - 4 - 3 ?",
+  "answer": 9,
+  "explanation": "Right associativity groups as 10 - (4 - 3) = 10 - 1 = 9. The usual left grouping (10 - 4) - 3 = 3 is the trap."
+ },
+ {
+  "node_id": "cd-op-prec-functions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For n terminals, how much space do precedence functions f and g need compared with the relation table?",
+  "options": [
+   "n integers instead of 2n entries",
+   "n² integers instead of 2n entries",
+   "The same n² entries",
+   "2n integers instead of n² entries"
+  ],
+  "answer": 3,
+  "explanation": "Each terminal gets one f value and one g value, so 2n integers replace the n × n table, and a ⋖ b becomes f(a) < g(b)."
+ },
+ {
+  "node_id": "cd-op-prec-functions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is lost when an operator-precedence table is replaced by precedence functions?",
+  "options": [
+   "Error entries: every pair now compares, so some errors are caught later",
+   "The ability to shift",
+   "Associativity information",
+   "Nothing; the two are always equivalent"
+  ],
+  "answer": 0,
+  "explanation": "Blank table entries signal errors, but two integers always compare, so those errors are detected only later. Also, functions do not exist for every table."
+ },
+ {
+  "node_id": "cd-sdt",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a syntax-directed definition (SDD)?",
+  "options": [
+   "A regular expression with actions for each token",
+   "A parsing table with extra error entries",
+   "A list of machine instructions for each statement",
+   "A context-free grammar with attributes on symbols and semantic rules on productions"
+  ],
+  "answer": 3,
+  "explanation": "An SDD attaches attributes to grammar symbols and rules that compute them to each production; evaluating them over the parse tree performs the translation."
+ },
+ {
+  "node_id": "cd-sdt",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about syntax-directed definitions are true?",
+  "options": [
+   "S-attributed SDDs fit bottom-up parsing naturally",
+   "Every L-attributed SDD is S-attributed",
+   "L-attributed SDDs cannot use synthesised attributes",
+   "Every S-attributed SDD is L-attributed"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "S-attributed has only synthesised attributes, which trivially meet the L condition, and they are computed at each reduction. L-attributed SDDs may use synthesised attributes too, plus restricted inherited ones."
+ },
+ {
+  "node_id": "cd-sdt-synthesised",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which semantic rule defines a synthesised attribute?",
+  "options": [
+   "D → T L :  L.in = T.type",
+   "E → T :  T.depth = E.depth + 1",
+   "E → E1 + T :  E.val = E1.val + T.val",
+   "S → A B :  B.i = A.s"
+  ],
+  "answer": 2,
+  "explanation": "A synthesised attribute of the head is computed from the children. The other three set an attribute of a body symbol from its parent or sibling, which is inherited."
+ },
+ {
+  "node_id": "cd-sdt-synthesised",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the usual (Aho-Ullman) convention, what attributes do terminals have?",
+  "options": [
+   "Only inherited attributes",
+   "Both synthesised and inherited attributes",
+   "Only synthesised attributes, supplied by the lexer",
+   "No attributes at all"
+  ],
+  "answer": 2,
+  "explanation": "A terminal's attribute, such as id.lexeme or num.val, comes from the lexical analyser, so it counts as synthesised. SDDs have no rules that compute terminal attributes."
+ },
+ {
+  "node_id": "cd-sdt-inherited",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In  D → T L  with the rule  L.in = T.type , what kind of attribute is L.in?",
+  "options": [
+   "Inherited",
+   "Synthesised",
+   "Lexical value",
+   "Global"
+  ],
+  "answer": 0,
+  "explanation": "L.in is an attribute of a body symbol set from its left sibling T, so it is inherited. It passes the declared type down to the identifiers in L."
+ },
+ {
+  "node_id": "cd-sdt-inherited",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In  A → B C , the rule  B.i = C.s  is given. What is B.i?",
+  "options": [
+   "Inherited, and it breaks the L-attributed condition",
+   "Synthesised, because C.s is synthesised",
+   "Inherited, and the SDD stays L-attributed",
+   "Neither; such a rule is not allowed"
+  ],
+  "answer": 0,
+  "explanation": "An attribute of a body symbol computed in this production is inherited, whatever it depends on. It depends on a sibling to the right, C, which L-attributed definitions forbid."
+ },
+ {
+  "node_id": "cd-sdt-s-attr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How is an S-attributed definition naturally evaluated?",
+  "options": [
+   "Top-down, before any child is visited",
+   "Bottom-up, computing attributes at each reduction of an LR parser",
+   "Only after building a full dependency graph",
+   "Right to left over the input"
+  ],
+  "answer": 1,
+  "explanation": "All attributes are synthesised, so a node's values need only its children's values, which are ready when an LR parser reduces: a postorder evaluation."
+ },
+ {
+  "node_id": "cd-sdt-s-attr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In  E → E1 + T  the rules are  E.val = E1.val + T.val  and  T.depth = E.depth + 1 . What is this SDD?",
+  "options": [
+   "S-attributed",
+   "Neither S- nor L-attributed",
+   "L-attributed but not S-attributed",
+   "S-attributed but not L-attributed"
+  ],
+  "answer": 2,
+  "explanation": "T.depth is inherited from the parent, which rules out S-attributed but is allowed in L-attributed. S-attributed but not L-attributed is impossible, as every S-attributed SDD is L-attributed."
+ },
+ {
+  "node_id": "cd-sdt-l-attr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In  A → X1 X2 X3  of an L-attributed SDD, an inherited attribute of X2 may depend on what?",
+  "options": [
+   "Attributes of X3",
+   "Any attribute anywhere in the parse tree",
+   "Only constants",
+   "Inherited attributes of A and attributes of X1"
+  ],
+  "answer": 3,
+  "explanation": "L-attributed means information flows left to right: X2's inherited attributes may use A's inherited attributes and those of symbols to its left, never X3 to its right."
+ },
+ {
+  "node_id": "cd-sdt-l-attr",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For  A → B C D , which rules keep an SDD L-attributed?",
+  "options": [
+   "C.i = B.s",
+   "C.i = A.i",
+   "A.s = B.s + D.s",
+   "C.i = D.s"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "C may inherit from its parent's inherited attributes and from B on its left. Using D.s from the right breaks the condition. A synthesised attribute of A may use any child."
+ },
+ {
+  "node_id": "cd-sdt-actions",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In an LR parser, when does an action written at the right end of a production run?",
+  "options": [
+   "When the first symbol of the body is shifted",
+   "Before the parse begins",
+   "When the production is reduced",
+   "Only after the whole input is accepted"
+  ],
+  "answer": 2,
+  "explanation": "In a postfix SDT, an end action runs at the reduction, when the whole body is on the stack and its attributes are available."
+ },
+ {
+  "node_id": "cd-sdt-actions",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "SDT:  E → E + T { print('+') } | T ,  T → id { print(id.name) } . What is printed for input  a + b ?",
+  "options": [
+   "+ a b",
+   "a + b",
+   "b a +",
+   "a b +"
+  ],
+  "answer": 3,
+  "explanation": "T → a reduces first and prints a, then T → b prints b, and finally E → E + T prints +. End-of-rule actions give postfix output, not the infix input order."
+ },
+ {
+  "node_id": "cd-sdt-dep-graph",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In an attribute dependency graph, what does an edge from X.a to Y.b mean?",
+  "options": [
+   "X.a is computed using Y.b",
+   "Y.b is computed using X.a, so X.a must be evaluated first",
+   "X.a and Y.b always hold the same value",
+   "X is the parent of Y in the parse tree"
+  ],
+  "answer": 1,
+  "explanation": "Edges point from an attribute to the attributes whose rules use it. Any evaluation order must respect them, which is a topological sort."
+ },
+ {
+  "node_id": "cd-sdt-dep-graph",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about an SDD's dependency graph are true?",
+  "options": [
+   "The graph must be a tree",
+   "Any topological order is a valid evaluation order",
+   "Only one topological order gives correct values",
+   "A cycle means no evaluation order exists"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Every topological order respects all dependencies, so all give the same values. A cycle has no topological order. The graph links attributes, not tree nodes, and can have many paths, so it need not be a tree."
+ }
+]

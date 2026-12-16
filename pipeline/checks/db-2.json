@@ -1,0 +1,1920 @@
+[
+ {
+  "node_id": "db-normalisation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the main goal of normalising a relational schema?",
+  "options": [
+   "Reduce redundancy and the anomalies it causes",
+   "Make every query run faster",
+   "Reduce the number of tables",
+   "Remove the need for keys"
+  ],
+  "answer": 0,
+  "explanation": "Normalisation decomposes relations using functional dependencies so the same fact is not stored many times, removing insertion, deletion and update anomalies. It often adds tables and joins, so it does not speed up every query."
+ },
+ {
+  "node_id": "db-normalisation",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about decomposing into higher normal forms is true?",
+  "options": [
+   "A 3NF decomposition can never preserve all FDs",
+   "Every BCNF decomposition is lossy",
+   "A BCNF decomposition may lose some functional dependencies",
+   "Higher normal forms always make queries faster"
+  ],
+  "answer": 2,
+  "explanation": "BCNF decomposition is always lossless but may not be dependency-preserving, while 3NF synthesis gets both. More tables means more joins, so queries are not always faster."
+ },
+ {
+  "node_id": "db-fd",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R satisfies A → B. Two rows both have A = 5, and one of them has B = 7. What must B be in the other row?",
+  "options": [
+   "Any value",
+   "7",
+   "Any value except 7",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "A → B means rows that agree on A must agree on B. Both rows have A = 5, so the second row must also have B = 7."
+ },
+ {
+  "node_id": "db-fd",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What can a single relation instance tell you about an FD X → Y on the schema?",
+  "options": [
+   "It can prove X → Y only if X is unique in it",
+   "It can prove X → Y holds in every instance",
+   "If no two rows share an X value, X → Y is violated",
+   "It can show X → Y does not hold, but cannot prove it holds"
+  ],
+  "answer": 3,
+  "explanation": "An FD is a constraint on all legal instances. One instance with two rows equal on X but different on Y disproves it; an instance that satisfies it proves nothing about the schema. If X values are all distinct, the FD is trivially satisfied, not violated."
+ },
+ {
+  "node_id": "db-fd-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Rows of R(A, B): (1, x), (2, x), (1, y). Does A → B hold?",
+  "options": [
+   "No: two rows share B = x with different A",
+   "Yes: every A value has some B value",
+   "No: two rows have A = 1 but different B",
+   "Yes: B → A fails, so A → B holds"
+  ],
+  "answer": 2,
+  "explanation": "A → B fails exactly when two rows agree on A but differ on B. Rows (1, x) and (1, y) do. Two rows sharing B = x only matters for B → A."
+ },
+ {
+  "node_id": "db-fd-def",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Rows of R(A, B): (1, x), (2, x), (3, y). Which FDs does this instance satisfy?",
+  "options": [
+   "∅ → B (every row has the same B)",
+   "B → A",
+   "A → B",
+   "AB → B"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "A values are all distinct, so A → B holds. B = x appears with A = 1 and A = 2, so B → A fails. AB → B is trivial and always holds. ∅ → B would need all B values equal, but x ≠ y."
+ },
+ {
+  "node_id": "db-fd-armstrong",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT one of Armstrong's three axioms?",
+  "options": [
+   "Union",
+   "Augmentation",
+   "Transitivity",
+   "Reflexivity"
+  ],
+  "answer": 0,
+  "explanation": "Armstrong's axioms are reflexivity, augmentation and transitivity. Union (X → Y, X → Z give X → YZ) is a derived rule proved from them."
+ },
+ {
+  "node_id": "db-fd-armstrong",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Armstrong's axioms are sound and complete. What does 'complete' mean here?",
+  "options": [
+   "They derive only non-trivial FDs",
+   "They never derive an FD that F does not imply",
+   "They always produce a minimal cover",
+   "Every FD implied by F can be derived with them"
+  ],
+  "answer": 3,
+  "explanation": "Completeness means every FD logically implied by F (all of F+) can be derived. Never deriving a wrong FD is soundness, the tempting mix-up."
+ },
+ {
+  "node_id": "db-fd-derived",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which single named inference rule turns A → B and A → C into A → BC?",
+  "options": [
+   "Decomposition",
+   "Union",
+   "Pseudo-transitivity",
+   "Reflexivity"
+  ],
+  "answer": 1,
+  "explanation": "The union (additive) rule: X → Y and X → Z give X → YZ. Decomposition goes the other way, splitting X → YZ into X → Y and X → Z."
+ },
+ {
+  "node_id": "db-fd-derived",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "From A → B and BC → D, what does pseudo-transitivity give?",
+  "options": [
+   "AC → D",
+   "A → D",
+   "C → D",
+   "AB → D"
+  ],
+  "answer": 0,
+  "explanation": "Pseudo-transitivity: X → Y and WY → Z give WX → Z. Here X = A, Y = B, W = C, so AC → D. A alone cannot reach D because D also needs C."
+ },
+ {
+  "node_id": "db-fd-closure",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) with F = {A → B, B → C}. What is A+?",
+  "options": [
+   "{A, B, C, D}",
+   "{A, B}",
+   "{A, B, C}",
+   "{A, C}"
+  ],
+  "answer": 2,
+  "explanation": "Start with {A}. A → B adds B, then B → C adds C. No FD gives D, so A+ = {A, B, C}."
+ },
+ {
+  "node_id": "db-fd-closure",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "R(A, B, C, D) with F = {AB → C, C → D}. Which are true?",
+  "options": [
+   "A+ = {A}",
+   "(AB)+ = {A, B, C, D}",
+   "A → C holds",
+   "C+ = {A, C, D}"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "AB → C fires only when both A and B are in the closure, so A+ = {A} and A → C fails. (AB)+ adds C then D. C+ = {C, D}; nothing gives A."
+ },
+ {
+  "node_id": "db-fd-cover",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which property must every minimal (canonical) cover have?",
+  "options": [
+   "It equals the closure F+",
+   "Every left side is a single attribute",
+   "It contains exactly one FD per attribute",
+   "Every right side is a single attribute"
+  ],
+  "answer": 3,
+  "explanation": "A minimal cover has single-attribute right sides, no extraneous left-side attributes and no redundant FDs. Left sides can have many attributes, and it is usually much smaller than F+."
+ },
+ {
+  "node_id": "db-fd-cover",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about minimal covers is true?",
+  "options": [
+   "Removing a redundant FD changes F+",
+   "The minimal cover of F is always unique",
+   "A set of FDs can have more than one minimal cover",
+   "A minimal cover implies fewer FDs than F"
+  ],
+  "answer": 2,
+  "explanation": "The result depends on the order in which FDs and attributes are removed, so a set can have several different minimal covers. Every one is equivalent to F, so F+ is unchanged."
+ },
+ {
+  "node_id": "db-fd-equivalence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two FD sets F and G are equivalent exactly when:",
+  "options": [
+   "F+ = G+",
+   "F and G have the same number of FDs",
+   "F ⊆ G",
+   "F and G have the same left sides"
+  ],
+  "answer": 0,
+  "explanation": "F and G are equivalent if each implies every FD of the other, i.e. their closures are equal. They can have different sizes and different FDs."
+ },
+ {
+  "node_id": "db-fd-equivalence",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "F = {A → B, B → C} and G = {A → B, A → C}. Are they equivalent?",
+  "options": [
+   "Yes: they have the same number of FDs",
+   "Yes: both give A+ = {A, B, C}",
+   "No: F does not imply A → C",
+   "No: G does not imply B → C"
+  ],
+  "answer": 3,
+  "explanation": "F implies A → C by transitivity, so F covers G. But under G, B+ = {B}, so B → C is not implied. Matching A+ alone is not enough."
+ },
+ {
+  "node_id": "db-fd-trivial",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which FD is trivial?",
+  "options": [
+   "A → AB",
+   "AB → A",
+   "A → B",
+   "AB → C"
+  ],
+  "answer": 1,
+  "explanation": "X → Y is trivial when Y ⊆ X. {A} ⊆ {A, B}, so AB → A holds in every relation. A → AB is not trivial because B is not in {A}."
+ },
+ {
+  "node_id": "db-fd-trivial",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "On R(A, B, C), which FDs hold in every possible instance?",
+  "options": [
+   "ABC → AC",
+   "A → AB",
+   "AB → C",
+   "AB → B"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Only trivial FDs (right side inside left side) hold in every instance: AB → B and ABC → AC. A → AB looks trivial but needs A → B, which is not given."
+ },
+ {
+  "node_id": "db-nf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which order lists normal forms from weakest to strongest, each implying the earlier ones?",
+  "options": [
+   "1NF, 2NF, 3NF, BCNF, 4NF",
+   "1NF, 2NF, BCNF, 3NF, 4NF",
+   "1NF, 3NF, 2NF, BCNF, 4NF",
+   "1NF, 2NF, 3NF, 4NF, BCNF"
+  ],
+  "answer": 0,
+  "explanation": "Each form adds a condition: 2NF bans partial dependencies, 3NF transitive ones, BCNF needs every determinant to be a super key, and 4NF also restricts multivalued dependencies. So 4NF ⊂ BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF."
+ },
+ {
+  "node_id": "db-nf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R is in 3NF but not in BCNF. What must be true of the FD X → A that breaks BCNF?",
+  "options": [
+   "X is part of a key and A is non-prime",
+   "X is a super key and A is non-prime",
+   "X is not a super key and A is prime",
+   "X is not a super key and A is non-prime"
+  ],
+  "answer": 2,
+  "explanation": "BCNF fails only if X is not a super key. 3NF still holds only if A is prime (part of some candidate key). A non-prime A with a non-super-key X would break 3NF too."
+ },
+ {
+  "node_id": "db-nf-1nf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these violates 1NF?",
+  "options": [
+   "A table with a composite primary key",
+   "A Phone cell holding '98100, 98200'",
+   "A NULL in a non-key column",
+   "A transitive dependency on the key"
+  ],
+  "answer": 1,
+  "explanation": "1NF requires atomic values. A cell holding a list of phone numbers is multivalued. Composite keys and transitive dependencies are allowed in 1NF."
+ },
+ {
+  "node_id": "db-nf-1nf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about a relation in 1NF is true?",
+  "options": [
+   "It must be free of update anomalies",
+   "It cannot have a composite key",
+   "Every non-key attribute depends on the whole key",
+   "It may still have partial and transitive dependencies"
+  ],
+  "answer": 3,
+  "explanation": "1NF only demands atomic values. Partial dependencies (2NF) and transitive dependencies (3NF) are dealt with by higher forms, so a 1NF relation can still have anomalies."
+ },
+ {
+  "node_id": "db-nf-2nf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) has only one candidate key, AB. Which FD violates 2NF?",
+  "options": [
+   "C → D",
+   "AB → C",
+   "B → C",
+   "AB → D"
+  ],
+  "answer": 2,
+  "explanation": "2NF forbids a non-prime attribute depending on a proper subset of a key. B → C is such a partial dependency. C → D is transitive, which breaks 3NF but not 2NF."
+ },
+ {
+  "node_id": "db-nf-2nf",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Every candidate key of a 1NF relation R is a single attribute. Which must be true?",
+  "options": [
+   "R has no partial dependencies",
+   "R is in 2NF",
+   "R is in 3NF",
+   "R is in BCNF"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "A single-attribute key has no proper non-empty subset, so no partial dependency is possible and R is in 2NF. Transitive dependencies can still exist, so 3NF and BCNF are not guaranteed."
+ },
+ {
+  "node_id": "db-nf-3nf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For every non-trivial FD X → A, 3NF requires:",
+  "options": [
+   "X is a candidate key and A is non-prime",
+   "X is a super key",
+   "A is a prime attribute",
+   "X is a super key or A is prime"
+  ],
+  "answer": 3,
+  "explanation": "3NF allows X → A if X is a super key OR A is part of some candidate key. Requiring X to be a super key in every case is BCNF."
+ },
+ {
+  "node_id": "db-nf-3nf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C) has FDs AB → C and C → B, so its keys are AB and AC. What is R's highest normal form?",
+  "options": [
+   "BCNF",
+   "3NF",
+   "2NF",
+   "1NF"
+  ],
+  "answer": 1,
+  "explanation": "C → B has a determinant C that is not a super key, so BCNF fails. But B is prime (in key AB), so 3NF holds. This is the classic 3NF-but-not-BCNF case."
+ },
+ {
+  "node_id": "db-nf-bcnf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R is in BCNF exactly when, for every non-trivial FD X → Y:",
+  "options": [
+   "X is a super key",
+   "Y is a prime attribute",
+   "X is a super key or Y is prime",
+   "X is a single attribute"
+  ],
+  "answer": 0,
+  "explanation": "BCNF requires every determinant of a non-trivial FD to be a super key. The 'or Y is prime' escape is what 3NF allows and BCNF removes."
+ },
+ {
+  "node_id": "db-nf-bcnf",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are always true?",
+  "options": [
+   "Every BCNF relation is in 3NF",
+   "Every relation with exactly two attributes is in BCNF",
+   "A BCNF decomposition always preserves every FD",
+   "Every 3NF relation is in BCNF"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "With two attributes, any non-trivial FD A → B makes A a key, so BCNF holds. BCNF is stricter than 3NF, so BCNF implies 3NF but not the reverse. BCNF decompositions may lose FDs."
+ },
+ {
+  "node_id": "db-nf-4nf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Beyond BCNF, which kind of dependency does 4NF restrict?",
+  "options": [
+   "Transitive functional dependencies",
+   "Join dependencies",
+   "Multivalued dependencies",
+   "Partial functional dependencies"
+  ],
+  "answer": 2,
+  "explanation": "4NF requires that for every non-trivial multivalued dependency X →→ Y, X is a super key. Join dependencies are the concern of 5NF."
+ },
+ {
+  "node_id": "db-nf-4nf",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "R(Emp, Skill, Lang): an employee's skills and languages are independent, and the only key is all three attributes. Which are true?",
+  "options": [
+   "R is in BCNF",
+   "The FD Emp → Skill holds",
+   "Emp →→ Skill holds",
+   "R is in 4NF"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "There are no non-trivial FDs (an employee has many skills), so R is in BCNF. Emp →→ Skill holds and Emp is not a super key, so 4NF fails."
+ },
+ {
+  "node_id": "db-nf-highest",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) with FDs AB → C and C → D. What is R's highest normal form?",
+  "options": [
+   "1NF",
+   "3NF",
+   "BCNF",
+   "2NF"
+  ],
+  "answer": 3,
+  "explanation": "The only key is AB. C → D is not partial (C is not part of a key), so 2NF holds. But C is not a super key and D is non-prime, so C → D is transitive and 3NF fails."
+ },
+ {
+  "node_id": "db-nf-highest",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C) with FDs A → B, B → A and A → C. What is R's highest normal form?",
+  "options": [
+   "2NF",
+   "3NF",
+   "BCNF",
+   "1NF"
+  ],
+  "answer": 2,
+  "explanation": "A+ = {A, B, C} and B+ = {A, B, C}, so A and B are both candidate keys. Every determinant is a super key, so R is in BCNF. B → A → C looks transitive, but B is a key."
+ },
+ {
+  "node_id": "db-nf-anomalies",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Teach(Roll, Course, Instructor): each course has one instructor. Changing a course's instructor means editing many rows. This is:",
+  "options": [
+   "An update anomaly",
+   "An insertion anomaly",
+   "A deletion anomaly",
+   "A spurious tuple"
+  ],
+  "answer": 0,
+  "explanation": "The instructor is repeated in every row of the course, so one change needs many edits, and missing one leaves inconsistent data. That is an update (modification) anomaly."
+ },
+ {
+  "node_id": "db-nf-anomalies",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Enrol(Roll, Course, Fee), where Fee depends on Course. Removing the only student of a course also loses its fee. This is:",
+  "options": [
+   "A lossy join",
+   "An update anomaly",
+   "An insertion anomaly",
+   "A deletion anomaly"
+  ],
+  "answer": 3,
+  "explanation": "Deleting one fact (the enrolment) unintentionally loses another (the course fee): a deletion anomaly. The insertion anomaly is the mirror case: a new course's fee cannot be stored without a student."
+ },
+ {
+  "node_id": "db-decomposition",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which two properties do we want when decomposing a relation?",
+  "options": [
+   "Lossless join and minimal attribute count",
+   "Lossless join and dependency preservation",
+   "Dependency preservation and no NULLs",
+   "Fewest tables and fastest joins"
+  ],
+  "answer": 1,
+  "explanation": "A lossless join lets the original be rebuilt exactly; dependency preservation lets every FD be checked within single tables without joins."
+ },
+ {
+  "node_id": "db-decomposition",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which are always achievable for any relation and set of FDs?",
+  "options": [
+   "A lossless BCNF decomposition preserving all FDs",
+   "A dependency-preserving BCNF decomposition",
+   "A lossless 3NF decomposition preserving all FDs",
+   "A lossless BCNF decomposition"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "3NF synthesis always gives lossless and dependency-preserving. BCNF splitting is always lossless, but some relations (AB → C with C → B) have no dependency-preserving BCNF decomposition."
+ },
+ {
+  "node_id": "db-decomposition-lossless",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C) with FD B → C is split into R1(A, B) and R2(B, C). Is it lossless?",
+  "options": [
+   "Only if A → B also holds",
+   "No: A does not appear in R2",
+   "Yes: B → C makes B a key of R2",
+   "No: B is not a key of R"
+  ],
+  "answer": 2,
+  "explanation": "A binary split is lossless if the common attributes determine one side. R1 ∩ R2 = {B}, and B → BC = R2, so the join is lossless."
+ },
+ {
+  "node_id": "db-decomposition-lossless",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C) with only A → B is split into R1(A, B) and R2(B, C). Which is true?",
+  "options": [
+   "Lossless: A → B holds inside R1",
+   "Lossy: B determines neither R1 nor R2",
+   "Lossless: every attribute appears in a part",
+   "Lossless: B appears in both parts"
+  ],
+  "answer": 1,
+  "explanation": "The test is on the common attributes: B. B → A and B → C are not implied, so B is a key of neither part and the join can make spurious tuples. A → B being inside R1 does not help."
+ },
+ {
+  "node_id": "db-decomposition-chase",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the chase (tableau) test, the decomposition is lossless when:",
+  "options": [
+   "Some column becomes all distinguished symbols",
+   "Every row becomes all distinguished symbols",
+   "No row changes during the chase",
+   "Some row becomes all distinguished symbols"
+  ],
+  "answer": 3,
+  "explanation": "Each row starts with distinguished symbols (a's) only in its own part's columns. Applying FDs equates symbols; if any single row ends up all a's, the join is lossless."
+ },
+ {
+  "node_id": "db-decomposition-chase",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) with B → C and C → D is split into (A, B), (B, C) and (C, D). Is it lossless?",
+  "options": [
+   "No: no FD has A on its right side",
+   "No: (A, B) and (C, D) share no attribute",
+   "Yes, lossless",
+   "Cannot tell without an instance"
+  ],
+  "answer": 2,
+  "explanation": "Join (A, B) with (B, C): lossless as B → C. Then join (A, B, C) with (C, D): lossless as C → D. The chase gives the (A, B) row all a's. Two parts sharing nothing is fine when a chain links them."
+ },
+ {
+  "node_id": "db-decomposition-preserving",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A decomposition is dependency-preserving exactly when:",
+  "options": [
+   "The FDs projected on the parts together imply all original FDs",
+   "Every original FD lies entirely inside one part",
+   "The decomposition is lossless",
+   "Every part is in BCNF"
+  ],
+  "answer": 0,
+  "explanation": "The test is on the closure: the union of projected FDs must imply F. An FD can be preserved even if no single part contains it, as long as it follows from the projections."
+ },
+ {
+  "node_id": "db-decomposition-preserving",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "R(A, B, C) with A → B and B → C is split into R1(A, B) and R2(A, C). Which are true?",
+  "options": [
+   "B → C is preserved",
+   "The split is lossy",
+   "The split is lossless",
+   "A → B is preserved"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "Common attribute A is a key of R1, so the split is lossless. A → B lies in R1. The projections give A → B and A → C, which do not imply B → C (B+ = {B}), so B → C is lost."
+ },
+ {
+  "node_id": "db-decomposition-3nf-synth",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "3NF synthesis creates one relation for each:",
+  "options": [
+   "Candidate key of the original relation",
+   "FD of a minimal cover, plus a key relation if needed",
+   "Attribute of the original relation",
+   "Violating FD, splitting off its right side"
+  ],
+  "answer": 1,
+  "explanation": "Group a minimal cover's FDs by left side, make a relation for each, and add a relation with a candidate key if none contains one. The result is lossless and preserves all FDs."
+ },
+ {
+  "node_id": "db-decomposition-3nf-synth",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) has minimal cover {A → B, C → D}. Synthesis gives (A, B) and (C, D). What else is needed?",
+  "options": [
+   "(A, C), since no part contains the key",
+   "Nothing more",
+   "(B, D), to link the two parts",
+   "(A, B, C, D) as a whole"
+  ],
+  "answer": 0,
+  "explanation": "The candidate key is AC, and neither (A, B) nor (C, D) contains it, so the join would be lossy. Adding a key relation (A, C) makes it lossless."
+ },
+ {
+  "node_id": "db-decomposition-bcnf-decomp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C) with AB → C and C → B. Splitting on the BCNF violation C → B gives:",
+  "options": [
+   "(A, B) and (A, C)",
+   "(A, B) and (B, C)",
+   "(B, C) and (A, C)",
+   "(A, B, C) unchanged"
+  ],
+  "answer": 2,
+  "explanation": "For violation X → Y, form XY = (C, B) and R − (Y − X) = R − {B} = (A, C). C is a key of (B, C), so the split is lossless."
+ },
+ {
+  "node_id": "db-decomposition-bcnf-decomp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C) with AB → C and C → B is split into (B, C) and (A, C). What is lost?",
+  "options": [
+   "The FD C → B",
+   "The FD AB → C",
+   "Nothing at all",
+   "The lossless join"
+  ],
+  "answer": 1,
+  "explanation": "(B, C) keeps C → B. (A, C) has no non-trivial FDs, and C → B alone cannot imply AB → C, so AB → C is lost. The join stays lossless because C → B makes C a key of (B, C)."
+ },
+ {
+  "node_id": "db-decomposition-spurious",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What are spurious tuples?",
+  "options": [
+   "Rows with NULLs created by an outer join",
+   "Original rows lost when the parts are joined",
+   "Duplicate rows inside one part",
+   "Rows in the join of the parts that were not in the original"
+  ],
+  "answer": 3,
+  "explanation": "When a decomposition is lossy, the natural join of the projections produces extra, false rows. These are spurious tuples; no original row is ever lost."
+ },
+ {
+  "node_id": "db-decomposition-spurious",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "r is split into projections r1 and r2. Compared with r, the natural join r1 ⋈ r2 always:",
+  "options": [
+   "Has exactly as many rows as r",
+   "Can miss some rows of r",
+   "Contains every row of r, maybe plus extras",
+   "Has fewer rows than r when lossy"
+  ],
+  "answer": 2,
+  "explanation": "Every original row agrees with its own projections, so it always reappears in the join: r ⊆ r1 ⋈ r2. 'Lossy' means information is lost through extra spurious rows, not missing rows."
+ },
+ {
+  "node_id": "db-txn",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why does a DBMS run transactions concurrently rather than strictly one after another?",
+  "options": [
+   "Better throughput and shorter average waiting time",
+   "It guarantees serializability",
+   "It prevents deadlocks",
+   "It makes crash recovery unnecessary"
+  ],
+  "answer": 0,
+  "explanation": "Interleaving lets one transaction use the CPU while another waits for disk, raising throughput and cutting waiting time. Concurrency is what creates the need for serializability and deadlock handling, not a cure for them."
+ },
+ {
+  "node_id": "db-txn",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T2 reads X written by T1, and then T1 aborts. Which problem has occurred?",
+  "options": [
+   "Phantom read",
+   "Lost update",
+   "Unrepeatable read",
+   "Dirty read"
+  ],
+  "answer": 3,
+  "explanation": "T2 read a value from an uncommitted transaction that was later rolled back: a dirty read (write-read conflict). A lost update is one write overwriting another; an unrepeatable read is a committed change between two reads."
+ },
+ {
+  "node_id": "db-acid",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In ACID, which property is mainly the application programmer's responsibility?",
+  "options": [
+   "Atomicity",
+   "Consistency",
+   "Isolation",
+   "Durability"
+  ],
+  "answer": 1,
+  "explanation": "Writing each transaction so it preserves the integrity rules is the programmer's job (Silberschatz). Atomicity and durability come from the recovery system, isolation from concurrency control."
+ },
+ {
+  "node_id": "db-acid",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about schedule classes is true?",
+  "options": [
+   "Every cascadeless schedule is recoverable",
+   "Every recoverable schedule is cascadeless",
+   "Every serializable schedule is recoverable",
+   "Every recoverable schedule is serializable"
+  ],
+  "answer": 0,
+  "explanation": "Strict ⊂ cascadeless ⊂ recoverable. Serializability and recoverability are independent: a serializable schedule can be non-recoverable, and a recoverable one can be non-serializable."
+ },
+ {
+  "node_id": "db-acid-atomicity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A transfer debits account A, then the system crashes before crediting B. Which property requires the debit to be undone?",
+  "options": [
+   "Isolation",
+   "Consistency",
+   "Atomicity",
+   "Durability"
+  ],
+  "answer": 2,
+  "explanation": "Atomicity means all of a transaction's actions happen or none do. The incomplete transfer must be rolled back, undoing the debit."
+ },
+ {
+  "node_id": "db-acid-atomicity",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which recovery action mainly enforces atomicity?",
+  "options": [
+   "Redoing committed transactions using the log",
+   "Undoing uncommitted transactions using the log",
+   "Holding locks until commit",
+   "Checking integrity constraints"
+  ],
+  "answer": 1,
+  "explanation": "Atomicity is enforced by rolling back incomplete transactions with undo information. Redoing committed work is what guarantees durability."
+ },
+ {
+  "node_id": "db-acid-consistency",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A transfer must keep the total A + B unchanged. Which ACID property expresses this rule?",
+  "options": [
+   "Durability",
+   "Atomicity",
+   "Isolation",
+   "Consistency"
+  ],
+  "answer": 3,
+  "explanation": "Consistency: a transaction run alone takes the database from one valid state (satisfying its integrity rules) to another. Keeping A + B constant is such a rule."
+ },
+ {
+  "node_id": "db-acid-consistency",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Mid-transfer, after the debit but before the credit, A + B is temporarily lower. Does this violate ACID consistency?",
+  "options": [
+   "Yes: it violates atomicity",
+   "Yes: every intermediate state must be consistent",
+   "No: consistency is needed only at transaction boundaries",
+   "No: consistency applies only after a crash"
+  ],
+  "answer": 2,
+  "explanation": "A transaction may pass through inconsistent states while running; it must leave the database consistent when it ends. Isolation hides the temporary state from others."
+ },
+ {
+  "node_id": "db-acid-isolation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Isolation means that:",
+  "options": [
+   "Each transaction runs as if no others ran at the same time",
+   "Each transaction leaves the database valid",
+   "Committed updates survive crashes",
+   "A transaction runs completely or not at all"
+  ],
+  "answer": 0,
+  "explanation": "Isolation: concurrent transactions do not see each other's intermediate states, so the outcome is as if they ran one at a time. The other options describe consistency, durability and atomicity."
+ },
+ {
+  "node_id": "db-acid-isolation",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Under full isolation (serializability), concurrent execution must match a serial run of the transactions in:",
+  "options": [
+   "Order in which their first operations arrived",
+   "Order of their start times",
+   "Order of their transaction ids",
+   "Some serial order, not necessarily by start time"
+  ],
+  "answer": 3,
+  "explanation": "Serializability only needs equivalence to some serial order. A transaction that started later can come first in the equivalent serial order."
+ },
+ {
+  "node_id": "db-acid-durability",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A commit is acknowledged and then the power fails. Which property guarantees the update is not lost?",
+  "options": [
+   "Atomicity",
+   "Durability",
+   "Consistency",
+   "Isolation"
+  ],
+  "answer": 1,
+  "explanation": "Durability: once a transaction commits, its changes persist through any later failure, typically by redoing them from the log."
+ },
+ {
+  "node_id": "db-acid-durability",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With write-ahead logging, what must reach stable storage before a commit is acknowledged?",
+  "options": [
+   "The transaction's log records, including its commit record",
+   "Every data page the transaction modified",
+   "Only the data pages, not the log",
+   "Nothing; buffers are flushed at the next checkpoint"
+  ],
+  "answer": 0,
+  "explanation": "Forcing the log at commit is enough: after a crash the redo phase rebuilds the changes from it. Modified data pages may be written later (no-force policy)."
+ },
+ {
+  "node_id": "db-acid-recoverable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T2 reads an item written by T1. For the schedule to be recoverable:",
+  "options": [
+   "T2 must commit before T1",
+   "T1 must commit before T2 reads",
+   "T1 must commit before T2 commits",
+   "T1 and T2 must not write the same item"
+  ],
+  "answer": 2,
+  "explanation": "Recoverable: if Tj reads from Ti, Ti commits before Tj commits. Requiring the commit before the read is the stronger cascadeless condition."
+ },
+ {
+  "node_id": "db-acid-recoverable",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Schedule: W1(X) R2(X) C2 C1. Which properties does it have?",
+  "options": [
+   "Strict",
+   "Cascadeless",
+   "Conflict serializable",
+   "Not recoverable"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "T2 reads X from T1 but commits first, so if T1 aborts, T2's committed result cannot be undone: not recoverable (so not cascadeless or strict). Its only conflict gives T1 → T2, so it is conflict serializable."
+ },
+ {
+  "node_id": "db-acid-cascadeless",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A schedule is cascadeless when:",
+  "options": [
+   "Readers commit before the writers they read from",
+   "Every transaction commits before any other starts",
+   "No two transactions write the same item",
+   "Transactions read only values written by committed ones"
+  ],
+  "answer": 3,
+  "explanation": "If no one reads uncommitted data, an abort never forces other transactions to roll back, so there are no cascading aborts."
+ },
+ {
+  "node_id": "db-acid-cascadeless",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Schedule: W1(X) R2(X) C1 C2. Which properties does it have?",
+  "options": [
+   "Cascadeless",
+   "Recoverable",
+   "Strict",
+   "Conflict serializable"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "T1 commits before T2, so it is recoverable. T2 read X before T1 committed, so it is neither cascadeless nor strict. The only conflict gives T1 → T2, so it is conflict serializable."
+ },
+ {
+  "node_id": "db-acid-strict",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A strict schedule forbids any transaction from:",
+  "options": [
+   "Reading or overwriting an item an uncommitted transaction wrote",
+   "Reading an item another transaction has read",
+   "Writing an item it has not read first",
+   "Committing before transactions that started earlier"
+  ],
+  "answer": 0,
+  "explanation": "Strict: an item written by T cannot be read or written by others until T commits or aborts. This lets recovery undo simply by restoring before-images."
+ },
+ {
+  "node_id": "db-acid-strict",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Schedule: W1(X) W2(X) C1 C2 (no reads). Which properties does it have?",
+  "options": [
+   "Cascadeless",
+   "Conflict serializable",
+   "Strict",
+   "Recoverable"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "With no reads there are no dirty reads, so it is cascadeless and hence recoverable. T2 overwrites X while T1 is uncommitted, so it is not strict. One conflict, T1 → T2: conflict serializable."
+ },
+ {
+  "node_id": "db-acid-log",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Immediate-update log: <T1 start>, T1 writes X, <T1 commit>, <T2 start>, T2 writes Y, then a crash. Recovery does:",
+  "options": [
+   "Undo T1, redo T2",
+   "Redo T1, undo T2",
+   "Redo both",
+   "Undo both"
+  ],
+  "answer": 1,
+  "explanation": "T1 has a commit record, so it is redone for durability. T2 has none, so its writes, which may already be on disk, are undone."
+ },
+ {
+  "node_id": "db-acid-log",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Immediate update with a checkpoint that flushes all buffers. T1 committed before it, T2 committed after it, T3 never committed. Recovery:",
+  "options": [
+   "Redo T2, undo T3, ignore T1",
+   "Redo T1 and T2, undo T3",
+   "Undo T2 and T3",
+   "Redo T2 only"
+  ],
+  "answer": 0,
+  "explanation": "T1's changes were forced to disk at the checkpoint, so it needs nothing. T2 committed after the checkpoint and must be redone. T3 has no commit record and must be undone."
+ },
+ {
+  "node_id": "db-serializability",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A schedule is conflict serializable when:",
+  "options": [
+   "Every transaction reads only committed data",
+   "It produces the same final values on one test input",
+   "Swapping adjacent non-conflicting operations can make it serial",
+   "No two transactions touch the same item"
+  ],
+  "answer": 2,
+  "explanation": "Conflict serializable means conflict equivalent to a serial schedule, i.e. reachable by swapping non-conflicting adjacent operations. Equal results on one input is not enough."
+ },
+ {
+  "node_id": "db-serializability",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "Every serial schedule is conflict serializable",
+   "Testing view serializability is NP-complete",
+   "Every conflict serializable schedule is view serializable",
+   "Every view serializable schedule is conflict serializable"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Conflict serializability is the stricter, cheap test (acyclic precedence graph). View serializability is broader, and testing it is NP-complete. A serial schedule is trivially conflict equivalent to itself."
+ },
+ {
+  "node_id": "db-serializability-conflict",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which pair of operations conflicts?",
+  "options": [
+   "R1(X) and R2(X)",
+   "R1(X) and W2(X)",
+   "W1(X) and W2(Y)",
+   "R1(X) and W1(X)"
+  ],
+  "answer": 1,
+  "explanation": "Operations conflict when they are from different transactions, on the same item, and at least one is a write. Two reads never conflict; different items never conflict; one transaction's own operations never conflict."
+ },
+ {
+  "node_id": "db-serializability-conflict",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which pairs of operations conflict?",
+  "options": [
+   "R1(X) and R2(X)",
+   "W1(X) and W2(X)",
+   "R1(Y) and W2(Y)",
+   "W1(X) and R1(X)"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "W1(X)/W2(X) and R1(Y)/W2(Y) are different transactions on one item with a write. R1(X)/R2(X) are both reads. W1(X)/R1(X) belong to the same transaction, so they never conflict."
+ },
+ {
+  "node_id": "db-serializability-precedence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Schedule: R1(X) W2(X) R2(Y) W1(Y). What does the precedence graph show?",
+  "options": [
+   "No edges: any serial order works",
+   "Only T1 → T2: equivalent to T1, T2",
+   "Only T2 → T1: equivalent to T2, T1",
+   "T1 → T2 and T2 → T1: not conflict serializable"
+  ],
+  "answer": 3,
+  "explanation": "R1(X) before W2(X) gives T1 → T2. R2(Y) before W1(Y) gives T2 → T1. The cycle means no conflict-equivalent serial order exists."
+ },
+ {
+  "node_id": "db-serializability-precedence",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a schedule, R2(X) appears earlier and W1(X) later. Which edge does this pair add?",
+  "options": [
+   "No edge, since one is a read",
+   "T1 → T2",
+   "T2 → T1",
+   "Edges in both directions"
+  ],
+  "answer": 2,
+  "explanation": "The edge goes from the transaction whose conflicting operation comes first. R2(X) is first, so T2 → T1, regardless of the transaction numbers."
+ },
+ {
+  "node_id": "db-serializability-serial-order",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A precedence graph has edges T1 → T2 and T1 → T3 only. How many serial orders are conflict equivalent to the schedule?",
+  "answer": 2,
+  "explanation": "Equivalent serial orders are the topological orders. T1 must come first; T2 and T3 can follow in either order: T1 T2 T3 or T1 T3 T2, so 2."
+ },
+ {
+  "node_id": "db-serializability-serial-order",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A precedence graph has only the edges T1 → T2 and T3 → T2. Which serial order is conflict equivalent?",
+  "options": [
+   "T3, T1, T2",
+   "T1, T2, T3",
+   "T2, T1, T3",
+   "T2, T3, T1"
+  ],
+  "answer": 0,
+  "explanation": "T2 must come after both T1 and T3, so it is last. T3, T1, T2 (or T1, T3, T2) works. T1, T2, T3 puts T2 before T3, breaking T3 → T2."
+ },
+ {
+  "node_id": "db-serializability-view",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two schedules are view equivalent when they have the same:",
+  "options": [
+   "Commit order of all transactions",
+   "Order of every pair of conflicting operations",
+   "Number of reads and writes per item",
+   "Initial reads, reads-from pairs and final writes"
+  ],
+  "answer": 3,
+  "explanation": "View equivalence: each transaction reads the initial value of the same items, reads from the same writers, and the same transaction writes each item last. Same conflict order is conflict equivalence."
+ },
+ {
+  "node_id": "db-serializability-view",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Schedule: R1(X) W2(X) W1(X) W3(X). Which are true?",
+  "options": [
+   "It is conflict serializable",
+   "It contains a blind write",
+   "Its precedence graph is acyclic",
+   "It is view serializable"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "R1(X) → W2(X) gives T1 → T2 and W2(X) → W1(X) gives T2 → T1: a cycle, so not conflict serializable. It is view equivalent to T1, T2, T3 (T1 reads initial X, T3 writes last). W2(X) and W3(X) are blind writes."
+ },
+ {
+  "node_id": "db-serializability-blind",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In concurrency control, a blind write is:",
+  "options": [
+   "A write of an item the transaction never read",
+   "A write made by an aborted transaction",
+   "A write that no transaction reads later",
+   "A write done without holding a lock"
+  ],
+  "answer": 0,
+  "explanation": "A blind write sets an item without first reading it, e.g. W2(X) with no R2(X). Blind writes are what let view serializability go beyond conflict serializability."
+ },
+ {
+  "node_id": "db-serializability-blind",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A schedule has no blind writes and is view serializable. It must then be:",
+  "options": [
+   "A serial schedule",
+   "Not conflict serializable",
+   "Conflict serializable as well",
+   "Non-recoverable"
+  ],
+  "answer": 2,
+  "explanation": "A view serializable schedule that is not conflict serializable must contain a blind write. With no blind writes, view serializability implies conflict serializability."
+ },
+ {
+  "node_id": "db-serializability-count",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "T1 has 2 operations and T2 has 2 operations. How many schedules interleave them while keeping each transaction's own order?",
+  "answer": 6,
+  "explanation": "Choose which 2 of the 4 slots T1 gets: C(4, 2) = 6. The order within each transaction is fixed."
+ },
+ {
+  "node_id": "db-serializability-count",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T1 has 3 operations and T2 has 2. Of all interleavings keeping each one's order, how many are serial schedules?",
+  "options": [
+   "10",
+   "2",
+   "1",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "There are C(5, 2) = 10 interleavings in total, but only two are serial: all of T1 then T2, or all of T2 then T1."
+ },
+ {
+  "node_id": "db-locking",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which locking protocol guarantees conflict serializable schedules?",
+  "options": [
+   "Locking only the items that are written",
+   "Lock each item just before use, unlock right after",
+   "Shared locks only, for every access",
+   "Two-phase locking"
+  ],
+  "answer": 3,
+  "explanation": "2PL (no lock acquired after any lock is released) guarantees conflict serializability; transactions serialise in lock-point order. Releasing a lock right after use allows non-serializable interleavings."
+ },
+ {
+  "node_id": "db-locking",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "Both 2PL and timestamp ordering ensure conflict serializability",
+   "Basic 2PL prevents cascading rollback",
+   "Basic timestamp ordering is deadlock-free",
+   "Basic 2PL is deadlock-free"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Timestamp ordering never makes a transaction wait, so no deadlock; 2PL can deadlock. Both guarantee conflict serializability. Basic 2PL can release an X lock before commit, so cascading rollback is possible."
+ },
+ {
+  "node_id": "db-locking-locks",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "T1 holds a shared lock on X. Which request by T2 is granted at once?",
+  "options": [
+   "Both shared and exclusive locks on X",
+   "An exclusive lock on X",
+   "A shared lock on X",
+   "No lock on X until T1 commits"
+  ],
+  "answer": 2,
+  "explanation": "Shared (S) locks are compatible with each other, so many readers can hold X together. An exclusive (X) lock conflicts with every other lock and must wait."
+ },
+ {
+  "node_id": "db-locking-locks",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "T1 and T2 both hold shared locks on X, and both now request an upgrade to exclusive. What happens?",
+  "options": [
+   "Deadlock: each waits for the other's S lock",
+   "T1 upgrades as it locked first",
+   "Both upgrade together",
+   "T2 upgrades and T1 downgrades"
+  ],
+  "answer": 0,
+  "explanation": "An exclusive lock needs no other lock on X. Each transaction's upgrade waits for the other to release its S lock, and neither will: a classic conversion deadlock."
+ },
+ {
+  "node_id": "db-locking-2pl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Under two-phase locking, once a transaction releases its first lock it:",
+  "options": [
+   "Can only acquire shared locks",
+   "Must release all remaining locks at once",
+   "Must commit immediately",
+   "Cannot acquire any new lock"
+  ],
+  "answer": 3,
+  "explanation": "2PL splits a transaction into a growing phase (acquire only) and a shrinking phase (release only). After the first unlock, no new lock of any kind may be taken."
+ },
+ {
+  "node_id": "db-locking-2pl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does basic (non-strict) 2PL guarantee?",
+  "options": [
+   "Freedom from deadlock",
+   "Conflict serializability",
+   "Freedom from cascading rollback",
+   "Strict schedules"
+  ],
+  "answer": 1,
+  "explanation": "Basic 2PL ensures conflict serializability only. Deadlocks are still possible, and since X locks may be released before commit, others can read dirty data and cascade."
+ },
+ {
+  "node_id": "db-locking-strict-2pl",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Strict 2PL holds which locks until the transaction commits or aborts?",
+  "options": [
+   "All exclusive locks",
+   "Only shared locks",
+   "No locks; each is released after last use",
+   "Only locks on items it read"
+  ],
+  "answer": 0,
+  "explanation": "Strict 2PL keeps every exclusive lock until commit or abort, so no one reads or overwrites uncommitted data: schedules are strict and cascadeless. Holding all locks is rigorous 2PL."
+ },
+ {
+  "node_id": "db-locking-strict-2pl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which problem can still occur under strict 2PL?",
+  "options": [
+   "Non-serializable schedules",
+   "Cascading rollback",
+   "Deadlock",
+   "Dirty reads"
+  ],
+  "answer": 2,
+  "explanation": "Strict 2PL removes cascading rollback and dirty reads and keeps conflict serializability, but transactions can still wait on each other's locks in a cycle."
+ },
+ {
+  "node_id": "db-locking-rigorous",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Rigorous 2PL holds which locks until commit or abort?",
+  "options": [
+   "Only exclusive locks",
+   "All locks, shared and exclusive",
+   "Only shared locks",
+   "Only locks on items written blindly"
+  ],
+  "answer": 1,
+  "explanation": "Rigorous 2PL releases nothing, not even shared locks, before the transaction ends. Strict 2PL keeps only the exclusive locks."
+ },
+ {
+  "node_id": "db-locking-rigorous",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Under rigorous 2PL, the transactions can always be serialised in the order in which they:",
+  "options": [
+   "Issue their first write",
+   "Start",
+   "Acquire their first lock",
+   "Commit"
+  ],
+  "answer": 3,
+  "explanation": "With every lock held to the end, a conflicting transaction can proceed only after the earlier one commits, so commit order is a valid serial order. Start order need not be."
+ },
+ {
+  "node_id": "db-locking-conservative",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Conservative (static) 2PL requires a transaction to:",
+  "options": [
+   "Release locks in the reverse order of acquiring",
+   "Hold all its locks until commit",
+   "Lock every item it needs before it starts executing",
+   "Take only shared locks until it commits"
+  ],
+  "answer": 2,
+  "explanation": "Conservative 2PL predeclares its read and write sets and obtains all locks up front; if any is unavailable it takes none and waits. Holding locks until commit is strict or rigorous 2PL."
+ },
+ {
+  "node_id": "db-locking-conservative",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true of conservative (static) 2PL?",
+  "options": [
+   "It is the same as strict 2PL",
+   "It is deadlock-free",
+   "It always prevents cascading rollback",
+   "It needs each transaction's read and write sets in advance"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "All locks are taken before execution, so no transaction waits while holding a lock: no deadlock. That needs the read and write sets up front. It may release locks before commit, so cascading rollback is still possible."
+ },
+ {
+  "node_id": "db-locking-timestamp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Basic timestamp ordering: T with TS(T) = 10 issues write(X), and R-timestamp(X) = 15. What happens?",
+  "options": [
+   "T waits for the reader",
+   "The write proceeds",
+   "The write is ignored",
+   "T is rolled back"
+  ],
+  "answer": 3,
+  "explanation": "A younger transaction (TS 15) already read X. Letting the older T write now would invalidate that read, so T is rolled back and restarted. Basic TO never makes transactions wait."
+ },
+ {
+  "node_id": "db-locking-timestamp",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true of basic timestamp ordering?",
+  "options": [
+   "It can produce non-recoverable schedules",
+   "It never rolls back a transaction",
+   "Transactions wait for locks held by others",
+   "It is deadlock-free"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "No transaction waits, so deadlock cannot occur, but rollbacks are frequent. Basic TO does not delay reads of uncommitted writes, so non-recoverable schedules can occur unless it is extended."
+ },
+ {
+  "node_id": "db-locking-thomas",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Thomas write rule: TS(T) = 10 writes X, with W-timestamp(X) = 15 and R-timestamp(X) = 5. What happens?",
+  "options": [
+   "T is rolled back",
+   "The write is ignored and T continues",
+   "The write overwrites X",
+   "T waits for the younger writer"
+  ],
+  "answer": 1,
+  "explanation": "A younger transaction already wrote X and no younger transaction read it, so T's write is obsolete. Thomas's rule skips it instead of aborting T, as basic TO would."
+ },
+ {
+  "node_id": "db-locking-thomas",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Thomas write rule: TS(T) = 10 writes X, and R-timestamp(X) = 15. What happens?",
+  "options": [
+   "T is rolled back",
+   "The write is ignored and T continues",
+   "The write proceeds",
+   "T waits for the reader"
+  ],
+  "answer": 0,
+  "explanation": "Thomas's rule only ignores writes made obsolete by a younger write. Here a younger transaction has already read X, so ignoring the write would not help: T is rolled back, as in basic TO."
+ },
+ {
+  "node_id": "db-locking-wait-die",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Wait-die: older T1 (TS 5) requests an item held by younger T2 (TS 10). What happens to T1?",
+  "options": [
+   "It wounds T2",
+   "It is aborted",
+   "It waits",
+   "It gets the lock at once"
+  ],
+  "answer": 2,
+  "explanation": "In wait-die, an older requester may wait for a younger holder; a younger requester dies (is rolled back). Waits only go from old to young, so no cycle can form."
+ },
+ {
+  "node_id": "db-locking-wait-die",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Wound-wait: younger T2 (TS 10) requests an item held by older T1 (TS 5). What happens to T2?",
+  "options": [
+   "It is aborted",
+   "It waits",
+   "It wounds T1",
+   "It gets the lock at once"
+  ],
+  "answer": 1,
+  "explanation": "In wound-wait, an older requester wounds (aborts) the younger holder, while a younger requester waits. 'Younger dies' is the wait-die rule, the usual mix-up."
+ },
+ {
+  "node_id": "db-storage",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For disk-based file organisation, the main cost measure of a search is the number of:",
+  "options": [
+   "Attributes in each record",
+   "Records compared in memory",
+   "CPU instructions executed",
+   "Block accesses (transfers)"
+  ],
+  "answer": 3,
+  "explanation": "A disk block read costs far more than in-memory work, so file and index designs are compared by how many blocks a search must read."
+ },
+ {
+  "node_id": "db-storage",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Equality search on a key in an unordered (heap) file of b blocks costs how many block accesses in the worst case?",
+  "options": [
+   "1",
+   "⌈log2 b⌉",
+   "b",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "With no order, binary search is impossible: a linear scan may read all b blocks (b/2 on average for a key). ⌈log2 b⌉ needs the file sorted on that field."
+ },
+ {
+  "node_id": "db-indexing",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A multilevel index on a file has 3 levels. How many block accesses does it take to fetch one record?",
+  "answer": 4,
+  "explanation": "One block is read at each index level (3), then one data block: 3 + 1 = 4."
+ },
+ {
+  "node_id": "db-indexing",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about the indexes on one data file are true?",
+  "options": [
+   "It has at most one primary or clustering index",
+   "A secondary index on a key is sparse",
+   "It can have several secondary indexes",
+   "A clustering index is built on a key field"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "A file is physically ordered on one field only, so it has at most one primary or clustering index. Secondary indexes on non-ordering fields are dense, and there can be many. Clustering indexes are on non-key fields."
+ },
+ {
+  "node_id": "db-indexing-primary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A file sorted on its key has 30,000 records in 1,000 blocks. A primary index (one entry per block) has how many entries?",
+  "options": [
+   "10",
+   "30,000",
+   "30",
+   "1,000"
+  ],
+  "answer": 3,
+  "explanation": "A primary index is sparse: one entry per data block, holding the block's first (anchor) key. So 1,000 entries, not one per record."
+ },
+ {
+  "node_id": "db-indexing-primary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A file is sorted on Name. Roll is a unique key but not the ordering field. An index on Roll is a:",
+  "options": [
+   "Primary index",
+   "Secondary index",
+   "Clustering index",
+   "Sparse index"
+  ],
+  "answer": 1,
+  "explanation": "A primary index needs the file to be ordered on that key. Roll is a key but the file is ordered on Name, so an index on Roll is secondary, and dense."
+ },
+ {
+  "node_id": "db-indexing-clustering",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A clustering index is built on:",
+  "options": [
+   "A non-key field on which the file is ordered",
+   "A key field on which the file is ordered",
+   "A non-key field of an unordered file",
+   "A key field of an unordered file"
+  ],
+  "answer": 0,
+  "explanation": "Clustering index: the file is physically ordered on a non-key field (values repeat). Ordered on a key gives a primary index; an unordered field needs a secondary index."
+ },
+ {
+  "node_id": "db-indexing-clustering",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A file is ordered on Dept (non-key): 50 distinct values over 400 blocks. A clustering index has how many entries?",
+  "options": [
+   "One per record",
+   "400",
+   "50",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "A clustering index has one entry per distinct value of the field, pointing to the first block holding it. So 50 entries, not one per block."
+ },
+ {
+  "node_id": "db-indexing-secondary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A secondary index on a unique key, for a file of 20,000 records in 1,000 blocks, has how many entries?",
+  "options": [
+   "1,000",
+   "20,000",
+   "20",
+   "500"
+  ],
+  "answer": 1,
+  "explanation": "The file is not ordered on this field, so every record needs its own entry: a dense index with 20,000 entries."
+ },
+ {
+  "node_id": "db-indexing-secondary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why must a secondary index on a key be dense?",
+  "options": [
+   "A file can have one secondary index only",
+   "Secondary indexes always use hashing",
+   "Only dense indexes support B+ trees",
+   "The file is not sorted on that field"
+  ],
+  "answer": 3,
+  "explanation": "A sparse index relies on block anchors in a file sorted on the search key. Without that order, a record's position cannot be inferred, so each value needs its own entry."
+ },
+ {
+  "node_id": "db-indexing-dense-sparse",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A dense index has:",
+  "options": [
+   "An entry for every index block",
+   "An entry for every data block only",
+   "An entry for every search-key value in the file",
+   "Entries only for the first and last keys"
+  ],
+  "answer": 2,
+  "explanation": "Dense: every search-key value appears in the index. Sparse: only some values appear, typically the first key of each block."
+ },
+ {
+  "node_id": "db-indexing-dense-sparse",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about dense and sparse indexes are true?",
+  "options": [
+   "A sparse index has an entry for every record",
+   "A sparse index needs the file sorted on the search key",
+   "A secondary index is normally sparse",
+   "A dense index can be built on an unsorted file"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "A sparse index finds the largest entry ≤ the target and scans from there, so the file must be sorted on the key. A dense index lists every value, so any order works; that is why secondary indexes are dense."
+ },
+ {
+  "node_id": "db-indexing-multilevel",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "The first level of an index takes 100 blocks, and each index block holds 10 entries. How many levels does the multilevel index have?",
+  "answer": 3,
+  "explanation": "Level 1: 100 blocks. Level 2 indexes them in 100 ÷ 10 = 10 blocks. Level 3 needs 1 block, so stop: 3 levels (⌈log10 100⌉ + 1)."
+ },
+ {
+  "node_id": "db-indexing-multilevel",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When do you stop adding levels to a multilevel index?",
+  "options": [
+   "When the index is as large as the data file",
+   "After exactly two levels",
+   "When a level has fewer entries than the fan-out squared",
+   "When the top level fits in one block"
+  ],
+  "answer": 3,
+  "explanation": "Each new level indexes the level below; you stop when the top level fits in a single block, which can then be searched in one access."
+ },
+ {
+  "node_id": "db-indexing-accesses",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With a primary index whose single level fits in one block, fetching a record by key costs how many block accesses?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "log2 of the number of blocks"
+  ],
+  "answer": 1,
+  "explanation": "Read the one index block to find the right data block, then read that data block: 1 + 1 = 2."
+ },
+ {
+  "node_id": "db-indexing-accesses",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A sorted file has 1,024 blocks; binary search needs about 10 accesses. A 2-level index on it needs how many to reach a record?",
+  "options": [
+   "3",
+   "2",
+   "10",
+   "12"
+  ],
+  "answer": 0,
+  "explanation": "One access per index level (2) plus one for the data block gives 3. Forgetting the data block gives 2, the usual slip."
+ },
+ {
+  "node_id": "db-indexing-blocking",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "Block size is 1,024 bytes and each record is 100 bytes (unspanned). What is the blocking factor?",
+  "answer": 10,
+  "explanation": "Blocking factor = ⌊1024 ÷ 100⌋ = ⌊10.24⌋ = 10 records per block; the leftover 24 bytes are wasted."
+ },
+ {
+  "node_id": "db-indexing-blocking",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "There are 30 records and the blocking factor is 4 (unspanned). How many blocks does the file need?",
+  "answer": 8,
+  "explanation": "Blocks = ⌈30 ÷ 4⌉ = ⌈7.5⌉ = 8. Seven blocks hold only 28 records, so the last 2 need an eighth block."
+ },
+ {
+  "node_id": "db-btree",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why are B+ trees preferred over B-trees for range queries?",
+  "options": [
+   "They never need to split nodes",
+   "Their internal nodes store record pointers",
+   "All keys sit in sorted, linked leaves",
+   "Their height is always 1"
+  ],
+  "answer": 2,
+  "explanation": "In a B+ tree every key is in a leaf and leaves are chained, so a range query finds the start and then walks the leaves. A B-tree scatters keys over all levels."
+ },
+ {
+  "node_id": "db-btree",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For the same block, key and pointer sizes, how does a B+ tree internal node compare with a B-tree node?",
+  "options": [
+   "Lower fan-out: it stores a next-leaf pointer",
+   "Higher fan-out: it stores no record pointers",
+   "Same fan-out in all cases",
+   "Half the fan-out, as keys repeat in leaves"
+  ],
+  "answer": 1,
+  "explanation": "B+ internal nodes keep only keys and child pointers, so more fit in a block. The next-leaf pointer is in leaves, not internal nodes."
+ },
+ {
+  "node_id": "db-btree-order",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A B-tree has order p = 5 (at most 5 children per node). What is the maximum number of keys in a node?",
+  "answer": 4,
+  "explanation": "A node with p children has p − 1 keys separating them, so at most 5 − 1 = 4 keys."
+ },
+ {
+  "node_id": "db-btree-order",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "B-tree of order p = 5 (at most 5 children). What is the minimum number of keys in a non-root node?",
+  "options": [
+   "4",
+   "3",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explanation": "A non-root node needs at least ⌈5/2⌉ = 3 children, hence 3 − 1 = 2 keys. Answering 3 confuses the child count with the key count."
+ },
+ {
+  "node_id": "db-btree-b-node",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does a B-tree internal node store?",
+  "options": [
+   "Only keys and record pointers",
+   "Only keys and child pointers",
+   "Keys, record pointers and child pointers",
+   "Full records and a next-node pointer"
+  ],
+  "answer": 2,
+  "explanation": "In a B-tree every key is stored once, in whichever node it lives, with its record pointer, so internal nodes hold keys, record pointers and child pointers."
+ },
+ {
+  "node_id": "db-btree-b-node",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "B-tree: block 128 B, key 8 B, record pointer 4 B, child pointer 4 B. Using p·Pc + (p − 1)(K + Pr) ≤ block size, the order p is:",
+  "options": [
+   "8",
+   "11",
+   "9",
+   "10"
+  ],
+  "answer": 0,
+  "explanation": "4p + 12(p − 1) ≤ 128 gives 16p ≤ 140, p ≤ 8.75, so p = 8. Forgetting the record pointer (4p + 8(p − 1) ≤ 128) gives 11."
+ },
+ {
+  "node_id": "db-btree-bplus-internal",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does a B+ tree internal node store?",
+  "options": [
+   "Keys and a next-sibling pointer only",
+   "Keys, record pointers and child pointers",
+   "Full data records",
+   "Only keys and child pointers"
+  ],
+  "answer": 3,
+  "explanation": "B+ internal nodes only guide the search: keys and child pointers. Record pointers live in the leaves, which is why internal fan-out is higher."
+ },
+ {
+  "node_id": "db-btree-bplus-internal",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "B+ tree: block 128 B, key 8 B, child pointer 8 B. Using p·P + (p − 1)·K ≤ block size, the internal order p is:",
+  "options": [
+   "9",
+   "8",
+   "16",
+   "7"
+  ],
+  "answer": 1,
+  "explanation": "8p + 8(p − 1) ≤ 128 gives 16p ≤ 136, p ≤ 8.5, so p = 8. Rounding up to 9 overflows the block; 16 ignores the keys."
+ },
+ {
+  "node_id": "db-btree-bplus-leaf",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the next-leaf pointer in a B+ tree leaf used for?",
+  "options": [
+   "Scanning keys in order for range queries",
+   "Finding the parent during a split",
+   "Storing overflow records",
+   "Pointing to the root after deletions"
+  ],
+  "answer": 0,
+  "explanation": "Leaves are chained in key order, so after finding the first key of a range, the scan follows next-leaf pointers instead of going back up the tree."
+ },
+ {
+  "node_id": "db-btree-bplus-leaf",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "B+ leaf: block 100 B, key 6 B, record pointer 4 B, next-leaf pointer 4 B. Using n(K + Pr) + Pc ≤ block, max keys n per leaf is:",
+  "options": [
+   "8",
+   "10",
+   "9",
+   "11"
+  ],
+  "answer": 2,
+  "explanation": "10n + 4 ≤ 100 gives n ≤ 9.6, so n = 9. Forgetting the next-leaf pointer gives 10n ≤ 100 and the wrong answer 10."
+ },
+ {
+  "node_id": "db-btree-height",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a fixed number of keys, a B-tree reaches its maximum height when:",
+  "options": [
+   "Every node is completely full",
+   "Every node holds the minimum allowed",
+   "The root has the maximum children",
+   "All keys are inserted in sorted order"
+  ],
+  "answer": 1,
+  "explanation": "Fewer keys per node means more nodes and more levels. Maximum height uses minimum fill (root 2 children, others ⌈p/2⌉); minimum height packs every node full."
+ },
+ {
+  "node_id": "db-btree-height",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a B-tree of order p, what is the minimum number of children of a non-leaf root?",
+  "options": [
+   "p − 1",
+   "⌈p/2⌉",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explanation": "The ⌈p/2⌉ minimum applies to non-root nodes only. A non-leaf root may have as few as 2 children (one key), which matters when computing maximum height."
+ },
+ {
+  "node_id": "db-btree-insert",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When a B+ tree leaf splits, what happens to the middle (separator) key?",
+  "options": [
+   "It is discarded",
+   "It is moved up and removed from the leaves",
+   "It is copied up and also stays in a leaf",
+   "It goes only to the sibling leaf"
+  ],
+  "answer": 2,
+  "explanation": "Every key must remain in the leaf level of a B+ tree, so a leaf split copies the separator up. In an internal-node split (and in B-trees) the middle key moves up."
+ },
+ {
+  "node_id": "db-btree-insert",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about B-tree insertion are true?",
+  "options": [
+   "A new key is first placed in an internal node",
+   "The height grows only when the root splits",
+   "All leaves stay at the same depth",
+   "Every leaf split raises the height"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Keys go into a leaf; splits push a key to the parent, and only a root split adds a level, at the top. So all leaves always stay at the same depth."
+ },
+ {
+  "node_id": "db-btree-delete",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Standard B-tree deletion: a node underflows, and an adjacent sibling has more than the minimum keys. What is done?",
+  "options": [
+   "Delete the parent node",
+   "Merge it with the sibling",
+   "Split the node",
+   "Borrow a key from the sibling via the parent"
+  ],
+  "answer": 3,
+  "explanation": "If a sibling can spare a key, redistribute: rotate a key through the parent. Merging is used only when the sibling is also at the minimum."
+ },
+ {
+  "node_id": "db-btree-delete",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When does a B-tree's height decrease on deletion?",
+  "options": [
+   "Whenever any two leaves merge",
+   "When the root's last two children merge",
+   "When the deleted key is in the root",
+   "Never; B-trees only grow"
+  ],
+  "answer": 1,
+  "explanation": "A merge pulls a key down from the parent. If that empties the root, the merged child becomes the new root and the tree shrinks by one level. Other merges keep the height."
+ },
+ {
+  "node_id": "db-btree-min-max-keys",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A B-tree of order p = 3 (at most 3 children) has height 1 (a root plus one level of leaves). What is the maximum number of keys?",
+  "answer": 8,
+  "explanation": "Full nodes have 2 keys. Root: 2 keys and 3 children with 2 keys each: 2 + 6 = 8 = 3^(1+1) − 1."
+ },
+ {
+  "node_id": "db-btree-min-max-keys",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A B-tree of order p = 3 has height 1 (a root plus one level of leaves). What is the minimum number of keys?",
+  "options": [
+   "3",
+   "2",
+   "1",
+   "5"
+  ],
+  "answer": 0,
+  "explanation": "The root needs at least 1 key and 2 children. Each non-root node needs ⌈3/2⌉ = 2 children, so at least 1 key. Total 1 + 1 + 1 = 3."
+ }
+]

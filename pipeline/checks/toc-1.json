@@ -1,0 +1,1183 @@
+[
+ {
+  "node_id": "toc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which machine model accepts exactly the context-free languages?",
+  "options": [
+   "Deterministic pushdown automata",
+   "Nondeterministic pushdown automata",
+   "Linear bounded automata",
+   "Two-stack pushdown automata"
+  ],
+  "answer": 1,
+  "explanation": "Nondeterministic PDAs accept exactly the CFLs. DPDAs accept only the deterministic CFLs, LBAs accept context-sensitive languages, and two-stack PDAs are as powerful as Turing machines."
+ },
+ {
+  "node_id": "toc",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these statements are true?",
+  "options": [
+   "Every decidable language is recursively enumerable",
+   "Every recursively enumerable language is decidable",
+   "Every regular language is context-free",
+   "Every context-free language is accepted by a DPDA"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Decidable ⊂ RE and regular ⊂ CFL. But the halting language is RE yet undecidable, and CFLs like ww^R (even palindromes) need nondeterminism, so no DPDA accepts them."
+ },
+ {
+  "node_id": "toc-regular",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The class of languages accepted by DFAs is exactly the class accepted by:",
+  "options": [
+   "Deterministic PDAs",
+   "Linear bounded automata",
+   "Two-stack PDAs",
+   "NFAs with ε-moves"
+  ],
+  "answer": 3,
+  "explanation": "DFAs, NFAs and ε-NFAs all accept exactly the regular languages. DPDAs, LBAs and two-stack PDAs accept strictly larger classes."
+ },
+ {
+  "node_id": "toc-regular",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "(a + b)* is regular. What can you say about an arbitrary subset of it?",
+  "options": [
+   "It may be non-regular, e.g. {aⁿbⁿ}",
+   "It is always regular",
+   "It is regular if and only if it is infinite",
+   "It is always context-free"
+  ],
+  "answer": 0,
+  "explanation": "A subset of a regular language need not be regular: aⁿbⁿ ⊆ (a + b)* is not. Subsets can even be undecidable, so 'always context-free' is also wrong."
+ },
+ {
+  "node_id": "toc-dfa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When designing a DFA, what should each state stand for?",
+  "options": [
+   "A single input symbol",
+   "The contents of a stack",
+   "A group of prefixes that need the same future",
+   "The number of moves made so far"
+  ],
+  "answer": 2,
+  "explanation": "A state remembers just enough about the prefix read so far to decide every future, e.g. a remainder or the last few symbols. DFAs have no stack and cannot count unboundedly."
+ },
+ {
+  "node_id": "toc-dfa",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Over {0, 1}, which languages can a DFA accept?",
+  "options": [
+   "Binary numbers divisible by 7",
+   "Strings with equally many 0s and 1s",
+   "Strings with equally many 01 and 10 substrings",
+   "{0ⁿ1ⁿ | n ≤ 5}"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Divisibility by 7 uses 7 remainders; a bounded language is finite. Equal counts of 01 and 10 happen exactly when the string is empty or starts and ends with the same symbol: regular. Equal 0s and 1s needs an unbounded counter."
+ },
+ {
+  "node_id": "toc-dfa-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a DFA (Q, Σ, δ, q0, F), the transition function δ has type:",
+  "options": [
+   "Q × Σ → 2^Q",
+   "Q × Σ → Q",
+   "Q × (Σ ∪ {ε}) → 2^Q",
+   "Q → Σ"
+  ],
+  "answer": 1,
+  "explanation": "A DFA has exactly one next state for each state and symbol, so δ: Q × Σ → Q. The 2^Q forms belong to NFAs and ε-NFAs."
+ },
+ {
+  "node_id": "toc-dfa-def",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A DFA has F = ∅ (no final states). Which language does it accept?",
+  "options": [
+   "Only the empty string ε",
+   "All of Σ*",
+   "None: it is not a valid DFA",
+   "The empty language ∅"
+  ],
+  "answer": 3,
+  "explanation": "F may be any subset of Q, including ∅. With no final state no run can end in acceptance, so the language is ∅, not {ε}; accepting ε needs the start state to be final."
+ },
+ {
+  "node_id": "toc-dfa-mod-count",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Minimum number of states in a DFA over {a, b} accepting strings whose length is divisible by 5?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "10"
+  ],
+  "answer": 0,
+  "explanation": "Track the length mod 5: remainders 0 to 4 give 5 states, all distinguishable, with remainder 0 as start and final state."
+ },
+ {
+  "node_id": "toc-dfa-mod-count",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "Over {a, b}, strings where the number of a's is divisible by 2 AND the number of b's is divisible by 3. Minimum number of DFA states?",
+  "answer": 6,
+  "explanation": "The two counts are independent, so the DFA tracks the pair (a mod 2, b mod 3): 2 × 3 = 6 states, all distinguishable. Adding them (5) is the classic mistake."
+ },
+ {
+  "node_id": "toc-dfa-substring",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Minimum number of DFA states for strings over {a, b} that contain the substring abb?",
+  "options": [
+   "3",
+   "5",
+   "4",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "States record the longest suffix that is a prefix of abb: ε, a, ab, abb. The last is a final trap state, so 3 + 1 = 4 states."
+ },
+ {
+  "node_id": "toc-dfa-substring",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Minimum number of DFA states for strings over {a, b} that do NOT contain abb?",
+  "options": [
+   "5",
+   "4",
+   "3",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "Complementing a complete DFA only swaps final and non-final states, so the minimal DFA still has 4 states. No extra state is needed."
+ },
+ {
+  "node_id": "toc-dfa-prefix-suffix",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Minimum number of states in a complete DFA over {a, b} for strings that start with ab?",
+  "options": [
+   "3",
+   "5",
+   "2",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "Start, after a, after ab (final, loops on everything), plus a dead state for a wrong first or second symbol: |ab| + 2 = 4."
+ },
+ {
+  "node_id": "toc-dfa-prefix-suffix",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Minimum number of states in a complete DFA over {a, b} for strings that end with ab?",
+  "options": [
+   "3",
+   "4",
+   "2",
+   "5"
+  ],
+  "answer": 0,
+  "explanation": "Track the longest suffix matching a prefix of ab: ε, a, ab. No dead state is needed because any string can still end with ab, so |ab| + 1 = 3, unlike 'starts with'."
+ },
+ {
+  "node_id": "toc-dfa-divisibility",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the remainder DFA for binary numbers (MSB first) divisible by 5, state r on input bit b moves to:",
+  "options": [
+   "(r + b) mod 5",
+   "(r + 2b) mod 5",
+   "(2r + b) mod 5",
+   "(r × b) mod 5"
+  ],
+  "answer": 2,
+  "explanation": "Appending bit b to a number with value v gives 2v + b, so the remainder becomes (2r + b) mod 5."
+ },
+ {
+  "node_id": "toc-dfa-divisibility",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Binary strings (MSB first, ε read as 0) whose value is divisible by 4. Minimum number of DFA states?",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "The remainder DFA has 4 states, but remainders 1 and 3 move identically (on 0 to 2, on 1 to 3), so they merge: 3 states. Divisible by 4 just means ending in 00."
+ },
+ {
+  "node_id": "toc-dfa-product",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The product construction for L1 ∩ L2 from DFAs with m and n states yields at most how many states?",
+  "options": [
+   "m + n",
+   "2^(m + n)",
+   "max(m, n)",
+   "m × n"
+  ],
+  "answer": 3,
+  "explanation": "Product states are pairs (p, q) with p from the first DFA and q from the second, so there are at most m × n of them."
+ },
+ {
+  "node_id": "toc-dfa-product",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Keeping the same product state set of two DFAs and changing only the final states, which languages can you get?",
+  "options": [
+   "L1 ∪ L2",
+   "L1 ∩ L2",
+   "L1 − L2",
+   "L1 · L2 (concatenation)"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Final pairs: (p or q final) for union, (p and q) for intersection, (p and not q) for difference. Concatenation needs a guess of where L1 ends, so it is not a product construction."
+ },
+ {
+  "node_id": "toc-dfa-dead",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A dead (trap) state in a DFA is:",
+  "options": [
+   "A non-final state whose moves all loop back to itself",
+   "A final state with no outgoing moves",
+   "A state no string can reach from the start",
+   "The start state after complementing"
+  ],
+  "answer": 0,
+  "explanation": "Once a run enters a dead state it can never reach a final state, because every move loops back and the state is non-final. An unreachable state is a different idea."
+ },
+ {
+  "node_id": "toc-dfa-dead",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Minimum number of states in a complete DFA over {a, b} that accepts only the string ab?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "answer": 2,
+  "explanation": "Start, after a, after ab (final), and a dead state for every other move, including any symbol after ab. Forgetting the dead state gives 3."
+ },
+ {
+  "node_id": "toc-nfa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Subset construction on an n-state NFA produces a DFA with at most how many states?",
+  "options": [
+   "n²",
+   "2^n",
+   "n!",
+   "2n"
+  ],
+  "answer": 1,
+  "explanation": "Each DFA state is a subset of the n NFA states, and there are 2^n subsets."
+ },
+ {
+  "node_id": "toc-nfa",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about NFAs is true?",
+  "options": [
+   "They accept some non-regular languages",
+   "Converting one to a DFA never adds states",
+   "ε-moves let them accept aⁿbⁿ",
+   "Each has an equivalent DFA, possibly exponentially larger"
+  ],
+  "answer": 3,
+  "explanation": "Nondeterminism adds no power for finite automata: NFAs accept exactly the regular languages. It can, however, save states: the equivalent DFA may need up to 2^n states."
+ },
+ {
+  "node_id": "toc-nfa-nondet",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When does an NFA accept an input string w?",
+  "options": [
+   "When at least one run on w ends in a final state",
+   "When every run on w ends in a final state",
+   "When no run on w gets stuck",
+   "When most runs on w end in final states"
+  ],
+  "answer": 0,
+  "explanation": "NFA acceptance is existential: a single accepting run is enough, whatever the other runs do."
+ },
+ {
+  "node_id": "toc-nfa-nondet",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In an NFA, state q has no move on symbol a. A run that is in q reads a. What happens?",
+  "options": [
+   "The NFA rejects the whole string at once",
+   "The run stays in q",
+   "That run dies; other runs may still accept",
+   "The NFA is invalid: every symbol needs a move"
+  ],
+  "answer": 2,
+  "explanation": "An NFA may have zero moves on a symbol. The run simply ends without accepting; other runs continue, so the string can still be accepted."
+ },
+ {
+  "node_id": "toc-nfa-epsilon",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The ε-closure of a state q is:",
+  "options": [
+   "Every state reachable from q on one symbol",
+   "q and every state reachable from q by ε-moves alone",
+   "States reachable by ε-moves, excluding q itself",
+   "The final states reachable from q"
+  ],
+  "answer": 1,
+  "explanation": "ε-closure(q) is everything the NFA can be in without reading input, starting from q. It always contains q itself (zero ε-moves)."
+ },
+ {
+  "node_id": "toc-nfa-epsilon",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Moves: p →ε q, q →ε r, r →a s, s →ε t. What is ε-closure(p)?",
+  "options": [
+   "{q, r}",
+   "{p, q, r, s, t}",
+   "{p, q}",
+   "{p, q, r}"
+  ],
+  "answer": 3,
+  "explanation": "From p, ε-moves reach q and then r. Reaching s needs reading a, so s and t are excluded. p itself is always included."
+ },
+ {
+  "node_id": "toc-nfa-subset",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the subset construction, the start state of the DFA is:",
+  "options": [
+   "The ε-closure of the NFA start state",
+   "The set {q0} alone",
+   "The set of all NFA states",
+   "The set of NFA final states"
+  ],
+  "answer": 0,
+  "explanation": "Before reading input, the NFA may already be in any state ε-reachable from q0, so the DFA starts at ε-closure(q0)."
+ },
+ {
+  "node_id": "toc-nfa-subset",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In the subset construction, a DFA state S (a set of NFA states) is final when:",
+  "options": [
+   "Every state in S is an NFA final state",
+   "S equals the set of NFA final states",
+   "S contains at least one NFA final state",
+   "S is non-empty"
+  ],
+  "answer": 2,
+  "explanation": "The NFA accepts if some run ends in a final state, so S is final when it contains any NFA final state. Requiring all of them would wrongly reject strings."
+ },
+ {
+  "node_id": "toc-nfa-blowup",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Strings over {a, b} whose 3rd symbol from the end is a. Minimum number of DFA states?",
+  "options": [
+   "4",
+   "8",
+   "3",
+   "6"
+  ],
+  "answer": 1,
+  "explanation": "The DFA must remember the last 3 symbols, and all 2^3 = 8 combinations are distinguishable, while an NFA needs only 4 states."
+ },
+ {
+  "node_id": "toc-nfa-blowup",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Strings over {a, b} whose 3rd symbol from the START is a. Minimum number of complete DFA states?",
+  "options": [
+   "8",
+   "4",
+   "6",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "Count 0, 1, 2 symbols read, then go to an accepting trap state if the 3rd symbol is a, or a dead state otherwise: 5 states. The 2^n blowup only happens for 'from the end'."
+ },
+ {
+  "node_id": "toc-nfa-equivalence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which models accept exactly the same class of languages?",
+  "options": [
+   "DFA, NFA and ε-NFA",
+   "DFA and DPDA",
+   "NFA and PDA",
+   "ε-NFA and LBA"
+  ],
+  "answer": 0,
+  "explanation": "All three finite-automaton models accept exactly the regular languages. PDAs, DPDAs and LBAs accept larger classes."
+ },
+ {
+  "node_id": "toc-nfa-equivalence",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements are true?",
+  "options": [
+   "Every NFA has an equivalent DFA",
+   "ε-moves can be removed without adding states",
+   "Nondeterminism lets finite automata accept aⁿbⁿ",
+   "Every DFA is also an NFA"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Subset construction gives a DFA for any NFA. ε-moves are removed by using ε-closures on the same states. A DFA is an NFA with exactly one move each. aⁿbⁿ is non-regular, so no NFA accepts it."
+ },
+ {
+  "node_id": "toc-min-dfa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Binary strings (MSB first, ε read as 0) whose value mod 3 equals 1. Minimum number of DFA states?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "States are the remainders 0, 1, 2 with δ(r, b) = (2r + b) mod 3. Only remainder 1 is final, and the three remainders are pairwise distinguishable, so 3 states."
+ },
+ {
+  "node_id": "toc-min-dfa",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about DFA minimisation are true?",
+  "options": [
+   "Equivalent states are both final or both non-final",
+   "Minimisation can increase the number of states",
+   "Two minimal DFAs for L can differ in state count",
+   "Unreachable states must be removed"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "ε separates a final from a non-final state, so merged states always agree on finality. Unreachable states are removed first. The minimal DFA is unique up to renaming, so its size is fixed and never larger than the input."
+ },
+ {
+  "node_id": "toc-min-dfa-unreachable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A DFA state is unreachable when:",
+  "options": [
+   "It has no outgoing moves",
+   "No input string leads to it from the start state",
+   "It is non-final with only self-loops",
+   "No final state can be reached from it"
+  ],
+  "answer": 1,
+  "explanation": "Unreachable means it cannot be reached from the start. A state from which no final state is reachable is a dead state, a different notion."
+ },
+ {
+  "node_id": "toc-min-dfa-unreachable",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "If you run the partitioning algorithm without first removing unreachable states, the result may:",
+  "options": [
+   "Accept a different language",
+   "Merge a final state with a non-final one",
+   "Never terminate",
+   "Keep an unreachable state as an extra class"
+  ],
+  "answer": 3,
+  "explanation": "Partitioning only merges equivalent states. An unreachable state not equivalent to any reachable one survives as its own class, so the result is not minimal, though the language is unchanged."
+ },
+ {
+  "node_id": "toc-min-dfa-partition",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The partitioning (Moore) minimisation algorithm starts with which partition?",
+  "options": [
+   "{final states} and {non-final states}",
+   "Every state in its own group",
+   "{start state} and {all other states}",
+   "{reachable states} and {unreachable states}"
+  ],
+  "answer": 0,
+  "explanation": "The empty string already separates final from non-final states, so the first split is by finality. Groups are then refined until stable."
+ },
+ {
+  "node_id": "toc-min-dfa-partition",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "States p and q are in the same group. On a both go to group G1; on b, p goes to G1 but q goes to G2. What happens?",
+  "options": [
+   "They stay together because they agree on a",
+   "Groups G1 and G2 are merged",
+   "p and q must be split",
+   "They split only if both are final"
+  ],
+  "answer": 2,
+  "explanation": "One symbol leading to different groups is enough to distinguish p and q, so they split. Agreement on other symbols doesn't matter."
+ },
+ {
+  "node_id": "toc-min-dfa-myhill",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "By the Myhill-Nerode theorem, a language L is regular if and only if:",
+  "options": [
+   "L contains finitely many strings",
+   "Its Nerode equivalence relation has finitely many classes",
+   "L satisfies the pumping lemma",
+   "The complement of L is finite"
+  ],
+  "answer": 1,
+  "explanation": "Each Nerode class becomes one state of the minimal DFA, so finitely many classes means L is regular, and conversely. The pumping lemma is only a necessary condition."
+ },
+ {
+  "node_id": "toc-min-dfa-myhill",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For L = {aⁿbⁿ | n ≥ 0}, how do the strings a, aa, aaa, … fall into Nerode classes?",
+  "options": [
+   "All are in one class",
+   "They fall into two classes by parity",
+   "They fall into exactly n + 1 classes",
+   "Each is in a different class: infinitely many"
+  ],
+  "answer": 3,
+  "explanation": "aⁱ and aʲ with i ≠ j are separated by the suffix bⁱ: aⁱbⁱ ∈ L but aʲbⁱ ∉ L. Infinitely many classes, so L is not regular."
+ },
+ {
+  "node_id": "toc-min-dfa-unique",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two minimal DFAs for the same regular language:",
+  "options": [
+   "Are identical up to renaming of states",
+   "May have different numbers of states",
+   "May have different numbers of final states",
+   "Must use the same state names"
+  ],
+  "answer": 0,
+  "explanation": "The minimal DFA is unique up to isomorphism: same number of states, same structure, same finals; only the labels can differ."
+ },
+ {
+  "node_id": "toc-min-dfa-unique",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which of these is unique (up to renaming) for every regular language?",
+  "options": [
+   "Its minimal NFA",
+   "Its regular expression",
+   "Its minimal DFA",
+   "Its right-linear grammar"
+  ],
+  "answer": 2,
+  "explanation": "Only the minimal DFA is unique. A language can have several non-isomorphic minimal NFAs, and many regular expressions and grammars."
+ },
+ {
+  "node_id": "toc-min-dfa-table-fill",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the table-filling algorithm, which pairs are marked distinguishable at the start?",
+  "options": [
+   "Pairs where both states are final",
+   "Pairs where exactly one state is final",
+   "Pairs where both states are non-final",
+   "Pairs with identical transitions"
+  ],
+  "answer": 1,
+  "explanation": "The empty string separates a final state from a non-final one, so those pairs are marked first. Other pairs get marked later via their transitions."
+ },
+ {
+  "node_id": "toc-min-dfa-table-fill",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Table filling has finished and pair (p, q) is still unmarked. What follows?",
+  "options": [
+   "A longer string may still distinguish them",
+   "p and q merge only if both are non-final",
+   "The algorithm must be rerun on the reversed DFA",
+   "p and q are equivalent and can be merged"
+  ],
+  "answer": 3,
+  "explanation": "The algorithm stops only when no new pair can be marked, so every distinguishable pair is marked. An unmarked pair is equivalent, whether final or not."
+ },
+ {
+  "node_id": "toc-regex",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Regular expressions built from union, concatenation and Kleene star describe exactly:",
+  "options": [
+   "The regular languages",
+   "The context-free languages",
+   "Only the finite languages",
+   "The deterministic CFLs"
+  ],
+  "answer": 0,
+  "explanation": "Kleene's theorem: every regular expression has an equivalent finite automaton and vice versa."
+ },
+ {
+  "node_id": "toc-regex",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these regular expressions equal (a + b)*?",
+  "options": [
+   "(a*b*)*",
+   "a* + b*",
+   "(a*b)*a*",
+   "(ab + ba)*"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "(a*b*)* and (a*b)*a* both generate every string. a* + b* misses ab, and (ab + ba)* only has even-length strings with equal a's and b's."
+ },
+ {
+  "node_id": "toc-regex-ops",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With standard precedence, how is a + bc* grouped?",
+  "options": [
+   "(a + b)c*",
+   "(a + bc)*",
+   "a + (b(c*))",
+   "a + (bc)*"
+  ],
+  "answer": 2,
+  "explanation": "Star binds tightest, then concatenation, then union. So c* first, then b·c*, then a + that."
+ },
+ {
+  "node_id": "toc-regex-ops",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which string belongs to the language of ab*?",
+  "options": [
+   "abab",
+   "abbb",
+   "ε",
+   "bbb"
+  ],
+  "answer": 1,
+  "explanation": "The star applies only to b, so ab* is a followed by any number of b's. abab would need (ab)*."
+ },
+ {
+  "node_id": "toc-regex-identities",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which regular expression equals (ab)*a?",
+  "options": [
+   "(ba)*a",
+   "a(ab)*",
+   "(a + b)*a",
+   "a(ba)*"
+  ],
+  "answer": 3,
+  "explanation": "Both give a, aba, ababa, …: alternating strings that start and end with a. (ba)*a gives baa, and a(ab)* gives aab, which are not in (ab)*a."
+ },
+ {
+  "node_id": "toc-regex-identities",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What language does ∅* denote?",
+  "options": [
+   "{ε}",
+   "∅",
+   "Σ*",
+   "It is undefined"
+  ],
+  "answer": 0,
+  "explanation": "Star always includes zero repetitions, so ∅* = {ε}. It is not ∅: ∅ is the language with no strings, while ∅* contains one string, ε."
+ },
+ {
+  "node_id": "toc-regex-to-nfa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Thompson's construction turns a regular expression into:",
+  "options": [
+   "A minimal DFA",
+   "A context-free grammar",
+   "An ε-NFA",
+   "A deterministic PDA"
+  ],
+  "answer": 2,
+  "explanation": "Thompson's construction builds an ε-NFA piece by piece, one small fragment per operator, joined with ε-moves."
+ },
+ {
+  "node_id": "toc-regex-to-nfa",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In Thompson's construction, how are the NFAs for r1 and r2 combined for r1 + r2?",
+  "options": [
+   "The final of r1 is linked by ε to the start of r2",
+   "New start with ε-moves into both; both ends ε-move to a new final",
+   "The two start states are simply merged",
+   "The product of the two automata is formed"
+  ],
+  "answer": 1,
+  "explanation": "Union needs a choice: a new start branches by ε into either NFA and both exits join a new final. Linking r1's end to r2's start is concatenation."
+ },
+ {
+  "node_id": "toc-regex-from-dfa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "By Arden's theorem, if ε ∉ L(P), the equation R = Q + RP has the unique solution:",
+  "options": [
+   "R = P*Q",
+   "R = Q*P",
+   "R = (Q + P)*",
+   "R = QP*"
+  ],
+  "answer": 3,
+  "explanation": "R starts with Q and then repeats P any number of times: Q, QP, QPP, …, so R = QP*. P*Q solves the other form, R = Q + PR."
+ },
+ {
+  "node_id": "toc-regex-from-dfa",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does Arden's theorem require ε ∉ L(P)?",
+  "options": [
+   "Otherwise the solution is not unique",
+   "Otherwise P* is undefined",
+   "Otherwise R is non-regular",
+   "Otherwise R must be ∅"
+  ],
+  "answer": 0,
+  "explanation": "QP* is always a solution. If ε ∈ P, then (Q + X)P* also solves R = Q + RP for any X, so the solution is no longer unique."
+ },
+ {
+  "node_id": "toc-regex-check",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To prove two regular expressions r1 and r2 are NOT equivalent, it suffices to:",
+  "options": [
+   "Show the expressions have different lengths",
+   "Show they use different numbers of stars",
+   "Find one string in exactly one of the two languages",
+   "Show both of them generate ε"
+  ],
+  "answer": 2,
+  "explanation": "Equivalence means equal languages. One string in one language but not the other is a counterexample. Expressions that look different can still be equivalent."
+ },
+ {
+  "node_id": "toc-regex-check",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which strings separate (a + b)*b from b(a + b)*, being in exactly one of them?",
+  "options": [
+   "ab",
+   "ba",
+   "bb",
+   "bab"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "(a + b)*b means 'ends with b' and b(a + b)* means 'starts with b'. ab only ends with b and ba only starts with b. bb and bab are in both."
+ },
+ {
+  "node_id": "toc-regex-describe",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which expressions denote strings over {a, b} with an even number of a's?",
+  "options": [
+   "(b*ab*a)*b*",
+   "b*(ab*ab*)*",
+   "(aa)*b*",
+   "(b*aab*)*"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Both correct options read the a's in pairs with any b's in between. (aa)*b* forbids b before an a, and (b*aab*)* forces the two a's of a pair to be adjacent, missing aba."
+ },
+ {
+  "node_id": "toc-regex-describe",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which expression denotes strings over {a, b} with no two consecutive a's?",
+  "options": [
+   "(b + ab)*",
+   "(b + ab)*(ε + a)",
+   "(a + ba)*",
+   "b*(ab)*"
+  ],
+  "answer": 1,
+  "explanation": "(b + ab)* covers every such string ending in b (or empty), but misses ones ending in a, like a or ba; (ε + a) adds that. (a + ba)* allows aa."
+ },
+ {
+  "node_id": "toc-reg-grammar",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Right-linear grammars generate exactly which class of languages?",
+  "options": [
+   "The context-free languages",
+   "The deterministic CFLs",
+   "Only the finite languages",
+   "The regular languages"
+  ],
+  "answer": 3,
+  "explanation": "Each variable of a right-linear grammar maps to an NFA state and each NFA maps back to such a grammar, so they generate exactly the regular languages."
+ },
+ {
+  "node_id": "toc-reg-grammar",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Consider the grammar S → aSb | ε. Which statement is correct?",
+  "options": [
+   "It generates aⁿbⁿ, non-regular: it is linear, not right-linear",
+   "Its language is regular: each rule has at most one variable",
+   "It generates a*b*",
+   "It generates (ab)*"
+  ],
+  "answer": 0,
+  "explanation": "Having one variable per rule (linear) is not enough. The variable sits in the middle, not at the right end, and the grammar generates the non-regular aⁿbⁿ."
+ },
+ {
+  "node_id": "toc-reg-grammar-right-linear",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which rules are right-linear (A, B variables; a terminal)?",
+  "options": [
+   "A → aB",
+   "A → a",
+   "A → Ba",
+   "A → aBa"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Right-linear rules have terminals followed by at most one variable at the right end. A → Ba is left-linear and A → aBa has a terminal after the variable."
+ },
+ {
+  "node_id": "toc-reg-grammar-right-linear",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What language does the grammar S → aS | bA, A → bA | ε generate?",
+  "options": [
+   "a*b*",
+   "(ab)*b",
+   "a*bb*",
+   "a*b"
+  ],
+  "answer": 2,
+  "explanation": "S produces any number of a's, then exactly one b while switching to A, which adds any number of b's. So at least one b is required: a*bb*, not a*b*."
+ },
+ {
+  "node_id": "toc-reg-grammar-left-linear",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Left-linear grammars (rules A → Ba or A → a) generate:",
+  "options": [
+   "Only the finite languages",
+   "Exactly the regular languages",
+   "Some non-regular CFLs",
+   "Only reversals of regular languages, a smaller class"
+  ],
+  "answer": 1,
+  "explanation": "A left-linear grammar generates the reverse of the right-linear grammar's language, and regular languages are closed under reversal, so it is exactly the regular class."
+ },
+ {
+  "node_id": "toc-reg-grammar-left-linear",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What language does the left-linear grammar S → Sa | b generate?",
+  "options": [
+   "a*b",
+   "(ba)*",
+   "b*a",
+   "ba*"
+  ],
+  "answer": 3,
+  "explanation": "A derivation is S ⇒ Sa ⇒ Saa ⇒ baa: the b is generated last but sits at the left end. So the language is ba*, not a*b."
+ },
+ {
+  "node_id": "toc-reg-grammar-mixing",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A grammar whose rules mix left-linear and right-linear forms:",
+  "options": [
+   "May generate a non-regular language",
+   "Always generates a regular language",
+   "Always generates a finite language",
+   "Is always ambiguous"
+  ],
+  "answer": 0,
+  "explanation": "Each form alone gives regular languages, but mixing them lets a grammar add symbols on both sides, e.g. generating aⁿbⁿ."
+ },
+ {
+  "node_id": "toc-reg-grammar-mixing",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What language does the grammar S → aA, A → Sb | b generate?",
+  "options": [
+   "(ab)⁺",
+   "a⁺b⁺",
+   "aⁿbⁿ, n ≥ 1",
+   "aⁿbⁿ⁺¹, n ≥ 1"
+  ],
+  "answer": 2,
+  "explanation": "S → aA is right-linear and A → Sb is left-linear. Each round adds an a on the left and a b on the right: ab, aabb, aaabbb, …, which is non-regular."
+ },
+ {
+  "node_id": "toc-reg-grammar-to-fa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Converting a right-linear grammar to an NFA, the rule A → aB becomes:",
+  "options": [
+   "A move from state B to state A on a",
+   "A move from state A to state B on a",
+   "An ε-move from A to B",
+   "A self-loop on A labelled a"
+  ],
+  "answer": 1,
+  "explanation": "Each variable is a state. Generating a and continuing with B is the same as reading a and moving from A to B."
+ },
+ {
+  "node_id": "toc-reg-grammar-to-fa",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A right-linear grammar has variables S, A, B and only rules of the form X → aY or X → a. How many states does the standard NFA have?",
+  "options": [
+   "3",
+   "5",
+   "8",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "One state per variable, plus one new final state that the rules X → a move to: 3 + 1 = 4. With no X → ε rules, no variable is itself final."
+ },
+ {
+  "node_id": "toc-reg-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which language over {a, b} is regular?",
+  "options": [
+   "Strings with an even number of a's and an odd number of b's",
+   "{aⁿbⁿ | n ≥ 0}",
+   "{ww^R | w ∈ {a, b}*}",
+   "Strings with equally many a's and b's"
+  ],
+  "answer": 0,
+  "explanation": "Parities need only finite memory: 4 states for (a mod 2, b mod 2). The others must match unbounded counts or remember a whole half of the string."
+ },
+ {
+  "node_id": "toc-reg-props",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these languages are regular?",
+  "options": [
+   "{aᵐbⁿ | m, n ≥ 0}",
+   "{aⁿbⁿ | n ≤ 100}",
+   "{aᵐbⁿ | m = n}",
+   "{aᵐbⁿ | m ≥ n}"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "a*b* has independent counts, and a bounded aⁿbⁿ is finite, so both are regular. m = n and m ≥ n compare two unbounded counts, which no finite automaton can do."
+ },
+ {
+  "node_id": "toc-reg-props-finite",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Every finite language is:",
+  "options": [
+   "Context-free, but not always regular",
+   "Not always decidable",
+   "Regular",
+   "Regular only over a one-letter alphabet"
+  ],
+  "answer": 2,
+  "explanation": "A finite language is the union of finitely many strings, each a regular expression, so it is regular."
+ },
+ {
+  "node_id": "toc-reg-props-finite",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L is the set of valid C programs at most 10⁶ characters long. L is:",
+  "options": [
+   "Context-free but not regular",
+   "Regular",
+   "Non-regular because C syntax nests",
+   "Undecidable"
+  ],
+  "answer": 1,
+  "explanation": "The length bound makes L finite, and every finite language is regular, however complicated its strings look. Nesting only matters when it is unbounded."
+ },
+ {
+  "node_id": "toc-reg-props-pumping",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the pumping lemma for a regular language with pumping length p, the split w = xyz must satisfy:",
+  "options": [
+   "|y| ≤ p and |x| ≥ 1",
+   "|xyz| ≤ p and |y| ≥ 1",
+   "|y| = p and |xz| ≥ 1",
+   "|xy| ≤ p and |y| ≥ 1"
+  ],
+  "answer": 3,
+  "explanation": "For every w in L with |w| ≥ p there is a split with |xy| ≤ p and non-empty y such that xyⁱz ∈ L for all i ≥ 0."
+ },
+ {
+  "node_id": "toc-reg-props-pumping",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A language L satisfies the pumping lemma for regular languages. What can you conclude?",
+  "options": [
+   "Nothing certain: L may still be non-regular",
+   "L is regular",
+   "L is finite",
+   "L is context-free"
+  ],
+  "answer": 0,
+  "explanation": "The lemma is a necessary condition, not a sufficient one. Some non-regular languages can be pumped, so it is only used to prove non-regularity."
+ },
+ {
+  "node_id": "toc-reg-props-unbounded",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which of these languages over {a, b} are NOT regular?",
+  "options": [
+   "{ww | w ∈ {a, b}*}",
+   "{aⁿbⁿ | n ≥ 0}",
+   "{aᵐbⁿ | m, n ≥ 0}",
+   "{w | |w| mod 3 = 0}"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "ww must remember the whole first half and aⁿbⁿ must match two unbounded counts: both non-regular. a*b* and length mod 3 need only finite memory."
+ },
+ {
+  "node_id": "toc-reg-props-unbounded",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which language is regular?",
+  "options": [
+   "{ww^R | w ∈ {a, b}*}",
+   "{aⁿbⁿ | n ≥ 0}",
+   "{wxw^R | w, x ∈ {a, b}⁺}",
+   "{ww | w ∈ {a, b}*}"
+  ],
+  "answer": 2,
+  "explanation": "Since x can absorb everything, choosing |w| = 1 is enough: the language is strings of length ≥ 3 that start and end with the same symbol, which is regular."
+ },
+ {
+  "node_id": "toc-reg-props-bounded",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which statement about {aⁿbⁿ | 0 ≤ n ≤ 10} is correct?",
+  "options": [
+   "It is non-regular, since it matches counts",
+   "It is regular, since it is finite",
+   "It is context-free but not regular",
+   "It is not context-free"
+  ],
+  "answer": 1,
+  "explanation": "With the bound there are only 11 strings, and every finite language is regular. Matching counts is a problem only when they are unbounded."
+ },
+ {
+  "node_id": "toc-reg-props-bounded",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is {aᵐbⁿ | m ≡ n (mod 3)} regular?",
+  "options": [
+   "No: it compares the counts of a's and b's",
+   "No: it is context-free but not regular",
+   "Only if m and n are bounded",
+   "Yes: track m mod 3 and n mod 3 with finitely many states"
+  ],
+  "answer": 3,
+  "explanation": "Only (m − n) mod 3 matters, which a DFA tracks in a few states while checking the a*b* shape. It is unbounded exact equality (m = n) that is non-regular."
+ },
+ {
+  "node_id": "toc-reg-props-tricks",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The language {aᵖ | p is prime} is:",
+  "options": [
+   "Not regular",
+   "Regular, because it is over one letter",
+   "Regular, because primes are decidable",
+   "Finite"
+  ],
+  "answer": 0,
+  "explanation": "Pump aᵖ (p prime, at least the pumping length) with i = p + 1: the length becomes p + p|y| = p(1 + |y|), which is composite. Being unary does not make a language regular."
+ },
+ {
+  "node_id": "toc-reg-props-tricks",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these unary languages are regular?",
+  "options": [
+   "{a³ⁿ⁺¹ | n ≥ 0}",
+   "{aⁿ² | n ≥ 0}",
+   "{a²ⁿ | n ≥ 0} ∪ {a³ⁿ | n ≥ 0}",
+   "{a^(2ⁿ) | n ≥ 0}"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Lengths in an arithmetic progression are regular (a cycle of states), and a union of two regular languages is regular. Square and power-of-2 lengths have growing gaps, so they are not regular."
+ },
+ {
+  "node_id": "toc-reg-props-closure-use",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R is regular and L ∩ R is not regular. What can you conclude about L?",
+  "options": [
+   "R is not regular",
+   "L is regular",
+   "L is not regular",
+   "Nothing can be concluded"
+  ],
+  "answer": 2,
+  "explanation": "Regular languages are closed under intersection. If L were regular, L ∩ R would be regular too, which contradicts the given fact."
+ },
+ {
+  "node_id": "toc-reg-props-closure-use",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "L1 is not regular and L2 is regular. What is L1 ∩ L2?",
+  "options": [
+   "It is always non-regular",
+   "It may or may not be regular",
+   "It is always regular",
+   "It is always context-free"
+  ],
+  "answer": 1,
+  "explanation": "With L2 = ∅ the result is ∅ (regular); with L2 = Σ* it is L1 (non-regular). Closure only works forward: you can only conclude something when the result is known to be non-regular."
+ }
+]

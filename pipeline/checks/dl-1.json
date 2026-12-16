@@ -1,0 +1,2448 @@
+[
+ {
+  "node_id": "digital-logic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these circuits has memory, so its output depends on past inputs as well as present ones?",
+  "options": [
+   "JK flip-flop",
+   "Multiplexer",
+   "Full adder",
+   "Decoder"
+  ],
+  "answer": 0,
+  "explanation": "A flip-flop stores a state, making it sequential. Multiplexers, adders and decoders are combinational: their outputs depend only on the current inputs."
+ },
+ {
+  "node_id": "digital-logic",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of the following are sequential circuits?",
+  "options": [
+   "Counter",
+   "Shift register",
+   "Priority encoder",
+   "Carry look-ahead adder"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Counters and shift registers are built from flip-flops and hold state. A priority encoder and a carry look-ahead adder are combinational, however complex they look."
+ },
+ {
+  "node_id": "dl-numbers",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With 8 bits, which representation can store the value −128?",
+  "options": [
+   "Sign magnitude",
+   "1's complement",
+   "Unsigned binary",
+   "2's complement"
+  ],
+  "answer": 3,
+  "explanation": "8-bit 2's complement covers −128 to 127. Sign magnitude and 1's complement only reach ±127, and unsigned binary has no negatives."
+ },
+ {
+  "node_id": "dl-numbers",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these 8-bit integer representations have two different bit patterns for zero?",
+  "options": [
+   "Sign magnitude",
+   "1's complement",
+   "2's complement",
+   "Unsigned binary"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Sign magnitude has +0 and −0 (00000000, 10000000); 1's complement has 00000000 and 11111111. 2's complement and unsigned binary have a single zero."
+ },
+ {
+  "node_id": "dl-base",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is (2F)₁₆ in decimal?",
+  "options": [
+   "45",
+   "32",
+   "47",
+   "63"
+  ],
+  "answer": 2,
+  "explanation": "(2F)₁₆ = 2 × 16 + 15 = 47."
+ },
+ {
+  "node_id": "dl-base",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which of these numerals is invalid in its stated base?",
+  "options": [
+   "(1A)₁₆",
+   "(178)₈",
+   "(1011)₂",
+   "(210)₃"
+  ],
+  "answer": 1,
+  "explanation": "Each digit must be less than the base. (178)₈ uses the digit 8, which does not exist in octal. A in hex is 10 < 16, and 2 < 3 is fine in base 3."
+ },
+ {
+  "node_id": "dl-base-positional",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is (213)₄ in decimal?",
+  "options": [
+   "213",
+   "39",
+   "35",
+   "27"
+  ],
+  "answer": 1,
+  "explanation": "(213)₄ = 2·4² + 1·4 + 3 = 32 + 4 + 3 = 39."
+ },
+ {
+  "node_id": "dl-base-positional",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is (0.11)₂ in decimal?",
+  "options": [
+   "0.75",
+   "0.11",
+   "0.3",
+   "0.5"
+  ],
+  "answer": 0,
+  "explanation": "Digits after the point weigh 2⁻¹ and 2⁻²: 0.5 + 0.25 = 0.75. Reading it as decimal 0.11, or as 3 (binary 11), is the classic slip."
+ },
+ {
+  "node_id": "dl-base-div-method",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To convert a decimal integer to base 5 by the division method, you:",
+  "options": [
+   "divide by 5 repeatedly, read remainders first to last",
+   "multiply by 5 repeatedly, keep the integer parts",
+   "divide by 10 repeatedly, keep the remainders",
+   "divide by 5 repeatedly, read remainders last to first"
+  ],
+  "answer": 3,
+  "explanation": "Each division by 5 peels off the lowest base-5 digit as the remainder, so the first remainder is the least significant digit and the last one is the most significant."
+ },
+ {
+  "node_id": "dl-base-div-method",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Dividing 13 by 2 repeatedly gives remainders 1, 0, 1, 1 (in the order computed). What is 13 in binary?",
+  "options": [
+   "1011",
+   "1110",
+   "1101",
+   "0111"
+  ],
+  "answer": 2,
+  "explanation": "The first remainder is the least significant bit, so read them last to first: 1101 = 8 + 4 + 1 = 13. Reading in computed order gives 1011 = 11, which is wrong."
+ },
+ {
+  "node_id": "dl-base-mul-method",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Using repeated multiplication by 2, what is 0.375 in binary?",
+  "options": [
+   "0.110",
+   "0.101",
+   "0.011",
+   "0.0111"
+  ],
+  "answer": 2,
+  "explanation": "0.375×2 = 0.75 → 0; 0.75×2 = 1.5 → 1; 0.5×2 = 1.0 → 1. Integer parts in order give 0.011 = 0.25 + 0.125 = 0.375."
+ },
+ {
+  "node_id": "dl-base-mul-method",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these decimal fractions have a finite (terminating) binary expansion?",
+  "options": [
+   "0.5",
+   "0.1",
+   "0.625",
+   "0.2"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "A fraction terminates in binary only if it is k/2^m. 0.5 = 1/2 and 0.625 = 5/8 do; 0.1 = 1/10 and 0.2 = 1/5 have a factor of 5 in the denominator and repeat forever."
+ },
+ {
+  "node_id": "dl-base-grouping",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is (110101)₂ in hexadecimal?",
+  "options": [
+   "D1",
+   "35",
+   "65",
+   "3A"
+  ],
+  "answer": 1,
+  "explanation": "Group four bits from the right: 0011 0101 = 3 5, so (35)₁₆. Grouping in threes instead gives 110 101 = (65)₈, the octal value."
+ },
+ {
+  "node_id": "dl-base-grouping",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is (1011.1)₂ in octal?",
+  "options": [
+   "13.4",
+   "13.1",
+   "26.4",
+   "13.2"
+  ],
+  "answer": 0,
+  "explanation": "Group in threes outward from the point: 001 011 = 13 and the fraction 1 is padded on the right to 100 = 4, giving 13.4. Padding the fraction on the left (001) wrongly gives 13.1."
+ },
+ {
+  "node_id": "dl-base-unknown-base",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "If (21)_r = (13)₁₀, what is the base r?",
+  "answer": 6,
+  "explanation": "2r + 1 = 13 gives r = 6, which is larger than every digit used (2 and 1), so it is valid."
+ },
+ {
+  "node_id": "dl-base-unknown-base",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which equation has NO valid base r?",
+  "options": [
+   "(14)_r = (10)₁₀",
+   "(23)_r = (13)₁₀",
+   "(31)_r = (13)₁₀",
+   "(15)_r = (10)₁₀"
+  ],
+  "answer": 3,
+  "explanation": "(15)_r = 10 gives r + 5 = 10, r = 5, but the digit 5 must be less than the base, so it fails. The others give r = 6, 5 and 4, each larger than all their digits."
+ },
+ {
+  "node_id": "dl-base-bcd",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the BCD (8421) encoding of decimal 59?",
+  "options": [
+   "0011 1011",
+   "0101 1010",
+   "0110 1001",
+   "0101 1001"
+  ],
+  "answer": 3,
+  "explanation": "BCD codes each decimal digit separately in 4 bits: 5 = 0101 and 9 = 1001. 0011 1011 is plain binary 59, not BCD."
+ },
+ {
+  "node_id": "dl-base-bcd",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In BCD addition of two digits, when must 0110 be added to the 4-bit digit sum?",
+  "options": [
+   "Only when the 4-bit sum produces a carry",
+   "Only when the sum is between 10 and 15",
+   "When the sum exceeds 9 or produces a carry",
+   "Whenever the digit sum is odd"
+  ],
+  "answer": 2,
+  "explanation": "Correction is needed for sums 10-19. 10-15 show as invalid codes; 16-19 produce a carry but leave a valid-looking pattern, e.g. 8 + 9 = 1 0001, which still needs +6 to give 1 0111 (17)."
+ },
+ {
+  "node_id": "dl-base-gray",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the Gray code of binary 1011?",
+  "options": [
+   "1101",
+   "1110",
+   "0100",
+   "1011"
+  ],
+  "answer": 1,
+  "explanation": "Copy the top bit, then XOR each adjacent pair: 1, 1⊕0 = 1, 0⊕1 = 1, 1⊕1 = 0, giving 1110."
+ },
+ {
+  "node_id": "dl-base-gray",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What binary number has the Gray code 1101?",
+  "options": [
+   "1001",
+   "1011",
+   "0110",
+   "1101"
+  ],
+  "answer": 0,
+  "explanation": "Decode with b_i = b_(i+1) ⊕ g_i using the bits already decoded: 1, 1⊕1 = 0, 0⊕0 = 0, 0⊕1 = 1, giving 1001. Applying the encoding rule (XOR adjacent Gray bits) wrongly gives 1011."
+ },
+ {
+  "node_id": "dl-base-excess3",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the excess-3 code for the decimal digit 6?",
+  "options": [
+   "1001",
+   "0110",
+   "1100",
+   "0011"
+  ],
+  "answer": 0,
+  "explanation": "Excess-3 stores digit + 3 in 4 bits: 6 + 3 = 9 = 1001. 0110 is the plain BCD code for 6."
+ },
+ {
+  "node_id": "dl-base-excess3",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In excess-3, inverting all four bits of the code for digit 2 gives the code for which digit?",
+  "options": [
+   "8",
+   "5",
+   "2",
+   "7"
+  ],
+  "answer": 3,
+  "explanation": "2 is coded 0101; inverting gives 1010 = 10, and 10 − 3 = 7. Excess-3 is self-complementing: inversion gives the 9's complement (9 − 2 = 7), not the 10's complement (8)."
+ },
+ {
+  "node_id": "dl-twos",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the range of 8-bit 2's complement integers?",
+  "options": [
+   "−127 to 127",
+   "−128 to 128",
+   "−128 to 127",
+   "0 to 255"
+  ],
+  "answer": 2,
+  "explanation": "n-bit 2's complement covers −2^(n−1) to 2^(n−1) − 1, so −128 to 127. −127 to 127 is the range of sign magnitude and 1's complement."
+ },
+ {
+  "node_id": "dl-twos",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In 8-bit 2's complement, what do you get by negating −128 (10000000) with invert-and-add-1?",
+  "options": [
+   "+128 (10000000)",
+   "−128 again (10000000)",
+   "0 (00000000)",
+   "−127 (10000001)"
+  ],
+  "answer": 1,
+  "explanation": "Inverting 10000000 gives 01111111; adding 1 gives 10000000, which is still −128. +128 is out of range, so the most negative value has no positive partner."
+ },
+ {
+  "node_id": "dl-twos-sign-mag",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In 8-bit sign magnitude, what value does 10000101 represent?",
+  "options": [
+   "−123",
+   "−5",
+   "−122",
+   "133"
+  ],
+  "answer": 1,
+  "explanation": "The top bit 1 is the sign and the other seven bits 0000101 = 5 are the magnitude, so −5. Read as 2's complement it would be −123, and as 1's complement −122."
+ },
+ {
+  "node_id": "dl-twos-sign-mag",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many distinct values can an 8-bit sign-magnitude number represent?",
+  "options": [
+   "255",
+   "256",
+   "254",
+   "127"
+  ],
+  "answer": 0,
+  "explanation": "There are 256 bit patterns, but +0 and −0 both mean zero, so only 255 distinct values (−127 to +127)."
+ },
+ {
+  "node_id": "dl-twos-ones",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is −5 in 4-bit 1's complement?",
+  "options": [
+   "1011",
+   "1101",
+   "0101",
+   "1010"
+  ],
+  "answer": 3,
+  "explanation": "+5 is 0101; 1's complement negates by inverting every bit: 1010. 1011 is the 2's complement form and 1101 the sign-magnitude form."
+ },
+ {
+  "node_id": "dl-twos-ones",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When adding 1's complement numbers, what is done with a carry out of the sign bit?",
+  "options": [
+   "It is discarded",
+   "It signals overflow",
+   "It is added back into the least significant bit",
+   "It is added to the sign bit"
+  ],
+  "answer": 2,
+  "explanation": "1's complement needs an end-around carry: the carry out is added to the LSB. Discarding it is the 2's complement rule."
+ },
+ {
+  "node_id": "dl-twos-twos",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What value is 11111010 in 8-bit 2's complement?",
+  "options": [
+   "−5",
+   "250",
+   "−6",
+   "−122"
+  ],
+  "answer": 2,
+  "explanation": "Negate it: invert to 00000101, add 1 to get 00000110 = 6, so the value is −6. −5 is the 1's complement reading; 250 is the unsigned reading."
+ },
+ {
+  "node_id": "dl-twos-twos",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For n-bit 2's complement, which statements are true?",
+  "options": [
+   "There is exactly one zero",
+   "−2^(n−1) has no positive counterpart in range",
+   "Negation is just inverting all bits",
+   "The largest value is 2^(n−1)"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "The range −2^(n−1) to 2^(n−1) − 1 has a single zero and is lopsided, so −2^(n−1) cannot be negated. Negation is invert and add 1 (invert alone is 1's complement), and the maximum is 2^(n−1) − 1."
+ },
+ {
+  "node_id": "dl-twos-sign-ext",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Sign-extend the 4-bit 2's complement number 1010 to 8 bits.",
+  "options": [
+   "00001010",
+   "11111010",
+   "10001010",
+   "10100000"
+  ],
+  "answer": 1,
+  "explanation": "Copy the sign bit (1) into the four new high bits: 11111010. Both are −6. Filling with zeros would change the value to +10."
+ },
+ {
+  "node_id": "dl-twos-sign-ext",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The 8-bit 2's complement value F0 (hex) is widened to 16 bits by sign extension. What is the result in hex?",
+  "options": [
+   "FFF0",
+   "00F0",
+   "F0F0",
+   "8070"
+  ],
+  "answer": 0,
+  "explanation": "F0 = 11110000 has sign bit 1, so the new high byte is all 1s: FFF0, still −16. 00F0 is zero extension, which would turn it into +240."
+ },
+ {
+  "node_id": "dl-twos-radix-comp",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the 10's complement of the 3-digit number 247?",
+  "options": [
+   "752",
+   "853",
+   "763",
+   "753"
+  ],
+  "answer": 3,
+  "explanation": "10's complement = 10³ − 247 = 753. 752 is the 9's complement (999 − 247)."
+ },
+ {
+  "node_id": "dl-twos-radix-comp",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the 9's complement of the 4-digit number 0420?",
+  "options": [
+   "9580",
+   "579",
+   "5799",
+   "9579"
+  ],
+  "answer": 3,
+  "explanation": "With n = 4 digits, the 9's complement is 9999 − 420 = 9579: each digit d becomes 9 − d, including the leading 0. 579 forgets the leading digit; 9580 is the 10's complement."
+ },
+ {
+  "node_id": "dl-twos-range",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "What is the fewest number of bits whose 2's complement range includes both −100 and +100?",
+  "answer": 8,
+  "explanation": "7 bits cover only −64 to 63. 8 bits cover −128 to 127, which includes both −100 and +100."
+ },
+ {
+  "node_id": "dl-twos-range",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which values can be stored in 6-bit 2's complement?",
+  "options": [
+   "−32",
+   "32",
+   "31",
+   "−33"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "6-bit 2's complement covers −2⁵ to 2⁵ − 1, that is −32 to 31. The range is lopsided: −32 fits but +32 does not, and −33 is below the minimum."
+ },
+ {
+  "node_id": "dl-float",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How are the 32 bits of IEEE 754 single precision split after the sign bit?",
+  "options": [
+   "8 exponent bits, 24 fraction bits",
+   "11 exponent bits, 20 fraction bits",
+   "8 exponent bits, 23 fraction bits",
+   "7 exponent bits, 24 fraction bits"
+  ],
+  "answer": 2,
+  "explanation": "Single precision is 1 sign + 8 exponent + 23 fraction = 32 bits. The 24th significand bit is the hidden leading 1, which is not stored."
+ },
+ {
+  "node_id": "dl-float",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does 0.1 + 0.2 not give exactly 0.3 in binary floating point?",
+  "options": [
+   "The exponent bias adds a rounding error",
+   "0.1 and 0.2 have no finite binary expansion",
+   "Denormals drop the hidden bit",
+   "The sum overflows the fraction field"
+  ],
+  "answer": 1,
+  "explanation": "0.1 and 0.2 are repeating fractions in binary, so they are stored rounded; their rounded sum differs slightly from the rounded value of 0.3. Bias, denormals and overflow play no part."
+ },
+ {
+  "node_id": "dl-float-fields",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many exponent bits does IEEE 754 double precision use?",
+  "options": [
+   "11",
+   "8",
+   "10",
+   "15"
+  ],
+  "answer": 0,
+  "explanation": "Double precision is 1 sign + 11 exponent + 52 fraction = 64 bits. 8 exponent bits is single precision."
+ },
+ {
+  "node_id": "dl-float-fields",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In single precision, what does the pattern with sign bit 1 and every other bit 0 represent?",
+  "options": [
+   "−0",
+   "−1",
+   "The most negative float",
+   "NaN"
+  ],
+  "answer": 0,
+  "explanation": "Exponent 0 and fraction 0 encode zero, and the sign bit makes it −0. IEEE 754 has signed zeros; this is not the 2's complement idea of a most negative value."
+ },
+ {
+  "node_id": "dl-float-bias",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the exponent bias for an IEEE-style format with 8 exponent bits?",
+  "options": [
+   "128",
+   "255",
+   "126",
+   "127"
+  ],
+  "answer": 3,
+  "explanation": "Bias = 2^(k−1) − 1 = 2⁷ − 1 = 127. 128 is the common slip of using 2^(k−1)."
+ },
+ {
+  "node_id": "dl-float-bias",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A normal single-precision number has stored exponent field 10000001. What is its actual exponent?",
+  "options": [
+   "129",
+   "1",
+   "2",
+   "−126"
+  ],
+  "answer": 2,
+  "explanation": "The field is 129 and the bias is 127, so the true exponent is 129 − 127 = 2. Using the field directly (129) or a bias of 128 (giving 1) are the usual mistakes."
+ },
+ {
+  "node_id": "dl-float-normalised",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a normalised IEEE 754 number, the leading 1 of the significand is:",
+  "options": [
+   "stored as the top fraction bit",
+   "implied, not stored",
+   "stored in the sign bit position",
+   "stored as the lowest exponent bit"
+  ],
+  "answer": 1,
+  "explanation": "Normalisation makes the significand 1.f, so the leading 1 is always there and is left out (the hidden bit). Only f is stored, which gains one bit of precision."
+ },
+ {
+  "node_id": "dl-float-normalised",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Single precision stores 23 fraction bits. How many bits of significand precision does a normal number have?",
+  "options": [
+   "23",
+   "24",
+   "22",
+   "32"
+  ],
+  "answer": 1,
+  "explanation": "The hidden leading 1 adds a bit that is not stored, so normal numbers have 24 significant bits. Denormals lose the hidden bit and have fewer."
+ },
+ {
+  "node_id": "dl-float-denormal",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In single precision, what is the value when the exponent field is 0 and the fraction f is non-zero?",
+  "options": [
+   "(−1)^s × 0.f × 2^(−126)",
+   "(−1)^s × 1.f × 2^(−127)",
+   "(−1)^s × 0.f × 2^(−127)",
+   "(−1)^s × 1.f × 2^(−126)"
+  ],
+  "answer": 0,
+  "explanation": "Denormals have no hidden 1 and use the exponent 1 − bias = −126, the same as the smallest normal exponent, so the values continue smoothly down to zero. Using −127 is the classic mistake."
+ },
+ {
+  "node_id": "dl-float-denormal",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about single-precision denormal (subnormal) numbers are true?",
+  "options": [
+   "Their exponent field is all 0s",
+   "They have no hidden leading 1",
+   "Their effective exponent is −127",
+   "They include the largest finite floats"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Denormals have exponent field 0 and significand 0.f with no hidden 1. Their effective exponent is 1 − 127 = −126, not −127, and they are the tiniest non-zero values, not the largest."
+ },
+ {
+  "node_id": "dl-float-special",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In IEEE 754, an exponent field of all 1s with a fraction of 0 represents:",
+  "options": [
+   "NaN",
+   "±0",
+   "The largest finite number",
+   "±infinity"
+  ],
+  "answer": 3,
+  "explanation": "All-1s exponent is reserved: fraction 0 means ±infinity (sign chooses), any non-zero fraction means NaN. The largest finite number has exponent field 11111110 in single precision."
+ },
+ {
+  "node_id": "dl-float-special",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "In single precision the exponent field is 11111111. Which statements are true?",
+  "options": [
+   "Fraction 0 gives ±infinity",
+   "Any non-zero fraction gives NaN",
+   "Fraction 0 gives ±0",
+   "It is the largest normal exponent"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "The all-1s exponent is reserved for infinity (fraction 0) and NaN (fraction non-zero). Zero uses exponent 00000000, and the largest normal exponent field is 11111110 (254)."
+ },
+ {
+  "node_id": "dl-float-encode",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Encoding −6.5 in single precision: what are the sign bit and stored exponent field?",
+  "options": [
+   "Sign 1, exponent 2",
+   "Sign 0, exponent 129",
+   "Sign 1, exponent 129",
+   "Sign 1, exponent 130"
+  ],
+  "answer": 2,
+  "explanation": "6.5 = 110.1₂ = 1.101 × 2². The number is negative so s = 1, and the stored exponent is 2 + 127 = 129."
+ },
+ {
+  "node_id": "dl-float-encode",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is 1.0 in IEEE 754 single precision, in hex?",
+  "options": [
+   "00800000",
+   "3F000000",
+   "3F800000",
+   "40000000"
+  ],
+  "answer": 2,
+  "explanation": "1.0 = 1.0 × 2⁰: sign 0, exponent field 127 = 01111111, fraction 0. Bits 0 01111111 000… = 0011 1111 1000 … = 3F800000. 3F000000 is 0.5 and 40000000 is 2.0."
+ },
+ {
+  "node_id": "dl-float-precision",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the smallest positive integer that single precision cannot represent exactly?",
+  "options": [
+   "2^23 + 1",
+   "2^24 + 1",
+   "2^24",
+   "2^32 + 1"
+  ],
+  "answer": 1,
+  "explanation": "With 24 significant bits (23 stored + hidden 1), every integer up to 2^24 is exact. Above that the gap between floats is 2, so 2^24 + 1 is the first one lost."
+ },
+ {
+  "node_id": "dl-float-precision",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does the gap between adjacent floating-point numbers behave across the range?",
+  "options": [
+   "It doubles each time the exponent grows by 1",
+   "It is the same everywhere",
+   "It halves each time the exponent grows by 1",
+   "It depends only on the sign bit"
+  ],
+  "answer": 0,
+  "explanation": "The gap is 2^(E − p) for exponent E and p fraction bits, so it grows with magnitude. Floating point has constant relative precision, not constant absolute spacing; that is fixed point."
+ },
+ {
+  "node_id": "dl-fixed",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A fixed-point format has 4 fraction bits. Which value can it store exactly (if in range)?",
+  "options": [
+   "2.3",
+   "2.03125",
+   "2.1",
+   "2.3125"
+  ],
+  "answer": 3,
+  "explanation": "Only multiples of 2⁻⁴ = 0.0625 are exact. 0.3125 = 5/16 qualifies. 2.03125 needs 1/32 (5 fraction bits), and 0.3 and 0.1 never terminate in binary."
+ },
+ {
+  "node_id": "dl-fixed",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With the same number of bits, what is the main advantage of floating point over fixed point?",
+  "options": [
+   "Exact storage of decimal fractions like 0.1",
+   "Constant absolute precision across the range",
+   "Simpler, faster addition hardware",
+   "A far wider range with constant relative precision"
+  ],
+  "answer": 3,
+  "explanation": "The exponent lets floats span a huge range while keeping the same number of significant bits. Neither format stores 0.1 exactly, constant absolute precision is a property of fixed point, and float addition needs alignment and normalisation hardware."
+ },
+ {
+  "node_id": "dl-fixed-format",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An unsigned 8-bit fixed-point format has 4 fraction bits. What value does 0011 1000 represent?",
+  "options": [
+   "56",
+   "3.8",
+   "3.5",
+   "7.0"
+  ],
+  "answer": 2,
+  "explanation": "The stored integer is 0x38 = 56, and the value is 56 × 2⁻⁴ = 3.5. Equivalently 0011.1000 = 3 + 0.5."
+ },
+ {
+  "node_id": "dl-fixed-format",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "8-bit 2's complement fixed point, 4 integer bits (including sign) and 4 fraction bits: what is 1111 1000?",
+  "options": [
+   "−7.5",
+   "−0.5",
+   "15.5",
+   "−8"
+  ],
+  "answer": 1,
+  "explanation": "As an 8-bit 2's complement integer 11111000 = −8, so the value is −8 × 2⁻⁴ = −0.5. −7.5 comes from reading it as sign magnitude and 15.5 from reading it as unsigned."
+ },
+ {
+  "node_id": "dl-fixed-resolution",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the resolution (smallest step) of a fixed-point format with 6 fraction bits?",
+  "options": [
+   "2^−6 = 0.015625",
+   "2^−5 = 0.03125",
+   "1/6",
+   "2^6 = 64"
+  ],
+  "answer": 0,
+  "explanation": "The least significant bit has weight 2^−f, so with f = 6 the step is 1/64 = 0.015625. Every stored value is a multiple of it."
+ },
+ {
+  "node_id": "dl-fixed-resolution",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With 8 fraction bits, which of these values CANNOT be stored exactly?",
+  "options": [
+   "0.1",
+   "0.5",
+   "0.375",
+   "0.00390625"
+  ],
+  "answer": 0,
+  "explanation": "Exact values are multiples of 2⁻⁸ = 0.00390625. 0.5 and 0.375 = 3/8 are; 0.00390625 is exactly 2⁻⁸. 0.1 = 1/10 repeats forever in binary, so more fraction bits never fix it."
+ },
+ {
+  "node_id": "dl-fixed-range",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An unsigned fixed-point format has 4 integer bits and 2 fraction bits. What is its largest value?",
+  "options": [
+   "16",
+   "15",
+   "15.5",
+   "15.75"
+  ],
+  "answer": 3,
+  "explanation": "The maximum is 2^i − 2^−f = 16 − 0.25 = 15.75 (1111.11₂). 16 itself would need a fifth integer bit."
+ },
+ {
+  "node_id": "dl-fixed-range",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Signed 2's complement fixed point with 4 integer bits (including sign) and 4 fraction bits: what is the range?",
+  "options": [
+   "−7.9375 to 7.9375",
+   "−8 to 8",
+   "−8 to 7.9375",
+   "−16 to 15.9375"
+  ],
+  "answer": 2,
+  "explanation": "The range is −2^(i−1) to 2^(i−1) − 2^−f = −8 to 8 − 1/16 = 7.9375. Like 2's complement integers it is lopsided; the symmetric range belongs to sign magnitude."
+ },
+ {
+  "node_id": "dl-fixed-vs-float",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Fixed point has constant ___ precision, while floating point has constant ___ precision.",
+  "options": [
+   "relative; absolute",
+   "absolute; relative",
+   "relative; relative",
+   "absolute; absolute"
+  ],
+  "answer": 1,
+  "explanation": "Fixed point spaces values a fixed 2^−f apart everywhere (absolute). Floating point keeps the same number of significant bits at every magnitude (relative), so its gaps grow with size."
+ },
+ {
+  "node_id": "dl-fixed-vs-float",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Compare a 32-bit Q16.16 fixed-point format with 32-bit IEEE single precision. Which statements are true?",
+  "options": [
+   "The float covers a far wider range",
+   "The fixed format has a uniform step size",
+   "The float has a uniform step size",
+   "Only the fixed format stores 0.1 exactly"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Single precision reaches about 3.4 × 10³⁸ while Q16.16 stops near 32768, and Q16.16 has a constant step of 2⁻¹⁶. Float steps grow with the exponent, and neither format stores 0.1 exactly."
+ },
+ {
+  "node_id": "dl-adders",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How does the worst-case delay of an n-bit ripple-carry adder grow with n?",
+  "options": [
+   "It is constant",
+   "Linearly in n",
+   "As log n",
+   "As n²"
+  ],
+  "answer": 1,
+  "explanation": "The carry may have to pass through every full adder in turn, so the delay is proportional to n. Carry look-ahead adders cut this by computing carries in parallel."
+ },
+ {
+  "node_id": "dl-adders",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A 4-bit adder computes 0111 + 0001 = 1000. Which statements are true?",
+  "options": [
+   "As unsigned numbers, 7 + 1 = 8 is correct",
+   "As 2's complement, signed overflow occurred",
+   "There is a carry out of bit 3",
+   "As 2's complement, the result is +8"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Unsigned 1000 = 8 is right. In 2's complement two positives gave a negative pattern (−8), which is overflow. No carry leaves bit 3, and +8 cannot exist in 4-bit 2's complement."
+ },
+ {
+  "node_id": "dl-adders-add",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is 1011 + 0110 in binary?",
+  "options": [
+   "10001",
+   "10101",
+   "1101",
+   "11001"
+  ],
+  "answer": 0,
+  "explanation": "11 + 6 = 17 = 10001. Bit by bit: 1+0 = 1, 1+1 = 0 carry 1, 0+1+1 = 0 carry 1, 1+0+1 = 0 carry 1, giving 1 0001."
+ },
+ {
+  "node_id": "dl-adders-add",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A full adder gets inputs 1, 1 and carry-in 1. What are its sum and carry-out?",
+  "options": [
+   "Sum 0, carry 1",
+   "Sum 1, carry 0",
+   "Sum 0, carry 0",
+   "Sum 1, carry 1"
+  ],
+  "answer": 3,
+  "explanation": "1 + 1 + 1 = 3 = 11₂, so sum 1 and carry 1. Sum 0 with carry 1 is the result for only two 1s."
+ },
+ {
+  "node_id": "dl-adders-subtract",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An adder-subtractor computes A − B as:",
+  "options": [
+   "A + B' with carry-in 0",
+   "A' + B with carry-in 1",
+   "A + B' with carry-in 1",
+   "A + B with carry-in 1"
+  ],
+  "answer": 2,
+  "explanation": "A − B = A + (2's complement of B) = A + B' + 1. The inverted B plus a carry-in of 1 forms the 2's complement without an extra adder. Carry-in 0 would give the 1's complement."
+ },
+ {
+  "node_id": "dl-adders-subtract",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Using 4-bit 2's complement, what is 0101 − 0111?",
+  "options": [
+   "0010",
+   "1101",
+   "1110",
+   "1010"
+  ],
+  "answer": 2,
+  "explanation": "5 − 7 = −2, which is 1110. Computing 0101 + 1000 + 1 gives 1110. Forgetting the +1 gives 1101, which is −2 only in 1's complement."
+ },
+ {
+  "node_id": "dl-adders-overflow",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In 2's complement addition, signed overflow occurs exactly when:",
+  "options": [
+   "The carry out of the sign bit is 1",
+   "The carry into the sign bit differs from the carry out of it",
+   "The carry into the sign bit is 1",
+   "Both carries are 0"
+  ],
+  "answer": 1,
+  "explanation": "Overflow = C_in(sign) ⊕ C_out(sign). A carry out alone is normal in 2's complement, e.g. −1 + 1 = 0 produces a carry out with no overflow."
+ },
+ {
+  "node_id": "dl-adders-overflow",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these 8-bit 2's complement additions overflow?",
+  "options": [
+   "100 + 50",
+   "−100 + (−50)",
+   "100 + (−50)",
+   "−100 + 50"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "The range is −128 to 127. 150 and −150 are outside it, so the same-sign sums overflow. Adding numbers of opposite signs can never overflow, since the result lies between the operands."
+ },
+ {
+  "node_id": "dl-adders-carry",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For an unsigned 8-bit addition, a carry out of the top bit means:",
+  "options": [
+   "The true sum exceeds 255",
+   "The result is negative",
+   "Signed overflow occurred",
+   "The true sum is exactly 256"
+  ],
+  "answer": 0,
+  "explanation": "For unsigned numbers the carry out is the overflow indicator: the true sum did not fit in 0 to 255. Signs and signed overflow are a 2's complement matter and are judged differently."
+ },
+ {
+  "node_id": "dl-adders-carry",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Unsigned A − B is computed on n bits as A + B' + 1. What does a carry-out of 0 mean?",
+  "options": [
+   "A ≥ B",
+   "Signed overflow occurred",
+   "The result is zero",
+   "A < B, so a borrow occurred"
+  ],
+  "answer": 3,
+  "explanation": "A + (2^n − B) carries out exactly when A ≥ B. No carry means A < B: the subtraction needed a borrow. E.g. 3 − 5 on 4 bits: 0011 + 1010 + 1 = 1110 with no carry."
+ },
+ {
+  "node_id": "dl-adders-multiply",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many bits are needed to hold the product of two unsigned 8-bit numbers in all cases?",
+  "options": [
+   "8",
+   "9",
+   "15",
+   "16"
+  ],
+  "answer": 3,
+  "explanation": "An n × n unsigned product needs 2n bits: the largest is 255 × 255 = 65025, which needs 16 bits."
+ },
+ {
+  "node_id": "dl-adders-multiply",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Does 255 × 255 fit in a 16-bit unsigned result?",
+  "options": [
+   "No: it needs 17 bits",
+   "No: it needs 18 bits",
+   "Yes: 65025 ≤ 65535",
+   "Only as a signed product"
+  ],
+  "answer": 2,
+  "explanation": "(2^8 − 1)² = 2^16 − 2^9 + 1 = 65025, which is below 2^16 − 1 = 65535. That is why 2n bits always suffice."
+ },
+ {
+  "node_id": "dl-adders-shifts",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A logical left shift of an unsigned number x by 3 places (with no bits lost) gives:",
+  "options": [
+   "3x",
+   "8x",
+   "x/8",
+   "x + 3"
+  ],
+  "answer": 1,
+  "explanation": "Each left shift multiplies by 2, so three shifts multiply by 2³ = 8."
+ },
+ {
+  "node_id": "dl-adders-shifts",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Arithmetic right shift by 1 of the 8-bit 2's complement value −7 (11111001) gives:",
+  "options": [
+   "−4",
+   "−3",
+   "124",
+   "−8"
+  ],
+  "answer": 0,
+  "explanation": "Copying the sign bit gives 11111100 = −4. Arithmetic shift rounds toward −∞, so −7/2 = −3.5 becomes −4, not −3. A logical shift would give 01111100 = 124."
+ },
+ {
+  "node_id": "dl-booth",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Booth's algorithm is designed to multiply:",
+  "options": [
+   "Signed 2's complement numbers",
+   "Unsigned numbers only",
+   "BCD numbers",
+   "Sign-magnitude numbers only"
+  ],
+  "answer": 0,
+  "explanation": "Booth's algorithm treats both operands as 2's complement and handles negative multipliers directly, with no sign correction step."
+ },
+ {
+  "node_id": "dl-booth",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With Booth's algorithm (Q₋₁ = 0), how many additions or subtractions does the 8-bit multiplier 11111111 (−1) need?",
+  "options": [
+   "8",
+   "0",
+   "2",
+   "1"
+  ],
+  "answer": 3,
+  "explanation": "Only the lowest pair (1, 0) triggers a subtraction; every other pair is (1, 1) and just shifts. A run of 1s costs one operation at each end, and this run has no upper end inside the word."
+ },
+ {
+  "node_id": "dl-booth-pairs",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In Booth's algorithm, the bit pair (Q₀, Q₋₁) = (0, 1) means:",
+  "options": [
+   "Subtract the multiplicand",
+   "Only shift",
+   "Add the multiplicand",
+   "Subtract twice the multiplicand"
+  ],
+  "answer": 2,
+  "explanation": "01 marks the end of a run of 1s, so the multiplicand is added. 10 marks the start of a run and subtracts; 00 and 11 just shift."
+ },
+ {
+  "node_id": "dl-booth-pairs",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "After the add/subtract step of each Booth cycle, the combined accumulator and multiplier are shifted:",
+  "options": [
+   "Logical right by 1",
+   "Arithmetic right by 1",
+   "Left by 1",
+   "Only when the pair is 00"
+  ],
+  "answer": 1,
+  "explanation": "An arithmetic right shift keeps the sign of the partial product, which is required since the partial product may be negative. A logical shift would corrupt negative values. The shift happens every cycle."
+ },
+ {
+  "node_id": "dl-booth-recoding",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the Booth recoding of the 4-bit multiplier 0111 (with Q₋₁ = 0), from bit 3 down to bit 0?",
+  "options": [
+   "0 +1 +1 +1",
+   "+1 0 0 −1",
+   "+1 0 −1 0",
+   "−1 0 0 +1"
+  ],
+  "answer": 1,
+  "explanation": "Pairs from the right: (1,0) → −1, (1,1) → 0, (1,1) → 0, (0,1) → +1. So +1 0 0 −1 = 8 − 1 = 7."
+ },
+ {
+  "node_id": "dl-booth-recoding",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Booth recoding turns the multiplier 00111100 (a run of 1s in bits 2 to 5) into:",
+  "options": [
+   "2^6 − 2^2",
+   "2^5 − 2^2",
+   "2^6 − 2^3",
+   "2^5 + 2^2"
+  ],
+  "answer": 0,
+  "explanation": "A run of 1s from bit i to bit j equals 2^(j+1) − 2^i: here 2^6 − 2^2 = 64 − 4 = 60, matching 00111100 = 60. Using 2^j instead of 2^(j+1) is the usual off-by-one."
+ },
+ {
+  "node_id": "dl-booth-ops-count",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many additions plus subtractions does Booth's algorithm perform for the 4-bit multiplier 0110 (with Q₋₁ = 0)?",
+  "answer": 2,
+  "explanation": "Pairs from the right: (0,0) shift, (1,0) subtract, (1,1) shift, (0,1) add. That is 2 operations, one at each end of the run of 1s."
+ },
+ {
+  "node_id": "dl-booth-ops-count",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many additions plus subtractions does Booth's algorithm need for the 8-bit multiplier 00110011 (with Q₋₁ = 0)?",
+  "options": [
+   "3",
+   "2",
+   "8",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "Count transitions in 00110011 followed by the appended 0: 0011 0011 0 changes value 4 times, so 4 operations. Forgetting the appended Q₋₁ = 0 misses the subtraction at bit 0 and gives 3."
+ },
+ {
+  "node_id": "dl-booth-worst",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which 8-bit multiplier makes Booth's algorithm perform the most additions and subtractions?",
+  "options": [
+   "11111111",
+   "00001111",
+   "01010101",
+   "10000000"
+  ],
+  "answer": 2,
+  "explanation": "With Q₋₁ = 0 appended, 01010101 0 changes value at every one of the 8 pairs, so every cycle adds or subtracts. 11111111 needs 1, 00001111 needs 2 and 10000000 needs 1."
+ },
+ {
+  "node_id": "dl-booth-worst",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For the 4-bit multiplier 0101, how many add/subtract steps does Booth need, compared with the adds of plain shift-and-add?",
+  "options": [
+   "Booth 2, plain 2",
+   "Booth 2, plain 4",
+   "Booth 4, plain 2",
+   "Booth 1, plain 2"
+  ],
+  "answer": 2,
+  "explanation": "With Q₋₁ = 0, the pairs are 10, 01, 10, 01: an operation every step, so 4. Plain shift-and-add adds once per 1 bit, so 2. Alternating bits make Booth worse, not better."
+ },
+ {
+  "node_id": "dl-booth-array-mult",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many AND gates does a 4 × 4 array multiplier use to form its partial-product bits?",
+  "options": [
+   "8",
+   "16",
+   "12",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "Every multiplier bit is ANDed with every multiplicand bit, so n² = 16 AND gates."
+ },
+ {
+  "node_id": "dl-booth-array-mult",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4 × 4 array multiplier uses n(n − 2) full adders plus n half adders. How many adder cells is that in total?",
+  "options": [
+   "12",
+   "16",
+   "8",
+   "20"
+  ],
+  "answer": 0,
+  "explanation": "n(n − 2) + n = 4·2 + 4 = 12 adder cells, i.e. n(n − 1). The 16 is the AND-gate count (n²), a common mix-up."
+ },
+ {
+  "node_id": "dl-boolean",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which expression equals 1 for every value of x?",
+  "options": [
+   "x · x'",
+   "x ⊕ x",
+   "(x + x)'",
+   "x + x'"
+  ],
+  "answer": 3,
+  "explanation": "x + x' = 1 by the complement law. x · x' = 0, x ⊕ x = 0, and (x + x)' = x'."
+ },
+ {
+  "node_id": "dl-boolean",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In Boolean algebra, if x + y = x + z, must y = z?",
+  "options": [
+   "Yes: cancel x from both sides",
+   "Yes: by the absorption law",
+   "Yes: by De Morgan's law",
+   "No: x = 1, y = 0, z = 1 is a counterexample"
+  ],
+  "answer": 3,
+  "explanation": "There is no subtraction in Boolean algebra, so x cannot be cancelled. With x = 1 both sides are 1 whatever y and z are."
+ },
+ {
+  "node_id": "dl-xor",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does a ⊕ b ⊕ a simplify to?",
+  "options": [
+   "a",
+   "0",
+   "b",
+   "a ⊕ b"
+  ],
+  "answer": 2,
+  "explanation": "XOR is commutative and associative, so a ⊕ a ⊕ b = 0 ⊕ b = b."
+ },
+ {
+  "node_id": "dl-xor",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these expressions are equal to a ⊕ b?",
+  "options": [
+   "a' ⊕ b'",
+   "(a ⊕ b')'",
+   "a ⊙ b",
+   "a' ⊕ b"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Each complemented input complements the XOR. Two complements cancel, so a' ⊕ b' = a ⊕ b, and (a ⊕ b')' = ((a ⊕ b)')' = a ⊕ b. a ⊙ b and a' ⊕ b are both (a ⊕ b)'."
+ },
+ {
+  "node_id": "dl-xor-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When is the XNOR a ⊙ b equal to 1?",
+  "options": [
+   "When a ≠ b",
+   "When a = b",
+   "Only when a = b = 1",
+   "When at least one input is 1"
+  ],
+  "answer": 1,
+  "explanation": "a ⊙ b = ab + a'b' is the equality function: 1 when both inputs are 0 or both are 1. XOR is 1 when they differ."
+ },
+ {
+  "node_id": "dl-xor-def",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which expressions equal a ⊕ b?",
+  "options": [
+   "a'b + ab'",
+   "(a + b)(a' + b')",
+   "(a + b)(ab)'",
+   "ab + a'b'"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "(a + b)(a' + b') expands to ab' + a'b, and (ab)' = a' + b', so the third is the same expression. ab + a'b' is XNOR, the complement."
+ },
+ {
+  "node_id": "dl-xor-props",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a single bit a, what is a ⊕ 1?",
+  "options": [
+   "a'",
+   "a",
+   "1",
+   "0"
+  ],
+  "answer": 0,
+  "explanation": "XOR with 1 inverts the other input: 0 ⊕ 1 = 1 and 1 ⊕ 1 = 0, so a ⊕ 1 = a'. XOR with 0 leaves it unchanged."
+ },
+ {
+  "node_id": "dl-xor-props",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which identity holds for all a, b, c?",
+  "options": [
+   "a(b ⊕ c) = ab ⊕ ac",
+   "a ⊕ bc = (a ⊕ b)(a ⊕ c)",
+   "a + (b ⊕ c) = (a + b) ⊕ (a + c)",
+   "a ⊕ (b + c) = (a ⊕ b) + (a ⊕ c)"
+  ],
+  "answer": 0,
+  "explanation": "AND distributes over XOR (as multiplication over addition mod 2). The others fail: e.g. a = 1, b = 1, c = 0 breaks the second and fourth, and a = 1 makes the third 1 = 0."
+ },
+ {
+  "node_id": "dl-xor-parity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Using even parity, which bit is appended to the data 1011001?",
+  "options": [
+   "1, as there are four 1s",
+   "1, as there are three 1s",
+   "0, as there are three 1s",
+   "0, as there are already four 1s"
+  ],
+  "answer": 3,
+  "explanation": "1011001 has four 1s, already even, so the even-parity bit (the XOR of all data bits) is 0."
+ },
+ {
+  "node_id": "dl-xor-parity",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "A single even-parity bit is added to a word. Which errors will the check detect?",
+  "options": [
+   "1 bit flipped",
+   "3 bits flipped",
+   "2 bits flipped",
+   "4 bits flipped"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "The parity check is the XOR of all bits, which changes only if an odd number of bits flip. Any even number of flips restores the parity and goes unnoticed."
+ },
+ {
+  "node_id": "dl-xor-complement",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a' ⊕ b equal to?",
+  "options": [
+   "a ⊕ b",
+   "a' ⊕ b'",
+   "(a ⊕ b)'",
+   "a + b"
+  ],
+  "answer": 2,
+  "explanation": "Complementing one input of an XOR complements its output, so a' ⊕ b = (a ⊕ b)', which is XNOR. a' ⊕ b' equals a ⊕ b, since two complements cancel."
+ },
+ {
+  "node_id": "dl-xor-complement",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is a' ⊕ b' ⊕ c' equal to?",
+  "options": [
+   "a ⊕ b ⊕ c",
+   "(a ⊕ b ⊕ c)'",
+   "a' ⊕ b ⊕ c'",
+   "abc"
+  ],
+  "answer": 1,
+  "explanation": "Each complemented input flips the output once. Three flips equal one flip, so the result is (a ⊕ b ⊕ c)'. The 'two complements cancel' rule applies only to an even number."
+ },
+ {
+  "node_id": "dl-xor-xor-xnor",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For three variables, what does the chained XNOR a ⊙ b ⊙ c equal?",
+  "options": [
+   "(a ⊕ b ⊕ c)'",
+   "a ⊕ b ⊕ c",
+   "abc + a'b'c'",
+   "a'b'c'"
+  ],
+  "answer": 1,
+  "explanation": "a ⊙ b = (a ⊕ b)'; XNOR with c complements again: ((a ⊕ b)' ⊕ c)' = a ⊕ b ⊕ c. With an odd number of variables the two complements cancel."
+ },
+ {
+  "node_id": "dl-xor-xor-xnor",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "For four variables, what does the chained XNOR a ⊙ b ⊙ c ⊙ d equal?",
+  "options": [
+   "(a ⊕ b ⊕ c ⊕ d)'",
+   "a ⊕ b ⊕ c ⊕ d",
+   "1 only when all four inputs are equal",
+   "abcd + a'b'c'd'"
+  ],
+  "answer": 0,
+  "explanation": "The three-variable chain equals a ⊕ b ⊕ c, and one more XNOR complements it. For an even number of variables XNOR is the complement of XOR. It is 1 for any even number of 1s, e.g. 1100, not only when all are equal."
+ },
+ {
+  "node_id": "dl-canonical",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For f(a, b, c) = Σm(1, 3, 5), what is the product-of-maxterms form?",
+  "options": [
+   "ΠM(1, 3, 5)",
+   "ΠM(2, 4, 6)",
+   "ΠM(0, 2, 4, 6)",
+   "ΠM(0, 2, 4, 6, 7)"
+  ],
+  "answer": 3,
+  "explanation": "The maxterms are the rows where f is 0, i.e. the row numbers 0-7 missing from the minterm list: 0, 2, 4, 6, 7."
+ },
+ {
+  "node_id": "dl-canonical",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about canonical forms is true?",
+  "options": [
+   "The canonical SOP depends on how the K-map is grouped",
+   "Both the canonical and the minimal SOP are always unique",
+   "The canonical SOP is unique; a minimal SOP may not be",
+   "The canonical SOP changes if a different but equal expression is used"
+  ],
+  "answer": 2,
+  "explanation": "The canonical SOP lists exactly the 1-rows, so each function has one. Minimal SOPs can tie, e.g. functions with cyclic prime implicant covers have several equally small forms."
+ },
+ {
+  "node_id": "dl-canonical-minterm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With variable order (a, b, c), a being the MSB, which product is minterm m5?",
+  "options": [
+   "a'bc'",
+   "a' + b + c'",
+   "ab'c",
+   "a'b'c"
+  ],
+  "answer": 2,
+  "explanation": "5 = 101, so a = 1, b = 0, c = 1: the minterm is ab'c, true only on that row. a' + b + c' is maxterm M5."
+ },
+ {
+  "node_id": "dl-canonical-minterm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With variable order (a, b, c), a being the MSB, which minterm is a'bc?",
+  "options": [
+   "m6",
+   "m3",
+   "m4",
+   "m5"
+  ],
+  "answer": 1,
+  "explanation": "a'bc is 1 on a = 0, b = 1, c = 1, the row 011 = 3, so m3. Reading the bits with c as the MSB gives 110 = 6. m5 would need a = 1."
+ },
+ {
+  "node_id": "dl-canonical-maxterm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With variable order (a, b, c), a being the MSB, which sum is maxterm M5?",
+  "options": [
+   "a' + b + c'",
+   "a + b' + c",
+   "ab'c",
+   "a' + b' + c'"
+  ],
+  "answer": 0,
+  "explanation": "M5 must be 0 only on row 101 (a = 1, b = 0, c = 1), so each literal must be 0 there: a' + b + c'. It equals (m5)' = (ab'c)'."
+ },
+ {
+  "node_id": "dl-canonical-maxterm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How is maxterm M_i related to minterm m_i?",
+  "options": [
+   "M_i = m_(7−i) for 3 variables",
+   "M_i is the dual of m_i with the same literals",
+   "M_i = m_i",
+   "M_i = (m_i)'"
+  ],
+  "answer": 3,
+  "explanation": "M_i is 0 exactly on row i, where m_i is 1, so they are complements. Just swapping AND for OR keeps the wrong literals: the dual of ab'c is a + b' + c, which is not M5 = a' + b + c'."
+ },
+ {
+  "node_id": "dl-canonical-conversion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For f(a, b, c) = ΠM(0, 3, 5), what is the sum-of-minterms form?",
+  "options": [
+   "Σm(0, 3, 5)",
+   "Σm(2, 4, 6)",
+   "Σm(1, 2, 4, 6)",
+   "Σm(1, 2, 4, 6, 7)"
+  ],
+  "answer": 3,
+  "explanation": "f is 0 on rows 0, 3 and 5, so it is 1 on every other row of 0-7: 1, 2, 4, 6, 7."
+ },
+ {
+  "node_id": "dl-canonical-conversion",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f(a, b, c) = Σm(0, 1, 2). What is f' as a sum of minterms?",
+  "options": [
+   "Σm(5, 6, 7)",
+   "ΠM(3, 4, 5, 6, 7)",
+   "Σm(3, 4, 5, 6, 7)",
+   "Σm(0, 1, 2)"
+  ],
+  "answer": 2,
+  "explanation": "f' is 1 exactly where f is 0: rows 3-7. Σm(5, 6, 7) comes from wrongly mapping each i to 7 − i; ΠM(3, 4, 5, 6, 7) is f itself."
+ },
+ {
+  "node_id": "dl-canonical-dual",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the dual of x + yz?",
+  "options": [
+   "x'(y' + z')",
+   "x(y + z)",
+   "x' + y'z'",
+   "xy + z"
+  ],
+  "answer": 1,
+  "explanation": "The dual swaps AND with OR (and 0 with 1) but keeps every literal as it is: x + yz becomes x · (y + z)."
+ },
+ {
+  "node_id": "dl-canonical-dual",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does the dual of an expression differ from its complement?",
+  "options": [
+   "The dual keeps literals; the complement also inverts them",
+   "They are always the same function",
+   "The dual inverts literals; the complement does not",
+   "The dual swaps only 0 and 1"
+  ],
+  "answer": 0,
+  "explanation": "Both swap AND with OR, but the complement (De Morgan) also inverts every literal. E.g. for x + y: dual xy, complement x'y'."
+ },
+ {
+  "node_id": "dl-canonical-self-dual",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many self-dual Boolean functions of 3 variables are there?",
+  "options": [
+   "16",
+   "256",
+   "8",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "A self-dual function is fixed by its values on half of the 2³ rows (the other half are forced), so there are 2^(2^(n−1)) = 2⁴ = 16."
+ },
+ {
+  "node_id": "dl-canonical-self-dual",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these functions are self-dual?",
+  "options": [
+   "ab + bc + ca",
+   "a ⊕ b ⊕ c",
+   "a + b",
+   "a ⊕ b"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Majority's dual (a + b)(b + c)(c + a) equals itself. For a ⊕ b ⊕ c, complementing all three inputs complements the output, so f(x')' = f(x). The dual of a + b is ab, and a' ⊕ b' = a ⊕ b, so a ⊕ b fails."
+ },
+ {
+  "node_id": "dl-canonical-count",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many distinct Boolean functions of 3 variables are there?",
+  "answer": 256,
+  "explanation": "A truth table has 2³ = 8 rows, each of which can be 0 or 1, giving 2⁸ = 256 functions."
+ },
+ {
+  "node_id": "dl-canonical-count",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many 2-variable Boolean functions f(a, b) satisfy f(0, 0) = 0?",
+  "options": [
+   "16",
+   "4",
+   "2",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": "There are 4 rows; fixing one leaves 3 free rows, so 2³ = 8 functions. 16 counts all 2-variable functions and 4 counts rows."
+ },
+ {
+  "node_id": "dl-kmap",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a 4-variable K-map, a group of 4 adjacent cells gives a product term with how many literals?",
+  "options": [
+   "4",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 2,
+  "explanation": "A group of 2^k cells eliminates k variables. 4 = 2², so 2 of the 4 variables remain."
+ },
+ {
+  "node_id": "dl-kmap",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Can a K-map group contain 6 cells?",
+  "options": [
+   "Yes, if all 6 cells are adjacent",
+   "No: group sizes must be powers of 2",
+   "Yes, but only in a 4-variable map",
+   "Yes, if don't-cares are included"
+  ],
+  "answer": 1,
+  "explanation": "A group must be a 2^k rectangle so that k variables drop out completely. 6 cells cannot form one product term; cover them with overlapping groups of 4 and 2 or 4 and 4."
+ },
+ {
+  "node_id": "dl-kmap-layout",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In what order are the columns of a K-map labelled for two variables?",
+  "options": [
+   "00, 01, 10, 11",
+   "00, 01, 11, 10",
+   "00, 10, 01, 11",
+   "01, 00, 10, 11"
+  ],
+  "answer": 1,
+  "explanation": "Gray order makes neighbouring columns differ in exactly one variable, including the wrap from 10 back to 00. Plain binary order puts 01 next to 10, which differ in two bits."
+ },
+ {
+  "node_id": "dl-kmap-layout",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "With variable order (a, b, c, d), which pairs of cells are adjacent in a 4-variable K-map?",
+  "options": [
+   "m0 and m2",
+   "m0 and m8",
+   "m1 and m2",
+   "m5 and m10"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Cells are adjacent when their indices differ in exactly one bit, wrapping at the edges. 0000/0010 and 0000/1000 differ in one bit. 0001/0010 differ in two bits and 0101/1010 in all four."
+ },
+ {
+  "node_id": "dl-kmap-groups",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a 4-variable K-map, a group of 8 cells eliminates how many variables?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "8"
+  ],
+  "answer": 0,
+  "explanation": "A group of 2^k cells eliminates k variables; 8 = 2³, so 3 are eliminated and the term has a single literal."
+ },
+ {
+  "node_id": "dl-kmap-groups",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With variable order (a, b, c, d), what is the minimal SOP of f = Σm(0, 2, 8, 10)?",
+  "options": [
+   "a'd'",
+   "b'c'",
+   "a'b'c'd' + ab'cd'",
+   "b'd'"
+  ],
+  "answer": 3,
+  "explanation": "The four corner cells are adjacent through the wrap-around and form one group. In 0000, 0010, 1000, 1010 only b = 0 and d = 0 stay fixed, giving b'd'."
+ },
+ {
+  "node_id": "dl-kmap-pi",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A prime implicant is an implicant that:",
+  "options": [
+   "Covers exactly one minterm",
+   "Must appear in every minimal cover",
+   "Cannot be enlarged into a bigger implicant",
+   "Contains at least one don't-care"
+  ],
+  "answer": 2,
+  "explanation": "A prime implicant is a maximal group: removing any literal (doubling the group) would cover a 0. Being required in every minimal cover is the definition of an essential prime implicant."
+ },
+ {
+  "node_id": "dl-kmap-pi",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What are all the prime implicants of f(a, b, c) = Σm(0, 1, 2, 3, 7)?",
+  "options": [
+   "a', bc and a'b",
+   "a'b', a'b and bc",
+   "a' and bc",
+   "a' only"
+  ],
+  "answer": 2,
+  "explanation": "m0-m3 form the 4-cell group a', and m7 pairs only with m3 to give bc. a'b and a'b' are implicants but not prime, since they lie inside a'."
+ },
+ {
+  "node_id": "dl-kmap-epi",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An essential prime implicant is a prime implicant that:",
+  "options": [
+   "Is the largest group in the map",
+   "Is the only one covering some minterm",
+   "Covers at least one don't-care",
+   "Covers every minterm of the function"
+  ],
+  "answer": 1,
+  "explanation": "If some 1 is covered by just one prime implicant, every cover must use it, so it is essential. Size has nothing to do with it."
+ },
+ {
+  "node_id": "dl-kmap-epi",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f(a, b, c) = Σm(0, 1, 2, 5, 6, 7) has six prime implicants, each a pair of cells. How many are essential?",
+  "options": [
+   "0",
+   "2",
+   "3",
+   "6"
+  ],
+  "answer": 0,
+  "explanation": "Each minterm lies in two pairs (e.g. m0 in a'b' and a'c'), so no prime implicant is the sole cover of any 1: none are essential. This is a cyclic cover; a minimal SOP still needs 3 terms."
+ },
+ {
+  "node_id": "dl-kmap-dont-care",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which statements about don't-care cells in a K-map are true?",
+  "options": [
+   "They may be treated as 1s to enlarge a group",
+   "They need not be covered",
+   "Every don't-care must be covered by some group",
+   "All don't-cares must be given the same value"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Each don't-care is chosen freely: include it when it makes a group bigger, ignore it otherwise. They never have to be covered, and each one can be decided independently."
+ },
+ {
+  "node_id": "dl-kmap-dont-care",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f(a, b) = Σm(1) + d(3). What is its minimal SOP?",
+  "options": [
+   "a'b",
+   "a'b + ab",
+   "a + b",
+   "b"
+  ],
+  "answer": 3,
+  "explanation": "m1 = a'b and the don't-care m3 = ab are adjacent; using the don't-care as 1 gives the group b. Leaving it out keeps the larger term a'b."
+ },
+ {
+  "node_id": "dl-kmap-pos",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a 3-variable K-map, the 0s at cells with a = 1, b = 0 (both c values) are grouped. Which sum term does this give?",
+  "options": [
+   "a + b'",
+   "ab'",
+   "a'b",
+   "a' + b"
+  ],
+  "answer": 3,
+  "explanation": "A group of 0s gives a sum term that is 0 on those cells: each fixed variable appears complemented if it is 1 there. a = 1, b = 0 gives a' + b."
+ },
+ {
+  "node_id": "dl-kmap-pos",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f(a, b, c) is 0 only at m6 and m7. What is its minimal POS?",
+  "options": [
+   "a + b",
+   "ab",
+   "a' + b'",
+   "a'b'"
+  ],
+  "answer": 2,
+  "explanation": "m6 and m7 share a = 1, b = 1. The sum term that is 0 there complements the 1s: a' + b'. Writing the variables uncomplemented, as in SOP, gives a + b, which is wrong."
+ },
+ {
+  "node_id": "dl-kmap-qm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the Quine-McCluskey method, two terms are combined when they:",
+  "options": [
+   "Have the same number of 1s",
+   "Differ in exactly one bit position",
+   "Differ in at least one bit",
+   "Have consecutive minterm numbers"
+  ],
+  "answer": 1,
+  "explanation": "Terms differing in one bit merge, that bit becoming a dash (xy + xy' = x). Grouping by the count of 1s only narrows which pairs to compare."
+ },
+ {
+  "node_id": "dl-kmap-qm",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In Quine-McCluskey, can minterms 3 (011) and 4 (100) be combined?",
+  "options": [
+   "No: they differ in three bit positions",
+   "Yes: they are consecutive minterms",
+   "Yes: their 1-counts differ by one",
+   "Yes: the result is a two-literal term"
+  ],
+  "answer": 0,
+  "explanation": "Only terms differing in a single bit combine. 011 and 100 differ in all three bits. Being consecutive numbers or in neighbouring 1-count groups is not enough."
+ },
+ {
+  "node_id": "dl-forms",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A minimal product-of-sums expression is read from a K-map by grouping:",
+  "options": [
+   "The 0s of the function",
+   "The 1s of the function",
+   "Only the don't-cares",
+   "Only the essential 1s"
+  ],
+  "answer": 0,
+  "explanation": "Grouping the 0s gives f' in SOP form; De Morgan turns that into a product of sum terms for f. Grouping the 1s gives the SOP."
+ },
+ {
+  "node_id": "dl-forms",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Comparing a function's minimal SOP and minimal POS, which statement is true?",
+  "options": [
+   "The SOP always has fewer literals",
+   "The POS always has fewer literals",
+   "Their literal counts are always equal",
+   "They can have different literal counts"
+  ],
+  "answer": 3,
+  "explanation": "Neither form always wins. f = (a + b)(a + c) needs 4 literals as POS but only 3 as the SOP a + bc; other functions go the other way."
+ },
+ {
+  "node_id": "dl-forms-sop",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which expression is in sum-of-products form?",
+  "options": [
+   "(a + b)c",
+   "(a + b)(a' + c)",
+   "ab + a'c",
+   "(ab)' + c"
+  ],
+  "answer": 2,
+  "explanation": "SOP is an OR of AND terms of literals. (a + b)c and (a + b)(a' + c) are products of sums, and (ab)' complements a product, which is not a literal."
+ },
+ {
+  "node_id": "dl-forms-sop",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An AND-OR circuit for f = ab + c' is converted to NAND-NAND. What must feed the output NAND for the single-literal term c'?",
+  "options": [
+   "c', unchanged",
+   "c, the inverted literal",
+   "nothing; the term is dropped",
+   "c' through two NAND gates"
+  ],
+  "answer": 1,
+  "explanation": "The output NAND inverts each input (it acts as OR with inverted inputs). Product terms come from first-level NANDs, already inverted, but a lone literal must be fed complemented: c for the term c'."
+ },
+ {
+  "node_id": "dl-forms-pos",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which of these expressions are in product-of-sums form?",
+  "options": [
+   "(a + b)(a' + c)",
+   "a(b + c')",
+   "ab + c",
+   "a(b + cd)"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "POS is an AND of OR terms of literals; a lone literal such as a counts as a one-literal sum. ab + c is an SOP, and in a(b + cd) the factor b + cd contains a product."
+ },
+ {
+  "node_id": "dl-forms-pos",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A two-level OR-AND (POS) circuit can be implemented directly as:",
+  "options": [
+   "NAND-NAND",
+   "NOR-NOR",
+   "NOR-NAND",
+   "AND-NOR"
+  ],
+  "answer": 1,
+  "explanation": "Replacing OR-AND with NOR-NOR keeps the function: the second-level NOR with inverted inputs acts as AND. NAND-NAND is the direct match for AND-OR (SOP)."
+ },
+ {
+  "node_id": "dl-forms-nand",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the minimum number of 2-input NAND gates needed to build a 2-input OR?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "a + b = (a'b')' : two NANDs used as inverters make a' and b', and a third NAND combines them."
+ },
+ {
+  "node_id": "dl-forms-nand",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the minimum number of 2-input NAND gates needed to build a 2-input XOR?",
+  "options": [
+   "5",
+   "3",
+   "6",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "Let g = (ab)'. Then a ⊕ b = ((a g)' (b g)')' uses 4 NANDs by sharing g. Building a'b + ab' term by term with inverters takes 5, the usual over-count."
+ },
+ {
+  "node_id": "dl-forms-nor",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the minimum number of 2-input NOR gates needed to build a 2-input AND?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "ab = (a' + b')' : two NORs used as inverters make a' and b', and a third NOR combines them."
+ },
+ {
+  "node_id": "dl-forms-nor",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the minimum number of 2-input NOR gates needed to build a 2-input XOR?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "The 4-NOR circuit (the dual of the 4-NAND XOR) produces XNOR, not XOR. One more NOR as an inverter is needed, giving 5."
+ },
+ {
+  "node_id": "dl-forms-min-gates",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "f = xy + xy' simplifies to x. How many gates does it need?",
+  "options": [
+   "1 OR gate",
+   "None: f is just the wire x",
+   "2 AND gates",
+   "1 AND and 1 OR gate"
+  ],
+  "answer": 1,
+  "explanation": "xy + xy' = x(y + y') = x. A single uncomplemented literal is the input itself, so no gate is needed."
+ },
+ {
+  "node_id": "dl-forms-min-gates",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "With AND and OR gates of any fan-in, what is the minimum gate count for f = ab + ab' + a'b?",
+  "options": [
+   "1 OR gate",
+   "3 AND gates and 1 OR gate",
+   "2 AND gates and 1 OR gate",
+   "1 AND gate"
+  ],
+  "answer": 0,
+  "explanation": "ab + ab' = a, and a + a'b = a + b, so f = a + b needs only one OR gate. Counting the unsimplified terms gives 4 gates."
+ },
+ {
+  "node_id": "dl-forms-literals",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many literals does the expression ab'c + a'd contain?",
+  "answer": 5,
+  "explanation": "Count every occurrence of a variable, complemented or not: a, b', c in the first term and a', d in the second, 5 in all."
+ },
+ {
+  "node_id": "dl-forms-literals",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "f = (a + b)(a + c) has 4 literals as a POS. How many does its minimal SOP have?",
+  "options": [
+   "4",
+   "5",
+   "2",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "(a + b)(a + c) = a + bc by the distributive law, which has 3 literals. Multiplying out to aa + ac + ab + bc without simplifying overstates it."
+ },
+ {
+  "node_id": "dl-complete",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which set of gates is functionally complete?",
+  "options": [
+   "{AND, OR}",
+   "{XOR, XNOR}",
+   "{OR}",
+   "{AND, NOT}"
+  ],
+  "answer": 3,
+  "explanation": "AND with NOT gives OR by De Morgan, so every function can be built. {AND, OR} and {OR} cannot make NOT, and XOR/XNOR only build linear functions."
+ },
+ {
+  "node_id": "dl-complete",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is the set {AND, OR} not functionally complete?",
+  "options": [
+   "It needs a third gate type to be complete",
+   "It cannot build a 3-input AND",
+   "It builds only monotone functions, so no NOT",
+   "It cannot build a 3-input OR"
+  ],
+  "answer": 2,
+  "explanation": "Raising an input of an AND/OR circuit can never lower its output, so NOT (and XOR) are impossible. 3-input AND and OR are easy by chaining."
+ },
+ {
+  "node_id": "dl-complete-def",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A set of gates is functionally complete if it can:",
+  "options": [
+   "Build AND and OR",
+   "Build every Boolean function",
+   "Build every monotone function",
+   "Build XOR and XNOR"
+  ],
+  "answer": 1,
+  "explanation": "Complete means every Boolean function can be expressed. AND and OR alone, or all monotone functions, still miss NOT."
+ },
+ {
+  "node_id": "dl-complete-def",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these sets are functionally complete?",
+  "options": [
+   "{OR, NOT}",
+   "{AND, NOT}",
+   "{AND, OR}",
+   "{NOT}"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "With NOT, either OR or AND gives the other by De Morgan, so both pairs are complete. {AND, OR} lacks NOT, and NOT alone has one input and cannot combine variables."
+ },
+ {
+  "node_id": "dl-complete-universal",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which single 2-input gate is functionally complete on its own?",
+  "options": [
+   "NOR",
+   "XOR",
+   "AND",
+   "XNOR"
+  ],
+  "answer": 0,
+  "explanation": "NOR gives NOT (a + a)', and from NOT and NOR you get OR and AND. AND alone is monotone, and XOR/XNOR alone build only linear functions."
+ },
+ {
+  "node_id": "dl-complete-universal",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these gates are functionally complete on their own?",
+  "options": [
+   "NAND",
+   "NOR",
+   "3-input NAND",
+   "XNOR"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "NAND and NOR are universal. A 3-input NAND with inputs tied becomes a 2-input NAND (or NOT), so it is universal too. XNOR is linear and cannot build AND."
+ },
+ {
+  "node_id": "dl-complete-post",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT one of Post's five classes used to test functional completeness?",
+  "options": [
+   "Commutative",
+   "Monotone",
+   "Linear",
+   "Self-dual"
+  ],
+  "answer": 0,
+  "explanation": "Post's classes are 0-preserving, 1-preserving, self-dual, monotone and linear. A set is complete exactly when it is not inside any one of them. Commutativity is irrelevant."
+ },
+ {
+  "node_id": "dl-complete-post",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "The set {XOR} is not complete. Which of Post's classes contain all of it?",
+  "options": [
+   "0-preserving",
+   "Linear",
+   "Monotone",
+   "Self-dual"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "0 ⊕ 0 = 0 and XOR is linear (a sum mod 2), so {XOR} lies inside both classes. It is not monotone (1 ⊕ 1 = 0) and not self-dual, since a' ⊕ b' = a ⊕ b."
+ },
+ {
+  "node_id": "dl-complete-with-const",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these sets is functionally complete?",
+  "options": [
+   "{XOR, AND}",
+   "{XOR, 1}",
+   "{AND, OR, 1}",
+   "{XOR, AND, 1}"
+  ],
+  "answer": 3,
+  "explanation": "a ⊕ 1 = a' gives NOT, and with AND that is complete. Without 1, XOR and AND are 0-preserving; {XOR, 1} builds only linear functions; {AND, OR, 1} stays monotone."
+ },
+ {
+  "node_id": "dl-complete-with-const",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 2:1 multiplexer computes s'a + sb. Is it functionally complete with no constants available?",
+  "options": [
+   "Yes: it can build NOT directly",
+   "Yes: because it is not monotone",
+   "No: it is 0- and 1-preserving, so it needs constants",
+   "No: because it is linear"
+  ],
+  "answer": 2,
+  "explanation": "With all inputs 0 the output is 0, and with all 1 it is 1, so without constants it cannot make NOT. Given 0 and 1 it is complete: s'·1 + s·0 = s'."
+ },
+ {
+  "node_id": "dl-complete-implication",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a → 0 equal to?",
+  "options": [
+   "a",
+   "a'",
+   "0",
+   "1"
+  ],
+  "answer": 1,
+  "explanation": "a → b = a' + b, so a → 0 = a' + 0 = a'. This is why implication with the constant 0 is complete."
+ },
+ {
+  "node_id": "dl-complete-implication",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is the set {→} (implication alone, no constants) functionally complete?",
+  "options": [
+   "Yes: a → a gives NOT a",
+   "No: its circuits always output 1 when all inputs are 1",
+   "Yes: a' → b gives OR",
+   "No: implication is linear"
+  ],
+  "answer": 1,
+  "explanation": "1 → 1 = 1, so → is 1-preserving and cannot build NOT. a → a is the constant 1, not a'. It becomes complete once the constant 0 is added."
+ },
+ {
+  "node_id": "dl-identities",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does xy + xy' simplify to?",
+  "options": [
+   "x",
+   "y",
+   "1",
+   "xy'"
+  ],
+  "answer": 0,
+  "explanation": "xy + xy' = x(y + y') = x · 1 = x."
+ },
+ {
+  "node_id": "dl-identities",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are valid Boolean identities?",
+  "options": [
+   "x + yz = (x + y)(x + z)",
+   "x(x + y) = x",
+   "x + yz = (x + y)z",
+   "(x + y)' = x' + y'"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "OR distributes over AND, and x(x + y) = x is absorption. x = 1, z = 0 breaks the third (1 vs 0). De Morgan gives (x + y)' = x'y', not x' + y'."
+ },
+ {
+  "node_id": "dl-identities-basic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does x · x' + x simplify to?",
+  "options": [
+   "0",
+   "1",
+   "x'",
+   "x"
+  ],
+  "answer": 3,
+  "explanation": "x · x' = 0 by the complement law, and 0 + x = x."
+ },
+ {
+  "node_id": "dl-identities-basic",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In Boolean algebra, what is x + x?",
+  "options": [
+   "2x",
+   "1",
+   "x",
+   "0"
+  ],
+  "answer": 2,
+  "explanation": "OR is idempotent: 0 + 0 = 0 and 1 + 1 = 1, so x + x = x. There is no 2x; that habit comes from ordinary arithmetic."
+ },
+ {
+  "node_id": "dl-identities-demorgan",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is (abc)' by De Morgan's law?",
+  "options": [
+   "a'b'c'",
+   "a + b + c",
+   "a' + b' + c'",
+   "(a + b + c)'"
+  ],
+  "answer": 2,
+  "explanation": "The complement of a product is the sum of the complements: (abc)' = a' + b' + c'. a'b'c' is (a + b + c)'."
+ },
+ {
+  "node_id": "dl-identities-demorgan",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is (a + b'c)'?",
+  "options": [
+   "a' + bc'",
+   "a'(b + c')",
+   "a'bc'",
+   "a'(b' + c)"
+  ],
+  "answer": 1,
+  "explanation": "(a + b'c)' = a' · (b'c)' = a'(b + c'). Each step swaps the operator and complements: the inner product becomes a sum, and b' becomes b."
+ },
+ {
+  "node_id": "dl-identities-absorption",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does x + x'y simplify to?",
+  "options": [
+   "x + y",
+   "x'y",
+   "y",
+   "x"
+  ],
+  "answer": 0,
+  "explanation": "x + x'y = (x + x')(x + y) = x + y. When x = 0 the expression is y, so it cannot simply be x."
+ },
+ {
+  "node_id": "dl-identities-absorption",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these expressions equal x?",
+  "options": [
+   "x + xy",
+   "x(x + y)",
+   "x + x'y",
+   "x(x' + y)"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "x + xy and x(x + y) are the two absorption laws and give x. x + x'y = x + y and x(x' + y) = xy, which differ from x."
+ },
+ {
+  "node_id": "dl-identities-consensus",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does ab + a'c + bc simplify to?",
+  "options": [
+   "ab + bc",
+   "a'c + bc",
+   "b + c",
+   "ab + a'c"
+  ],
+  "answer": 3,
+  "explanation": "bc is the consensus of ab and a'c: whenever b = c = 1, either ab or a'c is already 1. So bc is redundant."
+ },
+ {
+  "node_id": "dl-identities-consensus",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does ab + a'c + bcd simplify to?",
+  "options": [
+   "ab + a'c + bcd, nothing removable",
+   "ab + bcd",
+   "a'c + bcd",
+   "ab + a'c"
+  ],
+  "answer": 3,
+  "explanation": "bcd is contained in the consensus term bc, which ab + a'c already covers. So bcd is redundant too, even though it is not literally the consensus term."
+ },
+ {
+  "node_id": "dl-identities-distributive",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is x + yz equal to?",
+  "options": [
+   "xy + xz",
+   "x + y + z",
+   "(x + y)(x + z)",
+   "(x + y)z"
+  ],
+  "answer": 2,
+  "explanation": "In Boolean algebra OR distributes over AND: (x + y)(x + z) = x + xz + xy + yz = x + yz by absorption."
+ },
+ {
+  "node_id": "dl-identities-distributive",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which law holds in Boolean algebra but fails for ordinary numbers?",
+  "options": [
+   "x(y + z) = xy + xz",
+   "x + yz = (x + y)(x + z)",
+   "xy = yx",
+   "x + 0 = x"
+  ],
+  "answer": 1,
+  "explanation": "For numbers, 1 + 2·3 = 7 but (1 + 2)(1 + 3) = 12. The other three laws hold in both systems."
+ },
+ {
+  "node_id": "dl-identities-checking",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To prove an identity in 3 variables by truth table, how many input rows must be checked?",
+  "options": [
+   "8",
+   "3",
+   "6",
+   "9"
+  ],
+  "answer": 0,
+  "explanation": "Every combination of 3 binary inputs must be checked: 2³ = 8 rows. A single failing row disproves the identity."
+ },
+ {
+  "node_id": "dl-identities-checking",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is the claim ab + bc + ca = (a + b)(b + c)(c + a) true?",
+  "options": [
+   "True for all inputs",
+   "False at a = 1, b = 0, c = 0",
+   "False at a = 1, b = 1, c = 0",
+   "False at a = b = c = 0"
+  ],
+  "answer": 0,
+  "explanation": "Both sides are the majority function (1 when at least two inputs are 1). At 100 both are 0, at 110 both are 1, at 000 both are 0."
+ }
+]

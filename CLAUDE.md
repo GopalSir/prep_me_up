@@ -1,23 +1,22 @@
 # CLAUDE.md — Project Engineering & Design Guardrails
 
-GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `app.js`, `data.js`). Students walk a concept graph of the GATE CSE syllabus (root card GATE CSE 2026, one branch per core CS subject; no engineering maths or aptitude) and press **Tab** on any node to cycle its past-year question through Easy → Medium → Hard → hidden. Most students use it on phones.
+GATE Island: a zero-build static web app (`index.html`, `style.css`, `app.js`, generated `data.js`, vendored `vendor/qrcode.js`). The GATE CSE syllabus (9 core CS subjects; no engineering maths or aptitude) is one archipelago of hex tiles drawn on a canvas: one island per subject, one cluster per chapter, one tile per concept. Most students use it on phones.
 
-- **Interaction contract** (keep it): Enter opens a node or goes deeper; ←/→ move between siblings, and past either edge go up to the parent; ↑ goes up. Tab cycles the focused node's question; Shift+Tab goes back. Keys 1–4 answer (or toggle, for multi-select), Enter checks multi-select, digits type numerical answers. Moving focus closes the open question. On touch, the Q button in the dock does what Tab does.
-- **First-layer hint:** the first time a student reaches a depth-1 node, a popup explains Tab (Q on phones). It stays until the student uses Tab/Q or closes it once.
-- **Recall gate:** on a new calendar day, if any node was explored (focused) before today and within the last 48 hours, and recall has not been done today, 2 random questions from those nodes must be answered before the map is usable. It runs automatically; there is no manual Recall button.
-- **No side pane:** the graph is the whole workspace. Do not reintroduce the inspector sidebar.
-- **Cards show the topic name only.** No notes, tags, counts, pips or key hints on nodes by default; a question appears only after Tab/Q. The `q` prompt shows only in 1:1 live mode.
-- `spec/` is the original requirements bundle (PRD, architecture, methodology, reference build). It is read-only and partly superseded by the interaction contract above.
-- To preview locally, run `python3 -m http.server 8770`. Live mode is `?mode=live`.
+- **Interaction contract** (keep it):
+  - Island: one-finger pan, pinch/wheel zoom, and a single Recenter button. Tapping a far-away island flies to it. Tapping a tile opens a bottom sheet (a right panel at ≥900px) with three tiers: Concept Check (easy), Trap Check (medium) and Past-year (hard, only where a real PYQ exists). Clearing a tier lights the tile: unvisited dark slate → soft lit → crisp mid-tone → raised with an orange glow.
+  - Tabs: Island, Solve (subjects × E/M/H, 5/10/20 questions), Recall (2 questions from answers 6–48 h old, wrong ones first, else the weakest tiles; once a day, with a dot on the tab when due), and Challenge (a link plus QR carrying the question ids; the friend sees only their own score; no backend).
+- **Every question is solvable in the head in 15–30 seconds.** No pen-and-paper numericals in Concept/Trap Checks.
+- Progress is stored in `localStorage` under `gate_island_v1`: `{ n: {nodeId: {c, t, p, r, w, at}}, q: {questionId: 1}, log, days, solve, chal, flags }`. Question ids are FNV-1a hashes of `node:concept`, `node:trap` and `node:pyq:level`, and challenge links depend on them, so never change the hashing.
+- `spec/` is the original requirements bundle. It is read-only and superseded by the contract above.
+- To preview locally, run `python3 -m http.server 8770`.
 - Before every push to `main`, follow `DEPLOY.md` (render check must report 0 problems).
-- The map shows only the focus's neighbourhood (path from the root, the focus's siblings when the row fits, the focus's children once open) so every card fits on screen; never draw a half-cut card or a card without its parent edge.
-- `index.html` loads `style.css`, `data.js` and `app.js` with a `?v=` version tag. Bump it on every release, or phones keep a cached old script that no longer matches the page.
-- Progress is stored in `localStorage` under `gate_explorer_progress_v2`: per node `{ seen, studiedAt, q: { easy|medium|hard: { status, at } } }` plus `meta.lastRecall` and `meta.tabHintSeen`.
+- `index.html` loads every script and stylesheet with a `?v=` version tag. Bump it on every release, or phones keep a cached old script.
 
 ## 1. Zero-Hallucination Content Rule (Mandatory)
-- **Never invent or synthesize questions from LLM memory.** Every question is a real past-year question with a `source_url` to its page on examside (questions.examside.com) or GATE Overflow.
-- `data.js` is GENERATED. Concept tree: `pipeline/graph.json`. Questions: `pipeline/questions.json` (exactly one easy, one medium and one hard per node, or none yet: a pending topic shows an explicit "no question yet" note on Tab). The concept tree covers every topic in the GATE Overflow subject-wise PYQ books; never drop a topic because its questions are not ready. Every topic goes down to its atomic concepts (for example Addressing Modes → Immediate, Direct, Indirect, …): a node is a leaf only when it is one concept, never a chapter or a list. Card titles stay short (no word over 12 letters unless hyphenated) because the card shows only the title. Build with `python3 pipeline/build_data.py`; never hand-edit `data.js`.
-- Before committing question changes, run all three:
+- **Past-year questions are real.** Never invent or synthesize a PYQ from LLM memory. Every Past-year question has a `source_url` to its page on examside (questions.examside.com) or GATE Overflow.
+- **Concept and Trap Checks** (`pipeline/checks/*.json`, one of each per node) are written for this project. They are never labelled with an exam source. Each has exactly 4 options (MCQ/MSQ) or a numeric answer (NAT) and states any convention its key depends on. They pass `pipeline/checks.py` and a blind re-solve (`checks.py blind` then `checks.py compare`) before they ship. Every node must keep both.
+- `data.js` is GENERATED. Concept tree: `pipeline/graph.json`. PYQs: `pipeline/questions.json` (exactly one easy, one medium and one hard per node, or none). The concept tree covers every topic in the GATE Overflow subject-wise PYQ books, and every topic goes down to its atomic concepts: a node is a leaf only when it is one concept. Tile titles stay short (no word over 12 letters unless hyphenated). Build with `python3 pipeline/build_data.py`; never hand-edit `data.js`.
+- Before committing question changes, run `python3 pipeline/checks.py` and all three:
   1. `python3 pipeline/ingest_pyq.py` (schema, coverage, answer shape)
   2. `python3 pipeline/verify_answers.py` (recomputes every numerical/algorithmic answer by simulation; add a check for any new computable question)
   3. `python3 pipeline/build_data.py --check`
@@ -58,9 +57,9 @@ Never use default AI SaaS aesthetics (purple/blue gradients, Inter-only typograp
 ### 2.6 How this project applies them
 - **System:** Utility Dark (Linear / Raycast / Geist).
 - **Tokens:** every value lives in the `:root` block at the top of `style.css` (colours, 4px spacing steps, radii, type scale, motion). Add a token before using a new value.
-- **Palette:** base `--base: #111113`, surface `--surface: #1a1a1d`, signal accent `--accent: #ff6b3d`. The semantic `--pass` and `--fail` colours appear only as 1px hairlines and soft tints on answered states (options, E/M/H pips, the explanation rule).
+- **Palette:** base `--base: #0e1116` (the water), surface `--surface: #171b22`, signal accent `--accent: #ff6b3d`. The semantic `--pass` and `--fail` colours appear only as 1px hairlines and soft tints on answered states. Tile tops mix slate with a muted per-subject earth hue; the orange glow is reserved for tiles cleared at Past-year level.
 - **Type:** `Geist` with `-0.02em` heading tracking, and `Geist Mono` for labels, pips, keys, sources and stats. `tabular-nums` is set globally.
-- **Radii:** 2–3px for pips, keys and options, 6px for graph nodes, 10px at most for the hint, recall and state shells.
-- **Layout:** the graph fills the screen. An open question widens its node card (up to 420px) instead of opening a panel. Keyboard devices get a one-line status bar; touch devices get the docked controls.
-- **States:** the full-screen `#state` overlay handles loading, empty (a subject with no subtopics) and error (data.js missing or malformed, with the exact path to the bad field). The recall dialog has its own empty state. Keep all of these when adding features.
+- **Radii:** 2–3px for keys and options, 6px for buttons, 10–12px at most for the sheet and panels.
+- **Layout:** the island canvas fills the screen. A tapped tile opens a bottom sheet on phones (max 72vh) or a 420px right panel at ≥900px, and the tile re-centres in the visible map. Solve, Recall and Challenge are full-screen panels above the tab bar.
+- **States:** the `#crash` banner reports any uncaught error. Recall has empty states for nothing-yet, not-due and done-today. A tile with no questions says so, and so does a challenge link with unknown ids. Keep all of these when adding features.
 - **Zero external runtime dependencies:** keep the frontend 100% vanilla HTML/CSS/JS with no build step for the site itself, so it deploys to any static host or to `public_html`.

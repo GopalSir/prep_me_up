@@ -1,0 +1,1863 @@
+[
+ {
+  "node_id": "dbms",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which transaction property guarantees that a committed transaction's changes survive a later system crash?",
+  "options": [
+   "Durability",
+   "Atomicity",
+   "Consistency",
+   "Isolation"
+  ],
+  "answer": 0,
+  "explanation": "Durability (the D in ACID) means once a transaction commits, its effects persist even after failures, typically via the log. Atomicity is all-or-nothing; isolation hides concurrent transactions from each other."
+ },
+ {
+  "node_id": "dbms",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "By default, which of these treats a relation as a set, so duplicate rows never appear in a result?",
+  "options": [
+   "Both relational algebra and SQL",
+   "Relational algebra only",
+   "SQL only",
+   "Neither; both keep duplicates"
+  ],
+  "answer": 1,
+  "explanation": "Relational algebra uses set semantics, so π removes duplicates. SQL uses bag (multiset) semantics and keeps duplicates unless DISTINCT is written, which is why SELECT A and π_A can differ."
+ },
+ {
+  "node_id": "db-modelling",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In the relational model, a relation is formally a:",
+  "options": [
+   "Tree of records",
+   "Graph of linked entities",
+   "Set of tuples",
+   "Ordered list of rows"
+  ],
+  "answer": 2,
+  "explanation": "A relation is a set of tuples over its attributes. Being a set, it has no row order and no duplicate tuples; trees and graphs belong to the hierarchical and network models."
+ },
+ {
+  "node_id": "db-modelling",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A relation has 5 attributes and 100 tuples. What is its degree?",
+  "options": [
+   "105",
+   "100",
+   "500",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "Degree (arity) is the number of attributes: 5. Cardinality is the number of tuples: 100. Mixing the two terms is the usual mistake."
+ },
+ {
+  "node_id": "db-er",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a Chen-style ER diagram, what does a diamond represent?",
+  "options": [
+   "A relationship set",
+   "An attribute",
+   "A derived attribute",
+   "An entity set"
+  ],
+  "answer": 0,
+  "explanation": "Rectangles are entity sets, ovals are attributes (dashed for derived), and diamonds are relationship sets (double diamond for an identifying relationship)."
+ },
+ {
+  "node_id": "db-er",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "In standard ER-to-relational mapping, which of these need a table of their own, separate from the entity tables?",
+  "options": [
+   "A 1:N relationship set",
+   "A multivalued attribute",
+   "A derived attribute",
+   "An M:N relationship set"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "An M:N relationship needs its own table of both keys, and a multivalued attribute needs a table of (owner key, value). A 1:N relationship is folded into the N side as a foreign key, and derived attributes are not stored."
+ },
+ {
+  "node_id": "db-er-entity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A strong entity set with only simple, single-valued attributes is mapped to:",
+  "options": [
+   "One table per attribute",
+   "No table; it is merged into its relationships",
+   "One table with its attributes; its key becomes the primary key",
+   "Two tables: one for the key, one for other attributes"
+  ],
+  "answer": 2,
+  "explanation": "Each strong entity set becomes one relation whose columns are its simple attributes; the entity's key attribute(s) become the primary key."
+ },
+ {
+  "node_id": "db-er-entity",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In an ER diagram, how is the key attribute of a strong entity set marked?",
+  "options": [
+   "Double oval",
+   "Dashed oval",
+   "Dashed underline",
+   "Solid underline"
+  ],
+  "answer": 3,
+  "explanation": "A strong entity's key is underlined with a solid line. A dashed underline marks a weak entity's partial key; a double oval is multivalued and a dashed oval is derived."
+ },
+ {
+  "node_id": "db-er-weak",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the primary key of the table for a weak entity set?",
+  "options": [
+   "The owner's primary key plus its partial key",
+   "The owner's primary key alone",
+   "A new surrogate key, always",
+   "Its partial key alone"
+  ],
+  "answer": 0,
+  "explanation": "A weak entity cannot be identified by its own attributes. Its table includes the owner's primary key (as a foreign key) and the discriminator; together they form the primary key."
+ },
+ {
+  "node_id": "db-er-weak",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What kind of participation does a weak entity set have in its identifying relationship?",
+  "options": [
+   "Either, by design choice",
+   "Total",
+   "Optional: zero or one",
+   "Partial"
+  ],
+  "answer": 1,
+  "explanation": "Every weak entity must be related to an owner to be identified, so its participation in the identifying relationship is always total (double line). It is not a free design choice."
+ },
+ {
+  "node_id": "db-er-one-many",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two strong entity sets A and B are linked by a 1:N relationship (one A to many B), with no other relationships. Minimum number of tables?",
+  "options": [
+   "4",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 2,
+  "explanation": "Put A's key as a foreign key in B's table, so the relationship needs no table of its own: 2 tables in total."
+ },
+ {
+  "node_id": "db-er-one-many",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Relationship WorksIn is 1:N from Dept (one) to Emp (many) and has an attribute 'since'. In the minimal mapping, where does 'since' go?",
+  "options": [
+   "A separate WorksIn table",
+   "It cannot be stored",
+   "The Dept table",
+   "The Emp table"
+  ],
+  "answer": 3,
+  "explanation": "Each Emp is in at most one Dept, so 'since' is a single value per Emp and goes in Emp alongside the foreign key. Putting it in Dept fails, since one Dept has many employees with different dates."
+ },
+ {
+  "node_id": "db-er-many-many",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Student and Course are linked by an M:N relationship Enrolls. What is the primary key of the Enrolls table?",
+  "options": [
+   "Student's key and Course's key together",
+   "Only Enrolls' own attributes",
+   "Student's key alone",
+   "Course's key alone"
+  ],
+  "answer": 0,
+  "explanation": "A student takes many courses and a course has many students, so neither key alone is unique in Enrolls. The pair (student key, course key) identifies each row."
+ },
+ {
+  "node_id": "db-er-many-many",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Two strong entity sets are linked only by an M:N relationship. Minimum number of tables?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "Unlike 1:N, an M:N relationship cannot be folded into either entity as a single foreign key, so it needs its own table: 2 entity tables + 1 relationship table = 3."
+ },
+ {
+  "node_id": "db-er-one-one",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For a 1:1 relationship between entity sets A and B, where can the foreign key be placed?",
+  "options": [
+   "In both tables; both are required",
+   "Only in the table with more attributes",
+   "In either A's table or B's table",
+   "Only in a separate relationship table"
+  ],
+  "answer": 2,
+  "explanation": "In a 1:1 relationship each entity relates to at most one of the other, so either side's key can be added to the other side's table (declared UNIQUE)."
+ },
+ {
+  "node_id": "db-er-one-one",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "1:1 relationship: A participates totally, B partially. To avoid nulls in the foreign key, put it in:",
+  "options": [
+   "B's table",
+   "Either; nulls are the same",
+   "A separate table only",
+   "A's table"
+  ],
+  "answer": 3,
+  "explanation": "Every A is related to some B (total), so a foreign key in A's table is never null. Some B's have no A (partial), so a foreign key placed in B's table would be null for them."
+ },
+ {
+  "node_id": "db-er-attributes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Entity Emp has a multivalued attribute Phone. In standard mapping, Phone becomes:",
+  "options": [
+   "A separate table holding Emp's key and Phone",
+   "One column storing a list of phones",
+   "Several numbered columns in Emp",
+   "Nothing; it is not stored"
+  ],
+  "answer": 0,
+  "explanation": "Relational columns must be atomic, so a multivalued attribute gets its own table (EmpKey, Phone) with both columns together as the key."
+ },
+ {
+  "node_id": "db-er-attributes",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about mapping ER attributes to tables are correct?",
+  "options": [
+   "A derived attribute (e.g. age from birth date) is normally not stored",
+   "A multivalued attribute stays as one column of the entity table",
+   "A strong entity's key attribute becomes the primary key",
+   "A composite attribute becomes its component columns"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Composite attributes are flattened into their parts, derived attributes are computed rather than stored, and the entity key becomes the primary key. A multivalued attribute needs a separate table, not one column."
+ },
+ {
+  "node_id": "db-er-participation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In an ER diagram, total participation of an entity set in a relationship is drawn as:",
+  "options": [
+   "A double oval",
+   "A dashed line",
+   "A double line",
+   "An arrow"
+  ],
+  "answer": 2,
+  "explanation": "A double line between entity and relationship means every entity must take part. A single line is partial participation; arrows show cardinality and a double oval is a multivalued attribute."
+ },
+ {
+  "node_id": "db-er-participation",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Emp participates totally in N:1 WorksFor with Dept, mapped as a foreign key in Emp. The total participation becomes:",
+  "options": [
+   "A NOT NULL constraint on Dept's key only",
+   "A separate WorksFor table",
+   "A UNIQUE constraint on the foreign key",
+   "A NOT NULL constraint on the foreign key"
+  ],
+  "answer": 3,
+  "explanation": "Total participation means every Emp has a Dept, so the foreign key may not be null. UNIQUE would wrongly allow only one Emp per Dept."
+ },
+ {
+  "node_id": "db-er-isa",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Person is specialised into Student and Employee, mapped as one table per class. What is the primary key of the Student table?",
+  "options": [
+   "Person's key, also a foreign key to Person",
+   "A new key unrelated to Person",
+   "Student's own attributes only",
+   "Person's key plus Employee's key"
+  ],
+  "answer": 0,
+  "explanation": "A subclass entity is the same entity as its superclass, so the subclass table reuses the superclass key as both its primary key and a foreign key to the superclass table."
+ },
+ {
+  "node_id": "db-er-isa",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Person is specialised into Student and Employee with an overlapping specialisation. This means:",
+  "options": [
+   "Subclasses do not inherit Person's key",
+   "A person can be in both subclasses",
+   "Every person must be in some subclass",
+   "A person can be in at most one subclass"
+  ],
+  "answer": 1,
+  "explanation": "Overlapping (vs disjoint) is about whether an entity may belong to several subclasses. 'Every person in some subclass' is a different constraint: total (complete) specialisation."
+ },
+ {
+  "node_id": "db-keys",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) has candidate keys A and BC. Which is a super key but NOT a candidate key?",
+  "options": [
+   "A",
+   "BC",
+   "AB",
+   "B"
+  ],
+  "answer": 2,
+  "explanation": "AB contains the key A, so it is a super key, but dropping B still leaves a super key, so it is not minimal. A and BC are candidate keys; B alone is not a super key."
+ },
+ {
+  "node_id": "db-keys",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about keys are always true?",
+  "options": [
+   "A primary key attribute may hold NULL",
+   "Every candidate key is a super key",
+   "Every super key is a candidate key",
+   "A relation can have more than one candidate key"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Candidate keys are minimal super keys, so each is a super key, but not every super key is minimal. Several candidate keys can exist. Entity integrity forbids NULL in any primary key attribute."
+ },
+ {
+  "node_id": "db-keys-super",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C) with FDs A → B and B → C. Is A a super key?",
+  "options": [
+   "Yes, since A+ = ABC",
+   "No, since A+ = AB",
+   "No, only AB is a super key",
+   "Only if C → A also holds"
+  ],
+  "answer": 0,
+  "explanation": "A → B, then B → C, so the closure A+ = {A, B, C}, the whole relation. Any attribute set whose closure is all attributes is a super key."
+ },
+ {
+  "node_id": "db-keys-super",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does every relation have at least one super key, even with no FDs given?",
+  "options": [
+   "Every relation has a non-trivial FD",
+   "The set of all its attributes is always a super key",
+   "Every table must declare a primary key",
+   "Each single attribute is a super key"
+  ],
+  "answer": 1,
+  "explanation": "A relation is a set, so no two tuples agree on all attributes; hence the full attribute set determines every attribute. Single attributes need not be keys, and FDs may be only trivial."
+ },
+ {
+  "node_id": "db-keys-candidate",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) with FDs AB → CD and C → A. What are the candidate keys?",
+  "options": [
+   "BC only",
+   "AB only",
+   "AB and BC",
+   "AB, BC and C"
+  ],
+  "answer": 2,
+  "explanation": "AB+ = ABCD. BC+: C → A gives ABC, then AB → CD gives ABCD, and neither B nor C alone reaches everything. So AB and BC are both candidate keys."
+ },
+ {
+  "node_id": "db-keys-candidate",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C) with FDs AB → C and A → B. Is AB a candidate key?",
+  "options": [
+   "No: AB is not even a super key",
+   "Yes: AB and A are both candidate keys",
+   "Yes, since AB+ = ABC",
+   "No: A alone is a key, so AB is not minimal"
+  ],
+  "answer": 3,
+  "explanation": "A → B and then AB → C give A+ = ABC, so A is a key. AB is a super key but not minimal, so it is not a candidate key."
+ },
+ {
+  "node_id": "db-keys-primary",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which best describes a primary key?",
+  "options": [
+   "The candidate key chosen by the designer to identify rows",
+   "Every candidate key of the relation",
+   "Always the candidate key with the fewest attributes",
+   "Any column whose current values happen to be distinct"
+  ],
+  "answer": 0,
+  "explanation": "A primary key is one candidate key picked by the designer; the others become alternate keys. It need not be the smallest, and distinct values today do not make a column a key."
+ },
+ {
+  "node_id": "db-keys-primary",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How many primary keys can a single SQL table have?",
+  "options": [
+   "Any number, if all are NOT NULL",
+   "At most one, though it may span several columns",
+   "One for each candidate key",
+   "One for each UNIQUE column"
+  ],
+  "answer": 1,
+  "explanation": "A table has at most one PRIMARY KEY constraint, which may be composite. Other candidate keys are declared with UNIQUE (alternate keys), not as extra primary keys."
+ },
+ {
+  "node_id": "db-keys-prime",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) has candidate keys AB and AC. Which are the prime attributes?",
+  "options": [
+   "B and C",
+   "A only",
+   "A, B and C",
+   "A, B, C and D"
+  ],
+  "answer": 2,
+  "explanation": "A prime attribute belongs to at least one candidate key. A, B and C each appear in AB or AC; D appears in none, so D is non-prime."
+ },
+ {
+  "node_id": "db-keys-prime",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) has only one candidate key, AB, and also the FD C → D. Is C a prime attribute?",
+  "options": [
+   "Yes, every FD left side is prime",
+   "Only if C → A also holds",
+   "Yes, because it determines D",
+   "No, because it is in no candidate key"
+  ],
+  "answer": 3,
+  "explanation": "Being prime depends only on membership in some candidate key. C appears on the left of an FD, but that does not put it in a key; with AB the only key, C is non-prime."
+ },
+ {
+  "node_id": "db-keys-finding",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B, C, D, E) with FDs A → B, B → C, C → D. Which attributes must be in every candidate key?",
+  "options": [
+   "A and E",
+   "E only",
+   "A, B and E",
+   "A only"
+  ],
+  "answer": 0,
+  "explanation": "Attributes that appear on no right side cannot be derived, so every key must contain them: A and E. Here AE+ = ABCDE, so AE is the only candidate key."
+ },
+ {
+  "node_id": "db-keys-finding",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) with FDs A → B, B → C, C → A. What are the candidate keys?",
+  "options": [
+   "AD only",
+   "AD, BD and CD",
+   "D only",
+   "ABCD"
+  ],
+  "answer": 1,
+  "explanation": "D is on no right side, so it is in every key, but D+ = D. A, B and C form a cycle, so adding any one of them gives everything: AD, BD and CD are all candidate keys."
+ },
+ {
+  "node_id": "db-keys-count-super",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "R has 5 attributes and its only candidate key is the single attribute A. How many super keys does R have?",
+  "answer": 16,
+  "explanation": "A super key must contain A; each of the other 4 attributes can be in or out freely: 2^4 = 16 super keys."
+ },
+ {
+  "node_id": "db-keys-count-super",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B, C, D) has candidate keys A and B. How many super keys does R have?",
+  "options": [
+   "14",
+   "16",
+   "12",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "Supersets of A: 2^3 = 8. Supersets of B: 8. Supersets of both AB: 2^2 = 4, counted twice. Inclusion-exclusion: 8 + 8 − 4 = 12, not 16."
+ },
+ {
+  "node_id": "db-keys-foreign",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A foreign key in table R refers to:",
+  "options": [
+   "Any column of another table",
+   "Only a column of the same table",
+   "An index of the referenced table",
+   "A key (primary or unique) of the referenced table"
+  ],
+  "answer": 3,
+  "explanation": "A foreign key's values must match values of a primary key (or another declared key) in the referenced table, so each referencing row points to exactly one row."
+ },
+ {
+  "node_id": "db-keys-foreign",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about foreign keys are correct?",
+  "options": [
+   "A foreign key can refer to its own table",
+   "A foreign key value may be NULL unless declared NOT NULL",
+   "A foreign key must also be the primary key of its own table",
+   "Foreign key values must be unique in the referencing table"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Self-references are allowed (Emp.manager → Emp.id), and nulls are allowed by default. A foreign key need not be a key of its own table and may repeat: many employees share one dept."
+ },
+ {
+  "node_id": "db-integrity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Referential integrity requires that every foreign key value:",
+  "options": [
+   "Equals the primary key of its own row",
+   "Matches an existing referenced key value, or is NULL",
+   "Is unique in its own table",
+   "Is never NULL"
+  ],
+  "answer": 1,
+  "explanation": "A foreign key must point to a row that exists in the referenced table; NULL is allowed and means 'refers to nothing'. It need not be unique or non-null."
+ },
+ {
+  "node_id": "db-integrity",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Emp.dept references Dept.id with no ON DELETE/UPDATE action (default: reject). Which operations can violate referential integrity?",
+  "options": [
+   "Updating an Emp's dept to a non-existent id",
+   "Deleting an Emp row",
+   "Deleting a Dept row that some Emp refers to",
+   "Inserting a new Dept row"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Violations come from deleting/updating in the referenced table (Dept) or inserting/updating in the referencing table (Emp). Inserting into Dept or deleting from Emp can never leave a dangling reference."
+ },
+ {
+  "node_id": "db-integrity-entity",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The entity integrity rule states that:",
+  "options": [
+   "Foreign keys may not be NULL",
+   "Every column must be NOT NULL",
+   "Each table must have a foreign key",
+   "No attribute of a primary key may be NULL"
+  ],
+  "answer": 3,
+  "explanation": "A primary key identifies each row, so no part of it may be NULL. Foreign keys may be NULL, and ordinary columns can be NULL unless constrained."
+ },
+ {
+  "node_id": "db-integrity-entity",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Table T has composite primary key (A, B). What happens when inserting a row with A = 5 and B = NULL?",
+  "options": [
+   "Rejected: no part of a primary key may be NULL",
+   "Allowed if (5, NULL) is not already present",
+   "Rejected only if another row has A = 5",
+   "Allowed, since A is not NULL"
+  ],
+  "answer": 0,
+  "explanation": "Entity integrity applies to every attribute of the primary key, not just the key as a whole, so a NULL in B is rejected even though A is present."
+ },
+ {
+  "node_id": "db-integrity-referential",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Child.pid (nullable) references Parent.id, and Parent holds ids 1 and 2. Which insert into Child is rejected?",
+  "options": [
+   "pid = 2",
+   "pid = 3",
+   "pid = NULL",
+   "pid = 1"
+  ],
+  "answer": 1,
+  "explanation": "pid = 3 matches no Parent row, so it would dangle and is rejected. 1 and 2 exist, and NULL is allowed in a nullable foreign key."
+ },
+ {
+  "node_id": "db-integrity-referential",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Child.pid references Parent.id. Which operations can NEVER violate this foreign key?",
+  "options": [
+   "Deleting a row from Parent",
+   "Updating Child.pid",
+   "Inserting a row into Parent",
+   "Deleting a row from Child"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "A new Parent row or a removed Child row cannot create a dangling reference. Deleting a Parent row may orphan Child rows, and updating Child.pid may point to a missing id."
+ },
+ {
+  "node_id": "db-integrity-cascade",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Emp.dept references Dept.id with ON DELETE CASCADE. Deleting the Dept row with id 10 does what?",
+  "options": [
+   "Sets dept to NULL in those Emp rows",
+   "Is rejected while such Emp rows exist",
+   "Deletes only the Dept row",
+   "Also deletes every Emp row with dept = 10"
+  ],
+  "answer": 3,
+  "explanation": "CASCADE propagates the delete to the referencing rows, so all employees of department 10 are removed too. Setting to NULL is SET NULL; rejecting is RESTRICT/NO ACTION."
+ },
+ {
+  "node_id": "db-integrity-cascade",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "B references A and C references B, both ON DELETE CASCADE. A row of A is deleted. What happens?",
+  "options": [
+   "Referencing B rows and, through them, referencing C rows are deleted",
+   "The delete is rejected because C refers to B",
+   "Only the A row is deleted",
+   "The A row and referencing B rows go; C is unaffected"
+  ],
+  "answer": 0,
+  "explanation": "Cascading deletes chain: deleting B rows is itself a delete on B, which cascades to the C rows that reference them. Stopping at B is the tempting mistake."
+ },
+ {
+  "node_id": "db-integrity-set-null",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With ON DELETE SET NULL on Emp.dept → Dept.id, deleting a Dept row:",
+  "options": [
+   "Leaves those Emp rows pointing to the old id",
+   "Sets dept to NULL in the Emp rows that referred to it",
+   "Deletes the Emp rows that referred to it",
+   "Is rejected if any Emp refers to it"
+  ],
+  "answer": 1,
+  "explanation": "SET NULL keeps the referencing rows but clears their foreign key, so they no longer refer to the deleted row. Deleting them is CASCADE; rejecting is RESTRICT."
+ },
+ {
+  "node_id": "db-integrity-set-null",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Emp.dept is declared NOT NULL and also ON DELETE SET NULL. Deleting a Dept row that employees refer to:",
+  "options": [
+   "Sets dept to its default value",
+   "Succeeds and leaves dangling ids",
+   "Fails, since dept cannot be set to NULL",
+   "Deletes the matching Emp rows instead"
+  ],
+  "answer": 2,
+  "explanation": "SET NULL would have to write NULL into a NOT NULL column, which violates that constraint, so the delete fails. It does not silently fall back to CASCADE or SET DEFAULT."
+ },
+ {
+  "node_id": "db-integrity-restrict",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Emp.dept references Dept.id with ON DELETE RESTRICT. Deleting a Dept row that some Emp rows refer to:",
+  "options": [
+   "Deletes those Emp rows too",
+   "Sets their dept to NULL",
+   "Succeeds, leaving dangling references",
+   "Is rejected"
+  ],
+  "answer": 3,
+  "explanation": "RESTRICT refuses any delete that would leave referencing rows without a target. The other outcomes are CASCADE and SET NULL; dangling references are never allowed."
+ },
+ {
+  "node_id": "db-integrity-restrict",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Emp.dept references Dept.id with RESTRICT on delete and update. Which operation is still allowed?",
+  "options": [
+   "Deleting a Dept row that no Emp refers to",
+   "Changing the id of a referenced Dept row",
+   "Inserting an Emp with a dept not in Dept",
+   "Deleting a Dept row that employees refer to"
+  ],
+  "answer": 0,
+  "explanation": "RESTRICT only blocks changes that would orphan references. A Dept row with no referencing employees can be deleted freely; the others would leave or create dangling values."
+ },
+ {
+  "node_id": "db-integrity-domain",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which SQL constraint restricts a column with a condition such as salary > 0?",
+  "options": [
+   "DEFAULT",
+   "CHECK",
+   "UNIQUE",
+   "FOREIGN KEY"
+  ],
+  "answer": 1,
+  "explanation": "CHECK (salary > 0) rejects rows whose condition is false. UNIQUE forbids duplicate values, FOREIGN KEY enforces references, and DEFAULT only supplies a value when none is given."
+ },
+ {
+  "node_id": "db-integrity-domain",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Column email is declared UNIQUE but not NOT NULL. Compared with a primary key, which is true?",
+  "options": [
+   "A table can have only one UNIQUE constraint",
+   "It allows duplicate non-null values",
+   "It may contain NULL; a primary key may not",
+   "It may not contain NULL either"
+  ],
+  "answer": 2,
+  "explanation": "UNIQUE forbids duplicate non-null values but does not imply NOT NULL, while a primary key is both unique and not null. A table can have many UNIQUE constraints."
+ },
+ {
+  "node_id": "db-queries",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these query languages is procedural, spelling out the operations used to compute the answer?",
+  "options": [
+   "Tuple relational calculus",
+   "Domain relational calculus",
+   "Query-by-Example (QBE)",
+   "Relational algebra"
+  ],
+  "answer": 3,
+  "explanation": "Relational algebra applies a sequence of operators (σ, π, ⋈ …), so it is procedural. Relational calculus states the properties of the wanted tuples without saying how to get them."
+ },
+ {
+  "node_id": "db-queries",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which query can basic relational algebra (σ, π, ×, ∪, −, ρ) NOT express?",
+  "options": [
+   "All ancestors of a person, from a Parent(child, parent) table",
+   "All pairs of rows from two relations",
+   "Students enrolled in every course",
+   "Rows of R that are not in S"
+  ],
+  "answer": 0,
+  "explanation": "Ancestors need the transitive closure, which takes an unbounded number of joins; basic algebra has no recursion. Pairs use ×, 'every course' uses division, and 'not in S' uses −."
+ },
+ {
+  "node_id": "db-ra",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which relational algebra operator keeps only chosen columns of a relation?",
+  "options": [
+   "σ (select)",
+   "π (project)",
+   "ρ (rename)",
+   "× (product)"
+  ],
+  "answer": 1,
+  "explanation": "π keeps the listed attributes (and removes duplicate rows). σ filters rows, ρ renames, and × pairs every row of one relation with every row of another."
+ },
+ {
+  "node_id": "db-ra",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which expressions always equal σ_{A=1}(σ_{B=2}(R))?",
+  "options": [
+   "σ_{A=1 ∨ B=2}(R)",
+   "σ_{A=1}(R) ∩ σ_{B=2}(R)",
+   "σ_{A=1 ∧ B=2}(R)",
+   "σ_{B=2}(σ_{A=1}(R))"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Cascaded selections combine with ∧, can be applied in either order, and equal the intersection of the separate selections. ∨ wrongly keeps rows that meet only one condition."
+ },
+ {
+  "node_id": "db-ra-select",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R has 50 tuples. How many tuples can σ_{A>5}(R) have?",
+  "options": [
+   "At least 1",
+   "Between 50 and 2500",
+   "Exactly 50",
+   "Between 0 and 50"
+  ],
+  "answer": 3,
+  "explanation": "Selection only removes rows that fail the condition, never adds any, so the result has anywhere from 0 (none match) to 50 (all match) tuples."
+ },
+ {
+  "node_id": "db-ra-select",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The relational algebra select operator σ corresponds to which SQL clause?",
+  "options": [
+   "WHERE",
+   "FROM",
+   "GROUP BY",
+   "SELECT"
+  ],
+  "answer": 0,
+  "explanation": "σ filters rows by a condition, which is what WHERE does. SQL's SELECT clause chooses columns, so it corresponds to π; the matching names mislead."
+ },
+ {
+  "node_id": "db-ra-project",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Emp has 10 tuples spread over 3 distinct departments. How many tuples does π_{dept}(Emp) have?",
+  "options": [
+   "10",
+   "3",
+   "1",
+   "30"
+  ],
+  "answer": 1,
+  "explanation": "Projection keeps only the dept column and, under set semantics, removes duplicates, leaving one tuple per distinct department: 3."
+ },
+ {
+  "node_id": "db-ra-project",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B) may hold any data. Which SQL query always returns the same result as π_A(R)?",
+  "options": [
+   "SELECT A FROM R GROUP BY A, B",
+   "SELECT A FROM R",
+   "SELECT DISTINCT A FROM R",
+   "SELECT * FROM R"
+  ],
+  "answer": 2,
+  "explanation": "π removes duplicates, but SQL keeps them by default, so DISTINCT is needed. Grouping by A and B can still output the same A several times."
+ },
+ {
+  "node_id": "db-ra-union-diff",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R(A, B) has 2 columns and S(C, D, E) has 3. Is R ∪ S a valid expression?",
+  "options": [
+   "Yes: union pads missing columns with nulls",
+   "Yes: union works on any two relations",
+   "Only after renaming S's columns",
+   "No: the schemas are not union-compatible"
+  ],
+  "answer": 3,
+  "explanation": "Union and difference need the same number of columns with compatible domains. Different arity cannot be fixed by renaming, and padding with nulls is not part of relational algebra."
+ },
+ {
+  "node_id": "db-ra-union-diff",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Union-compatible R and S have 5 and 3 tuples. What is the possible range of |R − S|?",
+  "options": [
+   "2 to 5",
+   "0 to 2",
+   "Exactly 2",
+   "0 to 5"
+  ],
+  "answer": 0,
+  "explanation": "At most all 3 tuples of S are in R, removing 3 and leaving 2; if none are shared, all 5 remain. So 2 to 5. Exactly 2 assumes S ⊆ R."
+ },
+ {
+  "node_id": "db-ra-product",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "R has 3 columns and 4 rows; S has 2 columns and 5 rows. R × S has:",
+  "options": [
+   "9 rows and 6 columns",
+   "20 rows and 5 columns",
+   "20 rows and 6 columns",
+   "9 rows and 5 columns"
+  ],
+  "answer": 1,
+  "explanation": "Cartesian product pairs every row of R with every row of S: 4 × 5 = 20 rows. Columns are concatenated, so they add: 3 + 2 = 5."
+ },
+ {
+  "node_id": "db-ra-product",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R has 10 rows and S is empty (0 rows). How many rows does R × S have?",
+  "options": [
+   "Undefined",
+   "10",
+   "0",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "|R × S| = |R| × |S| = 10 × 0 = 0. With no row of S to pair with, every row of R disappears; the product does not leave R unchanged."
+ },
+ {
+  "node_id": "db-ra-rename",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To find employees who earn more than their manager using Emp(id, sal, mgr) alone, which operator is essential?",
+  "options": [
+   "∪ (union)",
+   "÷ (division)",
+   "− (difference)",
+   "ρ (rename)"
+  ],
+  "answer": 3,
+  "explanation": "The query joins Emp with itself. ρ gives the second copy a different name so that its attributes can be told apart from the first copy's in the join condition."
+ },
+ {
+  "node_id": "db-ra-rename",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does ρ_S(R) change?",
+  "options": [
+   "Only the name; the tuples are unchanged",
+   "The tuples, by removing duplicates",
+   "The column order and values",
+   "The number of columns"
+  ],
+  "answer": 0,
+  "explanation": "Rename only changes the relation's name (or its attribute names). The tuples, their count and their values stay exactly the same."
+ },
+ {
+  "node_id": "db-ra-division",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Enroll(student, course) ÷ Course(course) returns:",
+  "options": [
+   "Students enrolled in no course",
+   "Students enrolled in every course",
+   "Students enrolled in at least one course",
+   "Courses taken by every student"
+  ],
+  "answer": 1,
+  "explanation": "R ÷ S keeps the values in R associated with every tuple of S, here students paired with all courses. That is the 'for all' query."
+ },
+ {
+  "node_id": "db-ra-division",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B) ÷ S(B), where S is empty. The result is:",
+  "options": [
+   "Undefined",
+   "The empty relation",
+   "π_A(R): every A value in R",
+   "All of R"
+  ],
+  "answer": 2,
+  "explanation": "Every A value is vacuously associated with all (zero) tuples of S. By the formula, π_A(R) − π_A((π_A(R) × S) − R) = π_A(R) − ∅ = π_A(R)."
+ },
+ {
+  "node_id": "db-ra-intersect",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How can R ∩ S be written with basic operators (R and S union-compatible)?",
+  "options": [
+   "R ∪ (R − S)",
+   "(R − S) ∪ (S − R)",
+   "R − (S − R)",
+   "R − (R − S)"
+  ],
+  "answer": 3,
+  "explanation": "R − S is the part of R not in S; removing that from R leaves the tuples in both. (R − S) ∪ (S − R) is the symmetric difference, and R − (S − R) is just R."
+ },
+ {
+  "node_id": "db-ra-intersect",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For union-compatible R and S, which expressions equal R ∩ S?",
+  "options": [
+   "R − (R − S)",
+   "S − (S − R)",
+   "(R ∪ S) − ((R − S) ∪ (S − R))",
+   "R − (S − R)"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The first two remove from one side what is not in the other. The third removes the symmetric difference from the union. But S − R shares nothing with R, so R − (S − R) = R."
+ },
+ {
+  "node_id": "db-ra-basic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which of these is NOT one of the basic relational algebra operators?",
+  "options": [
+   "∪ (union)",
+   "⋈ (natural join)",
+   "− (difference)",
+   "σ (select)"
+  ],
+  "answer": 1,
+  "explanation": "The basic set is σ, π, ×, ∪, − and ρ. Natural join is derived: a product, then a selection on equal common attributes, then a projection."
+ },
+ {
+  "node_id": "db-ra-basic",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which operators are derived, i.e. expressible using σ, π, ×, ∪, − and ρ?",
+  "options": [
+   "Division",
+   "Set difference",
+   "Natural join",
+   "Intersection"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Join = σ over ×, intersection = R − (R − S), and division is built from π, × and −. Set difference is itself basic: it cannot be built from the others."
+ },
+ {
+  "node_id": "db-joins",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which join keeps unmatched tuples from BOTH relations, padding the missing side with nulls?",
+  "options": [
+   "Left outer join",
+   "Natural join",
+   "Semijoin",
+   "Full outer join"
+  ],
+  "answer": 3,
+  "explanation": "A full outer join keeps matching pairs plus unmatched rows from both sides. A left outer join keeps only the left side's unmatched rows; natural join and semijoin keep none."
+ },
+ {
+  "node_id": "db-joins",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B) has 3 tuples and S(B, C) has 4 tuples. What is the maximum number of tuples in R ⋈ S?",
+  "options": [
+   "12",
+   "3",
+   "4",
+   "7"
+  ],
+  "answer": 0,
+  "explanation": "If every tuple has the same B value, every R tuple joins with every S tuple: 3 × 4 = 12. The bound min(|R|, |S|) only holds when B is a key of one side."
+ },
+ {
+  "node_id": "db-joins-theta",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The theta join R ⋈_θ S is equivalent to:",
+  "options": [
+   "R × S − σ_θ(R × S)",
+   "σ_θ(R × S)",
+   "π_θ(R × S)",
+   "σ_θ(R) × S"
+  ],
+  "answer": 1,
+  "explanation": "A theta join forms all pairs of tuples and keeps those satisfying θ: a selection over the Cartesian product."
+ },
+ {
+  "node_id": "db-joins-theta",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about theta joins and equijoins is true?",
+  "options": [
+   "A theta join drops duplicate common columns",
+   "A theta join needs common attribute names",
+   "Every equijoin is a theta join",
+   "Every theta join is an equijoin"
+  ],
+  "answer": 2,
+  "explanation": "An equijoin is a theta join whose condition uses only =, so it is a special case. A theta join can use <, ≥, ≠ etc., keeps all columns, and needs no shared names."
+ },
+ {
+  "node_id": "db-joins-equi",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An equijoin is a theta join whose condition uses only which comparison?",
+  "options": [
+   "< and >",
+   "≠",
+   "Any comparison",
+   "="
+  ],
+  "answer": 3,
+  "explanation": "Equijoin conditions are conjunctions of equalities such as R.B = S.B. Conditions with <, > or ≠ give general theta joins."
+ },
+ {
+  "node_id": "db-joins-equi",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B) and S(B, C). How many columns does the equijoin R ⋈_{R.B = S.B} S have?",
+  "options": [
+   "4",
+   "2",
+   "5",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "An equijoin keeps both R.B and S.B, so it has 2 + 2 = 4 columns, even though the two B columns hold equal values. Only the natural join drops the duplicate, giving 3."
+ },
+ {
+  "node_id": "db-joins-natural",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many columns does the natural join R(A, B) ⋈ S(B, C) have?",
+  "options": [
+   "5",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 1,
+  "explanation": "Natural join matches on equal values of the common attribute B and keeps one copy of it, so the result schema is (A, B, C)."
+ },
+ {
+  "node_id": "db-joins-natural",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R(A, B) and S(C, D) share no attributes. What is the natural join R ⋈ S?",
+  "options": [
+   "An invalid expression",
+   "The empty relation",
+   "R × S",
+   "R ∪ S"
+  ],
+  "answer": 2,
+  "explanation": "With no common attributes there is no equality condition to apply, so every pair of tuples matches and the natural join equals the Cartesian product."
+ },
+ {
+  "node_id": "db-joins-outer",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The left outer join R ⟕ S returns:",
+  "options": [
+   "Only tuples of R that have a match in S",
+   "All tuples of S, with nulls for R's columns where no match exists",
+   "Only tuples of R that have no match in S",
+   "All tuples of R, with nulls for S's columns where no match exists"
+  ],
+  "answer": 3,
+  "explanation": "A left outer join is the natural join plus the unmatched tuples of the left relation, padded with nulls on the right. Keeping all of S is the right outer join."
+ },
+ {
+  "node_id": "db-joins-outer",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R has 5 tuples. 3 of them each match exactly one tuple of S; the other 2 match none. How many tuples are in R ⟕ S?",
+  "options": [
+   "5",
+   "8",
+   "2",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "The 3 matching tuples give 3 joined rows, and the 2 unmatched tuples are still kept, padded with nulls: 3 + 2 = 5. Just 3 would be the inner join."
+ },
+ {
+  "node_id": "db-joins-sizes",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In R ⋈ S, the common attribute B is the key of S, and R.B is a NOT NULL foreign key to S. What is |R ⋈ S|?",
+  "options": [
+   "min(|R|, |S|)",
+   "|R|",
+   "|S|",
+   "|R| × |S|"
+  ],
+  "answer": 1,
+  "explanation": "Each R tuple has a non-null B that exists in S (foreign key) and matches exactly one S tuple (B is S's key), so every R tuple appears exactly once."
+ },
+ {
+  "node_id": "db-joins-sizes",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R and S share common attributes and each has 10 tuples. What is the minimum possible size of R ⋈ S?",
+  "options": [
+   "20",
+   "10",
+   "0",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "If no pair of tuples agrees on the common attributes, nothing matches and the natural join is empty. The size ranges from 0 to 10 × 10 = 100."
+ },
+ {
+  "node_id": "db-joins-semi",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The semijoin R ⋉ S returns:",
+  "options": [
+   "Tuples of R ⋈ S with all columns",
+   "Tuples of S that match some tuple of R",
+   "Tuples of R that match no tuple of S",
+   "Tuples of R that match some tuple of S, with only R's columns"
+  ],
+  "answer": 3,
+  "explanation": "R ⋉ S = π_{attrs(R)}(R ⋈ S): it filters R down to tuples having a join partner in S, without adding S's columns. Tuples with no partner belong to the antijoin."
+ },
+ {
+  "node_id": "db-joins-semi",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which statement about the semijoin R ⋉ S is true?",
+  "options": [
+   "|R ⋉ S| ≤ |R|",
+   "R ⋉ S = S ⋉ R",
+   "|R ⋉ S| = |R ⋈ S|",
+   "R ⋉ S has the columns of both R and S"
+  ],
+  "answer": 0,
+  "explanation": "A semijoin only filters R, so it never has more tuples than R, even when one R tuple matches several S tuples (where the join would grow). It is not symmetric and keeps only R's columns."
+ },
+ {
+  "node_id": "db-calculus",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Relational calculus is best described as:",
+  "options": [
+   "A physical query execution plan",
+   "Non-procedural: it describes what to retrieve",
+   "Procedural: it lists operations in order",
+   "A storage format for relations"
+  ],
+  "answer": 1,
+  "explanation": "A calculus query states a condition that the result tuples must satisfy, without saying how to compute them. Relational algebra, by contrast, is procedural."
+ },
+ {
+  "node_id": "db-calculus",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about relational calculus are correct?",
+  "options": [
+   "Every calculus expression is safe",
+   "Safe calculus can express more than relational algebra",
+   "Tuple calculus variables range over tuples",
+   "Domain calculus variables range over attribute values"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "TRC uses tuple variables and DRC uses domain variables. Expressions like {t | ¬(t ∈ R)} are unsafe, and safe calculus has exactly the power of relational algebra, not more."
+ },
+ {
+  "node_id": "db-calculus-trc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What does {t | t ∈ Emp ∧ t.salary > 50000} return?",
+  "options": [
+   "Only the salary values above 50000",
+   "Names of employees earning above 50000",
+   "All Emp tuples, sorted by salary",
+   "Whole Emp tuples with salary above 50000"
+  ],
+  "answer": 3,
+  "explanation": "t ranges over Emp tuples, and the whole tuple t is returned whenever its salary exceeds 50000: a selection, with no projection."
+ },
+ {
+  "node_id": "db-calculus-trc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What does {t | t ∈ Emp ∧ ∀s (s ∈ Emp → t.salary ≥ s.salary)} return?",
+  "options": [
+   "Employees with the highest salary",
+   "All employees",
+   "Employees with the lowest salary",
+   "Nothing, since t is compared with itself"
+  ],
+  "answer": 0,
+  "explanation": "t qualifies only if its salary is ≥ every employee's salary, i.e. it is a maximum. Comparing t with itself is harmless because t.salary ≥ t.salary is true."
+ },
+ {
+  "node_id": "db-calculus-drc",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "With Emp(name, salary), what does {⟨n⟩ | ∃s (⟨n, s⟩ ∈ Emp ∧ s > 50)} return?",
+  "options": [
+   "Names of all employees",
+   "Names of employees with salary above 50",
+   "Salaries above 50",
+   "Whole Emp tuples with salary above 50"
+  ],
+  "answer": 1,
+  "explanation": "Domain variables n and s range over values. The query outputs n for each Emp tuple ⟨n, s⟩ with s > 50, and s is hidden by ∃, so only names come out."
+ },
+ {
+  "node_id": "db-calculus-drc",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the key difference between tuple and domain relational calculus?",
+  "options": [
+   "DRC is more expressive than TRC",
+   "TRC cannot use the ∀ quantifier",
+   "DRC variables range over attribute values; TRC variables over tuples",
+   "DRC is procedural, TRC is not"
+  ],
+  "answer": 2,
+  "explanation": "The two differ only in what the variables range over. Both are non-procedural, both use ∃ and ∀, and their safe forms are equally expressive."
+ },
+ {
+  "node_id": "db-calculus-safe",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which tuple calculus expression is unsafe?",
+  "options": [
+   "{t | t ∈ R ∨ t ∈ S}, R and S union-compatible",
+   "{t | t ∈ R ∧ ¬(t ∈ S)}",
+   "{t | t ∈ R ∧ t.A > 5}",
+   "{t | ¬(t ∈ R)}"
+  ],
+  "answer": 3,
+  "explanation": "{t | ¬(t ∈ R)} asks for every possible tuple not in R, an infinite set built from values outside the database. The others only return tuples drawn from R or S."
+ },
+ {
+  "node_id": "db-calculus-safe",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Is {t | t ∈ R ∧ ¬(t ∈ S)} safe?",
+  "options": [
+   "Yes; it is R − S",
+   "No, unless S is empty",
+   "Only if R ⊆ S",
+   "No, because it uses ¬"
+  ],
+  "answer": 0,
+  "explanation": "Negation alone does not make an expression unsafe. Here t must also be in R, so the result is finite and equals R − S."
+ },
+ {
+  "node_id": "db-calculus-power",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which has exactly the same expressive power as relational algebra?",
+  "options": [
+   "Relational algebra plus transitive closure",
+   "Safe tuple relational calculus",
+   "Tuple calculus with unsafe expressions allowed",
+   "SQL with recursive queries"
+  ],
+  "answer": 1,
+  "explanation": "Codd's theorem: relational algebra, safe tuple calculus and safe domain calculus are equivalent. Unsafe calculus can describe infinite results, and recursion adds power algebra lacks."
+ },
+ {
+  "node_id": "db-calculus-power",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A query language is called relationally complete when it:",
+  "options": [
+   "Supports recursion",
+   "Has aggregates and grouping",
+   "Can express every relational algebra query",
+   "Can express every computable query"
+  ],
+  "answer": 2,
+  "explanation": "Relational completeness means matching the power of relational algebra (equivalently, safe calculus). It does not mean computing everything: algebra cannot even compute transitive closure."
+ },
+ {
+  "node_id": "db-calculus-forall",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which formula is equivalent to ∀x P(x)?",
+  "options": [
+   "∃x ¬P(x)",
+   "¬∃x P(x)",
+   "¬∀x ¬P(x)",
+   "¬∃x ¬P(x)"
+  ],
+  "answer": 3,
+  "explanation": "'P holds for all x' means 'there is no x for which P fails': ¬∃x ¬P(x). ∃x ¬P(x) is its negation, and ¬∃x P(x) says P never holds."
+ },
+ {
+  "node_id": "db-calculus-forall",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Student t satisfies ¬∃c ∈ Course (¬∃e ∈ Enroll (e.sid = t.sid ∧ e.cid = c.cid)). This means t:",
+  "options": [
+   "Is enrolled in every course",
+   "Is enrolled in no course",
+   "Is enrolled in at least one course",
+   "Is in a course with no other students"
+  ],
+  "answer": 0,
+  "explanation": "Inner part: t is not enrolled in c. ¬∃c of that means no course lacks t's enrollment, i.e. t takes every course: the division ('for all') pattern."
+ },
+ {
+  "node_id": "db-sql",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "SELECT dept, COUNT(*) FROM Emp WHERE sal > 50 GROUP BY dept HAVING COUNT(*) > 2 returns:",
+  "options": [
+   "Depts whose average salary is over 50",
+   "Depts with more than 2 employees earning over 50, and that count",
+   "Depts with more than 2 employees, counting all of them",
+   "Employees earning over 50 in large depts"
+  ],
+  "answer": 1,
+  "explanation": "WHERE first keeps only rows with sal > 50, GROUP BY groups them by dept, and HAVING keeps groups with more than 2 such rows; COUNT(*) counts only those filtered rows."
+ },
+ {
+  "node_id": "db-sql",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R has 3 rows and S has 4 rows. What does SELECT COUNT(*) FROM R, S return (no WHERE clause)?",
+  "options": [
+   "3",
+   "7",
+   "12",
+   "4"
+  ],
+  "answer": 2,
+  "explanation": "Listing two tables in FROM forms their Cartesian product, so there are 3 × 4 = 12 rows to count. It is not a union of the two tables."
+ },
+ {
+  "node_id": "db-sql-order",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the logical evaluation order of an SQL query's clauses?",
+  "options": [
+   "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY",
+   "FROM, GROUP BY, WHERE, HAVING, SELECT, ORDER BY",
+   "FROM, WHERE, SELECT, GROUP BY, HAVING, ORDER BY",
+   "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+  ],
+  "answer": 3,
+  "explanation": "Rows are produced (FROM), filtered (WHERE), grouped (GROUP BY), groups filtered (HAVING), output columns computed (SELECT), and finally sorted (ORDER BY)."
+ },
+ {
+  "node_id": "db-sql-order",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In standard SQL, why can't WHERE refer to a column alias defined in the SELECT list?",
+  "options": [
+   "WHERE is evaluated before SELECT",
+   "Aliases exist only after ORDER BY runs",
+   "WHERE is evaluated after HAVING",
+   "GROUP BY drops all aliases"
+  ],
+  "answer": 0,
+  "explanation": "Logically WHERE runs before SELECT, so the alias does not exist yet. ORDER BY runs after SELECT, which is why it can use the alias."
+ },
+ {
+  "node_id": "db-sql-group",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Emp(name, dept, sal), where many employees share a dept. Which query is valid standard SQL?",
+  "options": [
+   "SELECT name, dept FROM Emp GROUP BY dept",
+   "SELECT dept, AVG(sal) FROM Emp GROUP BY dept",
+   "SELECT name, AVG(sal) FROM Emp GROUP BY dept",
+   "SELECT dept, sal FROM Emp GROUP BY dept"
+  ],
+  "answer": 1,
+  "explanation": "After GROUP BY dept, each output row is one group, so SELECT may use only grouping columns and aggregates. name and sal have many values per group, so they are not allowed."
+ },
+ {
+  "node_id": "db-sql-group",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In GROUP BY dept, several rows have dept = NULL. How are they grouped?",
+  "options": [
+   "They are dropped from the result",
+   "The query raises an error",
+   "All of them form one group",
+   "Each forms its own group"
+  ],
+  "answer": 2,
+  "explanation": "Although NULL = NULL is unknown in comparisons, GROUP BY (like DISTINCT) treats nulls as equal for grouping, so all NULL rows form a single group."
+ },
+ {
+  "node_id": "db-sql-having",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "To list departments whose average salary exceeds 50, which ending is correct after SELECT dept FROM Emp?",
+  "options": [
+   "WHERE AVG(sal) > 50 GROUP BY dept",
+   "GROUP BY dept WHERE AVG(sal) > 50",
+   "ORDER BY AVG(sal) > 50",
+   "GROUP BY dept HAVING AVG(sal) > 50"
+  ],
+  "answer": 3,
+  "explanation": "A condition on an aggregate filters groups, so it belongs in HAVING after GROUP BY. WHERE runs before grouping and cannot use aggregates."
+ },
+ {
+  "node_id": "db-sql-having",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Dept d has 5 employees, 2 earning over 50. Is d returned by SELECT dept FROM Emp WHERE sal > 50 GROUP BY dept HAVING COUNT(*) > 2?",
+  "options": [
+   "No: only 2 rows reach the group after WHERE",
+   "Yes: COUNT(*) counts all 5 employees",
+   "Yes: HAVING is applied before WHERE",
+   "No: HAVING needs a column in SELECT"
+  ],
+  "answer": 0,
+  "explanation": "WHERE removes the 3 low earners before grouping, so d's group has 2 rows and COUNT(*) > 2 fails. HAVING always runs after WHERE and grouping."
+ },
+ {
+  "node_id": "db-sql-aggregates",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Column sal holds 10, NULL and 20. What are COUNT(sal) and COUNT(*)?",
+  "options": [
+   "3 and 2",
+   "2 and 3",
+   "3 and 3",
+   "2 and 2"
+  ],
+  "answer": 1,
+  "explanation": "COUNT(sal) skips nulls, counting 2 values. COUNT(*) counts rows regardless of nulls, giving 3."
+ },
+ {
+  "node_id": "db-sql-aggregates",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Column sal holds 10, NULL and 20. What does AVG(sal) return?",
+  "options": [
+   "An error",
+   "10",
+   "15",
+   "NULL"
+  ],
+  "answer": 2,
+  "explanation": "AVG ignores nulls: (10 + 20) / 2 = 15. Treating NULL as 0 and dividing by 3 would give 10, which is the classic mistake."
+ },
+ {
+  "node_id": "db-sql-nulls",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In standard SQL, column x has some NULLs. What does SELECT * FROM R WHERE x = NULL return?",
+  "options": [
+   "The rows where x is NULL",
+   "All rows",
+   "The rows where x is not NULL",
+   "No rows"
+  ],
+  "answer": 3,
+  "explanation": "Any comparison with NULL, even x = NULL, is unknown, and WHERE keeps only rows where the condition is true. Use x IS NULL to find nulls."
+ },
+ {
+  "node_id": "db-sql-nulls",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "x is NULL. Which conditions evaluate to TRUE?",
+  "options": [
+   "x IS NULL",
+   "x = x",
+   "(x = 1) OR TRUE",
+   "NOT (x = 1)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "IS NULL is true. x = x is unknown, and NOT unknown is still unknown. unknown OR true is true, since OR is true if either side is."
+ },
+ {
+  "node_id": "db-sql-distinct",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Column A of R holds 1, 1, 2. How many rows does SELECT A FROM R return?",
+  "options": [
+   "An error, due to duplicates",
+   "3",
+   "2",
+   "1"
+  ],
+  "answer": 1,
+  "explanation": "SQL uses bag semantics, so duplicates are kept unless DISTINCT is written: 3 rows. SELECT DISTINCT A would return 2."
+ },
+ {
+  "node_id": "db-sql-distinct",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "R.A holds 1, 1, 2 and S.A holds 2, 3. How many rows do SELECT A FROM R UNION SELECT A FROM S and the same with UNION ALL return?",
+  "options": [
+   "4 and 5",
+   "3 and 4",
+   "3 and 5",
+   "5 and 5"
+  ],
+  "answer": 2,
+  "explanation": "Unlike SELECT, UNION removes duplicates by default: {1, 2, 3} gives 3 rows. UNION ALL keeps every row: 3 + 2 = 5."
+ },
+ {
+  "node_id": "db-sql-like",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Which names match the pattern name LIKE 'A_%'?",
+  "options": [
+   "Names starting with the text 'A_'",
+   "Names of exactly 3 characters starting with A",
+   "Names containing A anywhere",
+   "Names starting with A that have at least 2 characters"
+  ],
+  "answer": 3,
+  "explanation": "A is literal, _ matches exactly one character and % matches any sequence (including none), so the name must start with A and be at least 2 characters long."
+ },
+ {
+  "node_id": "db-sql-like",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which LIKE patterns match the string 'banana'?",
+  "options": [
+   "'%an%'",
+   "'b%a'",
+   "'_a%'",
+   "'%n'"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "'banana' contains 'an', starts with b and ends with a, and has a as its second character. It ends in a, not n, so '%n' fails."
+ },
+ {
+  "node_id": "db-sql-ddl",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which of these are DML (data manipulation) statements?",
+  "options": [
+   "ALTER",
+   "UPDATE",
+   "DROP",
+   "INSERT"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "INSERT, UPDATE and DELETE change the data in tables (DML). CREATE, ALTER and DROP change the schema itself (DDL)."
+ },
+ {
+  "node_id": "db-sql-ddl",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "What is the difference between DELETE FROM T and DROP TABLE T?",
+  "options": [
+   "DROP removes the rows but keeps the table definition",
+   "DELETE also removes the table definition",
+   "DELETE removes the rows but keeps the table; DROP removes the table",
+   "Both remove only the rows"
+  ],
+  "answer": 2,
+  "explanation": "DELETE is DML: it removes rows, and the empty table remains usable. DROP is DDL: it removes the table definition along with its data."
+ },
+ {
+  "node_id": "db-sql-nested",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "x IN (subquery S) is equivalent to:",
+  "options": [
+   "x = ALL (S)",
+   "x <> ANY (S)",
+   "x > ANY (S)",
+   "x = ANY (S)"
+  ],
+  "answer": 3,
+  "explanation": "IN is true when x equals at least one value of S, which is exactly = ANY (also written = SOME). = ALL would require x to equal every value."
+ },
+ {
+  "node_id": "db-sql-nested",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "x NOT IN (subquery S) is equivalent to:",
+  "options": [
+   "x <> ALL (S)",
+   "x <> ANY (S)",
+   "x = ALL (S)",
+   "x < ANY (S)"
+  ],
+  "answer": 0,
+  "explanation": "NOT IN means x differs from every value of S: <> ALL. <> ANY only needs x to differ from one value, so it is true for almost any x when S has two distinct values."
+ },
+ {
+  "node_id": "db-sql-nested-in",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "SELECT name FROM Emp WHERE dept IN (SELECT id FROM Dept WHERE city = 'Pune') returns:",
+  "options": [
+   "Employees not in any Pune department",
+   "Employees whose department is located in Pune",
+   "Departments located in Pune",
+   "Employees who live in Pune"
+  ],
+  "answer": 1,
+  "explanation": "The subquery gives the ids of Pune departments, and IN keeps employees whose dept equals one of those ids."
+ },
+ {
+  "node_id": "db-sql-nested-in",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "The subquery S returns the values 1 and NULL. For a row with x = 5, what is x NOT IN (S)?",
+  "options": [
+   "False, since 5 matches NULL",
+   "A runtime error",
+   "Unknown, so the row is not returned",
+   "True, since 5 ≠ 1"
+  ],
+  "answer": 2,
+  "explanation": "NOT IN means 5 <> 1 AND 5 <> NULL. The second is unknown, and true AND unknown is unknown, so WHERE drops the row. A NULL in S makes NOT IN never true."
+ },
+ {
+  "node_id": "db-sql-nested-exists",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When is EXISTS (subquery) true?",
+  "options": [
+   "When it returns exactly one row",
+   "When it returns a non-null value",
+   "When every row it returns matches the outer row",
+   "When the subquery returns at least one row"
+  ],
+  "answer": 3,
+  "explanation": "EXISTS only checks whether the subquery's result is non-empty; it ignores the values returned, so the select list inside does not matter."
+ },
+ {
+  "node_id": "db-sql-nested-exists",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A subquery returns one row whose only column is NULL. What is EXISTS (subquery)?",
+  "options": [
+   "TRUE",
+   "UNKNOWN",
+   "FALSE",
+   "An error"
+  ],
+  "answer": 0,
+  "explanation": "EXISTS tests for rows, not values. One row exists, so the result is TRUE, even though that row's value is NULL. EXISTS is never unknown."
+ },
+ {
+  "node_id": "db-sql-nested-all-any",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "The subquery returns 10, 20 and 30. For which x is x > ALL (subquery) true?",
+  "options": [
+   "25",
+   "35",
+   "30",
+   "15"
+  ],
+  "answer": 1,
+  "explanation": "> ALL requires x to exceed every value, i.e. the maximum 30, so only 35 works. 30 is not greater than 30. > ANY would accept 15 and 25 too."
+ },
+ {
+  "node_id": "db-sql-nested-all-any",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Subquery S returns no rows. For x = 5, which conditions are TRUE?",
+  "options": [
+   "x = ALL (S)",
+   "x IN (S)",
+   "x > ALL (S)",
+   "x > ANY (S)"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "ALL over an empty set is vacuously true for any comparison. ANY (and IN, which is = ANY) needs at least one matching value, so over an empty set it is false."
+ },
+ {
+  "node_id": "db-sql-nested-correlated",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "SELECT e.name FROM Emp e WHERE e.sal > (SELECT AVG(x.sal) FROM Emp x WHERE x.dept = e.dept) returns:",
+  "options": [
+   "Employees earning above the company-wide average",
+   "Departments with an above-average total",
+   "Only employees in one-person departments",
+   "Employees earning above their own department's average"
+  ],
+  "answer": 3,
+  "explanation": "The subquery refers to e.dept, so for each outer employee it computes the average of that employee's department, and the outer row is kept if its salary is higher."
+ },
+ {
+  "node_id": "db-sql-nested-correlated",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a query over Emp e, which subquery is correlated, so it must conceptually be re-evaluated for each outer row?",
+  "options": [
+   "(SELECT AVG(x.sal) FROM Emp x WHERE x.dept = e.dept)",
+   "(SELECT id FROM Dept WHERE city = 'Pune')",
+   "(SELECT COUNT(*) FROM Dept)",
+   "(SELECT MAX(sal) FROM Emp)"
+  ],
+  "answer": 0,
+  "explanation": "Only the one mentioning the outer alias e depends on the current outer row. The others give the same result every time, so they can be computed once."
+ },
+ {
+  "node_id": "db-sql-nested-not-exists",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When is NOT EXISTS (subquery) true?",
+  "options": [
+   "When its WHERE clause is unknown for some row",
+   "When the subquery returns no rows",
+   "When it returns only NULL values",
+   "When it returns exactly one row"
+  ],
+  "answer": 1,
+  "explanation": "NOT EXISTS is true exactly when the subquery result is empty. A row containing NULLs still counts as a row, so it makes NOT EXISTS false."
+ },
+ {
+  "node_id": "db-sql-nested-not-exists",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "SELECT s.id FROM Student s WHERE NOT EXISTS (SELECT * FROM Course c WHERE NOT EXISTS (SELECT * FROM Enroll e WHERE e.sid = s.id AND e.cid = c.cid)) returns:",
+  "options": [
+   "Students enrolled in at least one course",
+   "Courses with no enrolled students",
+   "Students enrolled in every course",
+   "Students enrolled in no course"
+  ],
+  "answer": 2,
+  "explanation": "The middle query finds courses s is not enrolled in. NOT EXISTS of that keeps students with no such missing course, i.e. enrolled in all courses: SQL's form of division."
+ },
+ {
+  "node_id": "db-sql-nested-scalar",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A scalar subquery, used where a single value is expected, must return:",
+  "options": [
+   "One column and any number of rows",
+   "Exactly one row and any number of columns",
+   "A whole table",
+   "One column and at most one row"
+  ],
+  "answer": 3,
+  "explanation": "A scalar subquery stands for one value: one column, one row. If it returns no rows its value is NULL; more than one row is a runtime error."
+ },
+ {
+  "node_id": "db-sql-nested-scalar",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Dept 5 has 3 employees. What happens with WHERE sal > (SELECT sal FROM Emp WHERE dept = 5)?",
+  "options": [
+   "A runtime error: the subquery returns more than one row",
+   "It compares with the largest of the three salaries",
+   "It compares with any one of the three salaries",
+   "It compares with the first row returned"
+  ],
+  "answer": 0,
+  "explanation": "A plain comparison needs a scalar subquery, so 3 rows cause an error. To compare against several values, write > ALL (…) or > ANY (…)."
+ }
+]

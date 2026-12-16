@@ -1,0 +1,1797 @@
+[
+ {
+  "node_id": "dl-comb",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What defines a combinational circuit?",
+  "options": [
+   "Outputs depend only on the present inputs",
+   "It contains at least one flip-flop",
+   "Outputs depend on inputs and stored state",
+   "Outputs change only on clock edges"
+  ],
+  "answer": 0,
+  "explanation": "A combinational circuit has no memory and no clock: its outputs are a pure function of the current inputs. Dependence on stored state makes a circuit sequential."
+ },
+ {
+  "node_id": "dl-comb",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are combinational circuits?",
+  "options": [
+   "Full adder",
+   "Multiplexer",
+   "Johnson counter",
+   "Priority encoder"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Mux, full adder and priority encoder have no memory. A Johnson counter is a shift register with feedback; it stores state in flip-flops, so it is sequential."
+ },
+ {
+  "node_id": "dl-mux",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many select lines does a 32:1 multiplexer need?",
+  "options": [
+   "4",
+   "5",
+   "16",
+   "32"
+  ],
+  "answer": 1,
+  "explanation": "A 2^n:1 mux needs n select lines. 32 = 2^5, so 5 select lines choose one of the 32 data inputs."
+ },
+ {
+  "node_id": "dl-mux",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An 8:1 mux may have only the constants 0 and 1 on its data inputs (no variables, no inverters). Up to how many variables can it realise every function of?",
+  "options": [
+   "8",
+   "4",
+   "3",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "With constants only, the variables must all go on the 3 selects, so it covers every 3-variable function. A 4-variable function on an 8:1 mux needs the 4th variable or its complement on the data inputs."
+ },
+ {
+  "node_id": "dl-mux-basic",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 4:1 mux has selects S1 S0 (S1 is the MSB). With S1 S0 = 10, which data input reaches the output?",
+  "options": [
+   "D0",
+   "D1",
+   "D3",
+   "D2"
+  ],
+  "answer": 3,
+  "explanation": "The select bits form a binary number: S1 S0 = 10 is 2, so the mux routes D2 to the output (Y = S1·S0'·D2 for this case)."
+ },
+ {
+  "node_id": "dl-mux-basic",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 2:1 mux has select S, with D0 = A' (chosen when S = 0) and D1 = A (chosen when S = 1). What is the output?",
+  "options": [
+   "A ⊙ S (XNOR)",
+   "A + S",
+   "A · S",
+   "A ⊕ S (XOR)"
+  ],
+  "answer": 0,
+  "explanation": "Y = S'·A' + S·A, which is 1 when A and S are equal: that is XNOR. XOR would need D0 = A and D1 = A'."
+ },
+ {
+  "node_id": "dl-mux-as-function",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "F(A,B,C) = Σm(1,2,4,7) on an 8:1 mux with A, B, C on the selects (A is the MSB). What goes on D0 to D7, in order?",
+  "options": [
+   "1,0,0,1,0,1,1,0",
+   "0,1,1,0,1,0,0,1",
+   "0,1,0,1,1,0,0,1",
+   "0,1,1,0,1,0,0,0"
+  ],
+  "answer": 1,
+  "explanation": "Each data input Di carries F's value for minterm i. Minterms 1, 2, 4 and 7 are 1, so D1, D2, D4, D7 = 1 and the rest are 0."
+ },
+ {
+  "node_id": "dl-mux-as-function",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "To realise a 3-variable function on an 8:1 mux with all three variables on the selects, what extra logic is needed?",
+  "options": [
+   "An OR gate after the mux",
+   "A decoder before the selects",
+   "None: tie each data input to 0 or 1",
+   "One inverter per variable"
+  ],
+  "answer": 2,
+  "explanation": "The selects already decode every minterm, so each data input just holds that row's output, 0 or 1. Inverters are only needed when a variable is fed to the data inputs."
+ },
+ {
+  "node_id": "dl-mux-n-minus-1",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Using variables and their complements on the data inputs, what is the smallest mux that can realise any 4-variable function?",
+  "options": [
+   "2:1",
+   "4:1",
+   "16:1",
+   "8:1"
+  ],
+  "answer": 3,
+  "explanation": "Put 3 variables on the 3 selects of an 8:1 mux; each data input then gets 0, 1, x or x' for the 4th variable x. So 2^(n−1):1 suffices."
+ },
+ {
+  "node_id": "dl-mux-n-minus-1",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "F(A,B,C) is built on a 4:1 mux with A, B on the selects. For AB = 01, F(0,1,0) = 1 and F(0,1,1) = 0. What goes on D1?",
+  "options": [
+   "C'",
+   "0",
+   "1",
+   "C"
+  ],
+  "answer": 0,
+  "explanation": "With AB = 01 fixed, F is 1 when C = 0 and 0 when C = 1, so D1 must equal C'. Feeding C would invert both rows."
+ },
+ {
+  "node_id": "dl-mux-tree",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many 2:1 multiplexers are needed to build an 8:1 multiplexer as a tree?",
+  "options": [
+   "6",
+   "7",
+   "8",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "The first level has 4 muxes (8 inputs → 4), the next 2, the last 1: 4 + 2 + 1 = 7. In general a 2^n:1 tree uses 2^n − 1 two-input muxes."
+ },
+ {
+  "node_id": "dl-mux-tree",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 16:1 mux is built as a tree of 2:1 muxes, each with delay d. What is the worst-case delay from a data input to the output?",
+  "options": [
+   "15d",
+   "8d",
+   "4d",
+   "16d"
+  ],
+  "answer": 2,
+  "explanation": "The tree has 15 muxes but only log2 16 = 4 levels, and any data input passes through exactly one mux per level, so the delay is 4d, not the mux count."
+ },
+ {
+  "node_id": "dl-mux-demux",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many select lines does a 1:8 demultiplexer have?",
+  "options": [
+   "1",
+   "4",
+   "8",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "A demux routes one input to one of 2^n outputs using n selects. 8 = 2^3, so it needs 3 select lines."
+ },
+ {
+  "node_id": "dl-mux-demux",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 2-to-4 decoder with an enable input is used as a 1:4 demultiplexer. Which pin carries the data input?",
+  "options": [
+   "The enable input",
+   "Any one of the outputs",
+   "None: a decoder cannot act as a demux",
+   "One of the two address inputs"
+  ],
+  "answer": 0,
+  "explanation": "The address inputs act as the selects; the enable is ANDed into every output, so the chosen output follows the enable. Putting data on the enable makes it a demux."
+ },
+ {
+  "node_id": "dl-decoders",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "How many output lines does a decoder with 5 input lines have?",
+  "answer": 32,
+  "explanation": "An n-to-2^n decoder has one output per input combination: 2^5 = 32 outputs, each one a minterm of the 5 inputs."
+ },
+ {
+  "node_id": "dl-decoders",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about decoders and encoders are true?",
+  "options": [
+   "A priority encoder reports the highest-priority active input",
+   "A decoder's outputs are the minterms of its inputs",
+   "A plain encoder gives a wrong code if two inputs are active",
+   "An encoder has more outputs than inputs"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "An n-to-2^n decoder outputs m0..m(2^n−1). An encoder is the reverse (2^n inputs → n outputs), so it has fewer outputs; with two active inputs a plain encoder ORs their codes, which a priority encoder avoids."
+ },
+ {
+  "node_id": "dl-decoders-decoder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 3-to-8 decoder with active-high outputs gets inputs ABC = 101 (A is the MSB). Which output is 1?",
+  "options": [
+   "Y3",
+   "Y5",
+   "Y2",
+   "Y6"
+  ],
+  "answer": 1,
+  "explanation": "101 in binary is 5, so only Y5 = A·B'·C is 1. All other outputs stay 0."
+ },
+ {
+  "node_id": "dl-decoders-decoder",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 3-to-8 decoder with active-LOW outputs is enabled and gets input 011. How many of its outputs are at logic 0?",
+  "options": [
+   "7",
+   "0",
+   "1",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "Exactly one output is active; with active-low outputs, active means 0. So only Y3 is 0 and the other seven are 1. Answering 7 mixes up active-low with active-high."
+ },
+ {
+  "node_id": "dl-decoders-dec-func",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "F(A,B,C) = Σm(0,3,5) is built from a 3-to-8 decoder with active-high outputs. What else is needed?",
+  "options": [
+   "A 5-input OR of the other outputs",
+   "A 3-input AND of Y0, Y3, Y5",
+   "A 3-input NOR of Y0, Y3, Y5",
+   "A 3-input OR of Y0, Y3, Y5"
+  ],
+  "answer": 3,
+  "explanation": "Each decoder output is one minterm, so F is the OR of the outputs for its minterms: Y0 + Y3 + Y5. An AND would always be 0, since only one output is high at a time."
+ },
+ {
+  "node_id": "dl-decoders-dec-func",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 3-to-8 decoder has active-LOW outputs. To get F = Σm(1,2,6), outputs Y1, Y2, Y6 must go into which gate?",
+  "options": [
+   "NAND",
+   "AND",
+   "NOR",
+   "OR"
+  ],
+  "answer": 0,
+  "explanation": "Active-low outputs are complemented minterms m'. NAND(m1', m2', m6') = m1 + m2 + m6 by De Morgan. An OR gate would give (m1·m2·m6)', which is always 1."
+ },
+ {
+  "node_id": "dl-decoders-enable",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Two 3-to-8 decoders with enable inputs form a 4-to-16 decoder. What drives the two enables?",
+  "options": [
+   "The three low-order bits",
+   "The MSB: inverted to one decoder, direct to the other",
+   "The LSB, directly to both decoders",
+   "A constant 1 to both decoders"
+  ],
+  "answer": 1,
+  "explanation": "The three low bits go to both decoders' inputs. The MSB picks the half: MSB = 0 enables the decoder for outputs 0-7 (via an inverter), MSB = 1 enables the one for 8-15."
+ },
+ {
+  "node_id": "dl-decoders-enable",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Four 3-to-8 decoders with enables plus a 2-to-4 decoder form a 5-to-32 decoder. Which inputs drive the 2-to-4 decoder?",
+  "options": [
+   "The three low-order bits",
+   "The two least significant bits",
+   "The two most significant bits",
+   "All five input bits"
+  ],
+  "answer": 2,
+  "explanation": "The 2-to-4 decoder chooses which of the four 3-to-8 decoders is enabled, i.e. which block of 8 outputs. Blocks are selected by the high-order bits; the low three bits go to every 3-to-8 decoder."
+ },
+ {
+  "node_id": "dl-decoders-encoder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An 8-to-3 encoder has only input D6 active. What is its output?",
+  "options": [
+   "101",
+   "011",
+   "111",
+   "110"
+  ],
+  "answer": 3,
+  "explanation": "An encoder outputs the binary number of the active input: 6 = 110."
+ },
+ {
+  "node_id": "dl-decoders-encoder",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A plain 4-to-2 encoder is built with OR gates: A1 = D2 + D3, A0 = D1 + D3. Inputs D1 and D2 are both active. What is the output A1 A0?",
+  "options": [
+   "11",
+   "10",
+   "01",
+   "00"
+  ],
+  "answer": 0,
+  "explanation": "A1 = D2 + D3 = 1 and A0 = D1 + D3 = 1, giving 11, the code of D3, which is not active at all. This is why a plain encoder needs a single active input, or a priority encoder."
+ },
+ {
+  "node_id": "dl-decoders-priority",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 4-input priority encoder gives D3 the highest priority. Inputs D1 and D2 are active. What is the 2-bit output?",
+  "options": [
+   "01",
+   "10",
+   "00",
+   "11"
+  ],
+  "answer": 1,
+  "explanation": "The highest-priority active input is D2, so the output is 2 = 10. D1 is ignored while D2 is active."
+ },
+ {
+  "node_id": "dl-decoders-priority",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does a priority encoder have a separate valid output V?",
+  "options": [
+   "To flag that two inputs are active",
+   "To mark the lowest-priority input",
+   "To tell 'no input active' from 'only D0 active'",
+   "To signal an overflow of the code"
+  ],
+  "answer": 2,
+  "explanation": "With no input active and with only D0 active, the code outputs are both 00. V = 1 only when at least one input is active, which separates the two. Multiple active inputs are normal, not flagged."
+ },
+ {
+  "node_id": "dl-decoders-comparator",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a magnitude comparator, how is the output A = B formed from the bits of A and B?",
+  "options": [
+   "OR of the XORs of each bit pair",
+   "AND of the XORs of each bit pair",
+   "OR of the XNORs of each bit pair",
+   "AND of the XNORs of each bit pair"
+  ],
+  "answer": 3,
+  "explanation": "xi = Ai ⊙ Bi is 1 when bit i matches. A = B needs every bit to match, so (A = B) = x3·x2·x1·x0. The OR of XORs is the complement, A ≠ B."
+ },
+ {
+  "node_id": "dl-decoders-comparator",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4-bit unsigned comparator gets A = 1000 and B = 0111. Which output is 1?",
+  "options": [
+   "A > B",
+   "A < B",
+   "A < B and A = B",
+   "A = B"
+  ],
+  "answer": 0,
+  "explanation": "Comparison starts at the MSB: A3 = 1 and B3 = 0, so A > B immediately (8 > 7). B having more 1s does not matter."
+ },
+ {
+  "node_id": "dl-adder-circuits",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Why is a carry lookahead adder faster than a ripple-carry adder?",
+  "options": [
+   "It skips computing the sum bits",
+   "It computes each carry directly from G, P and c0",
+   "It adds two bit positions per full adder",
+   "It uses faster XOR gates"
+  ],
+  "answer": 1,
+  "explanation": "CLA expands c(i+1) = gi + pi·ci so every carry is a two-level function of the g's, p's and c0, instead of waiting for the previous stage's carry."
+ },
+ {
+  "node_id": "dl-adder-circuits",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about adders are true?",
+  "options": [
+   "A CLA removes the need for XOR gates",
+   "Gi = ai·bi and Pi = ai ⊕ bi",
+   "Ripple-carry delay grows linearly with n",
+   "A CLA needs more gates than a ripple-carry adder"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Ripple carries chain through n stages. CLA trades extra gates for speed. It still needs XORs, for Pi and for the sum Si = Pi ⊕ ci."
+ },
+ {
+  "node_id": "dl-adder-circuits-half",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A half adder gets a = 1 and b = 1. What are its sum S and carry C?",
+  "options": [
+   "S = 1, C = 1",
+   "S = 1, C = 0",
+   "S = 0, C = 1",
+   "S = 0, C = 0"
+  ],
+  "answer": 2,
+  "explanation": "S = a ⊕ b = 0 and C = a·b = 1: 1 + 1 = 10 in binary."
+ },
+ {
+  "node_id": "dl-adder-circuits-half",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why can't a lone half adder serve as a middle stage of a multi-bit adder?",
+  "options": [
+   "It has no carry output",
+   "It needs a clock",
+   "Its sum uses AND, not XOR",
+   "It has no carry-in input"
+  ],
+  "answer": 3,
+  "explanation": "A middle stage must add ai, bi and the incoming carry: three bits. A half adder adds only two. It does have a carry output (C = ab)."
+ },
+ {
+  "node_id": "dl-adder-circuits-full",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A full adder gets a = 1, b = 0, c = 1. What are its outputs?",
+  "options": [
+   "S = 0, Cout = 1",
+   "S = 0, Cout = 0",
+   "S = 1, Cout = 0",
+   "S = 1, Cout = 1"
+  ],
+  "answer": 0,
+  "explanation": "1 + 0 + 1 = 2 = 10 in binary: S = a ⊕ b ⊕ c = 0 and Cout = 1."
+ },
+ {
+  "node_id": "dl-adder-circuits-full",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which expressions equal the carry-out of a full adder with inputs a, b, c?",
+  "options": [
+   "ab + c(a + b)",
+   "ab + c(a ⊕ b)",
+   "a ⊕ b ⊕ c",
+   "ab + bc + ca"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Carry is the majority function ab + bc + ca. Using a ⊕ b or a + b with c gives the same result, because they differ only when a = b = 1, where ab is already 1. a ⊕ b ⊕ c is the sum."
+ },
+ {
+  "node_id": "dl-adder-circuits-ripple",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How does the worst-case delay of an n-bit ripple-carry adder grow with n?",
+  "options": [
+   "Quadratically, O(n²)",
+   "Linearly, O(n)",
+   "It stays constant",
+   "Logarithmically, O(log n)"
+  ],
+  "answer": 1,
+  "explanation": "Each full adder must wait for the carry from the stage below, so the carry ripples through all n stages: delay ∝ n."
+ },
+ {
+  "node_id": "dl-adder-circuits-ripple",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "In a 16-bit ripple-carry adder, each stage's carry-out takes 2 gate delays after its carry-in. Ignoring the first stage's g/p setup, how many gate delays for the final carry?",
+  "answer": 32,
+  "explanation": "The carry passes through all 16 stages at 2 gate delays each: 16 × 2 = 32. It is the chain length that matters, not log2 16."
+ },
+ {
+  "node_id": "dl-adder-circuits-cla",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a carry lookahead adder with gi = ai·bi and pi = ai ⊕ bi, what is c(i+1)?",
+  "options": [
+   "gi ⊕ pi ⊕ ci",
+   "pi + gi·ci",
+   "gi + pi·ci",
+   "gi·pi + ci"
+  ],
+  "answer": 2,
+  "explanation": "A carry leaves stage i if the stage generates one (gi) or propagates an incoming one (pi·ci). Expanding this recursively gives every carry in two levels."
+ },
+ {
+  "node_id": "dl-adder-circuits-cla",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In a CLA, propagate is defined as Pi = ai + bi (OR) instead of ai ⊕ bi. What happens?",
+  "options": [
+   "Generate must become ai ⊕ bi",
+   "Carries go wrong when ai = bi = 1",
+   "Both carries and sums stay correct",
+   "Carries stay correct, but Si = Pi ⊕ ci no longer works"
+  ],
+  "answer": 3,
+  "explanation": "Pi differs only when ai = bi = 1, and then gi = 1 already forces the carry, so carries are unchanged. But the sum needs ai ⊕ bi: with OR, Si would be wrong for ai = bi = 1."
+ },
+ {
+  "node_id": "dl-adder-circuits-subtractor",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An adder-subtractor XORs each B bit with control M and feeds M as the carry-in. What does it compute when M = 1?",
+  "options": [
+   "A + B' + 1, i.e. A − B",
+   "A − B − 1",
+   "A + B",
+   "B − A"
+  ],
+  "answer": 0,
+  "explanation": "M = 1 inverts every B bit (B ⊕ 1 = B') and adds carry-in 1, so the result is A + 2's complement of B = A − B."
+ },
+ {
+  "node_id": "dl-adder-circuits-subtractor",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "In the adder-subtractor (B bits XORed with M, M fed as carry-in), which are true when M = 1?",
+  "options": [
+   "Each B bit is complemented by its XOR gate",
+   "The XOR gates pass B through unchanged",
+   "The carry-in of 1 supplies the +1 of 2's complement",
+   "The result is A − B in 2's complement"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "x ⊕ 1 = x', so the XORs form the 1's complement of B; the carry-in adds 1 to make the 2's complement, giving A − B. B passes unchanged only when M = 0."
+ },
+ {
+  "node_id": "dl-adder-circuits-bcd-adder",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a BCD adder, what correction is applied when the 4-bit binary sum exceeds 9 or produces a carry?",
+  "options": [
+   "Add 3 (0011)",
+   "Add 6 (0110)",
+   "Subtract 6 (0110)",
+   "Add 10 (1010)"
+  ],
+  "answer": 1,
+  "explanation": "4 bits have 16 codes but BCD uses only 10, so adding 6 skips the 6 unused codes and produces the correct BCD digit and decimal carry."
+ },
+ {
+  "node_id": "dl-adder-circuits-bcd-adder",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Two BCD digits are added with a 4-bit binary adder. For which results is the +6 correction needed?",
+  "options": [
+   "Sum 1001 (9), no carry",
+   "Carry 1, sum 0001 (17)",
+   "Sum 1010 (10), no carry",
+   "Sum 1111 (15), no carry"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Correction is needed when the sum exceeds 9 (10 and 15) or the adder carries out (17 gives 0001, which looks valid but is wrong). 9 is a valid BCD digit."
+ },
+ {
+  "node_id": "dl-rom",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What ROM size implements a combinational circuit with 4 inputs and 3 outputs?",
+  "options": [
+   "4 × 3",
+   "16 × 4",
+   "16 × 3",
+   "8 × 3"
+  ],
+  "answer": 2,
+  "explanation": "The 4 inputs are the address, so there are 2^4 = 16 words; each word holds the 3 outputs. Size = 16 × 3 bits."
+ },
+ {
+  "node_id": "dl-rom",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "How does implementing a function in a ROM differ from a PLA?",
+  "options": [
+   "The ROM can realise only a single output",
+   "The ROM needs the function minimised first",
+   "The ROM has a programmable AND array",
+   "The ROM stores every input row, minimised or not"
+  ],
+  "answer": 3,
+  "explanation": "A ROM's decoder generates all 2^n minterms, so its size depends only on input and output counts. A PLA's size depends on product terms, so minimisation helps there."
+ },
+ {
+  "node_id": "dl-rom-rom-size",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A ROM has 10 address lines and 8 data outputs. How many bits does it store in total?",
+  "answer": 8192,
+  "explanation": "2^10 = 1024 words × 8 bits = 8192 bits (1 KB)."
+ },
+ {
+  "node_id": "dl-rom-rom-size",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A ROM has 12 address lines and 16 data outputs. What is its organisation?",
+  "options": [
+   "4096 words of 16 bits",
+   "4096 words of 12 bits",
+   "65536 words of 12 bits",
+   "12 words of 16 bits"
+  ],
+  "answer": 0,
+  "explanation": "Address lines set the number of words: 2^12 = 4096. Data outputs set the word width: 16 bits. Mixing up the two gives the other options."
+ },
+ {
+  "node_id": "dl-rom-pla",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a PAL device, which array is programmable?",
+  "options": [
+   "Only the OR array",
+   "Only the AND array",
+   "Both the AND and OR arrays",
+   "Neither array"
+  ],
+  "answer": 1,
+  "explanation": "A PAL has a programmable AND array feeding a fixed OR array. A PLA programs both; a PROM has a fixed AND array (a full decoder) and a programmable OR array."
+ },
+ {
+  "node_id": "dl-rom-pla",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about programmable logic are true?",
+  "options": [
+   "A PLA has programmable AND and OR arrays",
+   "A PAL has a fixed OR array",
+   "A PROM has a fixed AND array (a full decoder)",
+   "A PAL has a programmable OR array"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "PLA: both arrays programmable. PAL: programmable AND, fixed OR. PROM: fixed AND (decoder of all minterms), programmable OR. So a PAL's OR array is not programmable."
+ },
+ {
+  "node_id": "dl-rom-expansion",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many 1K × 4 memory chips are needed to build a 4K × 8 memory?",
+  "options": [
+   "4",
+   "2",
+   "8",
+   "16"
+  ],
+  "answer": 2,
+  "explanation": "Chips = total bits ÷ bits per chip = (4K × 8) ÷ (1K × 4) = 8: two chips side by side for 8-bit width, four rows for 4K words."
+ },
+ {
+  "node_id": "dl-rom-expansion",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 32K × 16 memory is built from 8K × 8 chips. How are they arranged?",
+  "options": [
+   "2 chips per row, 2 rows",
+   "8 chips in a single row",
+   "4 chips per row, 2 rows",
+   "2 chips per row, 4 rows"
+  ],
+  "answer": 3,
+  "explanation": "Width: 16 ÷ 8 = 2 chips side by side. Depth: 32K ÷ 8K = 4 rows. Total 8 chips; swapping width and depth is the usual slip."
+ },
+ {
+  "node_id": "dl-rom-addr-lines",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many address lines does a 16K × 8 memory need?",
+  "options": [
+   "14",
+   "13",
+   "16",
+   "8"
+  ],
+  "answer": 0,
+  "explanation": "16K = 2^14 words, so 14 address lines. The 8 is the data width and does not affect the address count."
+ },
+ {
+  "node_id": "dl-rom-addr-lines",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 64K-word memory is built from 8K-word chips with a decoder choosing the chip row. How are the 16 address bits split?",
+  "options": [
+   "16 to the decoder, 13 to every chip",
+   "3 to the decoder, 13 to every chip",
+   "13 to the decoder, 3 to every chip",
+   "8 to the decoder, 13 to every chip"
+  ],
+  "answer": 1,
+  "explanation": "64K ÷ 8K = 8 rows, so log2 8 = 3 high-order bits go to the decoder. Each 8K chip needs log2 8K = 13 low-order bits. 3 + 13 = 16."
+ },
+ {
+  "node_id": "dl-circuits",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "Both inputs of a 2-input NOR gate are tied to signal A. What does the gate compute?",
+  "options": [
+   "1",
+   "A",
+   "A'",
+   "0"
+  ],
+  "answer": 2,
+  "explanation": "NOR(A, A) = (A + A)' = A'. A NOR (or NAND) with tied inputs is an inverter, which is why each is universal."
+ },
+ {
+  "node_id": "dl-circuits",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which features make a gate network NOT purely combinational?",
+  "options": [
+   "A static hazard",
+   "A feedback loop from an output to an input",
+   "A cross-coupled pair of NOR gates",
+   "A tri-state buffer driving a bus"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Feedback gives the circuit memory (a cross-coupled NOR pair is an SR latch). Tri-state outputs and hazards occur in combinational circuits and add no stored state."
+ },
+ {
+  "node_id": "dl-circuits-trace",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "X = NAND(A, B) and Y = NAND(X, X). What is Y?",
+  "options": [
+   "(A·B)'",
+   "A + B",
+   "A ⊕ B",
+   "A·B"
+  ],
+  "answer": 3,
+  "explanation": "NAND(X, X) = X' and X = (AB)', so Y = ((AB)')' = AB. A NAND followed by a NAND inverter gives AND."
+ },
+ {
+  "node_id": "dl-circuits-trace",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "P = A ⊕ B and Q = P ⊕ B. What does Q simplify to?",
+  "options": [
+   "A",
+   "B",
+   "0",
+   "A ⊕ B"
+  ],
+  "answer": 0,
+  "explanation": "Q = A ⊕ B ⊕ B = A ⊕ 0 = A, because B ⊕ B = 0. XOR with the same value twice cancels."
+ },
+ {
+  "node_id": "dl-circuits-prop-delay",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What determines the propagation delay of a combinational circuit?",
+  "options": [
+   "The total number of gates",
+   "The longest input-to-output path of gate delays",
+   "The sum of all gate delays in the circuit",
+   "The shortest input-to-output path"
+  ],
+  "answer": 1,
+  "explanation": "Outputs settle only when the slowest signal path has settled, so the delay is the critical (longest) path, not the sum of all gates."
+ },
+ {
+  "node_id": "dl-circuits-prop-delay",
+  "tier": "trap",
+  "type": "NAT",
+  "question": "A circuit's input-to-output paths pass through 3, 5 and 4 gates; every gate has 10 ns delay. What is the circuit's propagation delay in ns?",
+  "answer": 50,
+  "explanation": "The critical path has 5 gates: 5 × 10 = 50 ns. Adding all paths (120 ns) is wrong: paths run in parallel."
+ },
+ {
+  "node_id": "dl-circuits-hazards",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "F = AB + A'C has a static-1 hazard when A changes with B = C = 1. Which added term removes it?",
+  "options": [
+   "AB'",
+   "A'B",
+   "BC",
+   "AC"
+  ],
+  "answer": 2,
+  "explanation": "BC is the consensus of AB and A'C. It stays 1 while A switches with B = C = 1, covering the gap between the two product terms."
+ },
+ {
+  "node_id": "dl-circuits-hazards",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about static hazards in two-level SOP circuits are true?",
+  "options": [
+   "A static-1 hazard is a brief 0 when the output should stay 1",
+   "Adding the consensus term can remove a static-1 hazard",
+   "A hazard changes the final steady-state output",
+   "Covering every pair of adjacent 1s by a common term removes static-1 hazards"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A hazard is only a transient glitch; the settled output is still correct. Static-1 hazards occur between adjacent 1-cells in different product terms, so extra (consensus) terms covering them remove the glitch."
+ },
+ {
+  "node_id": "dl-circuits-feedback",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A ring of 3 inverters, each output feeding the next and the last back to the first. What does it do?",
+  "options": [
+   "Stores one bit stably",
+   "Settles at 1",
+   "Settles at 0",
+   "Oscillates"
+  ],
+  "answer": 3,
+  "explanation": "An odd number of inversions around a loop has no consistent stable value, so the signal keeps flipping: a ring oscillator with period 2 × 3 × gate delay."
+ },
+ {
+  "node_id": "dl-circuits-feedback",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which rings of inverters (no other gates) oscillate?",
+  "options": [
+   "3 inverters",
+   "5 inverters",
+   "4 inverters",
+   "2 inverters"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Odd rings invert the signal around the loop and oscillate. Even rings have two stable states (like a cross-coupled latch) and hold a value."
+ },
+ {
+  "node_id": "dl-circuits-tristate",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the third output state of a tri-state buffer?",
+  "options": [
+   "High impedance (disconnected)",
+   "Don't care (X)",
+   "An undefined logic level",
+   "Half the supply voltage"
+  ],
+  "answer": 0,
+  "explanation": "With enable off, the output is high impedance (Z): effectively disconnected, so another driver can control the shared line."
+ },
+ {
+  "node_id": "dl-circuits-tristate",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Several tri-state buffers drive one shared bus line. How many may be enabled at the same time?",
+  "options": [
+   "Exactly two",
+   "At most one",
+   "As many as the bus width",
+   "All of them"
+  ],
+  "answer": 1,
+  "explanation": "Two enabled drivers with different values short the line (bus contention). Control logic, often a decoder, enables one driver at a time while the rest stay at high impedance."
+ },
+ {
+  "node_id": "dl-seq",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What distinguishes a sequential circuit from a combinational one?",
+  "options": [
+   "It is built without logic gates",
+   "It never uses a clock",
+   "Its outputs depend on inputs and stored state",
+   "Its outputs depend only on present inputs"
+  ],
+  "answer": 2,
+  "explanation": "A sequential circuit has memory (latches or flip-flops), so its output depends on past inputs through the stored state, not just the present inputs."
+ },
+ {
+  "node_id": "dl-seq",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these are sequential circuits?",
+  "options": [
+   "SR latch",
+   "Priority encoder",
+   "Johnson counter",
+   "Mod-6 counter"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Counters and latches store state. A priority encoder is combinational: its output depends only on which inputs are active right now."
+ },
+ {
+  "node_id": "dl-ff",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "For which flip-flop is the next state simply equal to its input, whatever the present state?",
+  "options": [
+   "SR",
+   "JK",
+   "T",
+   "D"
+  ],
+  "answer": 3,
+  "explanation": "The D flip-flop has Q+ = D. For T, Q+ = T ⊕ Q; for JK, Q+ = JQ' + K'Q; both depend on Q as well."
+ },
+ {
+  "node_id": "dl-ff",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A JK flip-flop has K driven by the complement of J (K = J'). It behaves as which flip-flop?",
+  "options": [
+   "D flip-flop with D = J",
+   "SR latch with a forbidden state",
+   "T flip-flop with T = J",
+   "A flip-flop that always holds"
+  ],
+  "answer": 0,
+  "explanation": "J = 1, K = 0 sets and J = 0, K = 1 resets, so Q+ = J: a D flip-flop. Tying J and K together instead gives a T flip-flop."
+ },
+ {
+  "node_id": "dl-ff-sr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A NOR-based SR latch gets S = 1, R = 0. What does Q become?",
+  "options": [
+   "0",
+   "1",
+   "It toggles",
+   "It keeps its old value"
+  ],
+  "answer": 1,
+  "explanation": "S = 1 sets the latch: Q = 1, Q' = 0. Keeping the old value happens with S = R = 0."
+ },
+ {
+  "node_id": "dl-ff-sr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A NAND-based SR latch has active-low inputs S' and R'. Which input combination is forbidden?",
+  "options": [
+   "S' = 0, R' = 1",
+   "S' = 1, R' = 0",
+   "S' = R' = 0",
+   "S' = R' = 1"
+  ],
+  "answer": 2,
+  "explanation": "In the NAND latch both inputs at 0 force Q = Q' = 1, the invalid state. S' = R' = 1 is the hold state, the opposite of the NOR latch where S = R = 1 is forbidden."
+ },
+ {
+  "node_id": "dl-ff-d",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A D flip-flop has Q = 1. At the clock edge D = 0. What is Q after the edge?",
+  "options": [
+   "1",
+   "It toggles twice",
+   "Undefined",
+   "0"
+  ],
+  "answer": 3,
+  "explanation": "Q+ = D, so Q becomes 0 regardless of its previous value."
+ },
+ {
+  "node_id": "dl-ff-d",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A D flip-flop has its D input wired to its own Q'. What does it do on each clock edge?",
+  "options": [
+   "Toggles, halving the clock frequency",
+   "Holds its value",
+   "Sets Q to 1 and stays",
+   "Resets Q to 0 and stays"
+  ],
+  "answer": 0,
+  "explanation": "Q+ = D = Q', so Q flips every edge: a divide-by-2 circuit, behaving like a T flip-flop with T = 1."
+ },
+ {
+  "node_id": "dl-ff-jk",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A JK flip-flop gets J = 1, K = 0 at the clock edge. What happens?",
+  "options": [
+   "Q holds its value",
+   "Q is set to 1",
+   "Q toggles",
+   "Q is reset to 0"
+  ],
+  "answer": 1,
+  "explanation": "J = 1, K = 0 is the set condition: Q+ = JQ' + K'Q = Q' + Q = 1."
+ },
+ {
+  "node_id": "dl-ff-jk",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "J and K of a JK flip-flop are tied together to one input X. What does it behave as?",
+  "options": [
+   "D flip-flop with D = X",
+   "A flip-flop that always holds",
+   "T flip-flop with T = X",
+   "SR latch"
+  ],
+  "answer": 2,
+  "explanation": "X = 0 gives J = K = 0 (hold); X = 1 gives J = K = 1 (toggle). Hold or toggle is exactly a T flip-flop. A D flip-flop needs K = J'."
+ },
+ {
+  "node_id": "dl-ff-t",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A T flip-flop starts with Q = 0 and has T = 1 at every clock edge. What is Q after 5 edges?",
+  "options": [
+   "0",
+   "Undefined",
+   "It depends on the duty cycle",
+   "1"
+  ],
+  "answer": 3,
+  "explanation": "T = 1 toggles every edge: 0 → 1 → 0 → 1 → 0 → 1. After an odd number of toggles Q = 1."
+ },
+ {
+  "node_id": "dl-ff-t",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which of these behave as a T flip-flop with input T?",
+  "options": [
+   "JK flip-flop with J = T, K = T'",
+   "JK flip-flop with J = K = T",
+   "D flip-flop with D = T ⊕ Q",
+   "D flip-flop with D = T"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "D = T ⊕ Q gives Q+ = T ⊕ Q. J = K = T gives hold or toggle. J = T, K = T' gives Q+ = T, which is a D flip-flop, as is D = T."
+ },
+ {
+  "node_id": "dl-ff-excitation",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "From the JK excitation table, what inputs produce the transition Q: 0 → 1?",
+  "options": [
+   "J = 1, K = X",
+   "J = X, K = 1",
+   "J = 0, K = X",
+   "J = X, K = 0"
+  ],
+  "answer": 0,
+  "explanation": "From Q = 0, set (J = 1, K = 0) and toggle (J = 1, K = 1) both give 1, so J = 1 and K is a don't care."
+ },
+ {
+  "node_id": "dl-ff-excitation",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which JK input pairs produce the transition Q: 1 → 0?",
+  "options": [
+   "J = 1, K = 1",
+   "J = 1, K = 0",
+   "J = 0, K = 0",
+   "J = 0, K = 1"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "From Q = 1, reset (J = 0, K = 1) and toggle (J = 1, K = 1) both give 0. Hence the excitation entry is J = X, K = 1. Set and hold would leave Q at 1."
+ },
+ {
+  "node_id": "dl-ff-edge-level",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A D latch has its enable input held active. How does its output behave?",
+  "options": [
+   "Q toggles",
+   "Q follows D continuously (transparent)",
+   "Q holds its value",
+   "Q changes only at the enable's rising edge"
+  ],
+  "answer": 1,
+  "explanation": "A latch is level-sensitive: while enabled it is transparent and Q tracks D. A flip-flop, by contrast, samples D only at the clock edge."
+ },
+ {
+  "node_id": "dl-ff-edge-level",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does a level-triggered JK flip-flop with J = K = 1 misbehave when the clock pulse is long?",
+  "options": [
+   "It enters the forbidden S = R = 1 state",
+   "It cannot toggle at all",
+   "Q keeps toggling while the clock stays high (race-around)",
+   "Q is set and reset at the same time"
+  ],
+  "answer": 2,
+  "explanation": "With J = K = 1 the output toggles, feeds back, and toggles again as long as the clock is high, so the final value is unpredictable. Master-slave or edge-triggered designs fix this."
+ },
+ {
+  "node_id": "dl-ff-timing",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "A path has clock-to-Q delay 2 ns, logic delay 6 ns and setup time 2 ns. What is the maximum clock frequency in MHz?",
+  "answer": 100,
+  "explanation": "Minimum period = 2 + 6 + 2 = 10 ns, so f max = 1 ÷ 10 ns = 100 MHz."
+ },
+ {
+  "node_id": "dl-ff-timing",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For a register-to-register path, which increases reduce the maximum clock frequency?",
+  "options": [
+   "Larger setup time",
+   "Longer combinational logic delay",
+   "Larger hold time",
+   "Larger clock-to-Q delay"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "f max = 1 ÷ (clock-to-Q + logic + setup). Hold time is not in this sum: it is a constraint on the shortest path, so it cannot be fixed by slowing the clock."
+ },
+ {
+  "node_id": "dl-counters",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many flip-flops does a binary mod-10 counter need at minimum?",
+  "options": [
+   "3",
+   "5",
+   "10",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "⌈log2 10⌉ = 4, since 3 flip-flops give only 8 states and 4 give 16, enough for 10."
+ },
+ {
+  "node_id": "dl-counters",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "For a mod-10 counter, which flip-flop counts are correct?",
+  "options": [
+   "Ring counter: 4",
+   "Binary counter: 4",
+   "Ring counter: 10",
+   "Johnson counter: 5"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Binary uses ⌈log2 10⌉ = 4. A Johnson counter gives 2n states, so n = 5. A ring counter gives n states, so it needs 10."
+ },
+ {
+  "node_id": "dl-counters-ripple",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 3-bit ripple counter is driven by an 8 kHz clock. What is the frequency at its MSB output?",
+  "options": [
+   "1 kHz",
+   "4 kHz",
+   "8 kHz",
+   "2 kHz"
+  ],
+  "answer": 0,
+  "explanation": "Each stage halves the frequency: 8 → 4 → 2 → 1 kHz at the third stage."
+ },
+ {
+  "node_id": "dl-counters-ripple",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why is a ripple counter a poor choice when its states are decoded by gates?",
+  "options": [
+   "It cannot be built from T flip-flops",
+   "Stages switch one after another, causing brief false states",
+   "It uses more gates than a synchronous counter",
+   "It needs more flip-flops than a synchronous counter"
+  ],
+  "answer": 1,
+  "explanation": "Each flip-flop is clocked by the previous one, so a change like 0111 → 1000 passes through transient codes, which decoders can catch as glitches. Flip-flop count is the same as synchronous."
+ },
+ {
+  "node_id": "dl-counters-sync",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a 4-bit synchronous binary up counter built from T flip-flops, what is T3 (the MSB input)?",
+  "options": [
+   "Q2 + Q1 + Q0",
+   "Q3·Q2",
+   "Q2·Q1·Q0",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "A bit toggles when all lower bits are 1, so T3 = Q2·Q1·Q0. T0 = 1, T1 = Q0, T2 = Q1·Q0."
+ },
+ {
+  "node_id": "dl-counters-sync",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Compared with a 4-bit ripple counter, how many flip-flops does a 4-bit synchronous counter use?",
+  "options": [
+   "More: 16",
+   "Fewer: 3",
+   "More: 5",
+   "The same: 4"
+  ],
+  "answer": 3,
+  "explanation": "Both count 16 states with 4 flip-flops. Synchronous counters differ by sharing the clock and adding gating logic, not by needing more flip-flops."
+ },
+ {
+  "node_id": "dl-counters-mod-n",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the minimum number of flip-flops for a mod-12 counter?",
+  "options": [
+   "4",
+   "12",
+   "6",
+   "3"
+  ],
+  "answer": 0,
+  "explanation": "⌈log2 12⌉ = 4: 3 flip-flops give 8 states, too few; 4 give 16."
+ },
+ {
+  "node_id": "dl-counters-mod-n",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A mod-6 counter is made from a 3-bit binary up counter with an asynchronous clear. Which count is detected to trigger the clear?",
+  "options": [
+   "011 (3)",
+   "110 (6)",
+   "101 (5)",
+   "111 (7)"
+  ],
+  "answer": 1,
+  "explanation": "With an asynchronous clear, the counter reaches 6 for an instant and is cleared at once, so it cycles 0-5. Detecting 5 would clear too early and give mod-5."
+ },
+ {
+  "node_id": "dl-counters-ring",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many distinct states does a 4-flip-flop ring counter cycle through?",
+  "options": [
+   "15",
+   "16",
+   "4",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "A single 1 circulates through the n flip-flops, so n flip-flops give n states: 1000, 0100, 0010, 0001."
+ },
+ {
+  "node_id": "dl-counters-ring",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4-bit ring counter is powered up in state 0000. What happens on later clocks?",
+  "options": [
+   "It cycles through 4 states",
+   "It moves to 1000 by itself",
+   "It cycles through 8 states",
+   "It stays at 0000"
+  ],
+  "answer": 3,
+  "explanation": "A ring counter only shifts; with no 1 inside, 0000 shifts to 0000 forever. It must be preset to one 1. A Johnson counter, by contrast, does start from 0000."
+ },
+ {
+  "node_id": "dl-counters-johnson",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many distinct states does a 4-flip-flop Johnson counter cycle through?",
+  "options": [
+   "8",
+   "4",
+   "15",
+   "16"
+  ],
+  "answer": 0,
+  "explanation": "Feeding back the complemented last output gives 2n states: 2 × 4 = 8."
+ },
+ {
+  "node_id": "dl-counters-johnson",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 4-flip-flop Johnson counter uses 8 states. How many of the 16 possible states are unused?",
+  "options": [
+   "0",
+   "8",
+   "4",
+   "12"
+  ],
+  "answer": 1,
+  "explanation": "16 − 2n = 16 − 8 = 8 unused states. 12 is the count for a 4-bit ring counter, which uses only 4 states."
+ },
+ {
+  "node_id": "dl-counters-sequence",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "A 2-bit counter uses D flip-flops with D1 = Q0 and D0 = Q1'. From Q1 Q0 = 00, what is the next state?",
+  "options": [
+   "00",
+   "11",
+   "01",
+   "10"
+  ],
+  "answer": 2,
+  "explanation": "D1 = Q0 = 0 and D0 = Q1' = 1, so Q1 Q0 becomes 01. (Continuing: 11, 10, back to 00.)"
+ },
+ {
+  "node_id": "dl-counters-sequence",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 3-bit counter of T flip-flops has every T input tied to 1. From state 010, what is the next state?",
+  "options": [
+   "011",
+   "010",
+   "111",
+   "101"
+  ],
+  "answer": 3,
+  "explanation": "With T = 1 every flip-flop toggles, so all three bits flip: 010 → 101. It is not a binary counter; 011 would need gated T inputs."
+ },
+ {
+  "node_id": "dl-counters-up-down",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a synchronous binary DOWN counter, when does bit i toggle?",
+  "options": [
+   "When all lower bits are 0",
+   "On every clock edge",
+   "When all lower bits are 1",
+   "When the next higher bit is 1"
+  ],
+  "answer": 0,
+  "explanation": "Counting down borrows through trailing 0s, so bit i flips when all lower bits are 0. The up counter's rule is all lower bits 1."
+ },
+ {
+  "node_id": "dl-counters-up-down",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 3-bit binary down counter is at 000. What is its next state?",
+  "options": [
+   "001",
+   "111",
+   "000",
+   "100"
+  ],
+  "answer": 1,
+  "explanation": "Counting down wraps around: 0 − 1 = 7 (mod 8) = 111. All bits toggle because every lower bit was 0."
+ },
+ {
+  "node_id": "dl-shift",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An 8-bit serial-in shift register starts empty. How many clock pulses load 8 serial bits into it?",
+  "options": [
+   "3",
+   "7",
+   "8",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "One bit enters per clock, so 8 clocks fill all 8 positions."
+ },
+ {
+  "node_id": "dl-shift",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An unsigned binary value is shifted left by one position with 0 entering, and no 1 is lost from the MSB. What happens to it?",
+  "options": [
+   "It is complemented",
+   "It is increased by 1",
+   "It is divided by 2",
+   "It is multiplied by 2"
+  ],
+  "answer": 3,
+  "explanation": "Every bit moves to the next higher weight, doubling the value. A right shift halves it (floor)."
+ },
+ {
+  "node_id": "dl-shift-siso",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An n-bit SISO shift register is used as a delay line. By how many clock cycles is a bit delayed from input to output?",
+  "options": [
+   "n",
+   "1",
+   "n/2",
+   "log2 n"
+  ],
+  "answer": 0,
+  "explanation": "A bit moves one stage per clock, so it reaches the output after passing all n stages: n clocks."
+ },
+ {
+  "node_id": "dl-shift-siso",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An 8-stage SISO shift register is clocked at 1 MHz. How long is a bit delayed from serial input to serial output?",
+  "options": [
+   "0.125 µs",
+   "8 µs",
+   "1 µs",
+   "64 µs"
+  ],
+  "answer": 1,
+  "explanation": "Delay = stages × clock period = 8 × 1 µs = 8 µs. Using frequency × stages or one period alone gives the wrong options."
+ },
+ {
+  "node_id": "dl-shift-sipo",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is a SIPO shift register mainly used for?",
+  "options": [
+   "Converting parallel data to serial",
+   "Counting clock pulses",
+   "Converting serial data to parallel",
+   "Comparing two binary words"
+  ],
+  "answer": 2,
+  "explanation": "Bits enter one per clock and, after n clocks, all n are readable at once on the parallel outputs."
+ },
+ {
+  "node_id": "dl-shift-sipo",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A 3-bit SIPO does Q2 ← Q1, Q1 ← Q0, Q0 ← serial input on each clock. From Q2 Q1 Q0 = 000, the inputs are 1, then 1, then 0. What is Q2 Q1 Q0?",
+  "options": [
+   "011",
+   "100",
+   "111",
+   "110"
+  ],
+  "answer": 3,
+  "explanation": "After 1: 001. After 1: 011. After 0: 110. The first bit to enter ends up farthest along, in Q2, so reading the inputs in order (011) is the reversed trap."
+ },
+ {
+  "node_id": "dl-shift-piso",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How does a PISO shift register take in its data?",
+  "options": [
+   "All n bits at once, on one load clock",
+   "Two bits per clock",
+   "Only after the previous word is fully shifted out, bit by bit",
+   "One bit per clock, serially"
+  ],
+  "answer": 0,
+  "explanation": "PISO = parallel in: all bits load together under a load/shift control, then shift out one per clock."
+ },
+ {
+  "node_id": "dl-shift-piso",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A transmitter must send a byte from an 8-bit parallel bus over a single wire. Which register type fits?",
+  "options": [
+   "PIPO",
+   "PISO",
+   "SISO",
+   "SIPO"
+  ],
+  "answer": 1,
+  "explanation": "Parallel in from the bus, serial out on the wire: PISO. SIPO does the reverse job, at the receiver."
+ },
+ {
+  "node_id": "dl-shift-pipo",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "How many clock pulses does an 8-bit PIPO register need to load and present a new word?",
+  "options": [
+   "4",
+   "8",
+   "1",
+   "0"
+  ],
+  "answer": 2,
+  "explanation": "All flip-flops load their inputs on the same edge, and their outputs are all visible: one clock."
+ },
+ {
+  "node_id": "dl-shift-pipo",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Which register type has no connections passing data between its flip-flops?",
+  "options": [
+   "SIPO",
+   "SISO",
+   "PISO",
+   "PIPO"
+  ],
+  "answer": 3,
+  "explanation": "A PIPO is just n independent D flip-flops sharing a clock. The other three shift, so each stage feeds the next."
+ },
+ {
+  "node_id": "dl-shift-bidir",
+  "tier": "concept",
+  "type": "MSQ",
+  "question": "Which operations does a universal shift register (such as the 74194) provide?",
+  "options": [
+   "Parallel load",
+   "Shift left",
+   "Gray-code counting",
+   "Shift right"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A universal shift register can hold, shift left, shift right and load in parallel, chosen by mode inputs. Counting in Gray code is not one of its modes."
+ },
+ {
+  "node_id": "dl-shift-bidir",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A universal shift register offers hold, shift left, shift right and parallel load. How many mode-select lines does it need?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "answer": 0,
+  "explanation": "Four modes need log2 4 = 2 select lines (often S1 S0 driving a 4:1 mux in front of each flip-flop), not one line per mode."
+ },
+ {
+  "node_id": "dl-shift-lfsr",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An n-bit LFSR with maximal-length taps cycles through how many states?",
+  "options": [
+   "2n",
+   "2^n − 1",
+   "2^n",
+   "n"
+  ],
+  "answer": 1,
+  "explanation": "It visits every non-zero n-bit state once before repeating: 2^n − 1 states."
+ },
+ {
+  "node_id": "dl-shift-lfsr",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Why does an XOR-feedback LFSR's maximal sequence leave out the all-zero state?",
+  "options": [
+   "It does include it: the period is 2^n",
+   "The taps make even values impossible",
+   "From all zeros, the XOR feedback is 0, so it never leaves",
+   "It is skipped only to save one clock"
+  ],
+  "answer": 2,
+  "explanation": "XOR of zeros is 0, so 00…0 shifts in another 0 and stays there forever: a lock-up state. Hence the maximum period is 2^n − 1."
+ },
+ {
+  "node_id": "dl-fsm",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When does a synchronous finite state machine change state?",
+  "options": [
+   "Whenever any input changes",
+   "Continuously, with no fixed time",
+   "Whenever an output changes",
+   "Only on the active clock edge"
+  ],
+  "answer": 3,
+  "explanation": "All state flip-flops share the clock, so the state updates only at clock edges. Reacting directly to input changes is the asynchronous style."
+ },
+ {
+  "node_id": "dl-fsm",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "Which statements about Mealy and Moore machines are true?",
+  "options": [
+   "A Mealy output can change mid-cycle when an input changes",
+   "A Moore machine always needs fewer states than a Mealy one",
+   "Every Mealy machine has an equivalent Moore machine",
+   "A Moore output depends only on the state"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Mealy outputs depend on state and input, so they follow input changes. Mealy and Moore are equally powerful, but Moore usually needs the same or more states, not fewer."
+ },
+ {
+  "node_id": "dl-fsm-moore",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a Moore machine, the outputs are determined by what?",
+  "options": [
+   "The current state only",
+   "The current state and the input",
+   "The next state and the input",
+   "The input only"
+  ],
+  "answer": 0,
+  "explanation": "Moore outputs are attached to states, so they change only when the state changes after a clock edge."
+ },
+ {
+  "node_id": "dl-fsm-moore",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "When a Mealy machine is converted to an equivalent Moore machine, what happens to the number of states?",
+  "options": [
+   "Conversion is impossible",
+   "It stays the same or grows",
+   "It always halves",
+   "It always shrinks"
+  ],
+  "answer": 1,
+  "explanation": "A Mealy state reached with different outputs must be split into one Moore state per output, so states stay the same or increase."
+ },
+ {
+  "node_id": "dl-fsm-mealy",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "In a Mealy state diagram, where are the outputs written?",
+  "options": [
+   "On the clock line",
+   "Only on the reset arc",
+   "On the transitions, with the input",
+   "Inside the state circles"
+  ],
+  "answer": 2,
+  "explanation": "A Mealy output depends on state and input, so each arc is labelled input/output. Moore diagrams write outputs inside the states."
+ },
+ {
+  "node_id": "dl-fsm-mealy",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "Mealy and Moore detectors recognise the same pattern. When the last bit of the pattern arrives, how do their outputs compare?",
+  "options": [
+   "Mealy goes 1 two clocks after Moore",
+   "Both go 1 at exactly the same time",
+   "Moore goes 1 one clock before Mealy",
+   "Mealy can go 1 in that cycle; Moore one clock later"
+  ],
+  "answer": 3,
+  "explanation": "The Mealy output reacts to the current input combined with the state. The Moore output waits until the machine enters the 'detected' state at the next clock edge."
+ },
+ {
+  "node_id": "dl-fsm-state-table",
+  "tier": "concept",
+  "type": "NAT",
+  "question": "An FSM has 5 states and 2 input bits. How many (present state, input) entries does its state table have?",
+  "answer": 20,
+  "explanation": "Each of the 5 states has a row entry for each of the 2^2 = 4 input combinations: 5 × 4 = 20."
+ },
+ {
+  "node_id": "dl-fsm-state-table",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "A state table row needs a JK flip-flop to go from Q = 1 to Q+ = 1. Which inputs are required?",
+  "options": [
+   "J = X, K = 0",
+   "J = X, K = 1",
+   "J = 0, K = X",
+   "J = 1, K = 0"
+  ],
+  "answer": 0,
+  "explanation": "From Q = 1, hold (J = 0, K = 0) and set (J = 1, K = 0) both keep Q at 1, so J is a don't care and K must be 0."
+ },
+ {
+  "node_id": "dl-fsm-seq-detect",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "What is the minimum number of states for a Mealy machine that detects 101 with overlapping?",
+  "options": [
+   "5",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "States: nothing useful, seen '1', seen '10'. On a 1 from 'seen 10' it outputs 1 and goes to 'seen 1'. A Moore version needs a 4th state to hold the output."
+ },
+ {
+  "node_id": "dl-fsm-seq-detect",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "An overlapping Mealy detector for 1011 has just detected the pattern. Which state does it move to?",
+  "options": [
+   "'Seen 10'",
+   "The reset state (nothing seen)",
+   "'Seen 1'",
+   "'Seen 101'"
+  ],
+  "answer": 2,
+  "explanation": "Overlap keeps the longest suffix of 1011 that is also a prefix. Suffixes 011 and 11 are not prefixes; 1 is. So it goes to 'seen 1', not back to reset."
+ },
+ {
+  "node_id": "dl-fsm-state-count",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "An FSM has 9 states. How many flip-flops does it need with binary state encoding?",
+  "options": [
+   "3",
+   "5",
+   "9",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "⌈log2 9⌉ = 4: 3 flip-flops give only 8 codes."
+ },
+ {
+  "node_id": "dl-fsm-state-count",
+  "tier": "trap",
+  "type": "MSQ",
+  "question": "An FSM has 6 states. Which flip-flop counts are correct?",
+  "options": [
+   "One-hot encoding: 6",
+   "One-hot encoding: 3",
+   "Binary encoding: 6",
+   "Binary encoding: 3"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Binary uses ⌈log2 6⌉ = 3 flip-flops. One-hot uses one flip-flop per state, so 6."
+ },
+ {
+  "node_id": "dl-fsm-async",
+  "tier": "concept",
+  "type": "MCQ",
+  "question": "When does an asynchronous sequential circuit change state?",
+  "options": [
+   "When its inputs change, with no clock",
+   "At fixed time intervals",
+   "Only on clock edges",
+   "Only when it is reset"
+  ],
+  "answer": 0,
+  "explanation": "Asynchronous circuits have no clock; feedback through delays makes the state respond directly to input changes."
+ },
+ {
+  "node_id": "dl-fsm-async",
+  "tier": "trap",
+  "type": "MCQ",
+  "question": "In an asynchronous circuit, what makes a race critical?",
+  "options": [
+   "A setup time is violated",
+   "The final stable state depends on which state variable changes first",
+   "Two state variables are asked to change at once",
+   "The circuit has more than two state variables"
+  ],
+  "answer": 1,
+  "explanation": "A race occurs whenever two or more state variables must change together. It is critical only if the order of change leads to different stable states; otherwise it is non-critical."
+ }
+]
