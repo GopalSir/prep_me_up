@@ -85,17 +85,17 @@ function walk(step) {
       if (!btn || btn.disabled) { if (tier !== "pyq") problems.push(`${where}: no ${tier} question`); continue; }
       btn.click();
       asked++;
-      const opts = [...sheet.querySelectorAll(".opt")];
+      const opts = [...sheet.querySelectorAll(".om-opt")];
       const nat = sheet.querySelector("input");
       if (!opts.length && !nat) { problems.push(`${where} ${tier}: no question shown`); continue; }
       for (const o of opts) if (o.scrollWidth > o.clientWidth + 1) problems.push(`${where} ${tier}: option "${o.textContent.slice(0, 40)}" overflows`);
       fits(sheet, `${where} ${tier} sheet`);
       if (opts.length) {
         opts[0].click();
-        const chk = [...sheet.querySelectorAll(".btn.primary")].find(b => b.textContent === "Check");
+        const chk = [...sheet.querySelectorAll(".om-btn")].find(b => b.textContent === "Check");
         if (chk) chk.click();
-        const v = sheet.querySelector(".verdict");
-        if (!v || v.hidden) problems.push(`${where} ${tier}: no verdict after answering`);
+        const v = sheet.querySelector(".om-why");
+        if (!v || !v.textContent) problems.push(`${where} ${tier}: no verdict after answering`);
         else fits(sheet, `${where} ${tier} answered sheet`);
       }
     }
@@ -106,15 +106,15 @@ function walk(step) {
 async function playPanel(page) {
   for (let i = 0; i < 40; i++) {
     const nat = await page.$("#panel input[type=text], #panel input[inputmode]");
-    if (nat) { await nat.fill("1"); await page.click("#panel .btn.primary:text-is('Check')"); }
+    if (nat) { await nat.fill("1"); await page.click("#panel .om-btn:text-is('Check')"); }
     else {
-      const opt = await page.$("#panel .opt");
+      const opt = await page.$("#panel .om-opt");
       if (!opt) break;
       await opt.click();
-      const chk = await page.$("#panel .btn.primary:text-is('Check')");
+      const chk = await page.$("#panel .om-btn:text-is('Check')");
       if (chk && await chk.isEnabled()) await chk.click();
     }
-    const nx = await page.$("#panel button:text-is('Next'), #panel button:text-is('See result')");
+    const nx = await page.$("#panel button:text-is('Next question'), #panel button:text-is('See result')");
     if (!nx) break;
     const t = await nx.textContent();
     await nx.click();
@@ -145,25 +145,26 @@ async function playPanel(page) {
 
       // 5. panels
       await page.click("#tabs [data-tab=solve]");
-      await page.click("#panel button:text-is('Start')");
+      await page.click("#panel .big-go");
       if (!await playPanel(page)) problems.push("Solve: round did not reach a result");
+      if (!await page.$("#panel .om-card .om-score")) problems.push("Solve: no result card");
       await page.click("#tabs [data-tab=recall]");
-      if (!await page.$("#panel h2, #panel .empty, #panel .label")) problems.push("Recall: panel empty");
+      if (!await page.$("#panel .headline")) problems.push("Recall: no headline");
       await page.click("#tabs [data-tab=challenge]");
-      await page.click("#panel button:text-is('Create challenge')");
-      const link = (await page.$eval("#panel .link-box", el => el.value || el.textContent).catch(() => "")).trim();
+      await page.click("#panel .big-go");
+      const link = (await page.$eval("#panel .ticket-link", el => el.textContent).catch(() => "")).trim();
       if (!/#c=[0-9a-z.]+/.test(link) || !await page.$("#panel svg")) problems.push("Challenge: no link or QR code");
       else {
         const want = link.split("#c=")[1].split("&")[0].split(".").length;
         const p2 = await (await browser.newContext({ ...vp.opts, reducedMotion: "reduce" })).newPage();
         p2.on("pageerror", e => errs.push(`JS error (challenge link): ${e.message}`));
         await p2.goto(link.replace(/^https?:\/\/[^/]+\//, base));
-        await p2.waitForSelector("#panel button:text-is('Start')", { timeout: 5000 }).catch(() => problems.push("Challenge link: no start screen"));
-        if (await p2.$("#panel button:text-is('Start')")) {
-          await p2.click("#panel button:text-is('Start')");
+        await p2.waitForSelector("#panel .big-go", { timeout: 5000 }).catch(() => problems.push("Challenge link: no start screen"));
+        if (await p2.$("#panel .big-go")) {
+          await p2.click("#panel .big-go");
           if (!await playPanel(p2)) problems.push("Challenge link: round did not reach a result");
-          const txt = await p2.textContent("#panel");
-          if (!txt.includes(`/ ${want}`) && !txt.includes(`/${want}`)) problems.push(`Challenge link: result does not show ${want} questions`);
+          const txt = await p2.textContent("#panel .om-score").catch(() => "");
+          if (!txt.endsWith(`/${want}`)) problems.push(`Challenge link: result does not show ${want} questions`);
         }
       }
     }

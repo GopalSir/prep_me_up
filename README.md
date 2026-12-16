@@ -4,17 +4,13 @@ A zero-build, static study game for the nine core **GATE CSE** subjects. The who
 
 ## How it works
 
-The app opens on **Challenge**; the tabs are Challenge, Island, Solve and Recall.
+The app looks like an OMR answer sheet filled in with a blue ballpoint. It opens on **Challenge**; the tabs are Challenge, Island, Solve and Recall.
 
-- **Island:** pan with one finger, pinch or scroll to zoom, and tap an island to fly in. Tapping a tile opens a sheet with three tiers:
-  - **Concept Check** (easy): one-step recall. Clearing it lights the tile softly.
-  - **Trap Check** (medium): the common mistake or a 15-second mental calculation. Clearing it gives a crisp mid-tone.
-  - **Past-year** (hard): a real GATE question, on the topics that have one. Clearing it raises the tile and gives it an orange glow.
-  
-  Every tier is answerable in your head. After answering, the sheet offers the next tier or the next unlit concept.
-- **Solve:** a round of 5, 10 or 20 questions. Choose subjects and a tier per subject (E/M/H). Uncleared tiles come first.
-- **Recall:** two questions from answers that are 6–48 hours old, with wrong ones first; otherwise from your weakest tiles. It is offered once a day, and a dot on the tab shows when one is due.
-- **Challenge:** pick subjects, a level and a count to get a link and a QR code that carry the exact question set. A friend plays the same set and sees their own score, and can share it back as text. There is no backend.
+- **Challenge:** type your name once, then one tap makes a QR code and link, shown as an exam hall ticket with your name on it. A friend plays the same questions and sees their own score; the end screen is a card with the score circled in red pen and the filled bubble strip, made for sharing. There is no backend.
+- **Island:** the whole syllabus is one archipelago of hex tiles, one per concept. Tap a tile and answer its Easy (concept check), Medium (trap check) or Hard (real past-year question, where one exists) question to light it up.
+- **Solve:** one big "Start 10 questions" button with last time's settings. Subjects, level (Easy / Medium / Hard) and count sit behind "Change".
+- **Recall:** lists the concepts waiting and when each opens ("3 ready tomorrow"). Two questions a day from answers 6–48 hours old, wrong ones first. With nothing waiting, it offers a question right there.
+- **Answering:** tap a bubble and it inks in. Right: a green tick and the score moves. Wrong: red pen circles the right answer, then the explanation appears. Every question is answerable in your head.
 
 Progress is kept in `localStorage` under `gate_island_v1`.
 
@@ -25,7 +21,7 @@ python3 -m http.server 8770
 # open http://localhost:8770
 ```
 
-Before deploying, follow [DEPLOY.md](DEPLOY.md). To deploy, upload `index.html`, `style.css`, `app.js`, `data.js` and `vendor/` to any static host, such as Hostinger `public_html/`.
+Before deploying, follow [DEPLOY.md](DEPLOY.md). To deploy, upload `index.html`, `style.css`, `app.js`, `data.js` and the whole `vendor/` folder (QR code and fonts) to any static host, such as Hostinger `public_html/`.
 
 ## Questions
 
@@ -46,6 +42,7 @@ prep_me_up/
 ├── app.js                # Hex layout, canvas renderer, sheet, Solve / Recall / Challenge
 ├── data.js               # GENERATED: never edit by hand
 ├── vendor/qrcode.js      # qrcode-generator 1.4.4 (MIT), for challenge QR codes
+├── vendor/fonts/         # Anek Latin (SIL OFL 1.1, licence in OFL.txt)
 ├── tools/render_check.js # Pre-deploy check (see DEPLOY.md)
 └── pipeline/
     ├── graph.json        # Concept tree

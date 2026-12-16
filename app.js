@@ -43,6 +43,7 @@
   }
   let toastTimer = 0;
   function toast(msg, ms = 2200) {
+    if ($("panel").classList.contains("exam")) return;
     const t = $("toast");
     t.textContent = msg; t.hidden = false;
     clearTimeout(toastTimer);
@@ -132,10 +133,10 @@
   function subjPct(i) { return Math.round(100 * litCount(subjNodes[i]) / subjNodes[i].length); }
 
   function updateStats() {
-    $("stat-lit").textContent = `${litCount()} / ${nodes.length} lit`;
+    $("stat-lit").textContent = `${litCount()} of ${nodes.length} lit`;
     const st = streak();
     const el = $("stat-streak");
-    el.textContent = `${st} day streak`;
+    el.textContent = st === 1 ? "1-day streak" : `${st}-day streak`;
     el.classList.toggle("hot", st > 0);
     document.querySelector('#tabs .dot').hidden = !recallAvailable();
   }
@@ -443,7 +444,8 @@
     }
   }
   let fontCache = "";
-  function getFont() { return fontCache || (fontCache = getComputedStyle(document.body).fontFamily); }
+  // The map is drawn exactly as before the OMR restyle: it keeps its own font stack.
+  function getFont() { return fontCache || (fontCache = '"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'); }
   function pill(text, x, y, fs, strong) {
     const w = ctx.measureText(text).width + fs * 0.9, h = fs * 1.6;
     ctx.fillStyle = strong ? "rgba(14,17,22,0.85)" : "rgba(14,17,22,0.7)";
@@ -600,11 +602,70 @@
     openNode(t.n);
   }
 
-  // ---------------------------------------------------------------- question renderer
+  // ---------------------------------------------------------------- question screen: an OMR sheet
+  // Printed parts are OMR pink; what the student does is ballpoint blue; marking is red / green pen.
+  const LEVEL = { concept: "Easy", trap: "Medium", pyq: "Hard" };
+  const TIER_HINT = { concept: "concept check", trap: "trap check", pyq: "past-year" };
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs, kids) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (kids) e.append(...kids);
+    return e;
+  }
+  // Ballpoint fill: tight zigzag strokes across the bubble, each one a little off.
+  function scribble(r) {
+    let d = "", left = true;
+    const tilt = (r() - 0.5) * 3;
+    for (let y = 6.2; y <= 34; y += 1.8 + r() * 0.6) {
+      const h = Math.sqrt(Math.max(0, 15.2 * 15.2 - (y - 20) ** 2));
+      const x = 20 + (left ? -h : h) + (r() - 0.5) * 2.6;
+      d += `${d ? " L" : "M"}${x.toFixed(1)} ${(y + (left ? tilt : -tilt) * 0.5).toFixed(1)}`;
+      left = !left;
+    }
+    return d;
+  }
+  function bubble(label, r, cls = "om-bub") {
+    const t = svg("text", { x: 20, y: 21, class: "om-letter", "text-anchor": "middle", "dominant-baseline": "central" });
+    t.textContent = label;
+    return svg("svg", { viewBox: "0 0 40 40", class: cls, "aria-hidden": "true" }, [
+      svg("circle", { cx: 20, cy: 20, r: 17.5, class: "om-ring" }), t,
+      svg("circle", { cx: 20, cy: 20.5, r: 15.6, class: "om-wash" }),
+      svg("path", { d: scribble(r), class: "om-scrib", pathLength: 1 }),
+    ]);
+  }
+  const penTick = () => svg("svg", { viewBox: "0 0 28 24", class: "om-mark tick", "aria-hidden": "true" },
+    [svg("path", { d: "M2.5 12.5 C5.5 14.5 8 17.5 10.5 21.5 C13.5 13 19 6.5 26.5 2", pathLength: 1 })]);
+  const penCross = () => svg("svg", { viewBox: "0 0 24 24", class: "om-mark cross", "aria-hidden": "true" },
+    [svg("path", { d: "M4 4 C9.5 9.5 14.5 15 20.5 21 M20.5 3.5 C14.5 9 9.5 14.5 3.5 20.5", pathLength: 1 })]);
+  // Red pen loop around the right answer: a wobbly ellipse in real pixels that overshoots its start.
+  // `host` is the positioned element to draw in; `to` is how far right the loop should reach.
+  // `grow` > 1 draws the loop outside the box, so it clears the corners of large text.
+  function penLoop(r, host, to, grow = 1) {
+    const hb = host.getBoundingClientRect();
+    const w = Math.max(60, (to ? to.getBoundingClientRect().right - hb.left : hb.width) + 14), h = hb.height;
+    const rx = (w / 2) * grow, ry = (h / 2) * grow - (grow === 1 ? 1 : 0);
+    const pad = 8, ox = pad + rx - w / 2, oy = pad + ry - h / 2, cx = w / 2, cy = h / 2 + 1;
+    const pts = [], a0 = Math.PI * (0.88 + r() * 0.2), n = 56;
+    for (let k = 0; k <= n; k++) {
+      const a = a0 + (k / n) * Math.PI * 2.14;
+      const g = 1 + (r() - 0.5) * 0.018 + (k / n) * 0.045;
+      pts.push(`${(ox + cx + rx * g * Math.cos(a)).toFixed(1)} ${(oy + cy + ry * g * Math.sin(a) - (k / n) * 3).toFixed(1)}`);
+    }
+    const W = w + 2 * ox, Hh = h + 2 * oy;
+    const el = svg("svg", { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, class: "om-loop", "aria-hidden": "true" },
+      [svg("path", { d: "M" + pts.join(" L"), pathLength: 1 })]);
+    el.style.left = `${-ox - 7}px`; el.style.top = `${-oy}px`;
+    host.append(el);
+    return el;
+  }
+  const later = (ms, f) => setTimeout(f, reduceMotion.matches ? 0 : ms);
+
   const TABLE_ROW = /^[^;{}()=|]*( \| [^;{}()=|]*)+$/;
   function stemEl(text) {
-    const box = mk("div", "q-stem");
-    const lines = String(text).split("\n");
+    const box = mk("div", "om-stem");
+    const len = String(text).length, lines = String(text).split("\n");
+    box.classList.add(len <= 120 && lines.length <= 2 ? "s1" : len <= 260 && lines.length <= 6 ? "s2" : "s3");
     for (let i = 0; i < lines.length;) {
       if (!TABLE_ROW.test(lines[i])) {
         const run = [];
@@ -623,86 +684,114 @@
     }
     return box;
   }
-  function badge(q) {
-    const b = mk("span", `badge ${q.tier}`, q.tier === "pyq" ? (q.d.source || "Past-year") : TIER_NAME[q.tier]);
-    return b;
-  }
-  // Renders q into box. done(ok) runs once, after the student answers.
+  let curQ = null;
+  // Renders q into box. done(ok) runs once, right after the student answers;
+  // anything it adds (Next, Back) goes into box.act, the thumb row under the options.
   function renderQ(box, q, done, opts = {}) {
+    curQ = q;
     box.replaceChildren();
-    const head = mk("div", "q-head");
-    head.append(badge(q), mk("span", "q-meta", q.d.type === "MSQ" ? "one or more correct" : q.d.type === "NAT" ? "type the number" : "one correct"));
-    if (q.tier === "pyq" && q.d.url) {
-      const a = mk("a", null, "source ↗"); a.href = q.d.url; a.target = "_blank"; a.rel = "noopener";
-      const m = mk("span", "q-meta"); m.append(a); head.append(m);
+    box.className = "omr";
+    const r = rng(parseInt(q.hid, 36));
+    const meta = mk("p", "om-meta");
+    meta.append(mk("b", null, LEVEL[q.tier]));
+    if (q.tier === "pyq") {
+      const src = mk("span", null, q.d.source || "Past-year");
+      if (q.d.url) { const a = mk("a", null, "source"); a.href = q.d.url; a.target = "_blank"; a.rel = "noopener"; src.append(" · ", a); }
+      meta.append(src);
     }
-    box.append(head);
-    if (opts.topic) box.append(mk("p", "q-topic", crumb(q.node)));
-    box.append(stemEl(q.d.q));
-    const verdict = mk("div", "verdict"); verdict.hidden = true;
+    if (opts.topic) meta.append(mk("span", "om-topic", crumb(q.node)));
+    box.append(meta, stemEl(q.d.q));
+    box.append(mk("div", "om-gap"));
+    const why = mk("div", "om-why");
+    const act = mk("div", "om-act");
+    box.act = act;
     let answered = false;
+
+    function explain(ok, delay) {
+      why.classList.add(ok ? "ok" : "no");
+      why.replaceChildren(mk("b", null, ok ? "Right." : q.d.type === "NAT" ? "Not quite." : `Answer: ${answerText(q)}`));
+      if (q.d.why) why.append(mk("p", null, q.d.why));
+      later(delay, () => {
+        why.classList.add("show");
+        act.scrollIntoView({ block: "end", behavior: reduceMotion.matches ? "auto" : "smooth" });
+      });
+    }
     function finish(ok) {
       if (answered) return;
       answered = true;
-      verdict.hidden = false;
-      verdict.className = `verdict ${ok ? "ok" : "no"}`;
-      verdict.replaceChildren(mk("b", null, ok ? "Correct" : `Not quite. Answer: ${answerText(q)}`), mk("p", null, q.d.why || ""));
+      box.classList.add("answered");
       record(q, ok);
       done(ok);
     }
+
     if (q.d.type === "NAT") {
-      const row = mk("div", "nat");
+      box.append(mk("p", "om-kind", "Write the number"));
+      const row = mk("div", "om-nat");
       const input = mk("input"); input.type = "text"; input.inputMode = "decimal"; input.autocomplete = "off";
-      input.placeholder = "Your answer"; input.setAttribute("aria-label", "Numerical answer");
-      const go = mk("button", "btn primary", "Check"); go.type = "button";
+      input.setAttribute("aria-label", "Your answer");
+      const mark = mk("span", "om-nat-mark");
+      row.append(input, mark);
+      box.append(row);
+      const go = mk("button", "om-btn", "Check"); go.type = "button"; go.disabled = true;
+      input.addEventListener("input", () => { go.disabled = !input.value.trim(); });
       const check = () => {
         const v = parseFloat(input.value.replace(",", "."));
         if (Number.isNaN(v)) { input.focus(); return; }
         const ok = Math.abs(v - q.d.answer) <= (q.d.tol || 0) + 1e-9;
-        input.classList.add(ok ? "correct" : "wrong"); input.disabled = true; go.disabled = true;
+        input.disabled = true; go.remove();
+        if (ok) { const t = penTick(); mark.append(t); later(0, () => t.classList.add("on")); explain(true, 300); }
+        else {
+          const c = penCross(); mark.append(c); later(0, () => c.classList.add("on"));
+          const key = mk("span", "om-key", answerText(q));
+          mark.append(key); const loop = penLoop(r, key); later(60, () => loop.classList.add("on"));
+          explain(false, 620);
+        }
         finish(ok);
       };
       go.addEventListener("click", check);
       input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-      row.append(input, go); box.append(row);
+      act.append(go);
     } else {
-      const list = mk("div", "opts");
       const multi = q.d.type === "MSQ";
+      box.append(mk("p", "om-kind", multi ? "Fill every correct bubble, then check" : "Fill one bubble"));
+      const list = mk("div", "om-opts");
       const picked = new Set();
-      const btns = q.d.options.map((o, i) => {
-        const b = mk("button", "opt"); b.type = "button";
-        b.append(mk("span", "k", "ABCD"[i]), mk("span", null, o));
+      const key = multi ? q.d.answer : [q.d.answer];
+      let check = null;
+      const rows = q.d.options.map((o, i) => {
+        const b = mk("button", "om-opt"); b.type = "button";
+        const t = mk("span", "om-otext"); t.append(mk("span", null, o));
+        b.append(bubble("ABCD"[i], r), t);
         b.addEventListener("click", () => {
           if (answered) return;
-          if (!multi) { picked.add(i); reveal(); return; }
+          if (!multi) { picked.add(i); b.classList.add("inked"); reveal(); return; }
           picked.has(i) ? picked.delete(i) : picked.add(i);
-          b.classList.toggle("sel", picked.has(i));
+          b.classList.toggle("inked", picked.has(i));
+          b.setAttribute("aria-pressed", picked.has(i));
           check.disabled = picked.size === 0;
         });
         list.append(b); return b;
       });
       box.append(list);
-      const key = multi ? q.d.answer : [q.d.answer];
       function reveal() {
-        btns.forEach((b, i) => {
-          b.disabled = true;
-          if (key.includes(i)) b.classList.add("correct");
-          else if (picked.has(i)) b.classList.add("wrong");
-        });
         const ok = picked.size === key.length && key.every(i => picked.has(i));
-        if (check) check.hidden = true;
+        rows.forEach((b, i) => {
+          b.disabled = true;
+          if (ok && key.includes(i)) { const t = penTick(); b.append(t); later(0, () => t.classList.add("on")); }
+          if (!ok && picked.has(i) && !key.includes(i)) { const c = penCross(); b.append(c); later(0, () => c.classList.add("on")); }
+          if (!ok && key.includes(i)) { const l = penLoop(r, b, b.querySelector(".om-otext span")); later(120, () => l.classList.add("on")); }
+        });
+        if (check) check.remove();
+        explain(ok, ok ? 300 : 650);
         finish(ok);
       }
-      var check = null;
       if (multi) {
-        box.append(mk("div", "msq-note", "Select every correct option, then check."));
-        const row = mk("div", "row");
-        check = mk("button", "btn primary", "Check"); check.type = "button"; check.disabled = true;
+        check = mk("button", "om-btn", "Check"); check.type = "button"; check.disabled = true;
         check.addEventListener("click", reveal);
-        row.append(check); box.append(row);
+        act.append(check);
       }
     }
-    box.append(verdict);
+    box.append(why, act);
   }
   function answerText(q) {
     if (q.d.type === "NAT") return String(q.d.answer) + (q.d.tol ? ` (±${q.d.tol})` : "");
@@ -747,7 +836,7 @@
       crumbs.append(b);
     });
     left.append(crumbs, mk("h2", "node-title", n.term));
-    const x = mk("button", "close", "×"); x.type = "button"; x.setAttribute("aria-label", "Close");
+    const x = mk("button", "close", "Close"); x.type = "button";
     x.addEventListener("click", closeSheet);
     head.append(left, x);
     sheet.append(head);
@@ -758,9 +847,11 @@
       const has = hasTier(n, tr);
       const done = tierDone(n, tr);
       b.classList.toggle("done", done);
+      b.classList.toggle("inked", done);
+      b.classList.toggle("now", tr === tier);
       b.disabled = !has;
-      b.append(mk("span", "t-name", TIER_NAME[tr]),
-        mk("span", "t-state", !has ? (tr === "pyq" ? "none here" : "coming") : done ? "cleared" : tr === "concept" ? "easy" : tr === "trap" ? "medium" : "hard"));
+      b.append(bubble("EMH"[TIERS.indexOf(tr)], rng(parseInt(hash(n.id + tr), 36)), "om-bub sm"), mk("span", "t-name", LEVEL[tr]),
+        mk("span", "t-state", !has ? (tr === "pyq" ? "no past-year question" : "not written yet") : done ? "cleared" : TIER_HINT[tr]));
       b.addEventListener("click", () => { renderSheet(n, tr); sheet.scrollTop = 0; });
       tiers.append(b);
     }
@@ -775,7 +866,7 @@
         const row = mk("div", "row");
         const nextTier = TIERS.find(t => t !== tier && hasTier(n, t) && !tierDone(n, t));
         if (nextTier) {
-          const b = mk("button", "btn primary grow", `${TIER_NAME[nextTier]} →`); b.type = "button";
+          const b = mk("button", "btn primary grow", `Try ${LEVEL[nextTier]}`); b.type = "button";
           b.addEventListener("click", () => renderSheet(n, nextTier));
           row.append(b);
         }
@@ -790,17 +881,20 @@
           b.addEventListener("click", () => renderSheet(n));
           row.append(b);
         }
-        body.append(row);
+        body.act.append(row);
         renderTiersState(tiers, n);
         refocus();
       });
       refocus();
     }
     if (!tier && n.kids.length) {
-      sheet.append(mk("div", "kids-label", `Inside · ${litCount(n.kids)}/${n.kids.length} lit`));
+      sheet.append(mk("p", "kids-label", `Inside: ${litCount(n.kids)} of ${n.kids.length} lit`));
       const kids = mk("div", "kids");
       for (const k of n.kids) {
-        const b = mk("button", `kid l${level(k)}`, k.term); b.type = "button";
+        const b = mk("button", `kid l${level(k)}`); b.type = "button";
+        const pips = mk("span", "pips");
+        for (const tr of TIERS) { const p = mk("i"); p.classList.toggle("on", tierDone(k, tr)); pips.append(p); }
+        b.append(mk("span", null, k.term), pips);
         b.addEventListener("click", () => openNode(k));
         kids.append(b);
       }
@@ -813,6 +907,7 @@
       const tr = TIERS[i];
       const done = tierDone(n, tr);
       b.classList.toggle("done", done);
+      b.classList.toggle("inked", done);
       if (done) b.lastChild.textContent = "cleared";
     });
   }
@@ -830,6 +925,7 @@
   let tab = "island";
   function setTab(name) {
     tab = name;
+    panel.classList.remove("exam");
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
     if (name === "island") { panel.hidden = true; panel.replaceChildren(); draw(); islandHint(); return; }
     closeSheet();
@@ -840,111 +936,164 @@
     if (name === "challenge") renderChallenge();
   }
   document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
-  function shell(title, sub) {
+  function shell(title) {
     panel.replaceChildren();
+    panel.scrollTop = 0;
     const inner = mk("div", "panel-in");
     inner.append(mk("h1", null, title));
-    if (sub) inner.append(mk("p", "sub", sub));
     panel.append(inner);
     return inner;
   }
 
-  // A run of questions with a progress bar, then a result screen.
+  // A run of questions on one OMR sheet: a strip of bubbles fills as you go, then a result screen.
   function runSession(title, list, onEnd) {
     const results = [];
     const litBefore = litCount();
     let i = 0;
-    const inner = shell(title);
-    const prog = mk("div", "progress");
-    const bar = mk("div", "bar"); const fill = mk("i"); bar.append(fill);
-    const count = mk("span");
-    prog.append(count, bar);
+    panel.replaceChildren();
+    panel.classList.add("exam");
+    const inner = mk("div", "ex-in");
+    panel.append(inner);
+    const head = mk("div", "ex-head");
+    const quit = mk("button", "ex-quit", "Quit"); quit.type = "button";
+    quit.addEventListener("click", () => setTab(tab));
+    const score = mk("p", "ex-score");
+    const scoreN = mk("b", null, "0");
+    score.append("Score ", scoreN);
+    head.append(quit, mk("h1", "ex-title", title), score);
+    const strip = mk("ol", "ex-strip");
+    strip.style.setProperty("--n", list.length);
+    strip.setAttribute("aria-label", "Progress");
+    const sr = rng(list.length * 7919 + 1);
+    const cells = list.map((_, k) => {
+      const li = mk("li"); li.append(bubble(String(k + 1), sr, "om-bub sm")); strip.append(li); return li;
+    });
     const box = mk("div");
-    inner.append(prog, box);
+    const top = mk("div", "ex-top"); top.append(head, strip);
+    inner.append(top, box);
     function step() {
       if (i >= list.length) return end();
-      count.textContent = `${i + 1}/${list.length}`;
-      fill.style.width = `${(100 * i) / list.length}%`;
+      cells.forEach((c, k) => c.classList.toggle("now", k === i));
       const q = list[i];
       renderQ(box, q, ok => {
         results.push({ q, ok });
-        const row = mk("div", "row");
-        const b = mk("button", "btn primary grow", i + 1 < list.length ? "Next" : "See result"); b.type = "button";
+        const c = cells[i];
+        c.classList.remove("now"); c.classList.add("inked", ok ? "ok" : "no");
+        if (!ok) { const x = penCross(); c.append(x); later(150, () => x.classList.add("on")); }
+        c.setAttribute("aria-label", `Question ${i + 1}: ${ok ? "right" : "wrong"}`);
+        if (ok) later(150, () => {
+          scoreN.textContent = String(results.filter(r => r.ok).length);
+          scoreN.classList.remove("bump"); void scoreN.offsetWidth; scoreN.classList.add("bump");
+        });
+        const b = mk("button", "om-btn", i + 1 < list.length ? "Next question" : "See result"); b.type = "button";
         b.addEventListener("click", () => { i++; step(); panel.scrollTop = 0; });
-        row.append(b); box.append(row);
-        b.focus({ preventScroll: true });
+        box.act.append(b);
       }, { topic: true });
     }
     function end() {
-      fill.style.width = "100%";
-      const right = results.filter(r => r.ok).length;
+      panel.classList.remove("exam");
+      const right = results.filter(r => r.ok).length, total = results.length;
       const res = shell(title);
-      const score = mk("p", "score", String(right)); score.append(mk("small", null, ` / ${results.length}`));
-      res.append(score);
+      // The card is the part worth a screenshot: date, red-pen score, the filled strip, the site.
+      const card = mk("div", "om-card");
+      const top = mk("p", "om-card-top");
+      top.append(mk("b", null, "GATE Island"), mk("span", null, dateText()));
+      const mark = mk("p", "om-score");
+      mark.append(mk("b", null, String(right)), mk("span", null, `/${total}`));
+      card.append(top, mark, resultStrip(results));
       const gained = litCount() - litBefore;
-      res.append(mk("p", "sub", gained > 0 ? `${gained} new concept${gained > 1 ? "s" : ""} lit up on your island.` : "No new tiles this time. Every correct answer still counts toward your streak."));
-      const lst = mk("div", "result-list");
-      for (const r of results) {
-        const d = mk("div");
-        d.append(mk("span", `m ${r.ok ? "ok" : "no"}`, r.ok ? "✓" : "✗"), mk("span", null, `${r.q.node.term} · ${TIER_NAME[r.q.tier]}`));
-        d.style.cursor = "pointer";
-        d.addEventListener("click", () => { setTab("island"); openNode(r.q.node); });
-        lst.append(d);
-      }
-      res.append(lst);
+      card.append(mk("p", "om-card-note", `${right} right, ${total - right} wrong` + (gained > 0 ? ` · ${gained} new concept${gained > 1 ? "s" : ""} lit up` : "")));
+      card.append(mk("p", "om-card-foot", location.host || "GATE Island"));
+      res.append(card);
+      const loop = penLoop(rng(right * 31 + total), mark, null, 1.28);
+      later(120, () => loop.classList.add("on"));
       const row = mk("div", "row");
       res.append(row);
-      if (onEnd) onEnd(res, row, right, results.length);
+      if (onEnd) onEnd(res, row, right, total);
       const isl = mk("button", "btn grow", "Show my island"); isl.type = "button";
       isl.addEventListener("click", () => setTab("island"));
       row.append(isl);
+      res.append(mk("h2", null, "Go over them"));
+      const lst = mk("div", "result-list");
+      results.forEach((r, k) => {
+        const d = mk("button", "res-row"); d.type = "button";
+        d.append(mk("span", "res-n", String(k + 1)), r.ok ? penTick() : penCross(), mk("span", "res-t", r.q.node.term), mk("span", "res-l", LEVEL[r.q.tier]));
+        d.querySelector(".om-mark").classList.add("on");
+        d.addEventListener("click", () => { setTab("island"); openNode(r.q.node); });
+        lst.append(d);
+      });
+      res.append(lst);
     }
     step();
   }
+  function resultStrip(results) {
+    const strip = mk("ol", "ex-strip result-strip");
+    strip.style.setProperty("--n", Math.min(results.length, 10));
+    const r = rng(results.length * 7919 + 1);
+    results.forEach((x, k) => {
+      const li = mk("li", `inked ${x.ok ? "ok" : "no"}`);
+      li.append(bubble(String(k + 1), r, "om-bub sm"));
+      if (!x.ok) { const c = penCross(); c.classList.add("on"); li.append(c); }
+      strip.append(li);
+    });
+    return strip;
+  }
+  function dateText(t = Date.now()) { return new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+  const LEVEL_WORD = { concept: "Easy", trap: "Medium", pyq: "Hard", mixed: "Mixed" };
+  function subjSummary(ids) {
+    if (!ids.length) return "no subjects picked";
+    if (ids.length === subjects.length) return `all ${subjects.length} subjects`;
+    if (ids.length <= 2) return ids.map(i => subjects[i].term).join(" and ");
+    return `${subjects[ids[0]].term} and ${ids.length - 1} more`;
+  }
+  // A choice drawn as an OMR bubble: inked when picked.
+  function choice(inBubble, word, on, onPick) {
+    const b = mk("button", `choice${on ? " inked" : ""}`); b.type = "button";
+    b.setAttribute("aria-pressed", on);
+    b.append(bubble(inBubble, rng(parseInt(hash(inBubble + word), 36)), "om-bub sm"));
+    if (word) b.append(mk("span", null, word));
+    b.addEventListener("click", onPick);
+    return b;
+  }
+  function choiceRow(values, cur, label, onPick) {
+    const row = mk("div", "choices");
+    for (const v of values) { const [inB, word] = label(v); row.append(choice(inB, word, v === cur, () => onPick(v))); }
+    return row;
+  }
+  function checkbox(on, onToggle, name) {
+    const b = mk("button", `check${on ? " on" : ""}`); b.type = "button";
+    b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", name);
+    b.append(svg("svg", { viewBox: "0 0 28 28", "aria-hidden": "true" }, [
+      svg("rect", { x: 2, y: 2, width: 24, height: 24, class: "box" }),
+      svg("path", { d: "M6.5 14.5 C8.5 16 10 18 11.5 21 C14 14 18 8.5 23.5 4.5", class: "tickp" }),
+    ]));
+    b.addEventListener("click", onToggle);
+    return b;
+  }
 
-  // ---- Solve
+  // ---- Solve: one big button with last time's settings; the settings sit behind "Change".
   const SOLVE_N = [5, 10, 20];
+  let solveOpen = false;
   function solveCfg() {
     if (!S.solve) S.solve = { subs: Object.fromEntries(subjects.map((_, i) => [i, "concept"])), n: 10 };
     return S.solve;
   }
   function subjectPicker(container, sel, withTier) {
+    const redraw = () => { container.replaceChildren(); subjectPicker(container, sel, withTier); };
     const list = mk("div", "subj-list");
     subjects.forEach((s, i) => {
-      const row = mk("div", "subj");
       const on = sel[i] != null;
-      row.classList.toggle("on", on);
-      const tick = mk("button", "tick", on ? "✓" : ""); tick.type = "button";
-      tick.setAttribute("aria-label", `${s.term}: ${on ? "included" : "excluded"}`);
-      const name = mk("span", "name", s.term);
-      const toggle = () => {
-        if (sel[i] != null) delete sel[i]; else sel[i] = "concept";
-        save(); container.replaceChildren(); subjectPicker(container, sel, withTier);
-      };
-      tick.addEventListener("click", toggle); name.addEventListener("click", toggle);
-      row.append(tick, name, mk("span", "pct", `${subjPct(i)}%`));
-      if (withTier) {
-        const seg = mk("div", "seg");
-        for (const [tier, label] of [["concept", "E"], ["trap", "M"], ["pyq", "H"]]) {
-          const b = mk("button", sel[i] === tier ? "on" : "", label); b.type = "button";
-          b.title = TIER_NAME[tier];
-          b.addEventListener("click", () => { sel[i] = tier; save(); container.replaceChildren(); subjectPicker(container, sel, withTier); });
-          seg.append(b);
-        }
-        row.append(seg);
+      const row = mk("div", `subj${on ? " on" : ""}`);
+      const toggle = () => { if (sel[i] != null) delete sel[i]; else sel[i] = withTier ? "concept" : "mixed"; save(); redraw(); };
+      const name = mk("button", "name", s.term); name.type = "button";
+      name.addEventListener("click", toggle);
+      row.append(checkbox(on, toggle, s.term), name);
+      if (withTier && on) {
+        row.append(choiceRow(["concept", "trap", "pyq"], sel[i], t => ["EMH"[TIERS.indexOf(t)], LEVEL[t]], t => { sel[i] = t; save(); redraw(); }));
       }
       list.append(row);
     });
     container.append(list);
-  }
-  function segRow(values, cur, fmt, onPick) {
-    const seg = mk("div", "seg");
-    for (const v of values) {
-      const b = mk("button", v === cur ? "on" : "", fmt(v)); b.type = "button";
-      b.addEventListener("click", () => onPick(v));
-      seg.append(b);
-    }
-    return seg;
   }
   function pickQuestions(sel, n) {
     const pools = Object.entries(sel).map(([i, tier]) => {
@@ -963,19 +1112,22 @@
     }
     return shuffle(out);
   }
+  function solveSummary(cfg) {
+    const ids = Object.keys(cfg.subs).map(Number);
+    const lv = [...new Set(ids.map(i => cfg.subs[i]))];
+    return `${subjSummary(ids)}, ${lv.length === 1 ? LEVEL_WORD[lv[0]] : "mixed levels"}`;
+  }
+  function bigGo(label, detail, onGo) {
+    const go = mk("button", "big-go"); go.type = "button";
+    go.append(mk("b", null, label));
+    if (detail) go.append(mk("span", null, detail[0].toUpperCase() + detail.slice(1)));
+    go.addEventListener("click", onGo);
+    return go;
+  }
   function renderSolve() {
     const cfg = solveCfg();
-    const inner = shell("Solve", "Pick subjects and a level for each. E is a Concept Check, M a Trap Check, H a past-year question (few topics have one yet; those fall back to M).");
-    inner.append(mk("div", "label", "Subjects"));
-    const box = mk("div"); inner.append(box);
-    subjectPicker(box, cfg.subs, true);
-    inner.append(mk("div", "label", "Questions"));
-    const nRow = mk("div");
-    const drawN = () => nRow.replaceChildren(segRow(SOLVE_N, cfg.n, v => String(v), v => { cfg.n = v; save(); drawN(); }));
-    drawN(); inner.append(nRow);
-    const row = mk("div", "row");
-    const go = mk("button", "btn primary grow", "Start"); go.type = "button";
-    go.addEventListener("click", () => {
+    const inner = shell("Solve");
+    const go = bigGo(`Start ${cfg.n} questions`, solveSummary(cfg), () => {
       const list = pickQuestions(cfg.subs, cfg.n);
       if (!list.length) { toast("Pick at least one subject."); return; }
       runSession("Solve", list, (res, r) => {
@@ -984,7 +1136,31 @@
         r.append(again);
       });
     });
-    row.append(go); inner.append(row);
+    go.disabled = !Object.keys(cfg.subs).length;
+    const change = mk("button", "text-btn", solveOpen ? "Done" : "Change"); change.type = "button";
+    change.addEventListener("click", () => { solveOpen = !solveOpen; renderSolve(); });
+    inner.append(go, change);
+    if (solveOpen) {
+      inner.append(mk("h2", null, "Subjects and level"));
+      const box = mk("div"); inner.append(box);
+      subjectPicker(box, cfg.subs, true);
+      inner.append(mk("p", "note", "Hard is a real past-year question. Only 59 concepts have one so far; the rest give you Medium."));
+      inner.append(mk("h2", null, "Questions"));
+      const nRow = mk("div");
+      const drawN = () => nRow.replaceChildren(choiceRow(SOLVE_N, cfg.n, v => ["", String(v)], v => { cfg.n = v; save(); renderSolve(); }));
+      drawN(); inner.append(nRow);
+    } else {
+      inner.append(mk("h2", null, "Lit so far"));
+      const list = mk("div", "lit-list");
+      subjects.forEach((s, i) => {
+        const row = mk("div", "lit-row");
+        const lit = litCount(subjNodes[i]);
+        const bar = mk("span", "lit-bar"); const fill = mk("i"); fill.style.width = `${(100 * lit) / subjNodes[i].length}%`; bar.append(fill);
+        row.append(mk("span", "lit-name", s.term), mk("span", "lit-n", `${lit} of ${subjNodes[i].length}`), bar);
+        list.append(row);
+      });
+      inner.append(list);
+    }
   }
 
   // ---- Recall: 2 questions on concepts touched 6-48 hours ago (wrong ones first), else your weakest.
@@ -1018,22 +1194,81 @@
     const now = Date.now();
     return S.flags.recall !== dayKey() && S.log.some(e => now - e.t > 6 * 3600e3);
   }
+  // Concepts answered in the last 48 hours and when each opens for recall (6 hours on, and
+  // not again today once today's recall is done).
+  function recallQueue() {
+    const now = Date.now(), last = new Map();
+    for (const e of S.log) last.set(e.n, Math.max(last.get(e.n) || 0, e.t));
+    const midnight = new Date(); midnight.setHours(24, 0, 0, 0);
+    const doneToday = S.flags.recall === dayKey();
+    const out = [];
+    for (const [id, t] of last) {
+      if (!byId.has(id) || now - t > 48 * 3600e3) continue;
+      let at = t + 6 * 3600e3;
+      if (doneToday && at < +midnight) at = +midnight;
+      if (at > t + 48 * 3600e3) continue;
+      out.push({ n: byId.get(id), at });
+    }
+    return out.sort((a, b) => a.at - b.at);
+  }
+  function whenText(at) {
+    const now = Date.now();
+    if (at <= now) return "ready now";
+    const d = new Date(at), time = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }).replace(/\s?([ap])m$/i, " $1m").toLowerCase();
+    if (dayKey(at) === dayKey(now)) return `ready at ${time}`;
+    const t = new Date(now); t.setDate(t.getDate() + 1);
+    if (dayKey(at) === dayKey(+t)) return "ready tomorrow";
+    return `ready ${d.toLocaleDateString("en-IN", { weekday: "long" })}`;
+  }
   function renderRecall() {
-    if (!Object.keys(S.n).length) {
-      const inner = shell("Recall", "Two quick questions a day on what you touched in the last two days.");
-      inner.append(mk("p", "empty", "Nothing to recall yet. Answer a few tiles on the island or run a Solve round, then come back tomorrow."));
+    const inner = shell("Recall");
+    const queue = recallQueue();
+    const ready = queue.filter(x => x.at <= Date.now());
+    if (ready.length && recallAvailable()) {
+      inner.append(mk("p", "headline", `${ready.length} ready now`));
+      inner.append(bigGo("Recall 2 questions", "about a minute", startRecall));
+    } else if (queue.length) {
+      const first = whenText(queue[0].at);
+      const same = queue.filter(x => whenText(x.at) === first).length;
+      inner.append(mk("p", "headline", `${same} ${first}`));
+      if (S.flags.recall === dayKey()) inner.append(mk("p", "lead", "Today's recall is done."));
+    }
+    if (queue.length) {
+      inner.append(mk("h2", null, "Waiting"));
+      const list = mk("div", "wait-list");
+      for (const x of queue.slice(0, 12)) {
+        const row = mk("button", "wait-row"); row.type = "button";
+        row.append(mk("span", "w-name", x.n.term), mk("span", "w-subj", subjects[x.n.subj].term), mk("span", "w-when", whenText(x.at).replace(/^ready /, "")));
+        row.addEventListener("click", () => { setTab("island"); openNode(x.n); });
+        list.append(row);
+      }
+      inner.append(list);
+      if (queue.length > 12) inner.append(mk("p", "note", `and ${queue.length - 12} more`));
+      if (!ready.length || !recallAvailable()) {
+        const more = mk("button", "text-btn", "Recall 2 now anyway"); more.type = "button";
+        more.addEventListener("click", startRecall);
+        inner.append(more);
+      }
       return;
     }
-    if (!recallAvailable()) {
-      const inner = shell("Recall", "Two quick questions a day on what you touched in the last two days.");
-      inner.append(mk("p", "empty", S.flags.recall === dayKey() ? "Today's recall is done. Next one tomorrow." : "Recall opens once your answers are a few hours old. Come back later today or tomorrow."));
-      const row = mk("div", "row");
-      const b = mk("button", "btn grow", "Do two more anyway"); b.type = "button";
-      b.addEventListener("click", startRecall);
-      row.append(b); inner.append(row);
-      return;
-    }
-    startRecall();
+    // Nothing waiting: answer one here, and it starts the queue.
+    inner.append(mk("p", "headline", "Nothing waiting"));
+    inner.append(mk("p", "lead", "Answer one now and it comes back for recall in 6 hours."));
+    const box = mk("div", "inline-q");
+    inner.append(box);
+    const ask = () => {
+      const pool = questions.filter(q => q.tier === "concept" && level(q.node) === 0);
+      const q = pool[Math.floor(Math.random() * pool.length)] || questions[0];
+      renderQ(box, q, () => {
+        const note = mk("p", "note", `${q.node.term} is ${whenText(Date.now() + 6 * 3600e3)}.`);
+        const again = mk("button", "btn grow", "Another one"); again.type = "button";
+        again.addEventListener("click", ask);
+        box.act.append(again);
+        box.insertBefore(note, box.act);
+        updateStats();
+      }, { topic: true });
+    };
+    ask();
   }
   function startRecall() {
     const list = recallPick();
@@ -1042,51 +1277,78 @@
   }
 
   // ---- Challenge: a fixed set of questions in a link and a QR code. No server: each player sees their own score.
+  let chalOpen = false;
   function challengeUrl(hids, by) {
     const base = location.href.split("#")[0];
     return `${base}#c=${hids.join(".")}${by ? `&by=${encodeURIComponent(by)}` : ""}`;
   }
+  function chalCfg() { return S.chal || (S.chal = { subs: Object.fromEntries(subjects.map((_, i) => [i, "mixed"])), n: 10, tier: "mixed", by: "" }); }
   function renderChallenge() {
-    const cfg = S.chal || (S.chal = { subs: Object.fromEntries(subjects.map((_, i) => [i, "mixed"])), n: 10, tier: "mixed", by: "" });
-    const inner = shell("Challenge", "Make a set of questions, send the link or QR code to a friend, and both play the same set.");
-    inner.append(mk("div", "label", "Subjects"));
-    const box = mk("div"); inner.append(box);
-    subjectPicker(box, cfg.subs, false);
-    inner.append(mk("div", "label", "Level"));
-    const tRow = mk("div");
-    const drawT = () => tRow.replaceChildren(segRow(["concept", "trap", "mixed"], cfg.tier, v => ({ concept: "Concept", trap: "Trap", mixed: "Mixed" })[v], v => { cfg.tier = v; save(); drawT(); }));
-    drawT(); inner.append(tRow);
-    inner.append(mk("div", "label", "Questions"));
-    const nRow = mk("div");
-    const drawN = () => nRow.replaceChildren(segRow([5, 10, 15], cfg.n, v => String(v), v => { cfg.n = v; save(); drawN(); }));
-    drawN(); inner.append(nRow);
-    inner.append(mk("div", "label", "Your name (optional)"));
-    const name = mk("input"); name.className = "link-box"; name.maxLength = 20; name.value = cfg.by || "";
-    name.placeholder = "Shown to your friend"; name.style.height = "40px";
+    const cfg = chalCfg();
+    const inner = shell("Challenge a friend");
+    inner.append(mk("p", "lead", "You both answer the same questions. They scan your QR code or open your link."));
+    const lab = mk("label", "write-in");
+    lab.append(mk("span", null, "Your name, for the ticket"));
+    const name = mk("input"); name.maxLength = 20; name.value = cfg.by || ""; name.autocomplete = "given-name";
     name.addEventListener("input", () => { cfg.by = name.value.trim(); save(); });
-    inner.append(name);
-    const row = mk("div", "row sticky-go");
-    const go = mk("button", "btn primary grow", "Create challenge"); go.type = "button";
-    go.addEventListener("click", () => {
+    lab.append(name);
+    inner.append(lab);
+    const ids = Object.keys(cfg.subs).map(Number);
+    const go = bigGo("Make the QR", `${cfg.n} questions, ${subjSummary(ids)}, ${LEVEL_WORD[cfg.tier]}`, () => {
       const sel = {};
       for (const k of Object.keys(cfg.subs)) sel[k] = cfg.tier;
       const list = pickQuestions(sel, cfg.n);
       if (!list.length) { toast("Pick at least one subject."); return; }
       showChallenge(list.map(q => q.hid), cfg.by);
     });
-    row.append(go); inner.append(row);
+    go.disabled = !ids.length;
+    const change = mk("button", "text-btn", chalOpen ? "Done" : "Change"); change.type = "button";
+    change.addEventListener("click", () => { chalOpen = !chalOpen; renderChallenge(); });
+    inner.append(go, change);
+    if (!chalOpen) return;
+    inner.append(mk("h2", null, "Level"));
+    inner.append(choiceRow(["concept", "trap", "mixed"], cfg.tier, v => ["EMX"[["concept", "trap", "mixed"].indexOf(v)], LEVEL_WORD[v]], v => { cfg.tier = v; save(); renderChallenge(); }));
+    inner.append(mk("h2", null, "Questions"));
+    inner.append(choiceRow([5, 10, 15], cfg.n, v => ["", String(v)], v => { cfg.n = v; save(); renderChallenge(); }));
+    inner.append(mk("h2", null, "Subjects"));
+    const box = mk("div"); inner.append(box);
+    subjectPicker(box, cfg.subs, false);
+  }
+  function ticketNo(hids) { const v = String(parseInt(hash(hids.join(".")), 36) % 1e8).padStart(8, "0"); return `${v.slice(0, 4)} ${v.slice(4)}`; }
+  function setLevel(list) { const t = [...new Set(list.map(q => q.tier))]; return t.length === 1 ? LEVEL[t[0]] : "Mixed"; }
+  function setSubjects(list) { return subjSummary([...new Set(list.map(q => q.node.subj))].sort((a, b) => a - b)).replace(/^all/, "All"); }
+  // The QR screen is an exam hall ticket: the setter's name in ballpoint, the paper, a ticket number.
+  function ticketEl(hids, by, list, url) {
+    const t = mk("div", "ticket");
+    const head = mk("div", "ticket-head");
+    head.append(mk("b", null, "GATE Island"), mk("span", null, "Challenge hall ticket"));
+    t.append(head);
+    if (url) {
+      const qr = mk("div", "qr");
+      try {
+        const code = qrcode(0, "M"); code.addData(url); code.make();
+        qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      } catch (e) { qr.textContent = "QR code unavailable: share the link below."; }
+      t.append(qr, mk("p", "ticket-scan", "Scan to sit this paper"));
+    }
+    const rows = [["Set by", by || "A friend"], ["Paper", `${list.length} questions, ${setLevel(list)}`], ["Subjects", setSubjects(list)],
+      ["Ticket no.", ticketNo(hids)], ["Issued", dateText()], ["Rules", "Answer in your head. No pen needed."]];
+    const dl = mk("dl", "ticket-rows");
+    for (const [k, v] of rows) { dl.append(mk("dt", null, k), mk("dd", k === "Set by" ? "pen" : null, v)); }
+    t.append(dl);
+    const sign = mk("div", "ticket-sign");
+    sign.append(mk("span", "pen", by || ""), mk("small", null, "Signature of the setter"));
+    t.append(sign);
+    if (url) t.append(mk("p", "ticket-link", url));
+    return t;
   }
   function showChallenge(hids, by) {
     const url = challengeUrl(hids, by);
-    const inner = shell("Challenge ready", `${hids.length} questions. Your friend scans the code or opens the link and plays the same set.`);
-    const qr = mk("div", "qr");
-    try {
-      const code = qrcode(0, "M"); code.addData(url); code.make();
-      qr.innerHTML = code.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    } catch (e) { qr.textContent = "QR code unavailable: share the link below."; }
-    inner.append(qr, mk("div", "link-box", url));
+    const list = hids.map(h => byHid.get(h)).filter(Boolean);
+    const inner = shell("Your hall ticket");
+    inner.append(ticketEl(hids, by, list, url));
     const row = mk("div", "row");
-    const share = mk("button", "btn grow", navigator.share ? "Share link" : "Copy link"); share.type = "button";
+    const share = mk("button", "btn primary grow", navigator.share ? "Send the link" : "Copy the link"); share.type = "button";
     share.addEventListener("click", async () => {
       const text = `${by ? by + " challenges you" : "Try this GATE CSE challenge"}: ${hids.length} questions.`;
       try {
@@ -1094,9 +1356,12 @@
         else { await navigator.clipboard.writeText(url); toast("Link copied"); }
       } catch { /* share sheet dismissed */ }
     });
-    const play = mk("button", "btn primary grow", "Play it yourself"); play.type = "button";
+    const play = mk("button", "btn grow", "Play it yourself"); play.type = "button";
     play.addEventListener("click", () => playChallenge(hids, by, true));
     row.append(share, play); inner.append(row);
+    const back = mk("button", "text-btn", "Make a different one"); back.type = "button";
+    back.addEventListener("click", renderChallenge);
+    inner.append(back);
   }
   function playChallenge(hids, by, own) {
     const list = hids.map(h => byHid.get(h)).filter(Boolean);
@@ -1123,12 +1388,11 @@
     tab = "challenge";
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === "challenge"));
     panel.hidden = false;
-    const known = hids.filter(h => byHid.has(h));
-    const inner = shell(by ? `${by} challenged you` : "You've been challenged", `${known.length} questions from the GATE CSE syllabus. Answer them in your head; no pen needed.`);
-    const row = mk("div", "row");
-    const go = mk("button", "btn primary grow", "Start"); go.type = "button";
-    go.addEventListener("click", () => playChallenge(hids, by, false));
-    row.append(go); inner.append(row);
+    const list = hids.map(h => byHid.get(h)).filter(Boolean);
+    const inner = shell(by ? `${by} challenged you` : "You've been challenged");
+    if (!list.length) { inner.append(mk("p", "empty", "This challenge link has no questions this version of the app knows. Ask for a fresh link.")); return true; }
+    inner.append(ticketEl(hids, by, list, null));
+    inner.append(bigGo("Start the paper", `${list.length} questions`, () => playChallenge(hids, by, false)));
     return true;
   }
 
@@ -1146,5 +1410,5 @@
   }
   if (!incomingChallenge()) setTab("challenge"); // the app opens on Challenge
   // Test hook for tools/render_check.js (read-only view of the layout).
-  window.__island = { tiles, cam, proj: (t) => proj(t.x, t.y, t.h0), openNode: id => openNode(byId.get(id)), setTab, nodes, questions };
+  window.__island = { get q() { return curQ; }, runSession, byHid, tiles, cam, proj: (t) => proj(t.x, t.y, t.h0), openNode: id => openNode(byId.get(id)), setTab, nodes, questions };
 })();
