@@ -93,6 +93,7 @@
   const RECALL_COUNT = 2;
   const H_GAP_DESKTOP = 34, H_GAP_PHONE = 10;
   const V_GAP_DESKTOP = 78, V_GAP_PHONE = 56;
+  const GRID_GAP = 32; // vertical gap between wrapped rows of sibling cards
   const SPRING_K = 140;
   const SPRING_D = 2 * Math.sqrt(SPRING_K); // critically damped
   const SWIPE_MIN = 40;
@@ -161,7 +162,7 @@
       qLevel: null,                    // open question level, or null
       session: {},                     // per-level answer state for this visit
       el: null, card: null, qEl: null, path: null,
-      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, shown: false, h: 0, w: 0, cw: NODE_W,
+      x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, a: 0, f: 0, shown: false, h: 0, w: 0, cw: NODE_W, gridRow: -1, gridCol: 0,
     };
     allNodes.push(n);
     n.children = (d.a || []).map((c, i) => buildTerm(c, n, i));
@@ -491,16 +492,37 @@
     vis.forEach(n => { if (n.qLevel) capQuestionHeight(n); });
     vis.forEach(n => { n.h = n.el.offsetHeight; });
 
+    // A row of cards with nothing shown below them wraps into a grid when it is wider than
+    // the screen (e.g. the nine subjects under the root on a phone).
+    const maxCols = Math.max(1, Math.floor(((stage.clientWidth - 16) / cam.zoom + H_GAP) / (NODE_W + H_GAP)));
     (function width(n) {
       const kids = shownKids(n);
+      n.grid = null;
+      kids.forEach(c => { c.gridRow = -1; });
       if (!kids.length) return (n.w = n.cw);
+      const wrap = kids.length > maxCols && kids.every(c => !shownKids(c).length && c.cw === NODE_W);
+      if (wrap) {
+        const cols = maxCols, rows = Math.ceil(kids.length / cols);
+        const rowH = [];
+        kids.forEach((c, i) => {
+          c.w = c.cw; c.gridRow = Math.floor(i / cols); c.gridCol = i % cols;
+          rowH[c.gridRow] = Math.max(rowH[c.gridRow] || 0, c.h);
+        });
+        const rowTop = [0];
+        for (let r = 1; r < rows; r++) rowTop[r] = rowTop[r - 1] + rowH[r - 1] + GRID_GAP;
+        n.grid = { cols, rows, rowTop, height: rowTop[rows - 1] + rowH[rows - 1] };
+        return (n.w = Math.max(n.cw, cols * NODE_W + (cols - 1) * H_GAP));
+      }
       let s = 0;
       kids.forEach((c, i) => { s += width(c) + (i ? H_GAP : 0); });
       return (n.w = Math.max(n.cw, s));
     })(root);
 
     levelH = [];
-    vis.forEach(n => { levelH[n.depth] = Math.max(levelH[n.depth] || 0, n.h); });
+    vis.forEach(n => {
+      const h = n.gridRow >= 0 ? n.parent.grid.height : n.h;
+      levelH[n.depth] = Math.max(levelH[n.depth] || 0, h);
+    });
     levelY = [0];
     for (let d = 1; d < levelH.length; d++) levelY[d] = levelY[d - 1] + levelH[d - 1] + V_GAP;
 
@@ -509,6 +531,16 @@
       n.ty = levelY[n.depth];
       const kids = shownKids(n);
       if (!kids.length) return;
+      if (n.grid) {
+        const { cols, rowTop } = n.grid;
+        kids.forEach((c, i) => {
+          const inRow = Math.min(cols, kids.length - c.gridRow * cols); // last row may be short
+          const rowW = inRow * NODE_W + (inRow - 1) * H_GAP;
+          c.tx = cx - rowW / 2 + c.gridCol * (NODE_W + H_GAP) + NODE_W / 2;
+          c.ty = levelY[c.depth] + rowTop[c.gridRow];
+        });
+        return;
+      }
       const total = kids.reduce((s, c, i) => s + c.w + (i ? H_GAP : 0), 0);
       let x = cx - total / 2;
       kids.forEach(c => { place(c, x + c.w / 2); x += c.w + H_GAP; });
@@ -533,9 +565,7 @@
   function viewScale(n) {
     let w = n.cw * cardScale(n);
     // When the focused card is open, its whole row of children must fit across the screen too.
-    if (!n.qLevel && n.expanded && n.children.length) {
-      w = Math.max(w, n.children.reduce((sum, c, i) => sum + c.cw + (i ? H_GAP : 0), 0));
-    }
+    if (!n.qLevel && n.expanded && n.children.length) w = Math.max(w, n.w || 0);
     return Math.min(cam.zoom, (stage.clientWidth - 16) / w);
   }
   // An open question that is taller than the free screen space scrolls inside its card.
@@ -936,6 +966,7 @@
   }
   function ease(cur, target, dt, rate) { return cur + (target - cur) * (1 - Math.exp(-dt * rate)); }
 
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   function tick(now) {
     // A frame's timestamp can be slightly earlier than the performance.now() taken in kick();
     // skip such a frame instead of letting it stop the loop with nothing moved.
@@ -964,6 +995,11 @@
     }
     cam.s = ease(cam.s, cam.ts, dtFrame, 12);
     if (Math.abs(cam.s - cam.ts) > 0.0005) moving = true;
+    if (reduceMotion.matches) { // the system asks for no animation: jump straight to the end state
+      for (const n of vis) { n.x = n.tx; n.y = n.ty; n.vx = n.vy = 0; n.a = 1; n.f = n === focus ? 1 : 0; }
+      cam.x = cam.tx; cam.y = cam.ty; cam.vx = cam.vy = 0; cam.s = cam.ts;
+      moving = false;
+    }
 
     const vw = stage.clientWidth;
     world.style.transform = `translate(${vw / 2 - cam.x * cam.s}px, ${anchorY() - cam.y * cam.s}px) scale(${cam.s})`;
@@ -977,8 +1013,22 @@
         const p = n.parent;
         const x1 = p.x, y1 = p.y + p.h * (0.84 + 0.16 * p.a + (p.qLevel ? 0 : 0.03 * p.f));
         const x2 = n.x, y2 = n.y;
-        const my = (y1 + y2) / 2;
-        n.path.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+        if (n.gridRow >= 0 && p.grid) {
+          // grid: a bus line under the parent, a trunk down the gap left of the middle
+          // column, and a short bus above each row, so no line runs behind a card
+          const g = p.grid;
+          const bus0 = y1 + V_GAP / 2;
+          if (n.gridRow === 0) {
+            n.path.setAttribute("d", `M${x1},${y1} V${bus0} H${x2} V${y2}`);
+          } else {
+            const trunk = g.cols % 2 ? x1 - (NODE_W + H_GAP) / 2 : x1; // a gap between columns
+            const busR = y2 - GRID_GAP / 2;
+            n.path.setAttribute("d", `M${x1},${y1} V${bus0} H${trunk} V${busR} H${x2} V${y2}`);
+          }
+        } else {
+          const my = (y1 + y2) / 2;
+          n.path.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+        }
         n.path.style.opacity = n.a;
       }
     }

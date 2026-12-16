@@ -24,7 +24,7 @@ const fs = require("fs");
 const path = require("path");
 const { chromium, devices } = require("playwright");
 
-const ROOT = path.resolve(__dirname, "..");
+const ROOT = path.resolve(process.env.RENDER_ROOT || path.join(__dirname, ".."));
 const QUICK = process.argv.includes("--quick");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 
@@ -123,7 +123,8 @@ async function main() {
   let failures = 0, checks = 0;
 
   for (const vp of VIEWPORTS) {
-    const ctx = await browser.newContext(vp.opts);
+    // reduced motion: the app places cards at once, so no waiting for animations
+    const ctx = await browser.newContext({ ...vp.opts, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));

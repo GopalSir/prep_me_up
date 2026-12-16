@@ -7,7 +7,8 @@ Checks every record in pipeline/questions.json:
 2. Has a level (easy | medium | hard) and a type (MCQ | MSQ | NAT) with a well-formed answer:
    MCQ -> one option index, MSQ -> a list of option indices, NAT -> a number (+ tolerance).
 3. 2..4 distinct options for MCQ/MSQ; none for NAT.
-4. Exactly one question per (node_id, level), and every node in pipeline/graph.json is covered.
+4. Exactly one question per (node_id, level), and every node in pipeline/graph.json is covered
+   (except hub nodes marked "hub": true, which group subjects and carry no questions).
 5. No uncertainty markers ("probably", "TODO", ...).
 
 Usage:
@@ -78,9 +79,11 @@ def validate_record(rec: dict, i: int) -> list[str]:
 
 
 def graph_ids() -> list[str]:
+    """Ids of every node that needs questions (hub nodes, like the GATE CSE 2026 root, have none)."""
     ids = []
     def walk(n):
-        ids.append(n["id"])
+        if not n.get("hub"):
+            ids.append(n["id"])
         for c in n.get("a", []):
             walk(c)
     walk(json.loads(GRAPH.read_text(encoding="utf-8"))["root"])
