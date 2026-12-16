@@ -4,7 +4,7 @@ A zero-build, static study app for the core subjects of **GATE CSE**. The map st
 
 ## How it works
 
-- **Concept graph:** by default the map shows topic names only. Operating Systems has 28 nodes, from processes, threads and scheduling through synchronization, deadlock, memory, paging, virtual memory, file systems and disks. Digital Logic has 16, from number systems and IEEE 754 through Boolean algebra, K-maps, multiplexers and decoders to flip-flops and counters. Enter opens a node, ←/→ move between siblings (past the edge goes up), ↑ goes to the parent.
+- **Concept graph:** by default the map shows topic names only. Operating Systems has 28 nodes, from processes, threads and scheduling through synchronization, deadlock, memory, paging, virtual memory, file systems and disks. Digital Logic has 16, from number systems and IEEE 754 through Boolean algebra, K-maps, multiplexers and decoders to flip-flops and counters. Computer Organization has 15, covering instruction sets, control, pipelining, caches, memory chips, interrupts and DMA. Enter opens a node, ←/→ move between siblings (past the edge goes up), ↑ goes to the parent.
 - **Tab questions:** every node has three real GATE CSE questions (Easy, Medium, Hard). Keys 1–4 answer single-answer questions and toggle multi-select ones (Enter checks); numerical questions take a typed answer. On phones, the **Q** button does what Tab does.
 - **First-layer hint:** the first time you reach a top-level topic, a popup explains Tab/Q.
 - **Recall gate:** on a new day, if you explored nodes in the last 48 hours (before today), you must answer 2 random questions from them before the map loads. It runs automatically; there is no manual Recall button.
@@ -61,4 +61,4 @@ Edit `pipeline/graph.json` to change the concept tree and `pipeline/questions.js
 ## Known gaps
 
 - Answers were checked against examside's answer and our own derivation, not against the official answer-key PDFs.
-- Subjects so far: Operating Systems and Digital Logic. Programming & Data Structures, Algorithms, Theory of Computation, Compiler Design, Databases, Computer Networks and Computer Organization are next. The multi-subject registry, progress export/import, CI and offline service worker from `spec/docs/implementation/IMPLEMENTATION_PLAN.md` are not started.
+- Subjects so far: Operating Systems, Digital Logic and Computer Organization. Programming & Data Structures, Algorithms, Theory of Computation, Compiler Design, Databases and Computer Networks are next. The multi-subject registry, progress export/import, CI and offline service worker from `spec/docs/implementation/IMPLEMENTATION_PLAN.md` are not started.

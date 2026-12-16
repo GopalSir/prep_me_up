@@ -735,6 +735,131 @@ def dl_sequential():
     only_true("dl-counters", "hard", dff)
 
 
+# ---------------------------------------------------------------- computer organization
+def bits(n):
+    return math.ceil(math.log2(n))
+
+
+def pipe_time(stages, n, latch=0):
+    return (len(stages) + n - 1) * (max(stages) + latch)
+
+
+@check
+def coa_isa():
+    expect_option("coa", "medium", next(o for o in key("coa", "medium")["options"] if (int(o) - 300) % 3 == 0))
+    expect_option("coa", "hard", f"{pipe_time([150, 120, 160, 140], 1000, 5) / 1000:.1f} microseconds")
+    swap = lambda v: ((v & 0xFF) << 8) | (v >> 8)
+    only_true("coa-isa", "medium", lambda o: int(o, 16) - swap(int(o, 16)) == 255)
+    x = 0  # address of instruction i; the branch is i+3 and offsets count from the next instruction
+    expect_value("coa-isa", "hard", x - (x + 4 * 4))
+    expect_value("coa-formats", "easy", 32 - bits(40) - 2 * bits(24))
+    r = bits(64)
+    i_op, r_op = 16 - r - 4, 16 - 2 * r
+    expect_value("coa-formats", "medium", (2 ** 16 - 8 * 2 ** (16 - i_op)) // 2 ** (16 - r_op))
+    expect_value("coa-formats", "hard", 100 * math.ceil((bits(12) + 3 * bits(64) + 12) / 8))
+
+
+@check
+def coa_pipelines():
+    period = {o: max(map(float, l.split(": ")[1].split(" stages of ")[1].replace(" ns", "").split(", ")))
+              for l in key("coa-pipeline", "medium")["question"].split("\n")[1:] for o in [l.split(":")[0]]}
+    expect_option("coa-pipeline", "medium", min(period, key=period.get))
+    rows = [l.split(" | ") for l in key("coa-pipeline", "hard")["question"].split("\n") if l[:1] == "I" and l[1:2].isdigit()]
+    t = {r[0]: list(map(int, r[1:])) for r in rows}
+    prev = [0] * 4
+    for ins in ["I1", "I2", "I3", "I4"] * 2:   # one instruction per stage at a time, in order
+        now, cur = 0, []
+        for s in range(4):
+            now = max(now, prev[s]) + t[ins][s]
+            cur.append(now)
+        prev = cur
+    expect_option("coa-pipeline", "hard", str(prev[3]))
+    expect_value("coa-pipe-perf", "easy", pipe_time([10, 20, 14], 100))
+    expect_value("coa-pipe-perf", "medium", pipe_time([150, 120, 150, 160, 140], 100, 5))
+    cpi = 1 + 0.3 * 0.05 * 50 + 0.1 * 0.5 * 2
+    expect_value("coa-pipe-perf", "hard", round((5 / 2.5) / (cpi / 2), 2))
+    expect_value("coa-hazards", "medium", 6 / (1 + 0.25 * 2))
+    # MUL/DIV/ADD/SUB on IF-OF-PO-WB with forwarding PO -> OF and a single PO unit
+    po = {"MUL": 3, "DIV": 5, "ADD": 1, "SUB": 1}
+    prog = [l.replace(",", "").split() for l in key("coa-hazards", "hard")["question"].split("\n") if l[:3] in po]
+    ready, po_free, last_if, last_of, wb = {}, 0, 0, 0, 0
+    for op, dst, s1, s2 in prog:
+        f = last_if + 1                                      # IF, one per cycle
+        of = max(f + 1, last_of + 1)                         # OF, in order
+        start = max(of + 1, po_free + 1, *(ready.get(r, 0) + 1 for r in (s1, s2)))
+        end = start + po[op] - 1
+        ready[dst], po_free, last_if, last_of, wb = end, end, f, start - 1, end + 1
+    expect_value("coa-hazards", "hard", wb)
+
+
+@check
+def coa_memory():
+    expect_value("coa-memory", "easy", 0.8 * 5 + 0.2 * 50)
+    words = 256 // 8
+    expect_value("coa-memory", "medium", 3 + 0.06 * (20 + (words - 1) * 5))
+    def amat(o):
+        m1, m2 = map(float, o.split(" and "))
+        return abs(1 + m1 * (8 + m2 * 18) - 2) < 0.01 and abs(m1 - 2 * m2) < 0.002
+    only_true("coa-memory", "hard", amat)
+    expect_option("coa-cache-map", "easy", f"{32 - bits(16)} bits and 0 bits")
+    sets = 128 // 4
+    expect_option("coa-cache-map", "medium", f"{20 - bits(sets) - bits(64)}, {bits(sets)}, {bits(64)}")
+    addr = dict(p.split(" = ") for p in "A1 = 0x42C8A4, A2 = 0x546888, A3 = 0x6A289C, A4 = 0x5E4880".split(", "))
+    nsets = 64 * 1024 // 256 // 4
+    setof = {k: (int(v, 16) >> 8) % nsets for k, v in addr.items()}
+    def claim(o):
+        a, b = o.split()[0], o.split()[2]
+        return (setof[a] == setof[b]) == ("same" in o)
+    only_true("coa-cache-map", "hard", claim)
+    a = 0xE201F
+    expect_option("coa-cache-sim", "easy", f"{a >> 16:X}, {(a >> 4) & 0xFFF:X}")
+    seq = [0, 128, 256, 128, 0, 128, 256, 128, 1, 129, 257, 129, 1, 129, 257, 129] * 10
+    cache, seen, conflict = {}, set(), 0
+    for blk in seq:
+        lines = cache.setdefault(blk % 128, [])
+        if blk in lines:
+            lines.remove(blk)
+        else:
+            if blk in seen:
+                conflict += 1
+            seen.add(blk)
+            if len(lines) == 2:
+                lines.pop(0)
+        lines.append(blk)
+    expect_value("coa-cache-sim", "medium", conflict)
+    word = dict(P=0xA248, Q=0xC28A, R=0xCA8A, S=0xA262)
+    lines, hits, p_evicted, r_evicts_q = {}, {k: [] for k in word}, False, []
+    for name in "PQRS" * 10:   # direct mapped: 32 lines of 64 bytes
+        blk = word[name] >> 6
+        line = blk % 32
+        hits[name].append(lines.get(line) == blk)
+        if name == "R":
+            r_evicts_q.append(lines.get(line) == word["Q"] >> 6)
+        if lines.get(line) == word["P"] >> 6 and blk != lines[line]:
+            p_evicted = True
+        lines[line] = blk
+    final = {k for k, v in word.items() if lines.get((v >> 6) % 32) == v >> 6}
+    truth = [all(hits["S"]), not p_evicted, final == {"R", "S"}, all(r_evicts_q)]
+    r = key("coa-cache-sim", "hard")
+    assert r["answer"] == [i for i, v in enumerate(truth) if v], (r["answer"], truth)
+    expect_option("coa-mem-chips", "easy", str(256 * 8 // 32))
+    rows_per_chip = 2 ** 10            # all chips refresh the same row together
+    expect_option("coa-mem-chips", "medium", f"100*2^({int(math.log2(rows_per_chip))}) nanoseconds")
+    banks = 16 * 1024 // 1024          # 1K x 16 rows needed for 16K words
+    expect_option("coa-mem-chips", "hard", str(1 + banks // 4))
+
+
+@check
+def coa_io():
+    expect_option("coa-io", "hard", f"{1200 / 600e6 / (20e3 / 10e6) * 100:g}%")
+    expect_option("coa-interrupts", "hard", str(round(1 / 10e3 / 4e-6)))
+    expect_value("coa-dma", "easy", 2e6 * 0.005 * 8)
+    rate = 4e6 * 0.01 * 8 * 8
+    assert rate == 2_560_000
+    expect_option("coa-dma", "medium", "25,60,000")
+    expect_value("coa-dma", "hard", math.ceil(29154 / 64))
+
+
 if __name__ == "__main__":
     failed = 0
     for fn in CHECKS:

@@ -315,6 +315,111 @@
             ]
           }
         ]
+      },
+      {
+        "id": "coa",
+        "tag": "GATE CSE",
+        "term": "Computer Organization",
+        "note": "How a processor runs instructions, and how memory and I/O keep it fed with data.",
+        "q": "What limits how fast a processor finishes a program?",
+        "a": [
+          {
+            "id": "coa-isa",
+            "tag": "Core 01",
+            "term": "Instruction Set",
+            "note": "The instructions a processor offers, how they are encoded, and how operands are found.",
+            "q": "What has to fit inside one instruction word?",
+            "a": [
+              {
+                "id": "coa-addressing",
+                "tag": "Operands",
+                "term": "Addressing Modes",
+                "note": "Immediate: operand in the instruction. Direct: its address. Indirect: address of the address. Register, indexed, base and PC-relative modes add a register to a field; PC-relative code is position-independent."
+              },
+              {
+                "id": "coa-formats",
+                "tag": "Encoding",
+                "term": "Instruction Formats",
+                "note": "Fields share the word: an opcode for 2^k instructions needs k bits, a register field ⌈log2 R⌉ bits. Expanding opcodes trade operand bits for more opcodes."
+              }
+            ]
+          },
+          {
+            "id": "coa-control",
+            "tag": "Core 02",
+            "term": "Datapath & Control",
+            "note": "Control signals steer the datapath each cycle. Hardwired control is fastest; microprogrammed control reads them from a control store, horizontally (one bit per signal) or vertically (encoded)."
+          },
+          {
+            "id": "coa-pipeline",
+            "tag": "Core 03",
+            "term": "Pipelining",
+            "note": "Overlapping the stages of successive instructions so one can finish every cycle.",
+            "q": "Why is a pipeline's speedup less than its number of stages?",
+            "a": [
+              {
+                "id": "coa-pipe-perf",
+                "tag": "Timing",
+                "term": "Pipeline Performance",
+                "note": "Cycle time = slowest stage + latch delay. n instructions on k stages take (k + n - 1) cycles. Stalls raise CPI above 1, and speedup = old time per instruction / new time."
+              },
+              {
+                "id": "coa-hazards",
+                "tag": "Hazards",
+                "term": "Hazards & Stalls",
+                "note": "Structural (a busy unit), data (RAW; WAR and WAW when reordering) and control (branches). Forwarding, renaming and branch handling cut the stall cycles."
+              }
+            ]
+          },
+          {
+            "id": "coa-memory",
+            "tag": "Core 04",
+            "term": "Memory Hierarchy",
+            "note": "Small fast caches in front of large slow memory, exploiting locality.",
+            "q": "How does a two-level cache change average access time?",
+            "a": [
+              {
+                "id": "coa-cache-map",
+                "tag": "Mapping",
+                "term": "Cache Mapping",
+                "note": "Address = tag | index | offset. Offset bits = log2 block size; index bits = log2 number of sets (lines ÷ ways); tag gets the rest. Fully associative caches have no index."
+              },
+              {
+                "id": "coa-cache-sim",
+                "tag": "Behaviour",
+                "term": "Cache Behaviour",
+                "note": "Misses are compulsory (first touch), capacity or conflict (blocks fighting over a set). Trace accesses set by set; LRU evicts the block unused longest."
+              },
+              {
+                "id": "coa-mem-chips",
+                "tag": "Hardware",
+                "term": "Memory Chips",
+                "note": "Chips side by side widen the word; banks of chips add words and need a decoder to pick one. DRAM refreshes a whole row per operation."
+              }
+            ]
+          },
+          {
+            "id": "coa-io",
+            "tag": "Core 05",
+            "term": "I/O & Interrupts",
+            "note": "Moving data between devices and memory without wasting the CPU.",
+            "q": "When is DMA better than interrupt-driven I/O?",
+            "a": [
+              {
+                "id": "coa-interrupts",
+                "tag": "Signals",
+                "term": "Interrupts",
+                "note": "The CPU checks for interrupts between instructions, saves the PC and jumps to a service routine. Vectored interrupts supply the routine's address; daisy chaining fixes priority by position."
+              },
+              {
+                "id": "coa-dma",
+                "tag": "Bulk transfer",
+                "term": "DMA",
+                "note": "The DMA controller moves blocks between a device and memory itself. Burst mode holds the bus for a whole block; cycle stealing takes single cycles. The CPU only sets up and finishes each transfer."
+              }
+            ]
+          }
+        ]
       }
     ]
   }
