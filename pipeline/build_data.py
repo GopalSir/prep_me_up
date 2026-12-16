@@ -64,7 +64,9 @@ def build() -> str:
 
     def node(n: dict) -> dict:
         out = {k: n[k] for k in ("id", "tag", "term", "note", "q") if k in n}
-        if not n.get("hub"):
+        if n.get("hub"):
+            out["hub"] = True
+        elif n["id"] in by_node:  # topics still waiting for their questions get none (the app says so)
             out["questions"] = {lvl: by_node[n["id"]][lvl] for lvl in LEVELS}
         if n.get("a"):
             out["a"] = [node(c) for c in n["a"]]

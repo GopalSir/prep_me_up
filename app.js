@@ -31,6 +31,7 @@
   const LEVELS = ["easy", "medium", "hard"];
   const LEVEL_NAME = { easy: "Easy", medium: "Medium", hard: "Hard" };
   const LEVEL_SHORT = { easy: "Easy", medium: "Med", hard: "Hard" };
+  const PENDING = "pending"; // qLevel of a topic whose questions are not in yet
 
   // Returns a description of the first problem in the subject data, or null.
   function validateSubject(subject) {
@@ -155,6 +156,7 @@
       depth: parent ? parent.depth + 1 : 0,
       tag: d.tag || "", title: d.term || "", text: d.note || "", promptQ: d.q || "",
       questions: d.questions || null,
+      hub: !!d.hub,                    // grouping card (GATE CSE 2026): never has questions
       children: [],
       expanded: false, liveRevealed: false,
       seen: !!saved.seen, studiedAt: saved.studiedAt || 0,
@@ -440,6 +442,11 @@
       n.card.append(n.qEl);
     }
     const level = n.qLevel;
+    if (level === PENDING) {
+      n.qEl.replaceChildren(mk("p", "q-pending",
+        "No past-year question for this topic yet. Its three questions are still being checked against the papers."));
+      return;
+    }
     renderQuestion(n.qEl, n.questions[level], sessionFor(n, level), {
       level,
       onAnswered: correct => recordResult(n, level, correct),
@@ -458,6 +465,13 @@
 
   function cycleQuestion(back = false) {
     const n = focus;
+    if (!n.questions && !n.hub && !isHiddenInLiveMode(n)) { // empty state: say so instead of doing nothing
+      n.qLevel = n.qLevel ? null : PENDING;
+      dismissTabHint();
+      renderQPanel(n);
+      refresh();
+      return;
+    }
     if (!n.questions || isHiddenInLiveMode(n)) { bump(n); return; }
     const i = n.qLevel ? LEVELS.indexOf(n.qLevel) : (back ? LEVELS.length : -1);
     const next = back ? i - 1 : i + 1;
@@ -672,8 +686,8 @@
     btnGo.disabled = !label;
     btnUp.disabled = !focus.parent;
     btnPrev.disabled = btnNext.disabled = !focus.parent;
-    btnQ.textContent = focus.qLevel ? LEVEL_SHORT[focus.qLevel] : "Q";
-    btnQ.disabled = !focus.questions;
+    btnQ.textContent = focus.qLevel && focus.qLevel !== PENDING ? LEVEL_SHORT[focus.qLevel] : "Q";
+    btnQ.disabled = focus.hub;
   }
 
   function renderStats() {
@@ -888,7 +902,7 @@
 
     if (e.key === "Tab") { e.preventDefault(); cycleQuestion(e.shiftKey); return; }
 
-    if (focus.qLevel) {
+    if (focus.qLevel && focus.qLevel !== PENDING) {
       const level = focus.qLevel;
       const q = focus.questions[level];
       const st = sessionFor(focus, level);

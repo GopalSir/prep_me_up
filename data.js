@@ -12,6 +12,7 @@ window.SUBJECT = {
     "tag": "GATE CSE",
     "term": "GATE CSE 2026",
     "note": "The core computer science subjects of the GATE CSE paper. Engineering mathematics and general aptitude are not covered.",
+    "hub": true,
     "a": [
       {
         "id": "os-root",
@@ -665,53 +666,74 @@ window.SUBJECT = {
                     }
                   },
                   {
-                    "id": "deadlock",
-                    "tag": "Resource graph",
-                    "term": "Deadlock",
-                    "note": "Needs mutual exclusion, hold and wait, no preemption and circular wait. n processes needing up to k units each are safe with n(k − 1) + 1 units.",
-                    "questions": {
-                      "easy": {
-                        "type": "MSQ",
-                        "source": "GATE CSE 2022 · 1M",
-                        "url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-statements-isare-true-with-respec-gate-cse-theory-of-computation-finite-automata-and-regular-language-zxxrxitrxzxrtxkz",
-                        "go": 371920,
-                        "q": "Which statements about deadlock are true?",
-                        "options": [
-                          "Circular wait is a necessary condition for deadlock",
-                          "If every resource has more than one instance, a cycle in the wait-for graph means deadlock",
-                          "If the current allocation leaves the system in an unsafe state, deadlock will necessarily occur",
-                          "If every edge in the resource-allocation graph is an assignment edge, the system is not deadlocked"
-                        ],
-                        "answer": [
-                          0,
-                          3
-                        ],
-                        "why": "Circular wait is one of the four necessary conditions. With multiple instances a cycle need not mean deadlock, and an unsafe state only makes deadlock possible. With no request edges, nobody is waiting."
-                      },
-                      "medium": {
-                        "type": "NAT",
-                        "source": "GATE CSE 2014-3 · 2M",
-                        "url": "https://questions.examside.com/past-years/gate/question/a-system-contains-three-programs-and-each-requires-three-tap-gate-cse-2014-set-3-marks-2-zji0b92f8hsffmfw.htm",
-                        "q": "Three programs each need three tape units. What is the minimum number of tape units for which deadlock can never occur?",
-                        "answer": 7,
-                        "tol": 0,
-                        "why": "With 6 units each program can hold 2 and wait for a third. With 7, one unit is always free for some program to finish: 3 × (3 − 1) + 1 = 7."
-                      },
-                      "hard": {
-                        "type": "MCQ",
-                        "source": "GATE CSE 2005 · 2M",
-                        "url": "https://questions.examside.com/past-years/gate/question/suppose-n-processes-p1-pn-share-m-identical-resource-units-w-gate-cse-2005-marks-2-slhhv5b8xodqivru.htm",
-                        "q": "n processes share m identical units that are reserved and released one at a time. Process Pi needs at most si > 0 units. Which is a sufficient condition for no deadlock?",
-                        "options": [
-                          "si < m for all i",
-                          "si < n for all i",
-                          "Σ si < m + n",
-                          "Σ si < m × n"
-                        ],
-                        "answer": 2,
-                        "why": "In a deadlock every process holds fewer than si units and all m units are held, so Σ(si − 1) ≥ m, that is Σ si ≥ m + n. Σ si < m + n rules this out. The others fail for n = m = 3 with every si = 2."
-                      }
-                    }
+                    "id": "precedence-graph",
+                    "tag": "Ordering",
+                    "term": "Precedence Graphs",
+                    "note": "A precedence graph orders statements that may run concurrently. parbegin/parend and fork/join express it; semaphores enforce each edge with one signal and one wait."
+                  }
+                ]
+              },
+              {
+                "id": "deadlock",
+                "tag": "Resource graph",
+                "term": "Deadlock",
+                "note": "Needs mutual exclusion, hold and wait, no preemption and circular wait. n processes needing up to k units each are safe with n(k − 1) + 1 units.",
+                "q": "Which four conditions must all hold for a deadlock?",
+                "questions": {
+                  "easy": {
+                    "type": "MSQ",
+                    "source": "GATE CSE 2022 · 1M",
+                    "url": "https://questions.examside.com/past-years/gate/question/pwhich-of-the-following-statements-isare-true-with-respec-gate-cse-theory-of-computation-finite-automata-and-regular-language-zxxrxitrxzxrtxkz",
+                    "go": 371920,
+                    "q": "Which statements about deadlock are true?",
+                    "options": [
+                      "Circular wait is a necessary condition for deadlock",
+                      "If every resource has more than one instance, a cycle in the wait-for graph means deadlock",
+                      "If the current allocation leaves the system in an unsafe state, deadlock will necessarily occur",
+                      "If every edge in the resource-allocation graph is an assignment edge, the system is not deadlocked"
+                    ],
+                    "answer": [
+                      0,
+                      3
+                    ],
+                    "why": "Circular wait is one of the four necessary conditions. With multiple instances a cycle need not mean deadlock, and an unsafe state only makes deadlock possible. With no request edges, nobody is waiting."
+                  },
+                  "medium": {
+                    "type": "NAT",
+                    "source": "GATE CSE 2014-3 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/a-system-contains-three-programs-and-each-requires-three-tap-gate-cse-2014-set-3-marks-2-zji0b92f8hsffmfw.htm",
+                    "q": "Three programs each need three tape units. What is the minimum number of tape units for which deadlock can never occur?",
+                    "answer": 7,
+                    "tol": 0,
+                    "why": "With 6 units each program can hold 2 and wait for a third. With 7, one unit is always free for some program to finish: 3 × (3 − 1) + 1 = 7."
+                  },
+                  "hard": {
+                    "type": "MCQ",
+                    "source": "GATE CSE 2005 · 2M",
+                    "url": "https://questions.examside.com/past-years/gate/question/suppose-n-processes-p1-pn-share-m-identical-resource-units-w-gate-cse-2005-marks-2-slhhv5b8xodqivru.htm",
+                    "q": "n processes share m identical units that are reserved and released one at a time. Process Pi needs at most si > 0 units. Which is a sufficient condition for no deadlock?",
+                    "options": [
+                      "si < m for all i",
+                      "si < n for all i",
+                      "Σ si < m + n",
+                      "Σ si < m × n"
+                    ],
+                    "answer": 2,
+                    "why": "In a deadlock every process holds fewer than si units and all m units are held, so Σ(si − 1) ≥ m, that is Σ si ≥ m + n. Σ si < m + n rules this out. The others fail for n = m = 3 with every si = 2."
+                  }
+                },
+                "a": [
+                  {
+                    "id": "deadlock-handling",
+                    "tag": "Strategies",
+                    "term": "Prevention, Avoidance & Detection",
+                    "note": "Prevention breaks one of the four conditions (mutual exclusion, hold and wait, no preemption, circular wait). Avoidance grants a request only if the state stays safe. Detection lets deadlock happen, finds cycles, then recovers."
+                  },
+                  {
+                    "id": "bankers",
+                    "tag": "Avoidance",
+                    "term": "Banker's Algorithm",
+                    "note": "Need = Max - Allocation. A state is safe if some order lets every process get its remaining need from Available and then release everything. Grant a request only if the resulting state is safe."
                   }
                 ]
               }
@@ -936,6 +958,12 @@ window.SUBJECT = {
                         "why": "1 MB / 4 KB = 256 entries. Page number = 36 − 12 = 24 bits and frame number = 30 − 12 = 18 bits, so an entry is 4 + 24 + 18 + 2 = 48 bits = 6 bytes. 256 × 6 = 1536."
                       }
                     }
+                  },
+                  {
+                    "id": "multilevel-paging",
+                    "tag": "Hierarchy",
+                    "term": "Multilevel Paging",
+                    "note": "Split the page number into one index per level so only used parts of the table exist. Each level adds a memory access on a TLB miss; each table usually fits in one page."
                   }
                 ]
               },
@@ -1363,6 +1391,18 @@ window.SUBJECT = {
                     }
                   }
                 ]
+              },
+              {
+                "id": "os-io",
+                "tag": "Devices",
+                "term": "I/O Handling & Interrupts",
+                "note": "Programmed I/O busy-waits, interrupt-driven I/O lets the CPU work until the device signals, and DMA moves whole blocks. The kernel's interrupt handler saves state, services the device and returns."
+              },
+              {
+                "id": "os-protection",
+                "tag": "Security",
+                "term": "Protection",
+                "note": "User mode cannot run privileged instructions; a trap or system call switches to kernel mode. Access matrices, access lists and capabilities record which domain may do what to each object."
               }
             ]
           }
@@ -1600,6 +1640,12 @@ window.SUBJECT = {
                 }
               },
               {
+                "id": "dl-fixed",
+                "tag": "Fixed point",
+                "term": "Fixed Point",
+                "note": "A fixed-point format puts the binary point at a set position: with f fraction bits, a value is stored exactly only if it is a multiple of 2^-f and within range."
+              },
+              {
                 "id": "dl-adders",
                 "tag": "Arithmetic",
                 "term": "Binary Arithmetic",
@@ -1638,6 +1684,12 @@ window.SUBJECT = {
                     "why": "Booth's algorithm scans multiplier bit pairs (Qi, Qi-1) with Q-1 = 0: pair 10 subtracts M and pair 01 adds M. Q has alternating bits almost everywhere; counting from bit 0 gives 7 pairs of 10 and 6 pairs of 01, so 13 operations. Only the multiplier matters for the count."
                   }
                 }
+              },
+              {
+                "id": "dl-booth",
+                "tag": "Multiplication",
+                "term": "Booth's Algorithm",
+                "note": "Scan multiplier bit pairs (Q_i, Q_i-1) with Q_-1 = 0: 10 subtracts the multiplicand, 01 adds it, 00 and 11 just shift. Alternating bits are the worst case."
               }
             ]
           },
@@ -1743,6 +1795,12 @@ window.SUBJECT = {
                 }
               },
               {
+                "id": "dl-canonical",
+                "tag": "Canonical",
+                "term": "Canonical Forms & Duals",
+                "note": "A minterm is a product with every variable once; a maxterm is such a sum. Any function is a sum of its minterms or a product of its maxterms. The dual swaps AND with OR and 0 with 1."
+              },
+              {
                 "id": "dl-kmap",
                 "tag": "Minimisation",
                 "term": "K-Maps & Prime Implicants",
@@ -1826,6 +1884,18 @@ window.SUBJECT = {
                     "why": "Group the K-map: 0, 2, 8, 10 give x'z' and 5, 7, 13, 15 give xz (variables w x y z). So f = x'z' + xz, the XNOR of x and z, a function of just x and z. One NOR gate gives a product of two literals and cannot be XNOR. Three work: NOR(x, z') = x'z, NOR(x', z) = xz', and a NOR of those two is (x'z + xz')' = XNOR. A two-gate circuit can only make a sum of literals or a product involving one literal, neither of which is XNOR."
                   }
                 }
+              },
+              {
+                "id": "dl-complete",
+                "tag": "Universality",
+                "term": "Functional Completeness",
+                "note": "A set of gates is complete if it can build NOT and either AND or OR. NAND alone and NOR alone are complete; {AND, OR} is not, since it cannot make NOT."
+              },
+              {
+                "id": "dl-identities",
+                "tag": "Laws",
+                "term": "Boolean Identities",
+                "note": "Absorption x + xy = x, consensus xy + x'z + yz = xy + x'z, and De Morgan (x + y)' = x'y'. Check a claimed identity on all inputs or simplify both sides."
               }
             ]
           },
@@ -1969,6 +2039,24 @@ window.SUBJECT = {
                     "why": "64 outputs need 8 decoders, each driven by the three low address bits. Exactly one must be on at a time, chosen by the three high bits: that is a 3-to-8 decoding too, done by a ninth decoder whose outputs drive the 8 enable inputs. Total 9."
                   }
                 }
+              },
+              {
+                "id": "dl-adder-circuits",
+                "tag": "Arithmetic",
+                "term": "Adders & Carry Lookahead",
+                "note": "A full adder gives S = a ⊕ b ⊕ c and carry ab + c(a ⊕ b). Ripple carry takes time linear in n; carry lookahead uses Gi = ai bi and Pi = ai ⊕ bi to compute carries in logarithmic depth."
+              },
+              {
+                "id": "dl-rom",
+                "tag": "Memory",
+                "term": "ROM & Memory Chips",
+                "note": "A ROM with n address lines and m outputs stores any n-input, m-output truth table in 2^n x m bits. Larger memories combine chips in parallel for width and with decoders for depth."
+              },
+              {
+                "id": "dl-circuits",
+                "tag": "Analysis",
+                "term": "Circuit Analysis",
+                "note": "To find what a gate network computes, write each gate's output in terms of its inputs and simplify. Glitches (static hazards) appear when a change moves between two product terms without a covering term."
               }
             ]
           },
@@ -2112,6 +2200,18 @@ window.SUBJECT = {
                     "why": "For D flip-flops D = Q+. With index PQ1Q0, D1 is 1 at 1, 2, 3 and 7: P'Q0 covers 1, 3; P'Q1 covers 2, 3; Q1Q0 covers 3, 7. D0 is 1 at 0, 2, 3 and 6: P'Q0' covers 0, 2; P'Q1 covers 2, 3; Q1Q0' covers 2, 6. Only (B) matches both."
                   }
                 }
+              },
+              {
+                "id": "dl-shift",
+                "tag": "Registers",
+                "term": "Shift Registers",
+                "note": "A shift register moves its contents one position per clock. Feeding the last output back gives a ring counter (n states) or, inverted, a Johnson counter (2n states)."
+              },
+              {
+                "id": "dl-fsm",
+                "tag": "Machines",
+                "term": "Finite State Machines",
+                "note": "A synchronous circuit changes state only on clock edges; an asynchronous one reacts to input changes directly. Mealy outputs depend on state and input, Moore outputs on state alone."
               }
             ]
           }
@@ -2301,6 +2401,12 @@ window.SUBJECT = {
                     "why": "Opcode: 4 bits (12 <= 16). Registers: 3 x 6 = 18 bits. Immediate: 12 bits. That is 34 bits, which rounds up to 5 bytes when byte-aligned. 100 x 5 = 500 bytes."
                   }
                 }
+              },
+              {
+                "id": "coa-exec",
+                "tag": "Execution",
+                "term": "Instruction Execution",
+                "note": "Count work per instruction: fetches, operand reads and writes, and cycles. Byte order matters for multi-byte values: little-endian stores the least significant byte at the lowest address."
               }
             ]
           },
@@ -2309,6 +2415,7 @@ window.SUBJECT = {
             "tag": "Core 02",
             "term": "Datapath & Control",
             "note": "Control signals steer the datapath each cycle. Hardwired control is fastest; microprogrammed control reads them from a control store, horizontally (one bit per signal) or vertically (encoded).",
+            "q": "Why is hardwired control faster than microprogrammed control?",
             "questions": {
               "easy": {
                 "type": "MCQ",
@@ -2352,7 +2459,27 @@ window.SUBJECT = {
                 "answer": 3,
                 "why": "The old PC is copied out and written to memory location X, and the PC is loaded with a new address Y. Saving the return address and jumping to a routine is what starting an interrupt service routine does. Fetches read memory, and a branch only changes the PC."
               }
-            }
+            },
+            "a": [
+              {
+                "id": "coa-datapath",
+                "tag": "Datapath",
+                "term": "Datapath & Buses",
+                "note": "Registers, the ALU and buses form the datapath. A single-bus datapath moves one value per step, so each micro-operation sequence must respect bus conflicts."
+              },
+              {
+                "id": "coa-micro",
+                "tag": "Microcode",
+                "term": "Microcode",
+                "note": "A microprogrammed control unit reads control words from a control store. Horizontal microcode uses one bit per signal; vertical microcode encodes signals and decodes them, giving narrower words."
+              },
+              {
+                "id": "coa-risc",
+                "tag": "Design",
+                "term": "RISC vs CISC",
+                "note": "RISC: few simple fixed-length instructions, load-store, many registers, hardwired control, easy pipelining. CISC: many complex variable-length instructions and memory operands."
+              }
+            ]
           },
           {
             "id": "coa-pipeline",
@@ -2524,6 +2651,12 @@ window.SUBJECT = {
             },
             "a": [
               {
+                "id": "coa-amat",
+                "tag": "Timing",
+                "term": "Access Time (AMAT)",
+                "note": "AMAT = hit time + miss rate x miss penalty, applied level by level for multi-level caches. Local miss rate counts misses per access to that level; global miss rate per CPU access."
+              },
+              {
                 "id": "coa-cache-map",
                 "tag": "Mapping",
                 "term": "Cache Mapping",
@@ -2621,6 +2754,12 @@ window.SUBJECT = {
                     "why": "The cache has 32 lines; the line is address bits 6 to 10. P (0xA248) and S (0xA262) are in the same 64-byte block, line 9, so S always hits after P loads it and nothing else uses line 9. Q (0xC28A) and R (0xCA8A) both map to line 10 with different tags, so each evicts the other. At the end, P and S are cached too, so (C) is false."
                   }
                 }
+              },
+              {
+                "id": "coa-write-policy",
+                "tag": "Writes",
+                "term": "Write Policies",
+                "note": "Write-through updates memory on every write; write-back writes a block only when it is evicted, tracked by a dirty bit. Write-allocate loads the block on a write miss."
               },
               {
                 "id": "coa-mem-chips",
@@ -2726,6 +2865,12 @@ window.SUBJECT = {
             },
             "a": [
               {
+                "id": "coa-io-modes",
+                "tag": "Modes",
+                "term": "I/O Modes",
+                "note": "Programmed I/O polls the device; interrupt-driven I/O lets the device signal; DMA moves blocks itself. Serial links add start, stop and parity bits to every character."
+              },
+              {
                 "id": "coa-interrupts",
                 "tag": "Signals",
                 "term": "Interrupts",
@@ -2816,6 +2961,900 @@ window.SUBJECT = {
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "pds",
+        "tag": "GATE CSE",
+        "term": "Programming & Data Structures",
+        "note": "C programming and the data structures built with it.",
+        "q": "What does a C pointer actually hold?",
+        "a": [
+          {
+            "id": "pds-c",
+            "tag": "Core 01",
+            "term": "Programming in C",
+            "note": "How C programs store data, call functions and run.",
+            "q": "What changes when an argument is passed by reference?",
+            "a": [
+              {
+                "id": "pds-pointers",
+                "tag": "Pointers",
+                "term": "Pointers",
+                "note": "A pointer holds an address; *p reads what it points to. p + 1 moves by sizeof(*p). a[i] is *(a + i), and two names for one object are aliases."
+              },
+              {
+                "id": "pds-arrays",
+                "tag": "Arrays",
+                "term": "Arrays & Strings",
+                "note": "An array name decays to a pointer to its first element. Strings end with '\\0'; strlen excludes it. A 2-D array is stored row by row in C."
+              },
+              {
+                "id": "pds-functions",
+                "tag": "Calls",
+                "term": "Functions & Parameter Passing",
+                "note": "C passes arguments by value; passing an address lets the callee change the caller's variable. Other languages offer call by reference, value-result and name."
+              },
+              {
+                "id": "pds-recursion",
+                "tag": "Recursion",
+                "term": "Recursion",
+                "note": "Each call gets its own locals on the stack. Trace small inputs by hand, and write a recurrence for the result or the number of calls."
+              },
+              {
+                "id": "pds-scope",
+                "tag": "Storage",
+                "term": "Scope & Storage Classes",
+                "note": "A static local keeps its value between calls and is initialised once. Globals live for the whole run; an inner declaration hides an outer one of the same name."
+              },
+              {
+                "id": "pds-structs",
+                "tag": "Records",
+                "term": "Structures & Unions",
+                "note": "A struct holds all its members, so its size is at least their total (with padding). A union overlaps them, so its size is that of the largest member."
+              },
+              {
+                "id": "pds-control",
+                "tag": "Flow",
+                "term": "Control Flow & Tracing",
+                "note": "Trace loops with a table of variable values. A loop invariant holds before and after every iteration. switch falls through without break."
+              }
+            ]
+          },
+          {
+            "id": "pds-linear",
+            "tag": "Core 02",
+            "term": "Linear Structures",
+            "note": "Arrays, lists, stacks and queues.",
+            "q": "When is a linked list better than an array?",
+            "a": [
+              {
+                "id": "pds-array-ds",
+                "tag": "Layout",
+                "term": "Array Addressing",
+                "note": "Row-major: address of A[i][j] = base + (i x columns + j) x size. Column-major swaps the roles of rows and columns. Lower bounds other than 0 shift i and j."
+              },
+              {
+                "id": "pds-linked-list",
+                "tag": "Lists",
+                "term": "Linked Lists",
+                "note": "Insertion and deletion at a known node take O(1); finding a node takes O(n). A doubly linked list can delete a given node in O(1). Use two pointers to find the middle or a cycle."
+              },
+              {
+                "id": "pds-stack",
+                "tag": "LIFO",
+                "term": "Stacks",
+                "note": "Push and pop at one end. Stacks check balanced brackets and run recursion. For n distinct pushes, the number of valid pop orders is the Catalan number."
+              },
+              {
+                "id": "pds-infix",
+                "tag": "Expressions",
+                "term": "Infix, Prefix & Postfix",
+                "note": "Convert infix to postfix with an operator stack by precedence and associativity. Evaluate postfix with an operand stack: pop two operands on each operator."
+              },
+              {
+                "id": "pds-queue",
+                "tag": "FIFO",
+                "term": "Queues",
+                "note": "Enqueue at the rear, dequeue at the front. A circular array of size n is full when (rear + 1) mod n = front. A queue can be built from two stacks."
+              }
+            ]
+          },
+          {
+            "id": "pds-trees",
+            "tag": "Core 03",
+            "term": "Trees",
+            "note": "Hierarchical structures and their invariants.",
+            "q": "Why must a binary search tree be balanced to be fast?",
+            "a": [
+              {
+                "id": "pds-binary-tree",
+                "tag": "Counting",
+                "term": "Binary Tree Properties",
+                "note": "A binary tree with n0 leaves has n0 - 1 nodes of degree 2. Height h holds at most 2^(h+1) - 1 nodes. There are Catalan(n) binary tree shapes on n nodes."
+              },
+              {
+                "id": "pds-traversal",
+                "tag": "Traversal",
+                "term": "Tree Traversals",
+                "note": "Preorder: root, left, right. Inorder: left, root, right. Postorder: left, right, root. Inorder plus preorder or postorder fixes a binary tree uniquely."
+              },
+              {
+                "id": "pds-bst",
+                "tag": "Search trees",
+                "term": "Binary Search Trees",
+                "note": "Inorder traversal of a BST is sorted. Search, insert and delete take O(height): O(log n) if balanced, O(n) in the worst case. Deleting a node with two children uses its inorder successor."
+              },
+              {
+                "id": "pds-avl",
+                "tag": "Balance",
+                "term": "AVL Trees",
+                "note": "Every node's subtree heights differ by at most 1, restored with single or double rotations. The minimum nodes in an AVL tree of height h is N(h) = N(h-1) + N(h-2) + 1."
+              },
+              {
+                "id": "pds-heap",
+                "tag": "Heaps",
+                "term": "Binary Heaps",
+                "note": "A complete binary tree stored in an array: children of i are 2i + 1 and 2i + 2. Insert and delete-min take O(log n); build-heap takes O(n). Heaps implement priority queues."
+              }
+            ]
+          },
+          {
+            "id": "pds-hashing",
+            "tag": "Core 04",
+            "term": "Hashing",
+            "note": "Hashing maps keys to table slots. Chaining keeps a list per slot; open addressing probes for a free slot: linear (h + i), quadratic, or double hashing (h1 + i·h2). Load factor α = n/m sets the expected probes."
+          }
+        ]
+      },
+      {
+        "id": "algorithms",
+        "tag": "GATE CSE",
+        "term": "Algorithms",
+        "note": "Designing step-by-step procedures and proving how their running time grows with input size.",
+        "q": "How do you compare two algorithms without running them?",
+        "a": [
+          {
+            "id": "algo-analysis",
+            "tag": "Core 01",
+            "term": "Complexity Analysis",
+            "note": "Counting the work an algorithm does as a function of n.",
+            "q": "When can a recurrence be solved by the master theorem?",
+            "a": [
+              {
+                "id": "algo-asymptotic",
+                "tag": "Notation",
+                "term": "Asymptotic Notation",
+                "note": "f = O(g): f grows no faster than g up to a constant. Ω is the lower bound and Θ both. Compare growth by taking logs or limits: log n < n^ε < n^k < c^n < n! < n^n."
+              },
+              {
+                "id": "algo-recurrence",
+                "tag": "Recurrences",
+                "term": "Recurrence Relations",
+                "note": "For T(n) = aT(n/b) + f(n), compare f(n) with n^(log_b a): smaller gives Θ(n^(log_b a)), equal adds a log factor, larger gives Θ(f(n)). Otherwise unroll or draw the recursion tree."
+              },
+              {
+                "id": "algo-code-time",
+                "tag": "Counting",
+                "term": "Time of Code",
+                "note": "Count loop iterations from the inside out. A loop that doubles or halves its index runs log n times; nested dependent loops give sums like Σ i = n(n+1)/2."
+              }
+            ]
+          },
+          {
+            "id": "algo-sorting",
+            "tag": "Core 02",
+            "term": "Searching & Sorting",
+            "note": "Ordering data and finding items in it.",
+            "q": "Why can no comparison sort beat n log n in the worst case?",
+            "a": [
+              {
+                "id": "algo-search",
+                "tag": "Search",
+                "term": "Searching",
+                "note": "Binary search on a sorted array takes O(log n) comparisons. Finding both minimum and maximum takes about 3n/2 comparisons by processing elements in pairs."
+              },
+              {
+                "id": "algo-simple-sorts",
+                "tag": "Quadratic",
+                "term": "Simple Sorts & Inversions",
+                "note": "Insertion sort does one shift per inversion, so it is O(n + inversions). Bubble and selection sort are O(n²); selection sort makes at most n - 1 swaps."
+              },
+              {
+                "id": "algo-merge",
+                "tag": "Divide",
+                "term": "Merge Sort & Merging",
+                "note": "Merge sort splits in half and merges in linear time: Θ(n log n) always, stable, O(n) extra space. Merging lists of sizes m and n takes at most m + n - 1 comparisons."
+              },
+              {
+                "id": "algo-quick",
+                "tag": "Partition",
+                "term": "Quick Sort",
+                "note": "Quick sort partitions around a pivot: Θ(n log n) on average and with balanced splits, Θ(n²) when the pivot is always the smallest or largest. It sorts in place and is not stable."
+              },
+              {
+                "id": "algo-heap-sort",
+                "tag": "Heaps",
+                "term": "Heap Sort",
+                "note": "Build a max-heap in O(n), then extract the maximum n times at O(log n) each: Θ(n log n) in place, not stable."
+              },
+              {
+                "id": "algo-sort-props",
+                "tag": "Properties",
+                "term": "Sorting Properties",
+                "note": "Comparison sorts need Ω(n log n) comparisons. Counting and radix sort beat this on bounded keys. Stable sorts keep equal keys in input order; in-place sorts use O(1) extra space."
+              }
+            ]
+          },
+          {
+            "id": "algo-graphs",
+            "tag": "Core 03",
+            "term": "Graph Algorithms",
+            "note": "Traversing graphs and finding trees and paths in them.",
+            "q": "Which shortest-path algorithm handles negative edge weights?",
+            "a": [
+              {
+                "id": "algo-traversal",
+                "tag": "Traversal",
+                "term": "BFS & DFS",
+                "note": "BFS visits by distance and gives shortest paths in unweighted graphs. DFS classifies edges as tree, back, forward and cross; a back edge means a cycle. Both run in O(V + E) with adjacency lists."
+              },
+              {
+                "id": "algo-topo",
+                "tag": "Ordering",
+                "term": "Topological Sort & SCCs",
+                "note": "A DAG has a topological order: sort by decreasing DFS finish time, or repeatedly remove in-degree-0 vertices. Strongly connected components come from two DFS passes."
+              },
+              {
+                "id": "algo-mst",
+                "tag": "Spanning",
+                "term": "Minimum Spanning Trees",
+                "note": "Kruskal adds the lightest edge that joins two components; Prim grows one tree from a vertex. The lightest edge across any cut is safe. With distinct weights the MST is unique."
+              },
+              {
+                "id": "algo-sssp",
+                "tag": "Paths",
+                "term": "Shortest Paths",
+                "note": "Dijkstra needs non-negative weights: O((V + E) log V) with a heap. Bellman-Ford relaxes all edges V - 1 times and detects negative cycles. Floyd-Warshall finds all pairs in O(V³)."
+              }
+            ]
+          },
+          {
+            "id": "algo-design",
+            "tag": "Core 04",
+            "term": "Design Techniques",
+            "note": "General strategies for building efficient algorithms.",
+            "q": "When does a greedy choice give an optimal answer?",
+            "a": [
+              {
+                "id": "algo-dc",
+                "tag": "Divide & conquer",
+                "term": "Divide & Conquer",
+                "note": "Split into subproblems, solve them recursively and combine. Its cost follows a recurrence such as T(n) = 2T(n/2) + O(n)."
+              },
+              {
+                "id": "algo-greedy",
+                "tag": "Greedy",
+                "term": "Greedy Algorithms",
+                "note": "Make the locally best choice and never undo it. It is optimal when the problem has the greedy-choice property, as in activity selection and fractional knapsack, but not 0/1 knapsack."
+              },
+              {
+                "id": "algo-huffman",
+                "tag": "Coding",
+                "term": "Huffman Coding",
+                "note": "Repeatedly merge the two least frequent symbols. The result is an optimal prefix code; average length = Σ frequency x depth."
+              },
+              {
+                "id": "algo-dp",
+                "tag": "Dynamic programming",
+                "term": "Dynamic Programming",
+                "note": "Store answers to overlapping subproblems. LCS, 0/1 knapsack, edit distance and coin change fill tables row by row; the recurrence decides the order."
+              },
+              {
+                "id": "algo-mcm",
+                "tag": "Parenthesisation",
+                "term": "Matrix Chain Multiplication",
+                "note": "m[i, j] = min over k of m[i, k] + m[k+1, j] + p(i-1) p(k) p(j). Multiplying a p x q by a q x r matrix costs pqr scalar multiplications."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "toc",
+        "tag": "GATE CSE",
+        "term": "Theory of Computation",
+        "note": "Models of computation, the languages they accept, and what no algorithm can decide.",
+        "q": "Which language classes are closed under complement?",
+        "a": [
+          {
+            "id": "toc-regular",
+            "tag": "Core 01",
+            "term": "Regular Languages",
+            "note": "Languages accepted by finite automata.",
+            "q": "How do you prove a language is not regular?",
+            "a": [
+              {
+                "id": "toc-dfa",
+                "tag": "Automata",
+                "term": "Finite Automata",
+                "note": "A DFA has one transition per symbol from each state. Design by deciding what each state must remember, such as a remainder or the last few symbols."
+              },
+              {
+                "id": "toc-nfa",
+                "tag": "Non-determinism",
+                "term": "NFA & Subset Construction",
+                "note": "An NFA can have several moves or ε-moves. The subset construction turns an n-state NFA into a DFA with at most 2^n states, and some languages need all of them."
+              },
+              {
+                "id": "toc-min-dfa",
+                "tag": "Minimisation",
+                "term": "Minimal DFA",
+                "note": "Merge states that no string can tell apart, by repeatedly splitting groups. The minimal DFA is unique; count its states for questions like 'strings whose value mod k is r'."
+              },
+              {
+                "id": "toc-regex",
+                "tag": "Expressions",
+                "term": "Regular Expressions",
+                "note": "Union, concatenation and star describe exactly the regular languages. Check equivalence on short strings, and use identities such as (a + b)* = (a*b*)*."
+              },
+              {
+                "id": "toc-reg-grammar",
+                "tag": "Grammars",
+                "term": "Regular Grammars",
+                "note": "A right-linear grammar has rules A → aB or A → a. It generates exactly the regular languages and maps state by state to an NFA."
+              },
+              {
+                "id": "toc-reg-props",
+                "tag": "Properties",
+                "term": "Regular or Not?",
+                "note": "Regular languages need only finite memory: counting a bounded quantity is fine, matching unbounded counts like a^n b^n is not. Prove non-regularity with the pumping lemma."
+              }
+            ]
+          },
+          {
+            "id": "toc-cfl",
+            "tag": "Core 02",
+            "term": "Context-Free Languages",
+            "note": "Languages generated by context-free grammars and accepted by pushdown automata.",
+            "q": "What can a PDA's stack remember that a DFA cannot?",
+            "a": [
+              {
+                "id": "toc-cfg",
+                "tag": "Grammars",
+                "term": "Context-Free Grammars",
+                "note": "A CFG rewrites one variable at a time. It is ambiguous if some string has two parse trees. Chomsky normal form uses rules A → BC or A → a."
+              },
+              {
+                "id": "toc-pda",
+                "tag": "Automata",
+                "term": "Pushdown Automata",
+                "note": "A PDA is a finite automaton with a stack. Non-deterministic PDAs accept all CFLs; deterministic PDAs accept only the DCFLs, a strict subset."
+              },
+              {
+                "id": "toc-cfl-props",
+                "tag": "Properties",
+                "term": "Context-Free or Not?",
+                "note": "One stack can match one pair of counts (a^n b^n) but not three (a^n b^n c^n). CFLs are closed under union, concatenation and star, not under intersection or complement."
+              }
+            ]
+          },
+          {
+            "id": "toc-tm",
+            "tag": "Core 03",
+            "term": "Turing Machines & Decidability",
+            "note": "The limits of what any algorithm can do.",
+            "q": "Why is the halting problem undecidable?",
+            "a": [
+              {
+                "id": "toc-re",
+                "tag": "Classes",
+                "term": "Recursive & RE Languages",
+                "note": "Recursive languages have a TM that always halts; RE languages have one that halts on members. If L and its complement are both RE, L is recursive."
+              },
+              {
+                "id": "toc-decidability",
+                "tag": "Decidability",
+                "term": "Decidable Problems",
+                "note": "Emptiness and membership are decidable for regular and context-free languages. Equivalence of CFGs and almost every non-trivial property of TMs (Rice's theorem) are undecidable."
+              },
+              {
+                "id": "toc-reduction",
+                "tag": "Reductions",
+                "term": "Reductions",
+                "note": "If A reduces to B and A is undecidable, B is undecidable. If A reduces to B and B is decidable, A is decidable."
+              },
+              {
+                "id": "toc-countable",
+                "tag": "Cardinality",
+                "term": "Countable & Uncountable",
+                "note": "The set of all TMs is countable but the set of all languages is not, so some languages are not RE. Finite strings over an alphabet are countable; infinite sequences are not."
+              }
+            ]
+          },
+          {
+            "id": "toc-closure",
+            "tag": "Core 04",
+            "term": "Closure Properties",
+            "note": "Regular: closed under union, intersection, complement, concatenation, star, reversal and homomorphism. CFL: not under intersection or complement. DCFL: under complement. Recursive: under complement. RE: not under complement."
+          },
+          {
+            "id": "toc-classify",
+            "tag": "Core 05",
+            "term": "Identify the Language Class",
+            "note": "Place a language in the smallest class that accepts it: regular (finite memory), DCFL or CFL (one stack), context-sensitive, recursive or RE."
+          }
+        ]
+      },
+      {
+        "id": "compiler",
+        "tag": "GATE CSE",
+        "term": "Compiler Design",
+        "note": "Translating source programs into machine code, phase by phase.",
+        "q": "What does each phase of a compiler hand to the next?",
+        "a": [
+          {
+            "id": "cd-front",
+            "tag": "Core 01",
+            "term": "Phases & Lexical Analysis",
+            "note": "From source text to a stream of tokens.",
+            "q": "Which errors can the lexical analyser catch?",
+            "a": [
+              {
+                "id": "cd-phases",
+                "tag": "Pipeline",
+                "term": "Compiler Phases",
+                "note": "Lexical analysis, parsing, semantic analysis, intermediate code, optimisation and code generation, sharing a symbol table. Each phase catches its own kind of error."
+              },
+              {
+                "id": "cd-lexical",
+                "tag": "Tokens",
+                "term": "Lexical Analysis",
+                "note": "The lexer groups characters into tokens using regular expressions and the longest-match rule. Count tokens by splitting identifiers, keywords, operators, constants and punctuation."
+              },
+              {
+                "id": "cd-toolchain",
+                "tag": "Tools",
+                "term": "Assemblers, Linkers & Macros",
+                "note": "A two-pass assembler builds the symbol table first. The linker resolves external symbols and relocates code; the loader places it in memory. Macros expand textually before compilation."
+              }
+            ]
+          },
+          {
+            "id": "cd-parsing",
+            "tag": "Core 02",
+            "term": "Parsing",
+            "note": "Checking token streams against a grammar.",
+            "q": "Why can't an LL(1) parser handle left recursion?",
+            "a": [
+              {
+                "id": "cd-grammar",
+                "tag": "Grammars",
+                "term": "Grammars & Ambiguity",
+                "note": "Remove left recursion (A → Aα | β becomes A → βA', A' → αA' | ε) and left-factor common prefixes for top-down parsing. An ambiguous grammar is not LL(1) or LR(k)."
+              },
+              {
+                "id": "cd-first-follow",
+                "tag": "Sets",
+                "term": "FIRST & FOLLOW",
+                "note": "FIRST(α) is the set of terminals that can begin α (with ε if α ⇒ ε). FOLLOW(A) is the set that can come right after A; $ follows the start symbol."
+              },
+              {
+                "id": "cd-ll",
+                "tag": "Top-down",
+                "term": "LL(1) Parsing",
+                "note": "Put A → α in table cell [A, a] for a in FIRST(α), and for FOLLOW(A) if α ⇒ ε. The grammar is LL(1) when no cell holds two rules."
+              },
+              {
+                "id": "cd-lr",
+                "tag": "Bottom-up",
+                "term": "LR Parsing",
+                "note": "Shift-reduce parsers use item sets. Power: LR(0) < SLR(1) < LALR(1) < LR(1). Conflicts are shift-reduce or reduce-reduce; merging LR(1) states into LALR can only add reduce-reduce ones."
+              },
+              {
+                "id": "cd-op-prec",
+                "tag": "Operators",
+                "term": "Operator Precedence",
+                "note": "Precedence and associativity decide how an expression groups. An operator grammar has no ε-rules and no two adjacent variables."
+              }
+            ]
+          },
+          {
+            "id": "cd-sdt",
+            "tag": "Core 03",
+            "term": "Syntax-Directed Translation",
+            "note": "Attach attributes and actions to grammar rules. Synthesized attributes flow up from children; inherited ones come from the parent or left siblings. S-attributed definitions suit bottom-up parsing; L-attributed ones can be evaluated left to right."
+          },
+          {
+            "id": "cd-ir",
+            "tag": "Core 04",
+            "term": "Intermediate Code",
+            "note": "Machine-independent forms the optimiser works on.",
+            "q": "Why do compilers use three-address code?",
+            "a": [
+              {
+                "id": "cd-tac",
+                "tag": "Three-address",
+                "term": "Three-Address Code",
+                "note": "Each instruction has at most one operator, as in t1 = a + b, stored as quadruples or triples. Backpatching fills in jump targets once they are known."
+              },
+              {
+                "id": "cd-dag",
+                "tag": "Sharing",
+                "term": "DAGs for Expressions",
+                "note": "A DAG shares repeated subexpressions: each distinct operation on the same operands becomes one node. Count nodes and edges after merging."
+              },
+              {
+                "id": "cd-ssa",
+                "tag": "SSA",
+                "term": "Static Single Assignment",
+                "note": "In SSA every variable is assigned exactly once; renaming gives each assignment a new version, and φ-functions merge versions at join points."
+              },
+              {
+                "id": "cd-basic-blocks",
+                "tag": "Flow graphs",
+                "term": "Basic Blocks & Flow Graphs",
+                "note": "Leaders are the first instruction, every jump target and every instruction after a jump. A basic block runs from one leader to the next; its edges form the control flow graph."
+              }
+            ]
+          },
+          {
+            "id": "cd-opt",
+            "tag": "Core 05",
+            "term": "Optimisation & Code Generation",
+            "note": "Making the generated code smaller and faster.",
+            "q": "What makes a variable live at a program point?",
+            "a": [
+              {
+                "id": "cd-optimisation",
+                "tag": "Transforms",
+                "term": "Code Optimisation",
+                "note": "Constant folding and propagation, common subexpression elimination, dead code elimination, code motion and strength reduction. Each must keep the program's meaning."
+              },
+              {
+                "id": "cd-liveness",
+                "tag": "Dataflow",
+                "term": "Live Variable Analysis",
+                "note": "A variable is live at a point if a later use can read its current value. Work backward: in = use ∪ (out - def), and out is the union of successors' in."
+              },
+              {
+                "id": "cd-regalloc",
+                "tag": "Registers",
+                "term": "Register Allocation",
+                "note": "Variables live at the same time interfere and need different registers. The minimum number of registers is the chromatic number of the interference graph, often the maximum live at any point."
+              }
+            ]
+          },
+          {
+            "id": "cd-runtime",
+            "tag": "Core 06",
+            "term": "Runtime Environment",
+            "note": "How a running program manages calls, storage and names.",
+            "q": "What goes into an activation record?",
+            "a": [
+              {
+                "id": "cd-activation",
+                "tag": "Stack",
+                "term": "Activation Records",
+                "note": "Each call pushes a record with parameters, return address, saved registers, locals and links. Recursion needs a stack; static allocation cannot support it."
+              },
+              {
+                "id": "cd-params",
+                "tag": "Passing",
+                "term": "Parameter Passing",
+                "note": "Call by value copies, by reference passes an address, by value-result copies in and out, and by name re-evaluates the argument at each use. Trace each on the same program."
+              },
+              {
+                "id": "cd-scoping",
+                "tag": "Names",
+                "term": "Static & Dynamic Scoping",
+                "note": "Static scope resolves a name in the enclosing text; dynamic scope resolves it in the most recent active caller that declares it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dbms",
+        "tag": "GATE CSE",
+        "term": "Databases",
+        "note": "Modelling, querying and safely updating stored data.",
+        "q": "Why do databases normalise their tables?",
+        "a": [
+          {
+            "id": "db-modelling",
+            "tag": "Core 01",
+            "term": "Data Modelling",
+            "note": "Describing data as entities, relations and keys.",
+            "q": "How does an ER diagram become tables?",
+            "a": [
+              {
+                "id": "db-er",
+                "tag": "ER model",
+                "term": "ER Diagrams",
+                "note": "Entities become tables. A 1:N relationship adds the 1-side key to the N side; an M:N relationship needs its own table. Weak entities take the owner's key into theirs."
+              },
+              {
+                "id": "db-keys",
+                "tag": "Keys",
+                "term": "Keys",
+                "note": "A super key determines every attribute; a candidate key is a minimal super key; the primary key is one chosen candidate. Count super keys by counting supersets of the candidate keys."
+              },
+              {
+                "id": "db-integrity",
+                "tag": "Constraints",
+                "term": "Referential Integrity",
+                "note": "A foreign key must match an existing primary key or be null. ON DELETE CASCADE removes referencing rows too, which can cascade through several tables."
+              }
+            ]
+          },
+          {
+            "id": "db-queries",
+            "tag": "Core 02",
+            "term": "Query Languages",
+            "note": "Asking questions of relations.",
+            "q": "What can relational algebra not express?",
+            "a": [
+              {
+                "id": "db-ra",
+                "tag": "Algebra",
+                "term": "Relational Algebra",
+                "note": "Select σ filters rows, project π keeps columns and removes duplicates, and ×, ∪, -, ρ complete the basic set. Division finds values related to all values of another relation."
+              },
+              {
+                "id": "db-joins",
+                "tag": "Joins",
+                "term": "Joins",
+                "note": "A natural join matches equal values on common attributes. Its size ranges from 0 to |R| x |S|. Outer joins also keep unmatched rows, padded with nulls."
+              },
+              {
+                "id": "db-calculus",
+                "tag": "Calculus",
+                "term": "Relational Calculus",
+                "note": "Tuple calculus {t | P(t)} describes the result rather than steps. Safe expressions give finite answers and have the same power as relational algebra."
+              },
+              {
+                "id": "db-sql",
+                "tag": "SQL",
+                "term": "SQL Queries",
+                "note": "WHERE filters rows, GROUP BY forms groups, HAVING filters groups. Comparisons with NULL are unknown, and aggregates skip nulls except COUNT(*)."
+              },
+              {
+                "id": "db-sql-nested",
+                "tag": "Subqueries",
+                "term": "Nested SQL",
+                "note": "IN, EXISTS, ALL and ANY compare with a subquery's result. A correlated subquery is re-evaluated for each outer row; NOT IN with a NULL in the subquery returns no rows."
+              }
+            ]
+          },
+          {
+            "id": "db-normalisation",
+            "tag": "Core 03",
+            "term": "Normalisation",
+            "note": "Removing redundancy with functional dependencies.",
+            "q": "What does BCNF give up compared with 3NF?",
+            "a": [
+              {
+                "id": "db-fd",
+                "tag": "Dependencies",
+                "term": "Functional Dependencies",
+                "note": "X → Y means equal X values force equal Y values. Armstrong's axioms (reflexivity, augmentation, transitivity) derive all FDs; the closure X+ tells whether X is a key."
+              },
+              {
+                "id": "db-nf",
+                "tag": "Normal forms",
+                "term": "Normal Forms",
+                "note": "2NF: no non-prime attribute depends on part of a key. 3NF: for X → A, X is a super key or A is prime. BCNF: every determinant is a super key. 4NF also handles multivalued dependencies."
+              },
+              {
+                "id": "db-decomposition",
+                "tag": "Decomposition",
+                "term": "Lossless & Dependency-Preserving",
+                "note": "Splitting R into R1 and R2 is lossless if their common attributes determine R1 or R2. It preserves dependencies if the FDs on the parts imply all the original FDs."
+              }
+            ]
+          },
+          {
+            "id": "db-txn",
+            "tag": "Core 04",
+            "term": "Transactions & Concurrency",
+            "note": "Running many transactions safely at once.",
+            "q": "What is a schedule equivalent to when it is serializable?",
+            "a": [
+              {
+                "id": "db-acid",
+                "tag": "Properties",
+                "term": "Transactions & Recoverability",
+                "note": "ACID: atomicity, consistency, isolation, durability. A schedule is recoverable if each transaction commits after those it read from, and cascadeless if it reads only committed data."
+              },
+              {
+                "id": "db-serializability",
+                "tag": "Schedules",
+                "term": "Conflict Serializability",
+                "note": "Two operations conflict if they are on the same item, from different transactions, and one is a write. A schedule is conflict serializable if its precedence graph has no cycle."
+              },
+              {
+                "id": "db-locking",
+                "tag": "Protocols",
+                "term": "Locking & Timestamps",
+                "note": "Two-phase locking (all locks before any unlock) ensures conflict serializability but allows deadlock. Strict 2PL also avoids cascading aborts. Timestamp ordering aborts operations that arrive too late."
+              }
+            ]
+          },
+          {
+            "id": "db-storage",
+            "tag": "Core 05",
+            "term": "File Organisation & Indexing",
+            "note": "Finding records on disk with few block reads.",
+            "q": "Why are B+ trees used for database indexes?",
+            "a": [
+              {
+                "id": "db-indexing",
+                "tag": "Indexes",
+                "term": "Indexing",
+                "note": "A primary or clustering index is sparse, with one entry per block; a secondary index is dense, with one per record. Block accesses = index levels + 1 data block. Blocking factor = block size ÷ record size."
+              },
+              {
+                "id": "db-btree",
+                "tag": "Trees",
+                "term": "B & B+ Trees",
+                "note": "Order p means at most p children. Find p from block size ≥ p pointers + (p - 1) keys. B+ trees keep all records in linked leaves; their height grows as log of the number of keys."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "networks",
+        "tag": "GATE CSE",
+        "term": "Computer Networks",
+        "note": "How data moves between machines, layer by layer.",
+        "q": "Which layer is responsible for end-to-end delivery?",
+        "a": [
+          {
+            "id": "cn-basics",
+            "tag": "Core 01",
+            "term": "Layering & Delays",
+            "note": "The layered model and how long a packet takes.",
+            "q": "Where does each delay in a network path come from?",
+            "a": [
+              {
+                "id": "cn-layers",
+                "tag": "Models",
+                "term": "OSI & TCP/IP Layers",
+                "note": "OSI has seven layers: physical, data link, network, transport, session, presentation, application. TCP/IP merges the top three. Each layer adds its own header."
+              },
+              {
+                "id": "cn-delays",
+                "tag": "Timing",
+                "term": "Delays & Switching",
+                "note": "Transmission delay = size ÷ bandwidth; propagation delay = distance ÷ signal speed. Circuit switching reserves a path; packet switching shares links and pays transmission delay at each hop."
+              }
+            ]
+          },
+          {
+            "id": "cn-dll",
+            "tag": "Core 02",
+            "term": "Data Link Layer",
+            "note": "Moving frames reliably across one link.",
+            "q": "Why must a sliding window be at most half the sequence space in selective repeat?",
+            "a": [
+              {
+                "id": "cn-framing",
+                "tag": "Framing",
+                "term": "Framing & Bit Stuffing",
+                "note": "HDLC frames start and end with 01111110; the sender stuffs a 0 after five consecutive 1s in the data, and the receiver removes it."
+              },
+              {
+                "id": "cn-error",
+                "tag": "Errors",
+                "term": "Error Detection & Correction",
+                "note": "CRC appends the remainder of dividing data x^r by the generator. Parity detects odd numbers of bit errors. Hamming distance d detects d - 1 errors and corrects (d - 1) / 2."
+              },
+              {
+                "id": "cn-flow",
+                "tag": "Flow control",
+                "term": "Stop-and-Wait & Sliding Window",
+                "note": "Utilisation of stop-and-wait = 1 / (1 + 2a) with a = propagation ÷ transmission time. A window of W frames gives W / (1 + 2a). Go-Back-N needs W < 2^k; Selective Repeat needs W ≤ 2^(k-1)."
+              },
+              {
+                "id": "cn-mac",
+                "tag": "Access",
+                "term": "Medium Access (ALOHA & CSMA/CD)",
+                "note": "Pure ALOHA peaks at 18.4% throughput and slotted ALOHA at 36.8%. CSMA/CD needs frames long enough that transmission time ≥ 2 x propagation delay to detect collisions."
+              },
+              {
+                "id": "cn-lan",
+                "tag": "LANs",
+                "term": "Ethernet & LANs",
+                "note": "Ethernet frames are 64 to 1518 bytes, with binary exponential backoff after collisions. Token ring passes a token instead. Wi-Fi uses CSMA/CA because it cannot detect collisions."
+              },
+              {
+                "id": "cn-devices",
+                "tag": "Devices",
+                "term": "Bridges, Switches & ARP",
+                "note": "Bridges and switches forward frames by learned MAC addresses and build a spanning tree to avoid loops. ARP finds the MAC address for an IP address on the local network."
+              }
+            ]
+          },
+          {
+            "id": "cn-network",
+            "tag": "Core 03",
+            "term": "Network Layer",
+            "note": "Addressing and routing packets across networks.",
+            "q": "Why did CIDR replace classful addressing?",
+            "a": [
+              {
+                "id": "cn-ip-addressing",
+                "tag": "Addressing",
+                "term": "IP Addressing",
+                "note": "IPv4 addresses are 32 bits. Classful A, B and C use 8, 16 and 24 network bits; CIDR writes /n for any prefix. A block of /n has 2^(32-n) addresses, two of which are reserved."
+              },
+              {
+                "id": "cn-subnetting",
+                "tag": "Subnets",
+                "term": "Subnetting",
+                "note": "AND the address with the mask to get the network. Borrowing s host bits gives 2^s subnets, each with 2^h - 2 usable hosts. Longest prefix match picks the route."
+              },
+              {
+                "id": "cn-ip-packet",
+                "tag": "Datagram",
+                "term": "IP Header & Fragmentation",
+                "note": "The IPv4 header is 20 to 60 bytes. Fragment offsets count 8-byte units, and every fragment except the last has the more-fragments bit set. TTL drops packets that loop."
+              },
+              {
+                "id": "cn-routing",
+                "tag": "Routing",
+                "term": "Routing Algorithms",
+                "note": "Distance vector (RIP) shares tables with neighbours using Bellman-Ford and suffers count-to-infinity. Link state (OSPF) floods link costs and runs Dijkstra."
+              },
+              {
+                "id": "cn-icmp",
+                "tag": "Support",
+                "term": "ICMP & DHCP",
+                "note": "ICMP reports errors and supports ping and traceroute. DHCP assigns addresses with discover, offer, request and acknowledge messages."
+              }
+            ]
+          },
+          {
+            "id": "cn-transport",
+            "tag": "Core 04",
+            "term": "Transport Layer",
+            "note": "End-to-end delivery between processes.",
+            "q": "How does TCP decide how much data may be in flight?",
+            "a": [
+              {
+                "id": "cn-tcp",
+                "tag": "TCP",
+                "term": "TCP",
+                "note": "TCP opens with a three-way handshake (SYN, SYN-ACK, ACK) and numbers every byte. A 32-bit sequence number wraps after 2^32 bytes, so a fast link needs timestamps."
+              },
+              {
+                "id": "cn-congestion",
+                "tag": "Congestion",
+                "term": "Congestion Control",
+                "note": "Slow start doubles the window each RTT up to the threshold, then congestion avoidance adds one MSS per RTT. On a timeout the threshold halves and the window drops to 1."
+              },
+              {
+                "id": "cn-udp",
+                "tag": "UDP",
+                "term": "UDP & Sockets",
+                "note": "UDP is connectionless with an 8-byte header and no reliability. A server socket calls socket, bind, listen and accept; a client calls socket and connect."
+              },
+              {
+                "id": "cn-token-bucket",
+                "tag": "Shaping",
+                "term": "Token Bucket",
+                "note": "Tokens arrive at rate r into a bucket of size b. A burst can last t = b / (M - r) seconds at the maximum rate M before the bucket empties."
+              }
+            ]
+          },
+          {
+            "id": "cn-app",
+            "tag": "Core 05",
+            "term": "Application Layer",
+            "note": "DNS maps names to addresses over UDP port 53. HTTP (80) and SMTP (25) run over TCP; FTP uses port 21 for control and 20 for data. Persistent HTTP reuses one connection for many objects."
           }
         ]
       }

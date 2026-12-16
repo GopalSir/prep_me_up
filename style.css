@@ -292,6 +292,7 @@ kbd + kbd { margin-left: var(--sp-1); }
   line-height: var(--lh-body);
   white-space: pre-line; /* statement lists and short code keep their lines */
 }
+.q-pending { margin: 0; font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--ink-2); }
 .q-stem .q-text { margin: 0; }
 .q-stem .q-text + .q-text,
 .q-stem .q-table-wrap + .q-text { margin-top: var(--sp-2); }

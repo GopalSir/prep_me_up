@@ -7,8 +7,8 @@ Checks every record in pipeline/questions.json:
 2. Has a level (easy | medium | hard) and a type (MCQ | MSQ | NAT) with a well-formed answer:
    MCQ -> one option index, MSQ -> a list of option indices, NAT -> a number (+ tolerance).
 3. 2..4 distinct options for MCQ/MSQ; none for NAT.
-4. Exactly one question per (node_id, level), and every node in pipeline/graph.json is covered
-   (except hub nodes marked "hub": true, which group subjects and carry no questions).
+4. Exactly one question per (node_id, level). A topic in pipeline/graph.json has all three levels
+   or none yet (pending, reported as a count); hub nodes marked "hub": true never have questions.
 5. No uncertainty markers ("probably", "TODO", ...).
 
 Usage:
@@ -101,9 +101,9 @@ def validate(records: list[dict], check_coverage: bool = True) -> list[str]:
     if check_coverage:
         ids = graph_ids()
         for node in ids:
-            for lvl in LEVELS:
-                if (node, lvl) not in seen:
-                    errors.append(f"node {node} has no {lvl} question")
+            have = [lvl for lvl in LEVELS if (node, lvl) in seen]
+            if have and len(have) < len(LEVELS):  # a topic has all three questions or none yet
+                errors.extend(f"node {node} has no {lvl} question" for lvl in LEVELS if lvl not in have)
         for node, _ in seen:
             if node not in ids:
                 errors.append(f"question for unknown node {node}")
@@ -118,3 +118,7 @@ if __name__ == "__main__":
         print("Validation failed:\n" + "\n".join(errors), file=sys.stderr)
         sys.exit(1)
     print(f"{len(records)} question record(s) valid.")
+    if src.resolve() == DEFAULT_SRC:
+        filled = {r["node_id"] for r in records}
+        pending = [n for n in graph_ids() if n not in filled]
+        print(f"{len(graph_ids()) - len(pending)} topics have questions; {len(pending)} are still pending.")
