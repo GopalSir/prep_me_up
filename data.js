@@ -6282,19 +6282,136 @@ window.SUBJECT = {
                 "id": "algo-asymptotic",
                 "tag": "Notation",
                 "term": "Asymptotic Notation",
-                "note": "f = O(g): f grows no faster than g up to a constant. Ω is the lower bound and Θ both. Compare growth by taking logs or limits: log n < n^ε < n^k < c^n < n! < n^n."
+                "note": "f = O(g): f grows no faster than g up to a constant. Ω is the lower bound and Θ both. Compare growth by taking logs or limits: log n < n^ε < n^k < c^n < n! < n^n.",
+                "q": "How do O, Ω and Θ compare the growth of functions?",
+                "a": [
+                  {
+                    "id": "algo-asymptotic-big-o",
+                    "tag": "Asymptotic Notation",
+                    "term": "Big O",
+                    "note": "f = O(g) if f(n) ≤ c·g(n) for some c > 0 and all n ≥ n0: an upper bound."
+                  },
+                  {
+                    "id": "algo-asymptotic-omega",
+                    "tag": "Asymptotic Notation",
+                    "term": "Big Omega",
+                    "note": "f = Ω(g) if f(n) ≥ c·g(n) for all large n: a lower bound."
+                  },
+                  {
+                    "id": "algo-asymptotic-theta",
+                    "tag": "Asymptotic Notation",
+                    "term": "Big Theta",
+                    "note": "f = Θ(g) if f is both O(g) and Ω(g): a tight bound."
+                  },
+                  {
+                    "id": "algo-asymptotic-little",
+                    "tag": "Asymptotic Notation",
+                    "term": "Little o & ω",
+                    "note": "f = o(g) if f/g → 0: strictly slower growth. f = ω(g) if f/g → ∞."
+                  },
+                  {
+                    "id": "algo-asymptotic-hierarchy",
+                    "tag": "Asymptotic Notation",
+                    "term": "Growth Order",
+                    "note": "1 < log log n < log n < √n < n < n log n < n² < n³ < 2^n < n! < n^n."
+                  },
+                  {
+                    "id": "algo-asymptotic-compare",
+                    "tag": "Asymptotic Notation",
+                    "term": "Comparing",
+                    "note": "Compare f and g by taking logs or the limit of f/g. Note log(n!) = Θ(n log n) and 2^(log n) = n."
+                  },
+                  {
+                    "id": "algo-asymptotic-properties",
+                    "tag": "Asymptotic Notation",
+                    "term": "Properties",
+                    "note": "O, Ω and Θ are transitive; Θ is symmetric; f = O(g) iff g = Ω(f). O is not symmetric."
+                  }
+                ]
               },
               {
                 "id": "algo-recurrence",
                 "tag": "Recurrences",
                 "term": "Recurrence Relations",
-                "note": "For T(n) = aT(n/b) + f(n), compare f(n) with n^(log_b a): smaller gives Θ(n^(log_b a)), equal adds a log factor, larger gives Θ(f(n)). Otherwise unroll or draw the recursion tree."
+                "note": "For T(n) = aT(n/b) + f(n), compare f(n) with n^(log_b a): smaller gives Θ(n^(log_b a)), equal adds a log factor, larger gives Θ(f(n)). Otherwise unroll or draw the recursion tree.",
+                "q": "How do you solve divide-and-conquer recurrences?",
+                "a": [
+                  {
+                    "id": "algo-recurrence-master",
+                    "tag": "Recurrence Relations",
+                    "term": "Master Theorem",
+                    "note": "For T(n) = aT(n/b) + f(n), compare f(n) with n^(log_b a): smaller (polynomially) gives Θ(n^(log_b a)); equal gives Θ(n^(log_b a) log n); larger (with regularity) gives Θ(f(n))."
+                  },
+                  {
+                    "id": "algo-recurrence-extended",
+                    "tag": "Recurrence Relations",
+                    "term": "Log Factors",
+                    "note": "If f(n) = Θ(n^(log_b a) log^k n) with k ≥ 0, then T(n) = Θ(n^(log_b a) log^(k+1) n)."
+                  },
+                  {
+                    "id": "algo-recurrence-tree",
+                    "tag": "Recurrence Relations",
+                    "term": "Recursion Tree",
+                    "note": "Draw the cost per level and add up the levels; useful for uneven splits like T(n) = T(n/3) + T(2n/3) + n = Θ(n log n)."
+                  },
+                  {
+                    "id": "algo-recurrence-substitution",
+                    "tag": "Recurrence Relations",
+                    "term": "Substitution",
+                    "note": "Guess the answer and prove it by induction, adjusting constants."
+                  },
+                  {
+                    "id": "algo-recurrence-subtract",
+                    "tag": "Recurrence Relations",
+                    "term": "Subtract-Type",
+                    "note": "T(n) = T(n − 1) + f(n) sums f over n levels: T(n − 1) + n gives Θ(n²); 2T(n − 1) + 1 gives Θ(2^n)."
+                  },
+                  {
+                    "id": "algo-recurrence-change-var",
+                    "tag": "Recurrence Relations",
+                    "term": "Change of Variable",
+                    "note": "For T(n) = T(√n) + 1, set n = 2^m: S(m) = S(m/2) + 1, so T(n) = Θ(log log n)."
+                  }
+                ]
               },
               {
                 "id": "algo-code-time",
                 "tag": "Counting",
                 "term": "Time of Code",
-                "note": "Count loop iterations from the inside out. A loop that doubles or halves its index runs log n times; nested dependent loops give sums like Σ i = n(n+1)/2."
+                "note": "Count loop iterations from the inside out. A loop that doubles or halves its index runs log n times; nested dependent loops give sums like Σ i = n(n+1)/2.",
+                "q": "How do you count how many times a piece of code runs?",
+                "a": [
+                  {
+                    "id": "algo-code-time-nested",
+                    "tag": "Time of Code",
+                    "term": "Nested Loops",
+                    "note": "Multiply iteration counts of independent nested loops; when the inner bound depends on the outer index, sum it, e.g. Σ i = n(n + 1)/2."
+                  },
+                  {
+                    "id": "algo-code-time-log-loops",
+                    "tag": "Time of Code",
+                    "term": "Log Loops",
+                    "note": "A loop that doubles or halves its index runs Θ(log n) times; one that squares it runs Θ(log log n) times."
+                  },
+                  {
+                    "id": "algo-code-time-harmonic",
+                    "tag": "Time of Code",
+                    "term": "Harmonic Sum",
+                    "note": "for i, for j += i gives Σ n/i = Θ(n log n)."
+                  },
+                  {
+                    "id": "algo-code-time-recursive",
+                    "tag": "Time of Code",
+                    "term": "Recursive Code",
+                    "note": "Write the recurrence directly from the code: the number of recursive calls and the size of each, plus the non-recursive work."
+                  },
+                  {
+                    "id": "algo-code-time-value",
+                    "tag": "Time of Code",
+                    "term": "Return Value",
+                    "note": "Some questions ask what a loop or function returns, not its time; trace small n and spot the pattern."
+                  }
+                ]
               }
             ]
           },
@@ -6309,37 +6426,247 @@ window.SUBJECT = {
                 "id": "algo-search",
                 "tag": "Search",
                 "term": "Searching",
-                "note": "Binary search on a sorted array takes O(log n) comparisons. Finding both minimum and maximum takes about 3n/2 comparisons by processing elements in pairs."
+                "note": "Binary search on a sorted array takes O(log n) comparisons. Finding both minimum and maximum takes about 3n/2 comparisons by processing elements in pairs.",
+                "q": "How efficient are the classic searching techniques?",
+                "a": [
+                  {
+                    "id": "algo-search-linear",
+                    "tag": "Searching",
+                    "term": "Linear Search",
+                    "note": "Check each element: O(n) worst case, (n + 1)/2 comparisons on average for a successful search."
+                  },
+                  {
+                    "id": "algo-search-binary",
+                    "tag": "Searching",
+                    "term": "Binary Search",
+                    "note": "Halve a sorted range each step: at most ⌊log2 n⌋ + 1 comparisons; needs random access."
+                  },
+                  {
+                    "id": "algo-search-min-max",
+                    "tag": "Searching",
+                    "term": "Min & Max",
+                    "note": "Comparing elements in pairs finds both minimum and maximum in ⌈3n/2⌉ − 2 comparisons."
+                  },
+                  {
+                    "id": "algo-search-second",
+                    "tag": "Searching",
+                    "term": "Second Largest",
+                    "note": "A tournament finds the second largest in n + ⌈log2 n⌉ − 2 comparisons."
+                  },
+                  {
+                    "id": "algo-search-select",
+                    "tag": "Searching",
+                    "term": "Selection",
+                    "note": "The k-th smallest can be found in O(n) expected time (quickselect) or O(n) worst case (median of medians)."
+                  },
+                  {
+                    "id": "algo-search-interp",
+                    "tag": "Searching",
+                    "term": "Interp. Search",
+                    "note": "Guesses the position from the key's value; O(log log n) on uniformly distributed keys, O(n) worst case."
+                  }
+                ]
               },
               {
                 "id": "algo-simple-sorts",
                 "tag": "Quadratic",
                 "term": "Simple Sorts & Inversions",
-                "note": "Insertion sort does one shift per inversion, so it is O(n + inversions). Bubble and selection sort are O(n²); selection sort makes at most n - 1 swaps."
+                "note": "Insertion sort does one shift per inversion, so it is O(n + inversions). Bubble and selection sort are O(n²); selection sort makes at most n - 1 swaps.",
+                "q": "How do insertion, selection and bubble sort behave?",
+                "a": [
+                  {
+                    "id": "algo-simple-sorts-insertion",
+                    "tag": "Simple Sorts & Inversions",
+                    "term": "Insertion Sort",
+                    "note": "Insert each element into the sorted prefix: O(n²) worst, O(n) on sorted input, stable and in place."
+                  },
+                  {
+                    "id": "algo-simple-sorts-selection",
+                    "tag": "Simple Sorts & Inversions",
+                    "term": "Selection Sort",
+                    "note": "Pick the minimum of the rest each pass: always Θ(n²) comparisons but only n − 1 swaps; not stable."
+                  },
+                  {
+                    "id": "algo-simple-sorts-bubble",
+                    "tag": "Simple Sorts & Inversions",
+                    "term": "Bubble Sort",
+                    "note": "Swap adjacent out-of-order pairs; with an early-exit flag it is O(n) on sorted input. Stable."
+                  },
+                  {
+                    "id": "algo-simple-sorts-inversions",
+                    "tag": "Simple Sorts & Inversions",
+                    "term": "Inversions",
+                    "note": "Pairs i < j with a[i] > a[j]. Insertion sort does one shift per inversion; the maximum is n(n − 1)/2 for reversed input."
+                  },
+                  {
+                    "id": "algo-simple-sorts-count-inv",
+                    "tag": "Simple Sorts & Inversions",
+                    "term": "Counting Them",
+                    "note": "Merge sort counts inversions in O(n log n) by adding the remaining left-half size whenever a right element is taken first."
+                  }
+                ]
               },
               {
                 "id": "algo-merge",
                 "tag": "Divide",
                 "term": "Merge Sort & Merging",
-                "note": "Merge sort splits in half and merges in linear time: Θ(n log n) always, stable, O(n) extra space. Merging lists of sizes m and n takes at most m + n - 1 comparisons."
+                "note": "Merge sort splits in half and merges in linear time: Θ(n log n) always, stable, O(n) extra space. Merging lists of sizes m and n takes at most m + n - 1 comparisons.",
+                "q": "How does merge sort work and what does merging cost?",
+                "a": [
+                  {
+                    "id": "algo-merge-split",
+                    "tag": "Merge Sort & Merging",
+                    "term": "Split & Merge",
+                    "note": "Split in half, sort both halves recursively, merge them: T(n) = 2T(n/2) + n = Θ(n log n) in every case."
+                  },
+                  {
+                    "id": "algo-merge-merge-cost",
+                    "tag": "Merge Sort & Merging",
+                    "term": "Merge Cost",
+                    "note": "Merging lists of sizes m and n takes at most m + n − 1 comparisons and at least min(m, n)."
+                  },
+                  {
+                    "id": "algo-merge-optimal-merge",
+                    "tag": "Merge Sort & Merging",
+                    "term": "Optimal Merge",
+                    "note": "To merge many sorted files with fewest moves, repeatedly merge the two smallest (Huffman-like)."
+                  },
+                  {
+                    "id": "algo-merge-props",
+                    "tag": "Merge Sort & Merging",
+                    "term": "Properties",
+                    "note": "Stable, needs O(n) extra space for arrays, but no extra space for linked lists; good for external sorting."
+                  },
+                  {
+                    "id": "algo-merge-bottom-up",
+                    "tag": "Merge Sort & Merging",
+                    "term": "Bottom-Up",
+                    "note": "Merge runs of size 1, 2, 4, … iteratively; ⌈log2 n⌉ passes."
+                  }
+                ]
               },
               {
                 "id": "algo-quick",
                 "tag": "Partition",
                 "term": "Quick Sort",
-                "note": "Quick sort partitions around a pivot: Θ(n log n) on average and with balanced splits, Θ(n²) when the pivot is always the smallest or largest. It sorts in place and is not stable."
+                "note": "Quick sort partitions around a pivot: Θ(n log n) on average and with balanced splits, Θ(n²) when the pivot is always the smallest or largest. It sorts in place and is not stable.",
+                "q": "How does quick sort partition, and when is it fast or slow?",
+                "a": [
+                  {
+                    "id": "algo-quick-partition",
+                    "tag": "Quick Sort",
+                    "term": "Partition",
+                    "note": "Pick a pivot and rearrange so smaller elements come before it and larger after; the pivot lands in its final place. Lomuto and Hoare are two schemes."
+                  },
+                  {
+                    "id": "algo-quick-best-avg",
+                    "tag": "Quick Sort",
+                    "term": "Best & Average",
+                    "note": "Balanced splits give T(n) = 2T(n/2) + n = Θ(n log n); any constant-fraction split is still Θ(n log n)."
+                  },
+                  {
+                    "id": "algo-quick-worst",
+                    "tag": "Quick Sort",
+                    "term": "Worst Case",
+                    "note": "A pivot that is always the minimum or maximum (sorted input with first-element pivot) gives T(n) = T(n − 1) + n = Θ(n²)."
+                  },
+                  {
+                    "id": "algo-quick-random",
+                    "tag": "Quick Sort",
+                    "term": "Randomised",
+                    "note": "A random pivot gives Θ(n log n) expected time on every input."
+                  },
+                  {
+                    "id": "algo-quick-props",
+                    "tag": "Quick Sort",
+                    "term": "Properties",
+                    "note": "In place with O(log n) stack expected, not stable, and fast in practice thanks to locality."
+                  }
+                ]
               },
               {
                 "id": "algo-heap-sort",
                 "tag": "Heaps",
                 "term": "Heap Sort",
-                "note": "Build a max-heap in O(n), then extract the maximum n times at O(log n) each: Θ(n log n) in place, not stable."
+                "note": "Build a max-heap in O(n), then extract the maximum n times at O(log n) each: Θ(n log n) in place, not stable.",
+                "q": "How does heap sort use a heap to sort in place?",
+                "a": [
+                  {
+                    "id": "algo-heap-sort-build",
+                    "tag": "Heap Sort",
+                    "term": "Build Heap",
+                    "note": "Heapify bottom-up into a max-heap in O(n)."
+                  },
+                  {
+                    "id": "algo-heap-sort-extract",
+                    "tag": "Heap Sort",
+                    "term": "Extract",
+                    "note": "Swap the root with the last element, shrink the heap and sift down: n − 1 times at O(log n) each."
+                  },
+                  {
+                    "id": "algo-heap-sort-props",
+                    "tag": "Heap Sort",
+                    "term": "Properties",
+                    "note": "Θ(n log n) in every case, in place, not stable."
+                  },
+                  {
+                    "id": "algo-heap-sort-compare",
+                    "tag": "Heap Sort",
+                    "term": "Comparisons",
+                    "note": "Worst-case comparisons are about 2n log2 n, more than merge sort, so it is slower in practice."
+                  }
+                ]
               },
               {
                 "id": "algo-sort-props",
                 "tag": "Properties",
                 "term": "Sorting Properties",
-                "note": "Comparison sorts need Ω(n log n) comparisons. Counting and radix sort beat this on bounded keys. Stable sorts keep equal keys in input order; in-place sorts use O(1) extra space."
+                "note": "Comparison sorts need Ω(n log n) comparisons. Counting and radix sort beat this on bounded keys. Stable sorts keep equal keys in input order; in-place sorts use O(1) extra space.",
+                "q": "Which properties distinguish sorting algorithms?",
+                "a": [
+                  {
+                    "id": "algo-sort-props-lower-bound",
+                    "tag": "Sorting Properties",
+                    "term": "Lower Bound",
+                    "note": "Any comparison sort needs Ω(n log n) comparisons in the worst case, since a decision tree needs n! leaves."
+                  },
+                  {
+                    "id": "algo-sort-props-stable",
+                    "tag": "Sorting Properties",
+                    "term": "Stability",
+                    "note": "A stable sort keeps equal keys in input order: insertion, bubble, merge and counting sort are stable; selection, quick and heap sort are not."
+                  },
+                  {
+                    "id": "algo-sort-props-in-place",
+                    "tag": "Sorting Properties",
+                    "term": "In Place",
+                    "note": "Uses O(1) (or O(log n)) extra memory: insertion, selection, bubble, heap and quick sort."
+                  },
+                  {
+                    "id": "algo-sort-props-counting",
+                    "tag": "Sorting Properties",
+                    "term": "Counting Sort",
+                    "note": "Counts each key in a range 0…k: Θ(n + k), stable, not comparison-based."
+                  },
+                  {
+                    "id": "algo-sort-props-radix",
+                    "tag": "Sorting Properties",
+                    "term": "Radix Sort",
+                    "note": "Sort by digits from least significant, using a stable sort per digit: Θ(d(n + b)) for d digits in base b."
+                  },
+                  {
+                    "id": "algo-sort-props-bucket",
+                    "tag": "Sorting Properties",
+                    "term": "Bucket Sort",
+                    "note": "Distribute uniformly distributed keys into n buckets and sort each: Θ(n) expected."
+                  },
+                  {
+                    "id": "algo-sort-props-table",
+                    "tag": "Sorting Properties",
+                    "term": "Cost Table",
+                    "note": "Worst cases: insertion, selection, bubble, quick O(n²); merge, heap O(n log n). Best: insertion and bubble O(n)."
+                  }
+                ]
               }
             ]
           },
@@ -6354,25 +6681,187 @@ window.SUBJECT = {
                 "id": "algo-traversal",
                 "tag": "Traversal",
                 "term": "BFS & DFS",
-                "note": "BFS visits by distance and gives shortest paths in unweighted graphs. DFS classifies edges as tree, back, forward and cross; a back edge means a cycle. Both run in O(V + E) with adjacency lists."
+                "note": "BFS visits by distance and gives shortest paths in unweighted graphs. DFS classifies edges as tree, back, forward and cross; a back edge means a cycle. Both run in O(V + E) with adjacency lists.",
+                "q": "How do BFS and DFS explore a graph, and what do they reveal?",
+                "a": [
+                  {
+                    "id": "algo-traversal-bfs",
+                    "tag": "BFS & DFS",
+                    "term": "BFS",
+                    "note": "Explores level by level with a queue; gives shortest paths by edge count. O(V + E) with adjacency lists, O(V²) with a matrix."
+                  },
+                  {
+                    "id": "algo-traversal-dfs",
+                    "tag": "BFS & DFS",
+                    "term": "DFS",
+                    "note": "Goes deep first with a stack or recursion, recording discovery and finish times. O(V + E)."
+                  },
+                  {
+                    "id": "algo-traversal-edges",
+                    "tag": "BFS & DFS",
+                    "term": "Edge Types",
+                    "note": "DFS classifies edges as tree, back (to an ancestor), forward (to a descendant) and cross. Undirected graphs have only tree and back edges."
+                  },
+                  {
+                    "id": "algo-traversal-cycle",
+                    "tag": "BFS & DFS",
+                    "term": "Cycle Check",
+                    "note": "A directed graph has a cycle iff DFS finds a back edge."
+                  },
+                  {
+                    "id": "algo-traversal-components",
+                    "tag": "BFS & DFS",
+                    "term": "Components",
+                    "note": "Each BFS or DFS from an unvisited vertex finds one connected component."
+                  },
+                  {
+                    "id": "algo-traversal-bridges",
+                    "tag": "BFS & DFS",
+                    "term": "Articulation Points",
+                    "note": "A vertex whose removal disconnects the graph; found with DFS low-link values. A bridge is such an edge."
+                  },
+                  {
+                    "id": "algo-traversal-bipartite",
+                    "tag": "BFS & DFS",
+                    "term": "Bipartite Test",
+                    "note": "Two-colour the graph with BFS; it is bipartite iff no edge joins two vertices of the same colour (no odd cycle)."
+                  }
+                ]
               },
               {
                 "id": "algo-topo",
                 "tag": "Ordering",
                 "term": "Topological Sort & SCCs",
-                "note": "A DAG has a topological order: sort by decreasing DFS finish time, or repeatedly remove in-degree-0 vertices. Strongly connected components come from two DFS passes."
+                "note": "A DAG has a topological order: sort by decreasing DFS finish time, or repeatedly remove in-degree-0 vertices. Strongly connected components come from two DFS passes.",
+                "q": "How do you order a DAG and find strongly connected components?",
+                "a": [
+                  {
+                    "id": "algo-topo-topo-dfs",
+                    "tag": "Topological Sort & SCCs",
+                    "term": "By DFS",
+                    "note": "List vertices in decreasing order of DFS finish time."
+                  },
+                  {
+                    "id": "algo-topo-kahn",
+                    "tag": "Topological Sort & SCCs",
+                    "term": "Kahn's Method",
+                    "note": "Repeatedly remove a vertex of in-degree 0. If vertices remain, the graph has a cycle."
+                  },
+                  {
+                    "id": "algo-topo-count",
+                    "tag": "Topological Sort & SCCs",
+                    "term": "Counting Orders",
+                    "note": "A DAG may have many topological orders; count them by choosing among in-degree-0 vertices at each step."
+                  },
+                  {
+                    "id": "algo-topo-scc",
+                    "tag": "Topological Sort & SCCs",
+                    "term": "SCCs",
+                    "note": "Maximal sets of mutually reachable vertices. Kosaraju runs DFS, then DFS on the reversed graph in decreasing finish time; Tarjan uses low-links. Both O(V + E)."
+                  },
+                  {
+                    "id": "algo-topo-condensation",
+                    "tag": "Topological Sort & SCCs",
+                    "term": "Condensation",
+                    "note": "Shrinking each SCC to one vertex always gives a DAG."
+                  }
+                ]
               },
               {
                 "id": "algo-mst",
                 "tag": "Spanning",
                 "term": "Minimum Spanning Trees",
-                "note": "Kruskal adds the lightest edge that joins two components; Prim grows one tree from a vertex. The lightest edge across any cut is safe. With distinct weights the MST is unique."
+                "note": "Kruskal adds the lightest edge that joins two components; Prim grows one tree from a vertex. The lightest edge across any cut is safe. With distinct weights the MST is unique.",
+                "q": "How do Kruskal and Prim build a minimum spanning tree?",
+                "a": [
+                  {
+                    "id": "algo-mst-kruskal",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Kruskal",
+                    "note": "Sort edges and add each that joins two different components (union-find): O(E log E)."
+                  },
+                  {
+                    "id": "algo-mst-prim",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Prim",
+                    "note": "Grow one tree, always adding the lightest edge leaving it: O(E log V) with a binary heap, O(V²) with an array."
+                  },
+                  {
+                    "id": "algo-mst-cut",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Cut Property",
+                    "note": "The lightest edge crossing any cut belongs to some MST; with distinct weights, to every MST."
+                  },
+                  {
+                    "id": "algo-mst-cycle",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Cycle Property",
+                    "note": "The heaviest edge on any cycle (if unique) is in no MST."
+                  },
+                  {
+                    "id": "algo-mst-unique",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Uniqueness",
+                    "note": "Distinct edge weights give a unique MST. With ties, several MSTs may exist, all with the same total weight."
+                  },
+                  {
+                    "id": "algo-mst-props",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Counting",
+                    "note": "A spanning tree of V vertices has V − 1 edges. A complete graph K_n has n^(n−2) spanning trees (Cayley)."
+                  },
+                  {
+                    "id": "algo-mst-union-find",
+                    "tag": "Minimum Spanning Trees",
+                    "term": "Union-Find",
+                    "note": "Disjoint sets with union by rank and path compression run in almost constant amortised time per operation."
+                  }
+                ]
               },
               {
                 "id": "algo-sssp",
                 "tag": "Paths",
                 "term": "Shortest Paths",
-                "note": "Dijkstra needs non-negative weights: O((V + E) log V) with a heap. Bellman-Ford relaxes all edges V - 1 times and detects negative cycles. Floyd-Warshall finds all pairs in O(V³)."
+                "note": "Dijkstra needs non-negative weights: O((V + E) log V) with a heap. Bellman-Ford relaxes all edges V - 1 times and detects negative cycles. Floyd-Warshall finds all pairs in O(V³).",
+                "q": "How do Dijkstra, Bellman-Ford and Floyd-Warshall find shortest paths?",
+                "a": [
+                  {
+                    "id": "algo-sssp-relax",
+                    "tag": "Shortest Paths",
+                    "term": "Relaxation",
+                    "note": "If d[u] + w(u, v) < d[v], set d[v] = d[u] + w(u, v). Every shortest-path algorithm repeats this."
+                  },
+                  {
+                    "id": "algo-sssp-dijkstra",
+                    "tag": "Shortest Paths",
+                    "term": "Dijkstra",
+                    "note": "Repeatedly settle the unvisited vertex with the smallest distance: O((V + E) log V) with a heap. Wrong with negative edges."
+                  },
+                  {
+                    "id": "algo-sssp-bellman",
+                    "tag": "Shortest Paths",
+                    "term": "Bellman-Ford",
+                    "note": "Relax every edge V − 1 times: O(VE). Handles negative edges; one more pass that still relaxes reveals a negative cycle."
+                  },
+                  {
+                    "id": "algo-sssp-dag",
+                    "tag": "Shortest Paths",
+                    "term": "DAG Paths",
+                    "note": "Relax edges in topological order: O(V + E), even with negative weights."
+                  },
+                  {
+                    "id": "algo-sssp-floyd",
+                    "tag": "Shortest Paths",
+                    "term": "Floyd-Warshall",
+                    "note": "All pairs: d[i][j] = min(d[i][j], d[i][k] + d[k][j]) for each k in turn. Θ(V³)."
+                  },
+                  {
+                    "id": "algo-sssp-unweighted",
+                    "tag": "Shortest Paths",
+                    "term": "Unweighted",
+                    "note": "BFS gives shortest paths when all edges have equal weight."
+                  }
+                ]
               }
             ]
           },
@@ -6387,31 +6876,220 @@ window.SUBJECT = {
                 "id": "algo-dc",
                 "tag": "Divide & conquer",
                 "term": "Divide & Conquer",
-                "note": "Split into subproblems, solve them recursively and combine. Its cost follows a recurrence such as T(n) = 2T(n/2) + O(n)."
+                "note": "Split into subproblems, solve them recursively and combine. Its cost follows a recurrence such as T(n) = 2T(n/2) + O(n).",
+                "q": "How does divide and conquer split problems, and which algorithms use it?",
+                "a": [
+                  {
+                    "id": "algo-dc-pattern",
+                    "tag": "Divide & Conquer",
+                    "term": "Pattern",
+                    "note": "Divide into subproblems, conquer them recursively, combine the answers."
+                  },
+                  {
+                    "id": "algo-dc-binary-search",
+                    "tag": "Divide & Conquer",
+                    "term": "Binary Search",
+                    "note": "One half-size subproblem plus O(1) work: T(n) = T(n/2) + 1 = Θ(log n)."
+                  },
+                  {
+                    "id": "algo-dc-strassen",
+                    "tag": "Divide & Conquer",
+                    "term": "Strassen",
+                    "note": "Multiplies matrices with 7 half-size products: T(n) = 7T(n/2) + n² = Θ(n^2.81)."
+                  },
+                  {
+                    "id": "algo-dc-karatsuba",
+                    "tag": "Divide & Conquer",
+                    "term": "Karatsuba",
+                    "note": "Multiplies n-digit numbers with 3 half-size products: Θ(n^1.585)."
+                  },
+                  {
+                    "id": "algo-dc-closest",
+                    "tag": "Divide & Conquer",
+                    "term": "Closest Pair",
+                    "note": "Split by x, solve both halves, check a strip around the line: Θ(n log n)."
+                  },
+                  {
+                    "id": "algo-dc-power",
+                    "tag": "Divide & Conquer",
+                    "term": "Fast Power",
+                    "note": "x^n = (x^(n/2))² halves the exponent each step: Θ(log n) multiplications."
+                  }
+                ]
               },
               {
                 "id": "algo-greedy",
                 "tag": "Greedy",
                 "term": "Greedy Algorithms",
-                "note": "Make the locally best choice and never undo it. It is optimal when the problem has the greedy-choice property, as in activity selection and fractional knapsack, but not 0/1 knapsack."
+                "note": "Make the locally best choice and never undo it. It is optimal when the problem has the greedy-choice property, as in activity selection and fractional knapsack, but not 0/1 knapsack.",
+                "q": "When does making the locally best choice give an optimal answer?",
+                "a": [
+                  {
+                    "id": "algo-greedy-property",
+                    "tag": "Greedy Algorithms",
+                    "term": "Greedy Choice",
+                    "note": "Optimal when a locally best choice can always be extended to a global optimum and the problem has optimal substructure."
+                  },
+                  {
+                    "id": "algo-greedy-activity",
+                    "tag": "Greedy Algorithms",
+                    "term": "Activity Selection",
+                    "note": "Pick the activity that finishes first, then repeat on those that start after it: maximises the number of activities."
+                  },
+                  {
+                    "id": "algo-greedy-fractional",
+                    "tag": "Greedy Algorithms",
+                    "term": "Fractional Knapsack",
+                    "note": "Take items in decreasing value ÷ weight, splitting the last one: optimal. Greedy fails for 0/1 knapsack."
+                  },
+                  {
+                    "id": "algo-greedy-job-seq",
+                    "tag": "Greedy Algorithms",
+                    "term": "Job Sequencing",
+                    "note": "Sort jobs by profit and place each in the latest free slot before its deadline."
+                  },
+                  {
+                    "id": "algo-greedy-failures",
+                    "tag": "Greedy Algorithms",
+                    "term": "When It Fails",
+                    "note": "Coin change with arbitrary denominations, 0/1 knapsack and longest path are not solved by greedy choices."
+                  }
+                ]
               },
               {
                 "id": "algo-huffman",
                 "tag": "Coding",
                 "term": "Huffman Coding",
-                "note": "Repeatedly merge the two least frequent symbols. The result is an optimal prefix code; average length = Σ frequency x depth."
+                "note": "Repeatedly merge the two least frequent symbols. The result is an optimal prefix code; average length = Σ frequency x depth.",
+                "q": "How does Huffman coding build an optimal prefix code?",
+                "a": [
+                  {
+                    "id": "algo-huffman-build",
+                    "tag": "Huffman Coding",
+                    "term": "Construction",
+                    "note": "Repeatedly merge the two least frequent nodes into a new node with their total frequency, using a min-heap: O(n log n)."
+                  },
+                  {
+                    "id": "algo-huffman-prefix",
+                    "tag": "Huffman Coding",
+                    "term": "Prefix Code",
+                    "note": "No codeword is a prefix of another, so a bit stream decodes uniquely."
+                  },
+                  {
+                    "id": "algo-huffman-avg-len",
+                    "tag": "Huffman Coding",
+                    "term": "Average Length",
+                    "note": "Average bits per symbol = Σ frequency × code length ÷ total frequency. Total bits = Σ frequency × length."
+                  },
+                  {
+                    "id": "algo-huffman-ties",
+                    "tag": "Huffman Coding",
+                    "term": "Ties",
+                    "note": "Different tie-breaking gives different codes, but the same optimal average length."
+                  },
+                  {
+                    "id": "algo-huffman-fixed",
+                    "tag": "Huffman Coding",
+                    "term": "vs Fixed Length",
+                    "note": "A fixed-length code needs ⌈log2 n⌉ bits per symbol; Huffman is never worse."
+                  }
+                ]
               },
               {
                 "id": "algo-dp",
                 "tag": "Dynamic programming",
                 "term": "Dynamic Programming",
-                "note": "Store answers to overlapping subproblems. LCS, 0/1 knapsack, edit distance and coin change fill tables row by row; the recurrence decides the order."
+                "note": "Store answers to overlapping subproblems. LCS, 0/1 knapsack, edit distance and coin change fill tables row by row; the recurrence decides the order.",
+                "q": "How does dynamic programming reuse subproblem answers?",
+                "a": [
+                  {
+                    "id": "algo-dp-props",
+                    "tag": "Dynamic Programming",
+                    "term": "Key Properties",
+                    "note": "Optimal substructure plus overlapping subproblems. Memoisation works top-down; tabulation fills a table bottom-up."
+                  },
+                  {
+                    "id": "algo-dp-lcs",
+                    "tag": "Dynamic Programming",
+                    "term": "LCS",
+                    "note": "L[i][j] = L[i−1][j−1] + 1 if x_i = y_j, else max(L[i−1][j], L[i][j−1]). Θ(mn)."
+                  },
+                  {
+                    "id": "algo-dp-knapsack",
+                    "tag": "Dynamic Programming",
+                    "term": "0/1 Knapsack",
+                    "note": "K[i][w] = max(K[i−1][w], v_i + K[i−1][w − w_i]). Θ(nW), pseudo-polynomial."
+                  },
+                  {
+                    "id": "algo-dp-edit",
+                    "tag": "Dynamic Programming",
+                    "term": "Edit Distance",
+                    "note": "D[i][j] = min(D[i−1][j] + 1, D[i][j−1] + 1, D[i−1][j−1] + [x_i ≠ y_j]). Θ(mn)."
+                  },
+                  {
+                    "id": "algo-dp-subset-sum",
+                    "tag": "Dynamic Programming",
+                    "term": "Subset Sum",
+                    "note": "S[i][s] is true if some of the first i items sum to s: S[i−1][s] or S[i−1][s − a_i]. Θ(n·sum)."
+                  },
+                  {
+                    "id": "algo-dp-coin",
+                    "tag": "Dynamic Programming",
+                    "term": "Coin Change",
+                    "note": "Ways to make n: W[n] += W[n − c] for each coin c in an outer loop. Fewest coins: min over c of C[n − c] + 1."
+                  },
+                  {
+                    "id": "algo-dp-lis",
+                    "tag": "Dynamic Programming",
+                    "term": "LIS",
+                    "note": "Longest increasing subsequence: L[i] = 1 + max L[j] over j < i with a[j] < a[i]; Θ(n²), or Θ(n log n) with binary search."
+                  },
+                  {
+                    "id": "algo-dp-fib",
+                    "tag": "Dynamic Programming",
+                    "term": "Fibonacci",
+                    "note": "Naive recursion makes exponentially many calls; storing results makes it Θ(n)."
+                  }
+                ]
               },
               {
                 "id": "algo-mcm",
                 "tag": "Parenthesisation",
                 "term": "Matrix Chain Multiplication",
-                "note": "m[i, j] = min over k of m[i, k] + m[k+1, j] + p(i-1) p(k) p(j). Multiplying a p x q by a q x r matrix costs pqr scalar multiplications."
+                "note": "m[i, j] = min over k of m[i, k] + m[k+1, j] + p(i-1) p(k) p(j). Multiplying a p x q by a q x r matrix costs pqr scalar multiplications.",
+                "q": "How do you find the cheapest order to multiply a chain of matrices?",
+                "a": [
+                  {
+                    "id": "algo-mcm-cost",
+                    "tag": "Matrix Chain Multiplication",
+                    "term": "Product Cost",
+                    "note": "A p × q times q × r product takes pqr scalar multiplications and gives a p × r matrix."
+                  },
+                  {
+                    "id": "algo-mcm-recurrence",
+                    "tag": "Matrix Chain Multiplication",
+                    "term": "Recurrence",
+                    "note": "m[i][j] = min over i ≤ k < j of m[i][k] + m[k+1][j] + p(i−1)·p(k)·p(j), with m[i][i] = 0."
+                  },
+                  {
+                    "id": "algo-mcm-order",
+                    "tag": "Matrix Chain Multiplication",
+                    "term": "Table Order",
+                    "note": "Fill the table by increasing chain length; Θ(n³) time and Θ(n²) space."
+                  },
+                  {
+                    "id": "algo-mcm-parens",
+                    "tag": "Matrix Chain Multiplication",
+                    "term": "Bracketings",
+                    "note": "The number of ways to parenthesise n matrices is the Catalan number C(n − 1), so brute force is exponential."
+                  },
+                  {
+                    "id": "algo-mcm-split",
+                    "tag": "Matrix Chain Multiplication",
+                    "term": "Split Table",
+                    "note": "s[i][j] records the best k, from which the optimal parenthesisation is printed recursively."
+                  }
+                ]
               }
             ]
           }
@@ -6435,37 +7113,253 @@ window.SUBJECT = {
                 "id": "toc-dfa",
                 "tag": "Automata",
                 "term": "Finite Automata",
-                "note": "A DFA has one transition per symbol from each state. Design by deciding what each state must remember, such as a remainder or the last few symbols."
+                "note": "A DFA has one transition per symbol from each state. Design by deciding what each state must remember, such as a remainder or the last few symbols.",
+                "q": "How do you design a DFA, and what can its states remember?",
+                "a": [
+                  {
+                    "id": "toc-dfa-def",
+                    "tag": "Finite Automata",
+                    "term": "Definition",
+                    "note": "A DFA is (Q, Σ, δ, q0, F) with exactly one move per state and symbol. It accepts if the run ends in a final state."
+                  },
+                  {
+                    "id": "toc-dfa-mod-count",
+                    "tag": "Finite Automata",
+                    "term": "Counting Mod k",
+                    "note": "Counting a's mod k needs k states; length mod k likewise. Two independent counts mod m and n need m × n states (product)."
+                  },
+                  {
+                    "id": "toc-dfa-substring",
+                    "tag": "Finite Automata",
+                    "term": "Substrings",
+                    "note": "To accept strings containing a pattern of length n, track the longest suffix that is a prefix of the pattern: n + 1 states."
+                  },
+                  {
+                    "id": "toc-dfa-prefix-suffix",
+                    "tag": "Finite Automata",
+                    "term": "Prefix & Suffix",
+                    "note": "Starts with w needs |w| + 2 states (including a dead state); ends with w needs |w| + 1 states."
+                  },
+                  {
+                    "id": "toc-dfa-divisibility",
+                    "tag": "Finite Automata",
+                    "term": "Divisibility",
+                    "note": "Binary numbers divisible by k: states are remainders 0…k−1, with δ(r, b) = (2r + b) mod k."
+                  },
+                  {
+                    "id": "toc-dfa-product",
+                    "tag": "Finite Automata",
+                    "term": "Product Construction",
+                    "note": "Run two DFAs in parallel on pairs of states to accept the union, intersection or difference of their languages."
+                  },
+                  {
+                    "id": "toc-dfa-dead",
+                    "tag": "Finite Automata",
+                    "term": "Dead State",
+                    "note": "A non-final trap state that every unwanted move goes to; it is counted in a complete DFA."
+                  }
+                ]
               },
               {
                 "id": "toc-nfa",
                 "tag": "Non-determinism",
                 "term": "NFA & Subset Construction",
-                "note": "An NFA can have several moves or ε-moves. The subset construction turns an n-state NFA into a DFA with at most 2^n states, and some languages need all of them."
+                "note": "An NFA can have several moves or ε-moves. The subset construction turns an n-state NFA into a DFA with at most 2^n states, and some languages need all of them.",
+                "q": "How do NFAs differ from DFAs, and how is an NFA converted?",
+                "a": [
+                  {
+                    "id": "toc-nfa-nondet",
+                    "tag": "NFA & Subset Construction",
+                    "term": "NFA Moves",
+                    "note": "An NFA may have zero, one or several moves per symbol; it accepts if some run ends in a final state."
+                  },
+                  {
+                    "id": "toc-nfa-epsilon",
+                    "tag": "NFA & Subset Construction",
+                    "term": "ε-Moves",
+                    "note": "Moves without reading input. The ε-closure of a state is every state reachable by ε-moves alone."
+                  },
+                  {
+                    "id": "toc-nfa-subset",
+                    "tag": "NFA & Subset Construction",
+                    "term": "Subset Construction",
+                    "note": "Each DFA state is a set of NFA states; δ'(S, a) = ε-closure of all moves on a from S. At most 2^n DFA states."
+                  },
+                  {
+                    "id": "toc-nfa-blowup",
+                    "tag": "NFA & Subset Construction",
+                    "term": "Exponential Blowup",
+                    "note": "Some languages need 2^n DFA states for an n + 1 state NFA, e.g. the n-th symbol from the end is a."
+                  },
+                  {
+                    "id": "toc-nfa-equivalence",
+                    "tag": "NFA & Subset Construction",
+                    "term": "Equivalence",
+                    "note": "NFAs, ε-NFAs and DFAs accept exactly the regular languages."
+                  }
+                ]
               },
               {
                 "id": "toc-min-dfa",
                 "tag": "Minimisation",
                 "term": "Minimal DFA",
-                "note": "Merge states that no string can tell apart, by repeatedly splitting groups. The minimal DFA is unique; count its states for questions like 'strings whose value mod k is r'."
+                "note": "Merge states that no string can tell apart, by repeatedly splitting groups. The minimal DFA is unique; count its states for questions like 'strings whose value mod k is r'.",
+                "q": "How do you minimise a DFA and count its states?",
+                "a": [
+                  {
+                    "id": "toc-min-dfa-unreachable",
+                    "tag": "Minimal DFA",
+                    "term": "Unreachable States",
+                    "note": "First remove states no string can reach from the start."
+                  },
+                  {
+                    "id": "toc-min-dfa-partition",
+                    "tag": "Minimal DFA",
+                    "term": "Partitioning",
+                    "note": "Start with {final, non-final}; repeatedly split a group if two states move to different groups on some symbol. Stop when no group splits."
+                  },
+                  {
+                    "id": "toc-min-dfa-myhill",
+                    "tag": "Minimal DFA",
+                    "term": "Myhill-Nerode",
+                    "note": "The number of states of the minimal DFA equals the number of equivalence classes of strings that no suffix can distinguish."
+                  },
+                  {
+                    "id": "toc-min-dfa-unique",
+                    "tag": "Minimal DFA",
+                    "term": "Uniqueness",
+                    "note": "The minimal DFA is unique up to renaming states."
+                  },
+                  {
+                    "id": "toc-min-dfa-table-fill",
+                    "tag": "Minimal DFA",
+                    "term": "Table Filling",
+                    "note": "Mark pairs (final, non-final) as distinct, then mark pairs whose moves on some symbol reach a marked pair; unmarked pairs merge."
+                  }
+                ]
               },
               {
                 "id": "toc-regex",
                 "tag": "Expressions",
                 "term": "Regular Expressions",
-                "note": "Union, concatenation and star describe exactly the regular languages. Check equivalence on short strings, and use identities such as (a + b)* = (a*b*)*."
+                "note": "Union, concatenation and star describe exactly the regular languages. Check equivalence on short strings, and use identities such as (a + b)* = (a*b*)*.",
+                "q": "How do regular expressions describe languages, and how are they checked?",
+                "a": [
+                  {
+                    "id": "toc-regex-ops",
+                    "tag": "Regular Expressions",
+                    "term": "Operators",
+                    "note": "Union (+), concatenation and Kleene star; star binds tightest, then concatenation, then union."
+                  },
+                  {
+                    "id": "toc-regex-identities",
+                    "tag": "Regular Expressions",
+                    "term": "Identities",
+                    "note": "(a + b)* = (a*b*)* = (a* + b*)*; (ab)*a = a(ba)*; ε + rr* = r*; ∅* = ε."
+                  },
+                  {
+                    "id": "toc-regex-to-nfa",
+                    "tag": "Regular Expressions",
+                    "term": "Regex to NFA",
+                    "note": "Thompson's construction builds an ε-NFA piece by piece for each operator."
+                  },
+                  {
+                    "id": "toc-regex-from-dfa",
+                    "tag": "Regular Expressions",
+                    "term": "DFA to Regex",
+                    "note": "Eliminate states one by one, labelling edges with regular expressions, or use Arden's theorem: R = Q + RP gives R = QP* if ε ∉ P."
+                  },
+                  {
+                    "id": "toc-regex-check",
+                    "tag": "Regular Expressions",
+                    "term": "Checking",
+                    "note": "To compare two expressions, test short strings and look for a string one accepts and the other rejects."
+                  },
+                  {
+                    "id": "toc-regex-describe",
+                    "tag": "Regular Expressions",
+                    "term": "Describing",
+                    "note": "Translate English: 'no two consecutive a's' is (b + ab)*(ε + a); 'even number of a's' is (b*ab*a)*b*."
+                  }
+                ]
               },
               {
                 "id": "toc-reg-grammar",
                 "tag": "Grammars",
                 "term": "Regular Grammars",
-                "note": "A right-linear grammar has rules A → aB or A → a. It generates exactly the regular languages and maps state by state to an NFA."
+                "note": "A right-linear grammar has rules A → aB or A → a. It generates exactly the regular languages and maps state by state to an NFA.",
+                "q": "How do regular grammars correspond to finite automata?",
+                "a": [
+                  {
+                    "id": "toc-reg-grammar-right-linear",
+                    "tag": "Regular Grammars",
+                    "term": "Right-Linear",
+                    "note": "Rules A → aB or A → a (or ε). Generates exactly the regular languages."
+                  },
+                  {
+                    "id": "toc-reg-grammar-left-linear",
+                    "tag": "Regular Grammars",
+                    "term": "Left-Linear",
+                    "note": "Rules A → Ba or A → a. Also exactly the regular languages, read in reverse."
+                  },
+                  {
+                    "id": "toc-reg-grammar-mixing",
+                    "tag": "Regular Grammars",
+                    "term": "Mixing Forms",
+                    "note": "A grammar mixing left- and right-linear rules can generate non-regular languages, e.g. S → aA, A → Sb | b gives a^n b^n."
+                  },
+                  {
+                    "id": "toc-reg-grammar-to-fa",
+                    "tag": "Regular Grammars",
+                    "term": "Grammar to FA",
+                    "note": "Each variable becomes a state; A → aB is a move from A to B on a; A → a goes to a final state."
+                  }
+                ]
               },
               {
                 "id": "toc-reg-props",
                 "tag": "Properties",
                 "term": "Regular or Not?",
-                "note": "Regular languages need only finite memory: counting a bounded quantity is fine, matching unbounded counts like a^n b^n is not. Prove non-regularity with the pumping lemma."
+                "note": "Regular languages need only finite memory: counting a bounded quantity is fine, matching unbounded counts like a^n b^n is not. Prove non-regularity with the pumping lemma.",
+                "q": "How do you decide whether a language is regular?",
+                "a": [
+                  {
+                    "id": "toc-reg-props-finite",
+                    "tag": "Regular or Not?",
+                    "term": "Finite Languages",
+                    "note": "Every finite language is regular."
+                  },
+                  {
+                    "id": "toc-reg-props-pumping",
+                    "tag": "Regular or Not?",
+                    "term": "Pumping Lemma",
+                    "note": "If L is regular, long strings split as xyz with |xy| ≤ p, |y| ≥ 1 and xy^i z ∈ L for all i. It only proves non-regularity."
+                  },
+                  {
+                    "id": "toc-reg-props-unbounded",
+                    "tag": "Regular or Not?",
+                    "term": "Unbounded Counts",
+                    "note": "Matching two unbounded counts (a^n b^n), palindromes and ww are not regular."
+                  },
+                  {
+                    "id": "toc-reg-props-bounded",
+                    "tag": "Regular or Not?",
+                    "term": "Bounded Counts",
+                    "note": "Conditions with fixed limits (a^n b^m with n, m ≤ 10) or independent counts (a^m b^n) are regular."
+                  },
+                  {
+                    "id": "toc-reg-props-tricks",
+                    "tag": "Regular or Not?",
+                    "term": "Common Tricks",
+                    "note": "{a^n | n prime} and {a^(n²)} are not regular; any language over one letter whose lengths form an arithmetic progression is regular."
+                  },
+                  {
+                    "id": "toc-reg-props-closure-use",
+                    "tag": "Regular or Not?",
+                    "term": "Using Closure",
+                    "note": "Intersect with a regular language or apply a homomorphism to reach a known non-regular language: then the original is not regular."
+                  }
+                ]
               }
             ]
           },
@@ -6480,19 +7374,136 @@ window.SUBJECT = {
                 "id": "toc-cfg",
                 "tag": "Grammars",
                 "term": "Context-Free Grammars",
-                "note": "A CFG rewrites one variable at a time. It is ambiguous if some string has two parse trees. Chomsky normal form uses rules A → BC or A → a."
+                "note": "A CFG rewrites one variable at a time. It is ambiguous if some string has two parse trees. Chomsky normal form uses rules A → BC or A → a.",
+                "q": "How do context-free grammars derive strings, and what makes one ambiguous?",
+                "a": [
+                  {
+                    "id": "toc-cfg-derivation",
+                    "tag": "Context-Free Grammars",
+                    "term": "Derivations",
+                    "note": "Leftmost and rightmost derivations rewrite the leftmost or rightmost variable each step; each matches one parse tree."
+                  },
+                  {
+                    "id": "toc-cfg-ambiguity",
+                    "tag": "Context-Free Grammars",
+                    "term": "Ambiguity",
+                    "note": "A grammar is ambiguous if some string has two parse trees (two leftmost derivations). Deciding ambiguity is undecidable."
+                  },
+                  {
+                    "id": "toc-cfg-inherent",
+                    "tag": "Context-Free Grammars",
+                    "term": "Inherent Ambiguity",
+                    "note": "Some CFLs have only ambiguous grammars, e.g. {a^i b^j c^k | i = j or j = k}."
+                  },
+                  {
+                    "id": "toc-cfg-cnf",
+                    "tag": "Context-Free Grammars",
+                    "term": "Chomsky Form",
+                    "note": "Rules A → BC or A → a. A string of length n ≥ 1 takes exactly 2n − 1 steps to derive."
+                  },
+                  {
+                    "id": "toc-cfg-gnf",
+                    "tag": "Context-Free Grammars",
+                    "term": "Greibach Form",
+                    "note": "Rules A → aα with α a string of variables; a string of length n takes n steps."
+                  },
+                  {
+                    "id": "toc-cfg-simplify",
+                    "tag": "Context-Free Grammars",
+                    "term": "Simplifying",
+                    "note": "Remove ε-rules, unit rules and useless symbols (non-generating and unreachable) before converting to a normal form."
+                  },
+                  {
+                    "id": "toc-cfg-cyk",
+                    "tag": "Context-Free Grammars",
+                    "term": "CYK",
+                    "note": "Decides membership for a CNF grammar by dynamic programming in O(n³)."
+                  }
+                ]
               },
               {
                 "id": "toc-pda",
                 "tag": "Automata",
                 "term": "Pushdown Automata",
-                "note": "A PDA is a finite automaton with a stack. Non-deterministic PDAs accept all CFLs; deterministic PDAs accept only the DCFLs, a strict subset."
+                "note": "A PDA is a finite automaton with a stack. Non-deterministic PDAs accept all CFLs; deterministic PDAs accept only the DCFLs, a strict subset.",
+                "q": "How does a pushdown automaton use its stack?",
+                "a": [
+                  {
+                    "id": "toc-pda-def",
+                    "tag": "Pushdown Automata",
+                    "term": "Definition",
+                    "note": "A finite automaton plus a stack; each move reads a symbol or ε, pops the top and pushes a string."
+                  },
+                  {
+                    "id": "toc-pda-acceptance",
+                    "tag": "Pushdown Automata",
+                    "term": "Acceptance",
+                    "note": "By final state or by empty stack; the two are equivalent for NPDAs."
+                  },
+                  {
+                    "id": "toc-pda-npda",
+                    "tag": "Pushdown Automata",
+                    "term": "NPDA",
+                    "note": "Nondeterministic PDAs accept exactly the context-free languages, e.g. palindromes ww^R."
+                  },
+                  {
+                    "id": "toc-pda-dpda",
+                    "tag": "Pushdown Automata",
+                    "term": "DPDA",
+                    "note": "Deterministic PDAs accept the DCFLs, a proper subset. DCFLs have unambiguous grammars and are closed under complement."
+                  },
+                  {
+                    "id": "toc-pda-design",
+                    "tag": "Pushdown Automata",
+                    "term": "Design",
+                    "note": "For a^n b^n push on each a, pop on each b and accept when the stack returns to its bottom marker."
+                  },
+                  {
+                    "id": "toc-pda-two-stack",
+                    "tag": "Pushdown Automata",
+                    "term": "Two Stacks",
+                    "note": "A PDA with two stacks is as powerful as a Turing machine."
+                  }
+                ]
               },
               {
                 "id": "toc-cfl-props",
                 "tag": "Properties",
                 "term": "Context-Free or Not?",
-                "note": "One stack can match one pair of counts (a^n b^n) but not three (a^n b^n c^n). CFLs are closed under union, concatenation and star, not under intersection or complement."
+                "note": "One stack can match one pair of counts (a^n b^n) but not three (a^n b^n c^n). CFLs are closed under union, concatenation and star, not under intersection or complement.",
+                "q": "How do you decide whether a language is context-free?",
+                "a": [
+                  {
+                    "id": "toc-cfl-props-pumping",
+                    "tag": "Context-Free or Not?",
+                    "term": "Pumping Lemma",
+                    "note": "Long strings split as uvwxy with |vwx| ≤ p, |vx| ≥ 1, and uv^i wx^i y ∈ L for all i. Proves non-context-freeness."
+                  },
+                  {
+                    "id": "toc-cfl-props-one-stack",
+                    "tag": "Context-Free or Not?",
+                    "term": "One Stack",
+                    "note": "One stack matches one dependency at a time: a^n b^n and a^n b^m c^m are CFLs; a^n b^n c^n and ww are not."
+                  },
+                  {
+                    "id": "toc-cfl-props-closure",
+                    "tag": "Context-Free or Not?",
+                    "term": "Closure",
+                    "note": "CFLs are closed under union, concatenation, star, homomorphism, reversal and intersection with a regular language, not under intersection or complement."
+                  },
+                  {
+                    "id": "toc-cfl-props-dcfl-closure",
+                    "tag": "Context-Free or Not?",
+                    "term": "DCFL Closure",
+                    "note": "DCFLs are closed under complement and intersection with a regular language, not under union, intersection, concatenation or star."
+                  },
+                  {
+                    "id": "toc-cfl-props-cross-serial",
+                    "tag": "Context-Free or Not?",
+                    "term": "Crossing Matches",
+                    "note": "Patterns like a^m b^n c^m d^n need crossing matches and are not context-free."
+                  }
+                ]
               }
             ]
           },
@@ -6507,25 +7518,181 @@ window.SUBJECT = {
                 "id": "toc-re",
                 "tag": "Classes",
                 "term": "Recursive & RE Languages",
-                "note": "Recursive languages have a TM that always halts; RE languages have one that halts on members. If L and its complement are both RE, L is recursive."
+                "note": "Recursive languages have a TM that always halts; RE languages have one that halts on members. If L and its complement are both RE, L is recursive.",
+                "q": "How do recursive and recursively enumerable languages differ?",
+                "a": [
+                  {
+                    "id": "toc-re-tm",
+                    "tag": "Recursive & RE Languages",
+                    "term": "Turing Machine",
+                    "note": "A finite control with an infinite tape it can read, write and move on in both directions. Variants (multi-tape, nondeterministic) are equally powerful."
+                  },
+                  {
+                    "id": "toc-re-recursive",
+                    "tag": "Recursive & RE Languages",
+                    "term": "Recursive",
+                    "note": "Decided by a TM that halts on every input, accepting or rejecting."
+                  },
+                  {
+                    "id": "toc-re-re",
+                    "tag": "Recursive & RE Languages",
+                    "term": "RE",
+                    "note": "Recognised by a TM that halts and accepts on members but may loop on non-members."
+                  },
+                  {
+                    "id": "toc-re-complement",
+                    "tag": "Recursive & RE Languages",
+                    "term": "Complement Rule",
+                    "note": "L is recursive iff both L and its complement are RE. So if L is RE but not recursive, its complement is not RE."
+                  },
+                  {
+                    "id": "toc-re-closure",
+                    "tag": "Recursive & RE Languages",
+                    "term": "Closure",
+                    "note": "Recursive: union, intersection, complement, concatenation, star. RE: union, intersection, concatenation, star, but not complement."
+                  },
+                  {
+                    "id": "toc-re-halting",
+                    "tag": "Recursive & RE Languages",
+                    "term": "Halting Problem",
+                    "note": "{⟨M, w⟩ | M halts on w} is RE but not recursive; its complement is not RE."
+                  },
+                  {
+                    "id": "toc-re-chomsky",
+                    "tag": "Recursive & RE Languages",
+                    "term": "Hierarchy",
+                    "note": "Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE ⊂ all languages; each inclusion is proper."
+                  }
+                ]
               },
               {
                 "id": "toc-decidability",
                 "tag": "Decidability",
                 "term": "Decidable Problems",
-                "note": "Emptiness and membership are decidable for regular and context-free languages. Equivalence of CFGs and almost every non-trivial property of TMs (Rice's theorem) are undecidable."
+                "note": "Emptiness and membership are decidable for regular and context-free languages. Equivalence of CFGs and almost every non-trivial property of TMs (Rice's theorem) are undecidable.",
+                "q": "Which questions about automata and grammars can an algorithm answer?",
+                "a": [
+                  {
+                    "id": "toc-decidability-regular",
+                    "tag": "Decidable Problems",
+                    "term": "Regular",
+                    "note": "Membership, emptiness, finiteness, equivalence and subset are all decidable for regular languages."
+                  },
+                  {
+                    "id": "toc-decidability-cfl",
+                    "tag": "Decidable Problems",
+                    "term": "CFL",
+                    "note": "Membership, emptiness and finiteness are decidable; equivalence, ambiguity, universality (L = Σ*) and intersection emptiness are undecidable."
+                  },
+                  {
+                    "id": "toc-decidability-dcfl",
+                    "tag": "Decidable Problems",
+                    "term": "DCFL",
+                    "note": "Equivalence of DPDAs is decidable; so is universality, since DCFLs are closed under complement."
+                  },
+                  {
+                    "id": "toc-decidability-recursive",
+                    "tag": "Decidable Problems",
+                    "term": "Recursive",
+                    "note": "Membership is decidable; emptiness, finiteness and equivalence are not."
+                  },
+                  {
+                    "id": "toc-decidability-rice",
+                    "tag": "Decidable Problems",
+                    "term": "Rice's Theorem",
+                    "note": "Every non-trivial property of the language of a TM is undecidable, e.g. whether L(M) is empty, finite or regular."
+                  },
+                  {
+                    "id": "toc-decidability-pcp",
+                    "tag": "Decidable Problems",
+                    "term": "PCP",
+                    "note": "Post's correspondence problem is undecidable; it is often used to prove CFG problems undecidable."
+                  }
+                ]
               },
               {
                 "id": "toc-reduction",
                 "tag": "Reductions",
                 "term": "Reductions",
-                "note": "If A reduces to B and A is undecidable, B is undecidable. If A reduces to B and B is decidable, A is decidable."
+                "note": "If A reduces to B and A is undecidable, B is undecidable. If A reduces to B and B is decidable, A is decidable.",
+                "q": "How do reductions prove problems decidable or undecidable?",
+                "a": [
+                  {
+                    "id": "toc-reduction-def",
+                    "tag": "Reductions",
+                    "term": "Reduction",
+                    "note": "A ≤ B if a computable function maps every instance of A to an instance of B with the same answer."
+                  },
+                  {
+                    "id": "toc-reduction-undecidable",
+                    "tag": "Reductions",
+                    "term": "Undecidable",
+                    "note": "If A ≤ B and A is undecidable, B is undecidable."
+                  },
+                  {
+                    "id": "toc-reduction-decidable",
+                    "tag": "Reductions",
+                    "term": "Decidability",
+                    "note": "If A ≤ B and B is decidable, A is decidable. Neither rule works in the other direction."
+                  },
+                  {
+                    "id": "toc-reduction-re-rule",
+                    "tag": "Reductions",
+                    "term": "RE Rules",
+                    "note": "If A ≤ B and B is RE, A is RE; if A is not RE, B is not RE."
+                  },
+                  {
+                    "id": "toc-reduction-np",
+                    "tag": "Reductions",
+                    "term": "NP-Complete",
+                    "note": "A problem in NP to which every NP problem reduces in polynomial time; SAT was the first (Cook). 3-SAT, clique, vertex cover and Hamiltonian cycle are NP-complete."
+                  },
+                  {
+                    "id": "toc-reduction-p-np",
+                    "tag": "Reductions",
+                    "term": "P and NP",
+                    "note": "P ⊆ NP; whether they are equal is open. If any NP-complete problem is in P, then P = NP."
+                  }
+                ]
               },
               {
                 "id": "toc-countable",
                 "tag": "Cardinality",
                 "term": "Countable & Uncountable",
-                "note": "The set of all TMs is countable but the set of all languages is not, so some languages are not RE. Finite strings over an alphabet are countable; infinite sequences are not."
+                "note": "The set of all TMs is countable but the set of all languages is not, so some languages are not RE. Finite strings over an alphabet are countable; infinite sequences are not.",
+                "q": "Which sets are countable, and why are some languages not RE?",
+                "a": [
+                  {
+                    "id": "toc-countable-def",
+                    "tag": "Countable & Uncountable",
+                    "term": "Countable",
+                    "note": "A set is countable if it can be listed as a sequence (a one-to-one map into the naturals)."
+                  },
+                  {
+                    "id": "toc-countable-strings",
+                    "tag": "Countable & Uncountable",
+                    "term": "Strings & TMs",
+                    "note": "Σ* is countable, and so is the set of all TMs, since each has a finite description."
+                  },
+                  {
+                    "id": "toc-countable-languages",
+                    "tag": "Countable & Uncountable",
+                    "term": "Languages",
+                    "note": "The set of all languages over Σ (the power set of Σ*) is uncountable, by diagonalisation."
+                  },
+                  {
+                    "id": "toc-countable-consequence",
+                    "tag": "Countable & Uncountable",
+                    "term": "Consequence",
+                    "note": "There are more languages than TMs, so some languages are not even RE."
+                  },
+                  {
+                    "id": "toc-countable-examples",
+                    "tag": "Countable & Uncountable",
+                    "term": "Examples",
+                    "note": "Integers and rationals are countable; reals and infinite binary sequences are not. Countable unions of countable sets are countable."
+                  }
+                ]
               }
             ]
           },
@@ -6533,13 +7700,91 @@ window.SUBJECT = {
             "id": "toc-closure",
             "tag": "Core 04",
             "term": "Closure Properties",
-            "note": "Regular: closed under union, intersection, complement, concatenation, star, reversal and homomorphism. CFL: not under intersection or complement. DCFL: under complement. Recursive: under complement. RE: not under complement."
+            "note": "Regular: closed under union, intersection, complement, concatenation, star, reversal and homomorphism. CFL: not under intersection or complement. DCFL: under complement. Recursive: under complement. RE: not under complement.",
+            "q": "Under which operations is each language class closed?",
+            "a": [
+              {
+                "id": "toc-closure-regular",
+                "tag": "Closure Properties",
+                "term": "Regular",
+                "note": "Closed under union, intersection, complement, difference, concatenation, star, reversal, homomorphism, inverse homomorphism and quotient."
+              },
+              {
+                "id": "toc-closure-cfl",
+                "tag": "Closure Properties",
+                "term": "CFL",
+                "note": "Closed under union, concatenation, star, reversal, homomorphism and inverse homomorphism; not under intersection or complement."
+              },
+              {
+                "id": "toc-closure-dcfl",
+                "tag": "Closure Properties",
+                "term": "DCFL",
+                "note": "Closed under complement and inverse homomorphism; not under union, intersection, concatenation, star or reversal."
+              },
+              {
+                "id": "toc-closure-csl",
+                "tag": "Closure Properties",
+                "term": "CSL",
+                "note": "Closed under union, intersection, complement, concatenation and star, but not under unrestricted homomorphism."
+              },
+              {
+                "id": "toc-closure-recursive",
+                "tag": "Closure Properties",
+                "term": "Recursive",
+                "note": "Closed under union, intersection, complement, concatenation, star and reversal; not under homomorphism."
+              },
+              {
+                "id": "toc-closure-re",
+                "tag": "Closure Properties",
+                "term": "RE",
+                "note": "Closed under union, intersection, concatenation, star and homomorphism; not under complement."
+              },
+              {
+                "id": "toc-closure-with-regular",
+                "tag": "Closure Properties",
+                "term": "With Regular",
+                "note": "Every class from CFL upward stays closed under intersection with a regular language."
+              }
+            ]
           },
           {
             "id": "toc-classify",
             "tag": "Core 05",
             "term": "Identify the Language Class",
-            "note": "Place a language in the smallest class that accepts it: regular (finite memory), DCFL or CFL (one stack), context-sensitive, recursive or RE."
+            "note": "Place a language in the smallest class that accepts it: regular (finite memory), DCFL or CFL (one stack), context-sensitive, recursive or RE.",
+            "q": "How do you place a language in the smallest class that accepts it?",
+            "a": [
+              {
+                "id": "toc-classify-regular-test",
+                "tag": "Identify the Language Class",
+                "term": "Finite Memory?",
+                "note": "If a fixed amount of memory suffices (counts mod k, bounded counts, fixed patterns), the language is regular."
+              },
+              {
+                "id": "toc-classify-cfl-test",
+                "tag": "Identify the Language Class",
+                "term": "One Stack?",
+                "note": "If one stack can do the matching (nested or one-pair counts), it is context-free; deterministic if the choices need no guessing."
+              },
+              {
+                "id": "toc-classify-csl-test",
+                "tag": "Identify the Language Class",
+                "term": "Linear Tape?",
+                "note": "Three equal counts (a^n b^n c^n), ww and a^(n²) are context-sensitive but not context-free."
+              },
+              {
+                "id": "toc-classify-re-test",
+                "tag": "Identify the Language Class",
+                "term": "Halting?",
+                "note": "Languages defined by TM behaviour (halting, emptiness) are RE or not RE, and usually not recursive."
+              },
+              {
+                "id": "toc-classify-pitfalls",
+                "tag": "Identify the Language Class",
+                "term": "Pitfalls",
+                "note": "A subset of a regular language need not be regular; a union of infinitely many regular languages need not be regular."
+              }
+            ]
           }
         ]
       },
@@ -6561,19 +7806,142 @@ window.SUBJECT = {
                 "id": "cd-phases",
                 "tag": "Pipeline",
                 "term": "Compiler Phases",
-                "note": "Lexical analysis, parsing, semantic analysis, intermediate code, optimisation and code generation, sharing a symbol table. Each phase catches its own kind of error."
+                "note": "Lexical analysis, parsing, semantic analysis, intermediate code, optimisation and code generation, sharing a symbol table. Each phase catches its own kind of error.",
+                "q": "What does each phase of a compiler do?",
+                "a": [
+                  {
+                    "id": "cd-phases-lexical",
+                    "tag": "Compiler Phases",
+                    "term": "Lexical",
+                    "note": "Groups characters into tokens and enters identifiers in the symbol table."
+                  },
+                  {
+                    "id": "cd-phases-syntax",
+                    "tag": "Compiler Phases",
+                    "term": "Syntax",
+                    "note": "Builds a parse tree from the tokens according to the grammar."
+                  },
+                  {
+                    "id": "cd-phases-semantic",
+                    "tag": "Compiler Phases",
+                    "term": "Semantic",
+                    "note": "Checks meaning: types, declarations before use, argument counts; annotates the tree."
+                  },
+                  {
+                    "id": "cd-phases-ir",
+                    "tag": "Compiler Phases",
+                    "term": "Intermediate Code",
+                    "note": "Translates the tree into a machine-independent form such as three-address code."
+                  },
+                  {
+                    "id": "cd-phases-optimise",
+                    "tag": "Compiler Phases",
+                    "term": "Optimisation",
+                    "note": "Improves the intermediate code without changing its meaning."
+                  },
+                  {
+                    "id": "cd-phases-codegen",
+                    "tag": "Compiler Phases",
+                    "term": "Code Generation",
+                    "note": "Chooses instructions, allocates registers and produces target code."
+                  },
+                  {
+                    "id": "cd-phases-symtab",
+                    "tag": "Compiler Phases",
+                    "term": "Symbol Table",
+                    "note": "Shared by all phases: stores each name's type, scope and location, usually as a hash table."
+                  },
+                  {
+                    "id": "cd-phases-errors",
+                    "tag": "Compiler Phases",
+                    "term": "Error Kinds",
+                    "note": "Lexical (illegal character), syntax (missing semicolon), semantic (type mismatch) and logical errors."
+                  }
+                ]
               },
               {
                 "id": "cd-lexical",
                 "tag": "Tokens",
                 "term": "Lexical Analysis",
-                "note": "The lexer groups characters into tokens using regular expressions and the longest-match rule. Count tokens by splitting identifiers, keywords, operators, constants and punctuation."
+                "note": "The lexer groups characters into tokens using regular expressions and the longest-match rule. Count tokens by splitting identifiers, keywords, operators, constants and punctuation.",
+                "q": "How does a lexer turn characters into tokens?",
+                "a": [
+                  {
+                    "id": "cd-lexical-tokens",
+                    "tag": "Lexical Analysis",
+                    "term": "Tokens",
+                    "note": "Categories such as keywords, identifiers, constants, operators and punctuation; a lexeme is the actual text of one."
+                  },
+                  {
+                    "id": "cd-lexical-count",
+                    "tag": "Lexical Analysis",
+                    "term": "Counting Tokens",
+                    "note": "Count each keyword, identifier, operator, constant, string literal and punctuation mark; comments and whitespace produce no tokens."
+                  },
+                  {
+                    "id": "cd-lexical-longest",
+                    "tag": "Lexical Analysis",
+                    "term": "Longest Match",
+                    "note": "The lexer takes the longest prefix that forms a token (so ++ is one token); ties go to the rule listed first (keywords before identifiers)."
+                  },
+                  {
+                    "id": "cd-lexical-regex-fa",
+                    "tag": "Lexical Analysis",
+                    "term": "Regex to DFA",
+                    "note": "Token patterns are regular expressions compiled into one DFA that the lexer runs."
+                  },
+                  {
+                    "id": "cd-lexical-buffering",
+                    "tag": "Lexical Analysis",
+                    "term": "Buffering",
+                    "note": "Two buffer halves with sentinels let the lexer look ahead without checking bounds on each character."
+                  }
+                ]
               },
               {
                 "id": "cd-toolchain",
                 "tag": "Tools",
                 "term": "Assemblers, Linkers & Macros",
-                "note": "A two-pass assembler builds the symbol table first. The linker resolves external symbols and relocates code; the loader places it in memory. Macros expand textually before compilation."
+                "note": "A two-pass assembler builds the symbol table first. The linker resolves external symbols and relocates code; the loader places it in memory. Macros expand textually before compilation.",
+                "q": "What do assemblers, linkers, loaders and macro processors do?",
+                "a": [
+                  {
+                    "id": "cd-toolchain-two-pass",
+                    "tag": "Assemblers, Linkers & Macros",
+                    "term": "Two-Pass Assembler",
+                    "note": "Pass 1 assigns addresses and builds the symbol table; pass 2 generates code using it."
+                  },
+                  {
+                    "id": "cd-toolchain-one-pass",
+                    "tag": "Assemblers, Linkers & Macros",
+                    "term": "One-Pass Assembler",
+                    "note": "Generates code in one pass and back-patches forward references when they become known."
+                  },
+                  {
+                    "id": "cd-toolchain-linker",
+                    "tag": "Assemblers, Linkers & Macros",
+                    "term": "Linker",
+                    "note": "Combines object files, resolves external symbols and relocates addresses."
+                  },
+                  {
+                    "id": "cd-toolchain-loader",
+                    "tag": "Assemblers, Linkers & Macros",
+                    "term": "Loader",
+                    "note": "Places the program in memory and adjusts addresses for where it is loaded."
+                  },
+                  {
+                    "id": "cd-toolchain-static-dynamic",
+                    "tag": "Assemblers, Linkers & Macros",
+                    "term": "Static & Dynamic",
+                    "note": "Static linking copies library code into the executable; dynamic linking resolves it at load or run time from shared libraries."
+                  },
+                  {
+                    "id": "cd-toolchain-macro",
+                    "tag": "Assemblers, Linkers & Macros",
+                    "term": "Macros",
+                    "note": "A macro processor expands macro calls by text substitution before assembly or compilation; unlike a function, there is no call at run time."
+                  }
+                ]
               }
             ]
           },
@@ -6588,31 +7956,208 @@ window.SUBJECT = {
                 "id": "cd-grammar",
                 "tag": "Grammars",
                 "term": "Grammars & Ambiguity",
-                "note": "Remove left recursion (A → Aα | β becomes A → βA', A' → αA' | ε) and left-factor common prefixes for top-down parsing. An ambiguous grammar is not LL(1) or LR(k)."
+                "note": "Remove left recursion (A → Aα | β becomes A → βA', A' → αA' | ε) and left-factor common prefixes for top-down parsing. An ambiguous grammar is not LL(1) or LR(k).",
+                "q": "How do you prepare a grammar for parsing?",
+                "a": [
+                  {
+                    "id": "cd-grammar-left-rec",
+                    "tag": "Grammars & Ambiguity",
+                    "term": "Left Recursion",
+                    "note": "A → Aα | β becomes A → βA', A' → αA' | ε. Top-down parsers loop forever on left recursion."
+                  },
+                  {
+                    "id": "cd-grammar-indirect",
+                    "tag": "Grammars & Ambiguity",
+                    "term": "Indirect Recursion",
+                    "note": "A → Bα, B → Aβ is also left-recursive; order the variables and substitute before removing it."
+                  },
+                  {
+                    "id": "cd-grammar-left-factor",
+                    "tag": "Grammars & Ambiguity",
+                    "term": "Left Factoring",
+                    "note": "A → αβ1 | αβ2 becomes A → αA', A' → β1 | β2, so one lookahead symbol can choose."
+                  },
+                  {
+                    "id": "cd-grammar-ambiguity",
+                    "tag": "Grammars & Ambiguity",
+                    "term": "Ambiguity",
+                    "note": "Remove ambiguity with precedence levels (E → E + T, T → T * F) and associativity (left recursion for left-associative operators)."
+                  },
+                  {
+                    "id": "cd-grammar-dangling-else",
+                    "tag": "Grammars & Ambiguity",
+                    "term": "Dangling Else",
+                    "note": "if a then if b then s else t: the else binds to the nearest if, enforced by grammar rules or parser preference."
+                  }
+                ]
               },
               {
                 "id": "cd-first-follow",
                 "tag": "Sets",
                 "term": "FIRST & FOLLOW",
-                "note": "FIRST(α) is the set of terminals that can begin α (with ε if α ⇒ ε). FOLLOW(A) is the set that can come right after A; $ follows the start symbol."
+                "note": "FIRST(α) is the set of terminals that can begin α (with ε if α ⇒ ε). FOLLOW(A) is the set that can come right after A; $ follows the start symbol.",
+                "q": "How do you compute FIRST and FOLLOW sets?",
+                "a": [
+                  {
+                    "id": "cd-first-follow-first",
+                    "tag": "FIRST & FOLLOW",
+                    "term": "FIRST",
+                    "note": "FIRST(X) for a terminal is {X}. For A → Y1Y2…, add FIRST(Y1) minus ε, then FIRST(Y2) if Y1 ⇒ ε, and so on; add ε if all can vanish."
+                  },
+                  {
+                    "id": "cd-first-follow-follow",
+                    "tag": "FIRST & FOLLOW",
+                    "term": "FOLLOW",
+                    "note": "Put $ in FOLLOW(start). For A → αBβ, add FIRST(β) minus ε to FOLLOW(B); if β ⇒ ε, add FOLLOW(A) too."
+                  },
+                  {
+                    "id": "cd-first-follow-nullable",
+                    "tag": "FIRST & FOLLOW",
+                    "term": "Nullable",
+                    "note": "A variable is nullable if it derives ε; compute this first, since FIRST and FOLLOW depend on it."
+                  },
+                  {
+                    "id": "cd-first-follow-no-eps-follow",
+                    "tag": "FIRST & FOLLOW",
+                    "term": "No ε in FOLLOW",
+                    "note": "FOLLOW sets never contain ε; they may contain $."
+                  }
+                ]
               },
               {
                 "id": "cd-ll",
                 "tag": "Top-down",
                 "term": "LL(1) Parsing",
-                "note": "Put A → α in table cell [A, a] for a in FIRST(α), and for FOLLOW(A) if α ⇒ ε. The grammar is LL(1) when no cell holds two rules."
+                "note": "Put A → α in table cell [A, a] for a in FIRST(α), and for FOLLOW(A) if α ⇒ ε. The grammar is LL(1) when no cell holds two rules.",
+                "q": "How is an LL(1) parsing table built, and when is a grammar LL(1)?",
+                "a": [
+                  {
+                    "id": "cd-ll-table",
+                    "tag": "LL(1) Parsing",
+                    "term": "Table Entries",
+                    "note": "For A → α, put it in [A, a] for every a in FIRST(α); if α ⇒ ε, also for every a in FOLLOW(A)."
+                  },
+                  {
+                    "id": "cd-ll-condition",
+                    "tag": "LL(1) Parsing",
+                    "term": "LL(1) Condition",
+                    "note": "For A → α | β: FIRST(α) and FIRST(β) are disjoint, and if β ⇒ ε then FIRST(α) and FOLLOW(A) are disjoint."
+                  },
+                  {
+                    "id": "cd-ll-not-ll1",
+                    "tag": "LL(1) Parsing",
+                    "term": "Not LL(1)",
+                    "note": "Left-recursive or ambiguous grammars, and grammars needing more lookahead, are never LL(1)."
+                  },
+                  {
+                    "id": "cd-ll-predictive",
+                    "tag": "LL(1) Parsing",
+                    "term": "Predictive Parsing",
+                    "note": "Uses a stack and the table: match terminals, expand variables by the table entry, error on a blank cell."
+                  },
+                  {
+                    "id": "cd-ll-recursive-descent",
+                    "tag": "LL(1) Parsing",
+                    "term": "Recursive Descent",
+                    "note": "One procedure per variable; backtracking versions try alternatives, predictive ones choose by lookahead."
+                  }
+                ]
               },
               {
                 "id": "cd-lr",
                 "tag": "Bottom-up",
                 "term": "LR Parsing",
-                "note": "Shift-reduce parsers use item sets. Power: LR(0) < SLR(1) < LALR(1) < LR(1). Conflicts are shift-reduce or reduce-reduce; merging LR(1) states into LALR can only add reduce-reduce ones."
+                "note": "Shift-reduce parsers use item sets. Power: LR(0) < SLR(1) < LALR(1) < LR(1). Conflicts are shift-reduce or reduce-reduce; merging LR(1) states into LALR can only add reduce-reduce ones.",
+                "q": "How do LR parsers build item sets, and how do LR(0), SLR, LALR and CLR differ?",
+                "a": [
+                  {
+                    "id": "cd-lr-items",
+                    "tag": "LR Parsing",
+                    "term": "LR(0) Items",
+                    "note": "A rule with a dot marking how much has been seen, e.g. A → a·B. Closure adds B → ·γ for every rule of B after a dot."
+                  },
+                  {
+                    "id": "cd-lr-lr0",
+                    "tag": "LR Parsing",
+                    "term": "LR(0)",
+                    "note": "Reduce in any state with a complete item, whatever the lookahead. Conflicts if a state has a complete item and another item."
+                  },
+                  {
+                    "id": "cd-lr-slr",
+                    "tag": "LR Parsing",
+                    "term": "SLR(1)",
+                    "note": "Reduce by A → α only on lookaheads in FOLLOW(A). Same states as LR(0)."
+                  },
+                  {
+                    "id": "cd-lr-clr",
+                    "tag": "LR Parsing",
+                    "term": "CLR(1)",
+                    "note": "Items carry their own lookahead: [A → α·, a]. Most powerful, but many more states."
+                  },
+                  {
+                    "id": "cd-lr-lalr",
+                    "tag": "LR Parsing",
+                    "term": "LALR(1)",
+                    "note": "Merges CLR states with the same core; as many states as SLR. May create reduce-reduce (never shift-reduce) conflicts that CLR lacked."
+                  },
+                  {
+                    "id": "cd-lr-conflicts",
+                    "tag": "LR Parsing",
+                    "term": "Conflicts",
+                    "note": "Shift-reduce: a state can shift and reduce on the same symbol. Reduce-reduce: two reductions on the same symbol."
+                  },
+                  {
+                    "id": "cd-lr-power",
+                    "tag": "LR Parsing",
+                    "term": "Power Order",
+                    "note": "LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1); every LL(1) grammar is LR(1). Ambiguous grammars are not LR(k) for any k."
+                  },
+                  {
+                    "id": "cd-lr-handle",
+                    "tag": "LR Parsing",
+                    "term": "Handles",
+                    "note": "The substring that matches a rule's right side and whose reduction is a step of the rightmost derivation in reverse."
+                  }
+                ]
               },
               {
                 "id": "cd-op-prec",
                 "tag": "Operators",
                 "term": "Operator Precedence",
-                "note": "Precedence and associativity decide how an expression groups. An operator grammar has no ε-rules and no two adjacent variables."
+                "note": "Precedence and associativity decide how an expression groups. An operator grammar has no ε-rules and no two adjacent variables.",
+                "q": "How does operator precedence parsing decide groupings?",
+                "a": [
+                  {
+                    "id": "cd-op-prec-op-grammar",
+                    "tag": "Operator Precedence",
+                    "term": "Operator Grammar",
+                    "note": "No ε-rules and no two adjacent variables on any right side."
+                  },
+                  {
+                    "id": "cd-op-prec-relations",
+                    "tag": "Operator Precedence",
+                    "term": "Relations",
+                    "note": "⋖, ≐ and ⋗ between terminals decide when to shift and when to reduce."
+                  },
+                  {
+                    "id": "cd-op-prec-assoc",
+                    "tag": "Operator Precedence",
+                    "term": "Associative",
+                    "note": "Left-associative operators reduce first on equal precedence (a − b − c = (a − b) − c); right-associative (^ and =) shift."
+                  },
+                  {
+                    "id": "cd-op-prec-eval",
+                    "tag": "Operator Precedence",
+                    "term": "Evaluating",
+                    "note": "To evaluate an expression with unusual precedences, parenthesise by the given rules first, then compute."
+                  },
+                  {
+                    "id": "cd-op-prec-functions",
+                    "tag": "Operator Precedence",
+                    "term": "Precedence Functions",
+                    "note": "f and g map terminals to integers so that the relations become integer comparisons, saving table space."
+                  }
+                ]
               }
             ]
           },
@@ -6620,7 +8165,46 @@ window.SUBJECT = {
             "id": "cd-sdt",
             "tag": "Core 03",
             "term": "Syntax-Directed Translation",
-            "note": "Attach attributes and actions to grammar rules. Synthesized attributes flow up from children; inherited ones come from the parent or left siblings. S-attributed definitions suit bottom-up parsing; L-attributed ones can be evaluated left to right."
+            "note": "Attach attributes and actions to grammar rules. Synthesized attributes flow up from children; inherited ones come from the parent or left siblings. S-attributed definitions suit bottom-up parsing; L-attributed ones can be evaluated left to right.",
+            "q": "How do attributes and semantic actions compute values during parsing?",
+            "a": [
+              {
+                "id": "cd-sdt-synthesised",
+                "tag": "Syntax-Directed Translation",
+                "term": "Synthesised",
+                "note": "Computed from the children's attributes, flowing up the tree, e.g. E.val = E1.val + T.val."
+              },
+              {
+                "id": "cd-sdt-inherited",
+                "tag": "Syntax-Directed Translation",
+                "term": "Inherited",
+                "note": "Computed from the parent's or siblings' attributes, flowing down or across, e.g. passing a declared type to identifiers."
+              },
+              {
+                "id": "cd-sdt-s-attr",
+                "tag": "Syntax-Directed Translation",
+                "term": "S-Attributed",
+                "note": "Uses only synthesised attributes; evaluated bottom-up, ideal for LR parsers."
+              },
+              {
+                "id": "cd-sdt-l-attr",
+                "tag": "Syntax-Directed Translation",
+                "term": "L-Attributed",
+                "note": "Inherited attributes depend only on the parent and siblings to the left; evaluated in one left-to-right depth-first pass. Every S-attributed definition is L-attributed."
+              },
+              {
+                "id": "cd-sdt-actions",
+                "tag": "Syntax-Directed Translation",
+                "term": "Embedded Actions",
+                "note": "Actions placed inside a rule run when the parser reaches that point; trace the parse to find the output order."
+              },
+              {
+                "id": "cd-sdt-dep-graph",
+                "tag": "Syntax-Directed Translation",
+                "term": "Dependency Graph",
+                "note": "Edges show which attributes need which; any topological order is a valid evaluation order. A cycle means no order exists."
+              }
+            ]
           },
           {
             "id": "cd-ir",
@@ -6633,25 +8217,157 @@ window.SUBJECT = {
                 "id": "cd-tac",
                 "tag": "Three-address",
                 "term": "Three-Address Code",
-                "note": "Each instruction has at most one operator, as in t1 = a + b, stored as quadruples or triples. Backpatching fills in jump targets once they are known."
+                "note": "Each instruction has at most one operator, as in t1 = a + b, stored as quadruples or triples. Backpatching fills in jump targets once they are known.",
+                "q": "How is three-address code written and stored?",
+                "a": [
+                  {
+                    "id": "cd-tac-form",
+                    "tag": "Three-Address Code",
+                    "term": "Instructions",
+                    "note": "At most one operator on the right: x = y op z, x = op y, x = y, goto L, if x relop y goto L, param, call, return, x = a[i]."
+                  },
+                  {
+                    "id": "cd-tac-quadruples",
+                    "tag": "Three-Address Code",
+                    "term": "Quadruples",
+                    "note": "Four fields (op, arg1, arg2, result) with explicit temporaries; easy to reorder."
+                  },
+                  {
+                    "id": "cd-tac-triples",
+                    "tag": "Three-Address Code",
+                    "term": "Triples",
+                    "note": "Three fields (op, arg1, arg2); results are referred to by instruction number, so moving instructions is hard."
+                  },
+                  {
+                    "id": "cd-tac-indirect",
+                    "tag": "Three-Address Code",
+                    "term": "Indirect Triples",
+                    "note": "A list of pointers to triples; reordering moves pointers only."
+                  },
+                  {
+                    "id": "cd-tac-backpatch",
+                    "tag": "Three-Address Code",
+                    "term": "Backpatching",
+                    "note": "Jumps to unknown targets are left blank in lists and filled in once the target is known, allowing one-pass code for booleans and control flow."
+                  },
+                  {
+                    "id": "cd-tac-temporaries",
+                    "tag": "Three-Address Code",
+                    "term": "Temporaries",
+                    "note": "Minimum temporaries for an expression come from evaluating the subtree that needs more first (the Sethi-Ullman idea)."
+                  }
+                ]
               },
               {
                 "id": "cd-dag",
                 "tag": "Sharing",
                 "term": "DAGs for Expressions",
-                "note": "A DAG shares repeated subexpressions: each distinct operation on the same operands becomes one node. Count nodes and edges after merging."
+                "note": "A DAG shares repeated subexpressions: each distinct operation on the same operands becomes one node. Count nodes and edges after merging.",
+                "q": "How does a DAG represent a basic block's expressions?",
+                "a": [
+                  {
+                    "id": "cd-dag-sharing",
+                    "tag": "DAGs for Expressions",
+                    "term": "Shared Nodes",
+                    "note": "Each distinct operation on the same operands is one node, so common subexpressions appear once."
+                  },
+                  {
+                    "id": "cd-dag-build",
+                    "tag": "DAGs for Expressions",
+                    "term": "Construction",
+                    "note": "For x = y op z, look for an existing node op(y, z); create it if absent and attach the label x, removing x from older nodes."
+                  },
+                  {
+                    "id": "cd-dag-count",
+                    "tag": "DAGs for Expressions",
+                    "term": "Counting Nodes",
+                    "note": "Nodes = distinct leaves (initial values) + distinct operation nodes. Labels do not add nodes."
+                  },
+                  {
+                    "id": "cd-dag-uses",
+                    "tag": "DAGs for Expressions",
+                    "term": "Uses",
+                    "note": "Finds common subexpressions, dead assignments (unused labels) and the order to regenerate code."
+                  }
+                ]
               },
               {
                 "id": "cd-ssa",
                 "tag": "SSA",
                 "term": "Static Single Assignment",
-                "note": "In SSA every variable is assigned exactly once; renaming gives each assignment a new version, and φ-functions merge versions at join points."
+                "note": "In SSA every variable is assigned exactly once; renaming gives each assignment a new version, and φ-functions merge versions at join points.",
+                "q": "What is static single assignment form?",
+                "a": [
+                  {
+                    "id": "cd-ssa-rule",
+                    "tag": "Static Single Assignment",
+                    "term": "One Assignment",
+                    "note": "Every variable is assigned exactly once in the text; each assignment creates a new version (x1, x2, …)."
+                  },
+                  {
+                    "id": "cd-ssa-phi",
+                    "tag": "Static Single Assignment",
+                    "term": "φ-Functions",
+                    "note": "Where control paths join, x3 = φ(x1, x2) picks the version from the path taken."
+                  },
+                  {
+                    "id": "cd-ssa-count",
+                    "tag": "Static Single Assignment",
+                    "term": "Counting",
+                    "note": "Variables in SSA = number of assignments in the original code (plus any φ results)."
+                  },
+                  {
+                    "id": "cd-ssa-benefit",
+                    "tag": "Static Single Assignment",
+                    "term": "Benefits",
+                    "note": "Each use has one reaching definition, which simplifies constant propagation and dead-code elimination."
+                  }
+                ]
               },
               {
                 "id": "cd-basic-blocks",
                 "tag": "Flow graphs",
                 "term": "Basic Blocks & Flow Graphs",
-                "note": "Leaders are the first instruction, every jump target and every instruction after a jump. A basic block runs from one leader to the next; its edges form the control flow graph."
+                "note": "Leaders are the first instruction, every jump target and every instruction after a jump. A basic block runs from one leader to the next; its edges form the control flow graph.",
+                "q": "How are basic blocks found and joined into a flow graph?",
+                "a": [
+                  {
+                    "id": "cd-basic-blocks-leaders",
+                    "tag": "Basic Blocks & Flow Graphs",
+                    "term": "Leaders",
+                    "note": "The first instruction, every jump target, and every instruction right after a jump are leaders."
+                  },
+                  {
+                    "id": "cd-basic-blocks-blocks",
+                    "tag": "Basic Blocks & Flow Graphs",
+                    "term": "Basic Blocks",
+                    "note": "A block runs from a leader up to the next leader; control enters only at the top and leaves only at the bottom."
+                  },
+                  {
+                    "id": "cd-basic-blocks-cfg",
+                    "tag": "Basic Blocks & Flow Graphs",
+                    "term": "Flow Graph",
+                    "note": "Edges join a block to every block that can follow it: its jump targets and, for a conditional or no jump, the next block."
+                  },
+                  {
+                    "id": "cd-basic-blocks-loops",
+                    "tag": "Basic Blocks & Flow Graphs",
+                    "term": "Natural Loops",
+                    "note": "A back edge t → h where h dominates t defines a loop: h plus every block that reaches t without passing through h."
+                  },
+                  {
+                    "id": "cd-basic-blocks-dominators",
+                    "tag": "Basic Blocks & Flow Graphs",
+                    "term": "Dominators",
+                    "note": "d dominates n if every path from the entry to n passes through d."
+                  },
+                  {
+                    "id": "cd-basic-blocks-cyclomatic",
+                    "tag": "Basic Blocks & Flow Graphs",
+                    "term": "Cyclomatic",
+                    "note": "Cyclomatic complexity = E − N + 2 for a connected flow graph: the number of independent paths."
+                  }
+                ]
               }
             ]
           },
@@ -6666,19 +8382,136 @@ window.SUBJECT = {
                 "id": "cd-optimisation",
                 "tag": "Transforms",
                 "term": "Code Optimisation",
-                "note": "Constant folding and propagation, common subexpression elimination, dead code elimination, code motion and strength reduction. Each must keep the program's meaning."
+                "note": "Constant folding and propagation, common subexpression elimination, dead code elimination, code motion and strength reduction. Each must keep the program's meaning.",
+                "q": "Which code optimisations improve a program without changing its meaning?",
+                "a": [
+                  {
+                    "id": "cd-optimisation-fold",
+                    "tag": "Code Optimisation",
+                    "term": "Constant Folding",
+                    "note": "Evaluate constant expressions at compile time: 2 * 3 becomes 6."
+                  },
+                  {
+                    "id": "cd-optimisation-propagate",
+                    "tag": "Code Optimisation",
+                    "term": "Propagation",
+                    "note": "Replace a variable known to hold a constant or a copy with that value: after x = 5, y = x + 1 becomes y = 6."
+                  },
+                  {
+                    "id": "cd-optimisation-cse",
+                    "tag": "Code Optimisation",
+                    "term": "Common Subexpr",
+                    "note": "Compute a repeated expression once and reuse the result while its operands are unchanged."
+                  },
+                  {
+                    "id": "cd-optimisation-dead",
+                    "tag": "Code Optimisation",
+                    "term": "Dead Code",
+                    "note": "Remove code whose results are never used or that can never run."
+                  },
+                  {
+                    "id": "cd-optimisation-code-motion",
+                    "tag": "Code Optimisation",
+                    "term": "Code Motion",
+                    "note": "Move loop-invariant computations out of the loop."
+                  },
+                  {
+                    "id": "cd-optimisation-strength",
+                    "tag": "Code Optimisation",
+                    "term": "Strength Reduction",
+                    "note": "Replace costly operations with cheaper ones: x * 2 becomes x + x or a shift; i * 4 in a loop becomes a running sum."
+                  },
+                  {
+                    "id": "cd-optimisation-peephole",
+                    "tag": "Code Optimisation",
+                    "term": "Peephole",
+                    "note": "Look at short instruction windows to remove redundant loads and stores, jumps to jumps, and unreachable code."
+                  },
+                  {
+                    "id": "cd-optimisation-unroll",
+                    "tag": "Code Optimisation",
+                    "term": "Loop Unrolling",
+                    "note": "Repeat the loop body several times per iteration to cut loop overhead; jamming merges adjacent loops."
+                  }
+                ]
               },
               {
                 "id": "cd-liveness",
                 "tag": "Dataflow",
                 "term": "Live Variable Analysis",
-                "note": "A variable is live at a point if a later use can read its current value. Work backward: in = use ∪ (out - def), and out is the union of successors' in."
+                "note": "A variable is live at a point if a later use can read its current value. Work backward: in = use ∪ (out - def), and out is the union of successors' in.",
+                "q": "How do you compute which variables are live at each point?",
+                "a": [
+                  {
+                    "id": "cd-liveness-def",
+                    "tag": "Live Variable Analysis",
+                    "term": "Liveness",
+                    "note": "A variable is live at a point if its current value may be read later before being overwritten."
+                  },
+                  {
+                    "id": "cd-liveness-equations",
+                    "tag": "Live Variable Analysis",
+                    "term": "Equations",
+                    "note": "in[B] = use[B] ∪ (out[B] − def[B]); out[B] = union of in[S] over successors S. Solve backward until nothing changes."
+                  },
+                  {
+                    "id": "cd-liveness-use-def",
+                    "tag": "Live Variable Analysis",
+                    "term": "use & def",
+                    "note": "use[B]: variables read before any write in B. def[B]: variables written in B before any read."
+                  },
+                  {
+                    "id": "cd-liveness-reaching",
+                    "tag": "Live Variable Analysis",
+                    "term": "Reaching Defs",
+                    "note": "A forward analysis: out[B] = gen[B] ∪ (in[B] − kill[B]); tells which assignments may reach a point."
+                  },
+                  {
+                    "id": "cd-liveness-available",
+                    "tag": "Live Variable Analysis",
+                    "term": "Available Exprs",
+                    "note": "A forward analysis with intersection at joins: an expression is available if computed on every path and not since changed."
+                  }
+                ]
               },
               {
                 "id": "cd-regalloc",
                 "tag": "Registers",
                 "term": "Register Allocation",
-                "note": "Variables live at the same time interfere and need different registers. The minimum number of registers is the chromatic number of the interference graph, often the maximum live at any point."
+                "note": "Variables live at the same time interfere and need different registers. The minimum number of registers is the chromatic number of the interference graph, often the maximum live at any point.",
+                "q": "How many registers does a piece of code need?",
+                "a": [
+                  {
+                    "id": "cd-regalloc-interference",
+                    "tag": "Register Allocation",
+                    "term": "Interference",
+                    "note": "Two variables interfere if both are live at the same point; they cannot share a register."
+                  },
+                  {
+                    "id": "cd-regalloc-coloring",
+                    "tag": "Register Allocation",
+                    "term": "Graph Colouring",
+                    "note": "Colour the interference graph so neighbours differ; the fewest colours is the minimum number of registers."
+                  },
+                  {
+                    "id": "cd-regalloc-max-live",
+                    "tag": "Register Allocation",
+                    "term": "Max Live",
+                    "note": "In straight-line code the minimum registers equals the most variables live at once."
+                  },
+                  {
+                    "id": "cd-regalloc-spill",
+                    "tag": "Register Allocation",
+                    "term": "Spilling",
+                    "note": "When colours run out, keep some variables in memory and load them around uses."
+                  },
+                  {
+                    "id": "cd-regalloc-sethi-ullman",
+                    "tag": "Register Allocation",
+                    "term": "Sethi-Ullman",
+                    "note": "For an expression tree: a leaf needs 1 (left) or 0 (right); a node needs max of its children if they differ, else one more."
+                  }
+                ]
               }
             ]
           },
@@ -6693,19 +8526,124 @@ window.SUBJECT = {
                 "id": "cd-activation",
                 "tag": "Stack",
                 "term": "Activation Records",
-                "note": "Each call pushes a record with parameters, return address, saved registers, locals and links. Recursion needs a stack; static allocation cannot support it."
+                "note": "Each call pushes a record with parameters, return address, saved registers, locals and links. Recursion needs a stack; static allocation cannot support it.",
+                "q": "What does an activation record hold, and how is storage organised at run time?",
+                "a": [
+                  {
+                    "id": "cd-activation-contents",
+                    "tag": "Activation Records",
+                    "term": "Record Fields",
+                    "note": "Parameters, return value, return address, control link (caller's record), access link (enclosing scope), saved registers, locals and temporaries."
+                  },
+                  {
+                    "id": "cd-activation-stack",
+                    "tag": "Activation Records",
+                    "term": "Stack Allocation",
+                    "note": "Records are pushed on call and popped on return, supporting recursion. Locals cannot outlive the call."
+                  },
+                  {
+                    "id": "cd-activation-static",
+                    "tag": "Activation Records",
+                    "term": "Static Allocation",
+                    "note": "Every name has a fixed address for the whole run (early Fortran): no recursion, no dynamic data."
+                  },
+                  {
+                    "id": "cd-activation-heap",
+                    "tag": "Activation Records",
+                    "term": "Heap Allocation",
+                    "note": "Data whose lifetime is not tied to calls lives in the heap, freed explicitly or by garbage collection."
+                  },
+                  {
+                    "id": "cd-activation-access-link",
+                    "tag": "Activation Records",
+                    "term": "Access Links",
+                    "note": "With nested procedures, access links (or a display) reach variables of enclosing scopes."
+                  },
+                  {
+                    "id": "cd-activation-calling",
+                    "tag": "Activation Records",
+                    "term": "Calling Sequence",
+                    "note": "The caller evaluates arguments and saves the return address; the callee saves registers and allocates locals; the return reverses both."
+                  }
+                ]
               },
               {
                 "id": "cd-params",
                 "tag": "Passing",
                 "term": "Parameter Passing",
-                "note": "Call by value copies, by reference passes an address, by value-result copies in and out, and by name re-evaluates the argument at each use. Trace each on the same program."
+                "note": "Call by value copies, by reference passes an address, by value-result copies in and out, and by name re-evaluates the argument at each use. Trace each on the same program.",
+                "q": "How do the parameter passing methods differ in effect?",
+                "a": [
+                  {
+                    "id": "cd-params-value",
+                    "tag": "Parameter Passing",
+                    "term": "By Value",
+                    "note": "The parameter is a copy; changes do not affect the caller."
+                  },
+                  {
+                    "id": "cd-params-reference",
+                    "tag": "Parameter Passing",
+                    "term": "By Reference",
+                    "note": "The parameter is an alias of the argument's location; changes affect the caller at once."
+                  },
+                  {
+                    "id": "cd-params-value-result",
+                    "tag": "Parameter Passing",
+                    "term": "Value-Result",
+                    "note": "Copies in at the call and back out at the return; differs from reference when aliasing occurs."
+                  },
+                  {
+                    "id": "cd-params-name",
+                    "tag": "Parameter Passing",
+                    "term": "By Name",
+                    "note": "The argument expression is re-evaluated at each use, like textual substitution with renaming (Jensen's device)."
+                  },
+                  {
+                    "id": "cd-params-need",
+                    "tag": "Parameter Passing",
+                    "term": "By Need",
+                    "note": "Like by name, but the argument is evaluated at most once and the result cached (lazy evaluation)."
+                  },
+                  {
+                    "id": "cd-params-tracing",
+                    "tag": "Parameter Passing",
+                    "term": "Tracing Outputs",
+                    "note": "Questions print values under each method: track the caller's variables and the parameter's binding step by step."
+                  }
+                ]
               },
               {
                 "id": "cd-scoping",
                 "tag": "Names",
                 "term": "Static & Dynamic Scoping",
-                "note": "Static scope resolves a name in the enclosing text; dynamic scope resolves it in the most recent active caller that declares it."
+                "note": "Static scope resolves a name in the enclosing text; dynamic scope resolves it in the most recent active caller that declares it.",
+                "q": "How do static and dynamic scoping resolve a name?",
+                "a": [
+                  {
+                    "id": "cd-scoping-static",
+                    "tag": "Static & Dynamic Scoping",
+                    "term": "Static Scope",
+                    "note": "A name refers to the declaration in the nearest enclosing block in the program text; fixed at compile time."
+                  },
+                  {
+                    "id": "cd-scoping-dynamic",
+                    "tag": "Static & Dynamic Scoping",
+                    "term": "Dynamic Scope",
+                    "note": "A name refers to the most recent active declaration in the call chain; depends on the run-time calling order."
+                  },
+                  {
+                    "id": "cd-scoping-tracing",
+                    "tag": "Static & Dynamic Scoping",
+                    "term": "Tracing",
+                    "note": "For dynamic scoping, follow the call stack back to the latest caller that declares the name."
+                  },
+                  {
+                    "id": "cd-scoping-lifetime",
+                    "tag": "Static & Dynamic Scoping",
+                    "term": "Lifetime",
+                    "note": "Scope is where a name is visible; lifetime is how long its storage exists. A static local has local scope but whole-run lifetime."
+                  }
+                ]
               }
             ]
           }
@@ -6729,19 +8667,154 @@ window.SUBJECT = {
                 "id": "db-er",
                 "tag": "ER model",
                 "term": "ER Diagrams",
-                "note": "Entities become tables. A 1:N relationship adds the 1-side key to the N side; an M:N relationship needs its own table. Weak entities take the owner's key into theirs."
+                "note": "Entities become tables. A 1:N relationship adds the 1-side key to the N side; an M:N relationship needs its own table. Weak entities take the owner's key into theirs.",
+                "q": "How does an ER diagram map to relational tables?",
+                "a": [
+                  {
+                    "id": "db-er-entity",
+                    "tag": "ER Diagrams",
+                    "term": "Strong Entity",
+                    "note": "Becomes a table with its attributes; its key becomes the primary key."
+                  },
+                  {
+                    "id": "db-er-weak",
+                    "tag": "ER Diagrams",
+                    "term": "Weak Entity",
+                    "note": "Has no key of its own; its table takes the owner's key plus its partial key (discriminator) as the primary key."
+                  },
+                  {
+                    "id": "db-er-one-many",
+                    "tag": "ER Diagrams",
+                    "term": "1:N",
+                    "note": "Add the 1-side's key as a foreign key on the N side; no separate table needed. Total tables for two entities: 2."
+                  },
+                  {
+                    "id": "db-er-many-many",
+                    "tag": "ER Diagrams",
+                    "term": "M:N",
+                    "note": "Needs its own table holding both keys (together the primary key) plus the relationship's attributes: 3 tables for two entities."
+                  },
+                  {
+                    "id": "db-er-one-one",
+                    "tag": "ER Diagrams",
+                    "term": "1:1",
+                    "note": "Put either side's key in the other; with total participation on one side, the two can merge into one table."
+                  },
+                  {
+                    "id": "db-er-attributes",
+                    "tag": "ER Diagrams",
+                    "term": "Attribute Kinds",
+                    "note": "Composite attributes split into columns; multivalued attributes need a separate table; derived attributes are not stored."
+                  },
+                  {
+                    "id": "db-er-participation",
+                    "tag": "ER Diagrams",
+                    "term": "Total vs Partial",
+                    "note": "Total participation (double line) means every entity takes part; it maps to a NOT NULL foreign key."
+                  },
+                  {
+                    "id": "db-er-isa",
+                    "tag": "ER Diagrams",
+                    "term": "Is-A Mapping",
+                    "note": "An is-a hierarchy maps to one table per subclass with the superclass key, one table for all, or tables for subclasses only."
+                  }
+                ]
               },
               {
                 "id": "db-keys",
                 "tag": "Keys",
                 "term": "Keys",
-                "note": "A super key determines every attribute; a candidate key is a minimal super key; the primary key is one chosen candidate. Count super keys by counting supersets of the candidate keys."
+                "note": "A super key determines every attribute; a candidate key is a minimal super key; the primary key is one chosen candidate. Count super keys by counting supersets of the candidate keys.",
+                "q": "How do super keys, candidate keys and primary keys relate?",
+                "a": [
+                  {
+                    "id": "db-keys-super",
+                    "tag": "Keys",
+                    "term": "Super Key",
+                    "note": "A set of attributes that determines every attribute (its closure is the whole relation)."
+                  },
+                  {
+                    "id": "db-keys-candidate",
+                    "tag": "Keys",
+                    "term": "Candidate Key",
+                    "note": "A minimal super key: removing any attribute makes it not a super key."
+                  },
+                  {
+                    "id": "db-keys-primary",
+                    "tag": "Keys",
+                    "term": "Primary Key",
+                    "note": "The candidate key chosen to identify rows; it cannot be null."
+                  },
+                  {
+                    "id": "db-keys-prime",
+                    "tag": "Keys",
+                    "term": "Prime Attribute",
+                    "note": "An attribute that belongs to some candidate key."
+                  },
+                  {
+                    "id": "db-keys-finding",
+                    "tag": "Keys",
+                    "term": "Finding Keys",
+                    "note": "Attributes on no right side must be in every key; start from them and add attributes until the closure is everything."
+                  },
+                  {
+                    "id": "db-keys-count-super",
+                    "tag": "Keys",
+                    "term": "Counting Super Keys",
+                    "note": "With n attributes and one candidate key of k attributes, there are 2^(n − k) super keys; with several keys use inclusion-exclusion."
+                  },
+                  {
+                    "id": "db-keys-foreign",
+                    "tag": "Keys",
+                    "term": "Foreign Key",
+                    "note": "Attributes referring to another table's primary key."
+                  }
+                ]
               },
               {
                 "id": "db-integrity",
                 "tag": "Constraints",
                 "term": "Referential Integrity",
-                "note": "A foreign key must match an existing primary key or be null. ON DELETE CASCADE removes referencing rows too, which can cascade through several tables."
+                "note": "A foreign key must match an existing primary key or be null. ON DELETE CASCADE removes referencing rows too, which can cascade through several tables.",
+                "q": "How do integrity constraints protect references between tables?",
+                "a": [
+                  {
+                    "id": "db-integrity-entity",
+                    "tag": "Referential Integrity",
+                    "term": "Entity Integrity",
+                    "note": "No part of a primary key may be null."
+                  },
+                  {
+                    "id": "db-integrity-referential",
+                    "tag": "Referential Integrity",
+                    "term": "Referential",
+                    "note": "A foreign key value must match an existing primary key or be null."
+                  },
+                  {
+                    "id": "db-integrity-cascade",
+                    "tag": "Referential Integrity",
+                    "term": "ON DELETE CASCADE",
+                    "note": "Deleting a referenced row deletes the rows referring to it, which may cascade further."
+                  },
+                  {
+                    "id": "db-integrity-set-null",
+                    "tag": "Referential Integrity",
+                    "term": "SET NULL",
+                    "note": "Deleting a referenced row sets referring foreign keys to null instead."
+                  },
+                  {
+                    "id": "db-integrity-restrict",
+                    "tag": "Referential Integrity",
+                    "term": "Restrict",
+                    "note": "A deletion or update that would leave dangling references is rejected."
+                  },
+                  {
+                    "id": "db-integrity-domain",
+                    "tag": "Referential Integrity",
+                    "term": "Domain & Check",
+                    "note": "Values must belong to the column's type and satisfy CHECK conditions; NOT NULL and UNIQUE are column constraints."
+                  }
+                ]
               }
             ]
           },
@@ -6756,31 +8829,244 @@ window.SUBJECT = {
                 "id": "db-ra",
                 "tag": "Algebra",
                 "term": "Relational Algebra",
-                "note": "Select σ filters rows, project π keeps columns and removes duplicates, and ×, ∪, -, ρ complete the basic set. Division finds values related to all values of another relation."
+                "note": "Select σ filters rows, project π keeps columns and removes duplicates, and ×, ∪, -, ρ complete the basic set. Division finds values related to all values of another relation.",
+                "q": "What do the relational algebra operators do?",
+                "a": [
+                  {
+                    "id": "db-ra-select",
+                    "tag": "Relational Algebra",
+                    "term": "Select σ",
+                    "note": "Keeps the rows that satisfy a condition; the result has at most as many rows."
+                  },
+                  {
+                    "id": "db-ra-project",
+                    "tag": "Relational Algebra",
+                    "term": "Project π",
+                    "note": "Keeps chosen columns and removes duplicate rows."
+                  },
+                  {
+                    "id": "db-ra-union-diff",
+                    "tag": "Relational Algebra",
+                    "term": "Union & Minus",
+                    "note": "R ∪ S and R − S need union-compatible schemas (same number and types of columns)."
+                  },
+                  {
+                    "id": "db-ra-product",
+                    "tag": "Relational Algebra",
+                    "term": "Product ×",
+                    "note": "Pairs every row of R with every row of S: |R| × |S| rows."
+                  },
+                  {
+                    "id": "db-ra-rename",
+                    "tag": "Relational Algebra",
+                    "term": "Rename ρ",
+                    "note": "Renames a relation or its attributes, needed for self-joins."
+                  },
+                  {
+                    "id": "db-ra-division",
+                    "tag": "Relational Algebra",
+                    "term": "Division ÷",
+                    "note": "R ÷ S gives the values in R associated with every tuple of S: 'for all' queries. R ÷ S = π(R) − π((π(R) × S) − R)."
+                  },
+                  {
+                    "id": "db-ra-intersect",
+                    "tag": "Relational Algebra",
+                    "term": "Intersection",
+                    "note": "R ∩ S = R − (R − S); not a basic operator."
+                  },
+                  {
+                    "id": "db-ra-basic",
+                    "tag": "Relational Algebra",
+                    "term": "Basic Set",
+                    "note": "σ, π, ×, ∪, − and ρ form a complete set; join, intersection and division are derived."
+                  }
+                ]
               },
               {
                 "id": "db-joins",
                 "tag": "Joins",
                 "term": "Joins",
-                "note": "A natural join matches equal values on common attributes. Its size ranges from 0 to |R| x |S|. Outer joins also keep unmatched rows, padded with nulls."
+                "note": "A natural join matches equal values on common attributes. Its size ranges from 0 to |R| x |S|. Outer joins also keep unmatched rows, padded with nulls.",
+                "q": "How do the different joins combine two relations?",
+                "a": [
+                  {
+                    "id": "db-joins-theta",
+                    "tag": "Joins",
+                    "term": "Theta Join",
+                    "note": "R ⋈θ S = σθ(R × S)."
+                  },
+                  {
+                    "id": "db-joins-equi",
+                    "tag": "Joins",
+                    "term": "Equijoin",
+                    "note": "A theta join whose condition uses only equality."
+                  },
+                  {
+                    "id": "db-joins-natural",
+                    "tag": "Joins",
+                    "term": "Natural Join",
+                    "note": "Equality on all common attributes, keeping one copy of each. With no common attributes it is the product."
+                  },
+                  {
+                    "id": "db-joins-outer",
+                    "tag": "Joins",
+                    "term": "Outer Joins",
+                    "note": "Left, right and full outer joins also keep unmatched rows, padding the missing side with nulls."
+                  },
+                  {
+                    "id": "db-joins-sizes",
+                    "tag": "Joins",
+                    "term": "Result Sizes",
+                    "note": "A natural join has 0 to |R| × |S| rows; if the common attributes are a key of S and a foreign key in R, exactly |R| (with no nulls)."
+                  },
+                  {
+                    "id": "db-joins-semi",
+                    "tag": "Joins",
+                    "term": "Semijoin",
+                    "note": "R ⋉ S keeps the rows of R that match some row of S, with only R's columns."
+                  }
+                ]
               },
               {
                 "id": "db-calculus",
                 "tag": "Calculus",
                 "term": "Relational Calculus",
-                "note": "Tuple calculus {t | P(t)} describes the result rather than steps. Safe expressions give finite answers and have the same power as relational algebra."
+                "note": "Tuple calculus {t | P(t)} describes the result rather than steps. Safe expressions give finite answers and have the same power as relational algebra.",
+                "q": "How does relational calculus express queries?",
+                "a": [
+                  {
+                    "id": "db-calculus-trc",
+                    "tag": "Relational Calculus",
+                    "term": "Tuple Calculus",
+                    "note": "{t | P(t)}: the tuples t satisfying formula P, built with ∧, ∨, ¬, ∃ and ∀."
+                  },
+                  {
+                    "id": "db-calculus-drc",
+                    "tag": "Relational Calculus",
+                    "term": "Domain Calculus",
+                    "note": "{⟨x1, …, xn⟩ | P}: variables range over attribute values instead of tuples."
+                  },
+                  {
+                    "id": "db-calculus-safe",
+                    "tag": "Relational Calculus",
+                    "term": "Safe Expressions",
+                    "note": "Expressions whose results are finite and come from values in the database; {t | ¬R(t)} is unsafe."
+                  },
+                  {
+                    "id": "db-calculus-power",
+                    "tag": "Relational Calculus",
+                    "term": "Expressive Power",
+                    "note": "Safe tuple calculus, safe domain calculus and relational algebra are equally expressive (relationally complete)."
+                  },
+                  {
+                    "id": "db-calculus-forall",
+                    "tag": "Relational Calculus",
+                    "term": "∀ Queries",
+                    "note": "'For all' is written ¬∃¬; such queries correspond to division in algebra."
+                  }
+                ]
               },
               {
                 "id": "db-sql",
                 "tag": "SQL",
                 "term": "SQL Queries",
-                "note": "WHERE filters rows, GROUP BY forms groups, HAVING filters groups. Comparisons with NULL are unknown, and aggregates skip nulls except COUNT(*)."
+                "note": "WHERE filters rows, GROUP BY forms groups, HAVING filters groups. Comparisons with NULL are unknown, and aggregates skip nulls except COUNT(*).",
+                "q": "How does SQL evaluate a query with grouping and nulls?",
+                "a": [
+                  {
+                    "id": "db-sql-order",
+                    "tag": "SQL Queries",
+                    "term": "Clause Order",
+                    "note": "Logical evaluation: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY."
+                  },
+                  {
+                    "id": "db-sql-group",
+                    "tag": "SQL Queries",
+                    "term": "GROUP BY",
+                    "note": "Forms one group per combination of grouping values; SELECT may then use only grouping columns and aggregates."
+                  },
+                  {
+                    "id": "db-sql-having",
+                    "tag": "SQL Queries",
+                    "term": "HAVING",
+                    "note": "Filters groups after aggregation; WHERE filters rows before it."
+                  },
+                  {
+                    "id": "db-sql-aggregates",
+                    "tag": "SQL Queries",
+                    "term": "Aggregates",
+                    "note": "COUNT, SUM, AVG, MIN, MAX ignore nulls; COUNT(*) counts rows. On an empty input, COUNT gives 0 and the others null."
+                  },
+                  {
+                    "id": "db-sql-nulls",
+                    "tag": "SQL Queries",
+                    "term": "Nulls",
+                    "note": "Comparisons with null are unknown; WHERE keeps only true rows. Use IS NULL. Three-valued logic: unknown AND false = false, unknown OR true = true."
+                  },
+                  {
+                    "id": "db-sql-distinct",
+                    "tag": "SQL Queries",
+                    "term": "DISTINCT",
+                    "note": "SQL keeps duplicates by default (bag semantics); DISTINCT removes them. UNION removes duplicates, UNION ALL keeps them."
+                  },
+                  {
+                    "id": "db-sql-like",
+                    "tag": "SQL Queries",
+                    "term": "LIKE",
+                    "note": "% matches any sequence and _ one character."
+                  },
+                  {
+                    "id": "db-sql-ddl",
+                    "tag": "SQL Queries",
+                    "term": "DDL & DML",
+                    "note": "CREATE, ALTER and DROP define schemas; INSERT, UPDATE and DELETE change data. A view is a stored query."
+                  }
+                ]
               },
               {
                 "id": "db-sql-nested",
                 "tag": "Subqueries",
                 "term": "Nested SQL",
-                "note": "IN, EXISTS, ALL and ANY compare with a subquery's result. A correlated subquery is re-evaluated for each outer row; NOT IN with a NULL in the subquery returns no rows."
+                "note": "IN, EXISTS, ALL and ANY compare with a subquery's result. A correlated subquery is re-evaluated for each outer row; NOT IN with a NULL in the subquery returns no rows.",
+                "q": "How do nested and correlated subqueries behave?",
+                "a": [
+                  {
+                    "id": "db-sql-nested-in",
+                    "tag": "Nested SQL",
+                    "term": "IN",
+                    "note": "x IN (subquery) is true if x equals some value returned. NOT IN with a null in the result is never true."
+                  },
+                  {
+                    "id": "db-sql-nested-exists",
+                    "tag": "Nested SQL",
+                    "term": "EXISTS",
+                    "note": "True if the subquery returns at least one row; usually correlated with the outer query."
+                  },
+                  {
+                    "id": "db-sql-nested-all-any",
+                    "tag": "Nested SQL",
+                    "term": "ALL & ANY",
+                    "note": "x > ALL (S) is true if x exceeds every value (true when S is empty); x > ANY (S) if it exceeds at least one (false when S is empty)."
+                  },
+                  {
+                    "id": "db-sql-nested-correlated",
+                    "tag": "Nested SQL",
+                    "term": "Correlated",
+                    "note": "A subquery that refers to the outer row is re-evaluated for each outer row."
+                  },
+                  {
+                    "id": "db-sql-nested-not-exists",
+                    "tag": "Nested SQL",
+                    "term": "NOT EXISTS",
+                    "note": "Expresses 'for all' via double negation, the SQL form of division."
+                  },
+                  {
+                    "id": "db-sql-nested-scalar",
+                    "tag": "Nested SQL",
+                    "term": "Scalar Subquery",
+                    "note": "A subquery returning one value can appear wherever a value can, e.g. WHERE salary > (SELECT AVG(salary) …)."
+                  }
+                ]
               }
             ]
           },
@@ -6795,19 +9081,148 @@ window.SUBJECT = {
                 "id": "db-fd",
                 "tag": "Dependencies",
                 "term": "Functional Dependencies",
-                "note": "X → Y means equal X values force equal Y values. Armstrong's axioms (reflexivity, augmentation, transitivity) derive all FDs; the closure X+ tells whether X is a key."
+                "note": "X → Y means equal X values force equal Y values. Armstrong's axioms (reflexivity, augmentation, transitivity) derive all FDs; the closure X+ tells whether X is a key.",
+                "q": "How do functional dependencies and closures work?",
+                "a": [
+                  {
+                    "id": "db-fd-def",
+                    "tag": "Functional Dependencies",
+                    "term": "Definition",
+                    "note": "X → Y holds if any two rows equal on X are equal on Y."
+                  },
+                  {
+                    "id": "db-fd-armstrong",
+                    "tag": "Functional Dependencies",
+                    "term": "Armstrong's Axioms",
+                    "note": "Reflexivity (Y ⊆ X gives X → Y), augmentation (X → Y gives XZ → YZ), transitivity. Sound and complete."
+                  },
+                  {
+                    "id": "db-fd-derived",
+                    "tag": "Functional Dependencies",
+                    "term": "Derived Rules",
+                    "note": "Union (X → Y and X → Z give X → YZ), decomposition, and pseudo-transitivity (X → Y and WY → Z give WX → Z)."
+                  },
+                  {
+                    "id": "db-fd-closure",
+                    "tag": "Functional Dependencies",
+                    "term": "Attribute Closure",
+                    "note": "X+ starts as X; add the right side of every FD whose left side is inside X+, until nothing changes. X → Y holds iff Y ⊆ X+."
+                  },
+                  {
+                    "id": "db-fd-cover",
+                    "tag": "Functional Dependencies",
+                    "term": "Minimal Cover",
+                    "note": "Split right sides to single attributes, remove extraneous left-side attributes, then remove redundant FDs."
+                  },
+                  {
+                    "id": "db-fd-equivalence",
+                    "tag": "Functional Dependencies",
+                    "term": "Equivalent Sets",
+                    "note": "F and G are equivalent if each implies every FD of the other, checked with closures."
+                  },
+                  {
+                    "id": "db-fd-trivial",
+                    "tag": "Functional Dependencies",
+                    "term": "Trivial FDs",
+                    "note": "X → Y is trivial if Y ⊆ X; it holds in every relation."
+                  }
+                ]
               },
               {
                 "id": "db-nf",
                 "tag": "Normal forms",
                 "term": "Normal Forms",
-                "note": "2NF: no non-prime attribute depends on part of a key. 3NF: for X → A, X is a super key or A is prime. BCNF: every determinant is a super key. 4NF also handles multivalued dependencies."
+                "note": "2NF: no non-prime attribute depends on part of a key. 3NF: for X → A, X is a super key or A is prime. BCNF: every determinant is a super key. 4NF also handles multivalued dependencies.",
+                "q": "What does each normal form require?",
+                "a": [
+                  {
+                    "id": "db-nf-1nf",
+                    "tag": "Normal Forms",
+                    "term": "1NF",
+                    "note": "Every attribute holds atomic values: no repeating groups or multivalued cells."
+                  },
+                  {
+                    "id": "db-nf-2nf",
+                    "tag": "Normal Forms",
+                    "term": "2NF",
+                    "note": "1NF and no non-prime attribute depends on a proper subset of a candidate key (no partial dependency). Single-attribute keys guarantee it."
+                  },
+                  {
+                    "id": "db-nf-3nf",
+                    "tag": "Normal Forms",
+                    "term": "3NF",
+                    "note": "For every non-trivial X → A, X is a super key or A is prime. Removes transitive dependencies of non-prime attributes."
+                  },
+                  {
+                    "id": "db-nf-bcnf",
+                    "tag": "Normal Forms",
+                    "term": "BCNF",
+                    "note": "For every non-trivial X → Y, X is a super key. Every two-attribute relation is in BCNF."
+                  },
+                  {
+                    "id": "db-nf-4nf",
+                    "tag": "Normal Forms",
+                    "term": "4NF",
+                    "note": "BCNF and every non-trivial multivalued dependency X →→ Y has X as a super key."
+                  },
+                  {
+                    "id": "db-nf-highest",
+                    "tag": "Normal Forms",
+                    "term": "Finding the NF",
+                    "note": "Find all candidate keys, then test each FD against BCNF, then 3NF, then 2NF; the highest form passed by all FDs is the answer."
+                  },
+                  {
+                    "id": "db-nf-anomalies",
+                    "tag": "Normal Forms",
+                    "term": "Anomalies",
+                    "note": "Redundancy causes insertion, deletion and update anomalies; normalisation removes them."
+                  }
+                ]
               },
               {
                 "id": "db-decomposition",
                 "tag": "Decomposition",
                 "term": "Lossless & Dependency-Preserving",
-                "note": "Splitting R into R1 and R2 is lossless if their common attributes determine R1 or R2. It preserves dependencies if the FDs on the parts imply all the original FDs."
+                "note": "Splitting R into R1 and R2 is lossless if their common attributes determine R1 or R2. It preserves dependencies if the FDs on the parts imply all the original FDs.",
+                "q": "How do you test whether a decomposition is lossless and dependency-preserving?",
+                "a": [
+                  {
+                    "id": "db-decomposition-lossless",
+                    "tag": "Lossless & Dependency-Preserving",
+                    "term": "Lossless Join",
+                    "note": "R into R1, R2 is lossless iff R1 ∩ R2 → R1 or R1 ∩ R2 → R2 (the common attributes are a key of one side)."
+                  },
+                  {
+                    "id": "db-decomposition-chase",
+                    "tag": "Lossless & Dependency-Preserving",
+                    "term": "Chase Test",
+                    "note": "For three or more parts, use the tableau (chase) method: lossless if some row becomes all distinguished symbols."
+                  },
+                  {
+                    "id": "db-decomposition-preserving",
+                    "tag": "Lossless & Dependency-Preserving",
+                    "term": "Preserving FDs",
+                    "note": "Dependency-preserving if the union of the FDs projected onto each part implies every original FD."
+                  },
+                  {
+                    "id": "db-decomposition-3nf-synth",
+                    "tag": "Lossless & Dependency-Preserving",
+                    "term": "3NF Synthesis",
+                    "note": "One table per FD of a minimal cover, plus a key table if needed, is lossless and preserving."
+                  },
+                  {
+                    "id": "db-decomposition-bcnf-decomp",
+                    "tag": "Lossless & Dependency-Preserving",
+                    "term": "BCNF Split",
+                    "note": "Split on a violating FD X → Y into XY and R − (Y − X); always lossless but may lose dependencies."
+                  },
+                  {
+                    "id": "db-decomposition-spurious",
+                    "tag": "Lossless & Dependency-Preserving",
+                    "term": "Spurious Tuples",
+                    "note": "A lossy decomposition's join produces extra rows that were not in the original."
+                  }
+                ]
               }
             ]
           },
@@ -6822,19 +9237,160 @@ window.SUBJECT = {
                 "id": "db-acid",
                 "tag": "Properties",
                 "term": "Transactions & Recoverability",
-                "note": "ACID: atomicity, consistency, isolation, durability. A schedule is recoverable if each transaction commits after those it read from, and cascadeless if it reads only committed data."
+                "note": "ACID: atomicity, consistency, isolation, durability. A schedule is recoverable if each transaction commits after those it read from, and cascadeless if it reads only committed data.",
+                "q": "What do ACID and recoverability demand of transactions?",
+                "a": [
+                  {
+                    "id": "db-acid-atomicity",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Atomicity",
+                    "note": "All of a transaction happens or none; undo logs roll back failures."
+                  },
+                  {
+                    "id": "db-acid-consistency",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Consistency",
+                    "note": "A transaction takes the database from one valid state to another."
+                  },
+                  {
+                    "id": "db-acid-isolation",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Isolation",
+                    "note": "Concurrent transactions behave as if run one at a time."
+                  },
+                  {
+                    "id": "db-acid-durability",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Durability",
+                    "note": "Committed changes survive failures; redo logs replay them."
+                  },
+                  {
+                    "id": "db-acid-recoverable",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Recoverable",
+                    "note": "If Tj reads a value written by Ti, Ti commits before Tj."
+                  },
+                  {
+                    "id": "db-acid-cascadeless",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Cascadeless",
+                    "note": "Transactions read only committed values, so one abort never forces others to abort."
+                  },
+                  {
+                    "id": "db-acid-strict",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Strict",
+                    "note": "No item written by an uncommitted transaction is read or overwritten. Strict ⊂ cascadeless ⊂ recoverable."
+                  },
+                  {
+                    "id": "db-acid-log",
+                    "tag": "Transactions & Recoverability",
+                    "term": "Log Recovery",
+                    "note": "With a log, undo transactions without commit records and redo committed ones after the last checkpoint."
+                  }
+                ]
               },
               {
                 "id": "db-serializability",
                 "tag": "Schedules",
                 "term": "Conflict Serializability",
-                "note": "Two operations conflict if they are on the same item, from different transactions, and one is a write. A schedule is conflict serializable if its precedence graph has no cycle."
+                "note": "Two operations conflict if they are on the same item, from different transactions, and one is a write. A schedule is conflict serializable if its precedence graph has no cycle.",
+                "q": "How do you test whether a schedule is serializable?",
+                "a": [
+                  {
+                    "id": "db-serializability-conflict",
+                    "tag": "Conflict Serializability",
+                    "term": "Conflicts",
+                    "note": "Two operations conflict if they are from different transactions, on the same item, and at least one is a write."
+                  },
+                  {
+                    "id": "db-serializability-precedence",
+                    "tag": "Conflict Serializability",
+                    "term": "Precedence Graph",
+                    "note": "Edge Ti → Tj for each conflicting pair where Ti's operation comes first. Conflict serializable iff the graph is acyclic."
+                  },
+                  {
+                    "id": "db-serializability-serial-order",
+                    "tag": "Conflict Serializability",
+                    "term": "Serial Orders",
+                    "note": "Each topological order of an acyclic precedence graph is an equivalent serial schedule."
+                  },
+                  {
+                    "id": "db-serializability-view",
+                    "tag": "Conflict Serializability",
+                    "term": "View Serializable",
+                    "note": "Same initial reads, same reads-from and same final writes as some serial schedule. Every conflict serializable schedule is view serializable."
+                  },
+                  {
+                    "id": "db-serializability-blind",
+                    "tag": "Conflict Serializability",
+                    "term": "Blind Writes",
+                    "note": "A view serializable schedule that is not conflict serializable must contain a blind write (a write without a prior read)."
+                  },
+                  {
+                    "id": "db-serializability-count",
+                    "tag": "Conflict Serializability",
+                    "term": "Counting Schedules",
+                    "note": "Two transactions with m and n operations have C(m + n, m) interleavings."
+                  }
+                ]
               },
               {
                 "id": "db-locking",
                 "tag": "Protocols",
                 "term": "Locking & Timestamps",
-                "note": "Two-phase locking (all locks before any unlock) ensures conflict serializability but allows deadlock. Strict 2PL also avoids cascading aborts. Timestamp ordering aborts operations that arrive too late."
+                "note": "Two-phase locking (all locks before any unlock) ensures conflict serializability but allows deadlock. Strict 2PL also avoids cascading aborts. Timestamp ordering aborts operations that arrive too late.",
+                "q": "How do locking and timestamp protocols ensure serializability?",
+                "a": [
+                  {
+                    "id": "db-locking-locks",
+                    "tag": "Locking & Timestamps",
+                    "term": "S & X Locks",
+                    "note": "Shared locks allow concurrent reads; exclusive locks are needed to write and exclude all others."
+                  },
+                  {
+                    "id": "db-locking-2pl",
+                    "tag": "Locking & Timestamps",
+                    "term": "Basic 2PL",
+                    "note": "A growing phase acquires locks, a shrinking phase releases them; no lock after the first unlock. Guarantees conflict serializability, not freedom from deadlock or cascades."
+                  },
+                  {
+                    "id": "db-locking-strict-2pl",
+                    "tag": "Locking & Timestamps",
+                    "term": "Strict 2PL",
+                    "note": "Holds exclusive locks until commit; schedules are strict and cascadeless."
+                  },
+                  {
+                    "id": "db-locking-rigorous",
+                    "tag": "Locking & Timestamps",
+                    "term": "Rigorous 2PL",
+                    "note": "Holds all locks until commit; transactions serialise in commit order."
+                  },
+                  {
+                    "id": "db-locking-conservative",
+                    "tag": "Locking & Timestamps",
+                    "term": "Conservative 2PL",
+                    "note": "Locks everything before starting, so it is deadlock-free."
+                  },
+                  {
+                    "id": "db-locking-timestamp",
+                    "tag": "Locking & Timestamps",
+                    "term": "Timestamp Order",
+                    "note": "Older transactions take precedence: a read or write arriving too late for the item's timestamps aborts the transaction. Deadlock-free, conflict serializable."
+                  },
+                  {
+                    "id": "db-locking-thomas",
+                    "tag": "Locking & Timestamps",
+                    "term": "Thomas Write Rule",
+                    "note": "An outdated write is ignored instead of aborting; allows some view serializable schedules."
+                  },
+                  {
+                    "id": "db-locking-wait-die",
+                    "tag": "Locking & Timestamps",
+                    "term": "Wait-Die & Wound",
+                    "note": "Wait-die: an older requester waits, a younger dies. Wound-wait: an older requester wounds (aborts) the younger holder, a younger one waits."
+                  }
+                ]
               }
             ]
           },
@@ -6849,13 +9405,109 @@ window.SUBJECT = {
                 "id": "db-indexing",
                 "tag": "Indexes",
                 "term": "Indexing",
-                "note": "A primary or clustering index is sparse, with one entry per block; a secondary index is dense, with one per record. Block accesses = index levels + 1 data block. Blocking factor = block size ÷ record size."
+                "note": "A primary or clustering index is sparse, with one entry per block; a secondary index is dense, with one per record. Block accesses = index levels + 1 data block. Blocking factor = block size ÷ record size.",
+                "q": "How do the kinds of index differ, and how many block accesses do they need?",
+                "a": [
+                  {
+                    "id": "db-indexing-primary",
+                    "tag": "Indexing",
+                    "term": "Primary Index",
+                    "note": "On the ordering key of a sorted file: one entry per block (sparse)."
+                  },
+                  {
+                    "id": "db-indexing-clustering",
+                    "tag": "Indexing",
+                    "term": "Clustering",
+                    "note": "On a non-key ordering field: one entry per distinct value, pointing to its first block."
+                  },
+                  {
+                    "id": "db-indexing-secondary",
+                    "tag": "Indexing",
+                    "term": "Secondary",
+                    "note": "On a non-ordering field: one entry per record (dense); a file can have many."
+                  },
+                  {
+                    "id": "db-indexing-dense-sparse",
+                    "tag": "Indexing",
+                    "term": "Dense & Sparse",
+                    "note": "Dense: an entry for every search-key value. Sparse: entries for some values only; needs the file sorted."
+                  },
+                  {
+                    "id": "db-indexing-multilevel",
+                    "tag": "Indexing",
+                    "term": "Multilevel",
+                    "note": "Index the index until one block remains: levels = ⌈log_fo (first-level blocks)⌉ + 1, where fo = index entries per block."
+                  },
+                  {
+                    "id": "db-indexing-accesses",
+                    "tag": "Indexing",
+                    "term": "Block Accesses",
+                    "note": "A search costs one access per index level plus one for the data block; binary search on b blocks takes ⌈log2 b⌉."
+                  },
+                  {
+                    "id": "db-indexing-blocking",
+                    "tag": "Indexing",
+                    "term": "Blocking Factor",
+                    "note": "Records per block = ⌊block size ÷ record size⌋; blocks = ⌈records ÷ blocking factor⌉."
+                  }
+                ]
               },
               {
                 "id": "db-btree",
                 "tag": "Trees",
                 "term": "B & B+ Trees",
-                "note": "Order p means at most p children. Find p from block size ≥ p pointers + (p - 1) keys. B+ trees keep all records in linked leaves; their height grows as log of the number of keys."
+                "note": "Order p means at most p children. Find p from block size ≥ p pointers + (p - 1) keys. B+ trees keep all records in linked leaves; their height grows as log of the number of keys.",
+                "q": "How are B and B+ tree orders and heights computed?",
+                "a": [
+                  {
+                    "id": "db-btree-order",
+                    "tag": "B & B+ Trees",
+                    "term": "Order",
+                    "note": "Order p means at most p children and p − 1 keys per node. Each non-root node has at least ⌈p/2⌉ children."
+                  },
+                  {
+                    "id": "db-btree-b-node",
+                    "tag": "B & B+ Trees",
+                    "term": "B-Tree Node",
+                    "note": "Holds keys, record pointers and child pointers: p·Pc + (p − 1)(K + Pr) ≤ block size."
+                  },
+                  {
+                    "id": "db-btree-bplus-internal",
+                    "tag": "B & B+ Trees",
+                    "term": "B+ Internal",
+                    "note": "Holds only keys and child pointers: p·Pc + (p − 1)·K ≤ block size, so the order is larger."
+                  },
+                  {
+                    "id": "db-btree-bplus-leaf",
+                    "tag": "B & B+ Trees",
+                    "term": "B+ Leaf",
+                    "note": "Holds all keys with record pointers plus a next-leaf pointer: n(K + Pr) + Pc ≤ block size. Leaves form a linked list for range queries."
+                  },
+                  {
+                    "id": "db-btree-height",
+                    "tag": "B & B+ Trees",
+                    "term": "Height Bounds",
+                    "note": "Minimum height packs every node full; maximum height uses the minimum fill (root with 2 children, others ⌈p/2⌉)."
+                  },
+                  {
+                    "id": "db-btree-insert",
+                    "tag": "B & B+ Trees",
+                    "term": "Insertion",
+                    "note": "Insert in a leaf; if it overflows, split it and push the middle key up (copied up in a B+ leaf split), possibly splitting up to the root."
+                  },
+                  {
+                    "id": "db-btree-delete",
+                    "tag": "B & B+ Trees",
+                    "term": "Deletion",
+                    "note": "Remove the key; if a node underflows, borrow from a sibling or merge with it, which may propagate up."
+                  },
+                  {
+                    "id": "db-btree-min-max-keys",
+                    "tag": "B & B+ Trees",
+                    "term": "Key Counts",
+                    "note": "With order p and height h, the maximum keys is p^(h+1) − 1 in a B-tree; minimums follow from the minimum fill."
+                  }
+                ]
               }
             ]
           }
@@ -6879,13 +9531,121 @@ window.SUBJECT = {
                 "id": "cn-layers",
                 "tag": "Models",
                 "term": "OSI & TCP/IP Layers",
-                "note": "OSI has seven layers: physical, data link, network, transport, session, presentation, application. TCP/IP merges the top three. Each layer adds its own header."
+                "note": "OSI has seven layers: physical, data link, network, transport, session, presentation, application. TCP/IP merges the top three. Each layer adds its own header.",
+                "q": "What does each layer of the network stack do?",
+                "a": [
+                  {
+                    "id": "cn-layers-physical",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Physical",
+                    "note": "Moves raw bits over the medium: signals, encoding, cables. Devices: hubs and repeaters."
+                  },
+                  {
+                    "id": "cn-layers-data-link",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Data Link",
+                    "note": "Frames bits, detects errors and controls access to a shared link between neighbours. Devices: switches and bridges."
+                  },
+                  {
+                    "id": "cn-layers-network",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Network",
+                    "note": "Routes packets between networks with logical (IP) addresses. Devices: routers."
+                  },
+                  {
+                    "id": "cn-layers-transport",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Transport",
+                    "note": "Delivers data between processes with ports; TCP adds reliability, ordering, flow and congestion control."
+                  },
+                  {
+                    "id": "cn-layers-session",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Session",
+                    "note": "Sets up, manages and ends dialogues, with checkpoints for recovery (OSI only)."
+                  },
+                  {
+                    "id": "cn-layers-presentation",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Presentation",
+                    "note": "Translates, encrypts and compresses data (OSI only)."
+                  },
+                  {
+                    "id": "cn-layers-application",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Application",
+                    "note": "Protocols that programs use directly: HTTP, DNS, SMTP, FTP."
+                  },
+                  {
+                    "id": "cn-layers-tcpip",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "TCP/IP Model",
+                    "note": "Four or five layers: the application layer absorbs session and presentation; link (and physical) below network."
+                  },
+                  {
+                    "id": "cn-layers-encap",
+                    "tag": "OSI & TCP/IP Layers",
+                    "term": "Encapsulate",
+                    "note": "Each layer adds its header on the way down: segment → packet (datagram) → frame → bits."
+                  }
+                ]
               },
               {
                 "id": "cn-delays",
                 "tag": "Timing",
                 "term": "Delays & Switching",
-                "note": "Transmission delay = size ÷ bandwidth; propagation delay = distance ÷ signal speed. Circuit switching reserves a path; packet switching shares links and pays transmission delay at each hop."
+                "note": "Transmission delay = size ÷ bandwidth; propagation delay = distance ÷ signal speed. Circuit switching reserves a path; packet switching shares links and pays transmission delay at each hop.",
+                "q": "How are network delays and switching methods compared?",
+                "a": [
+                  {
+                    "id": "cn-delays-transmission",
+                    "tag": "Delays & Switching",
+                    "term": "Transmission",
+                    "note": "Time to push all bits onto the link = packet size ÷ bandwidth."
+                  },
+                  {
+                    "id": "cn-delays-propagation",
+                    "tag": "Delays & Switching",
+                    "term": "Propagation",
+                    "note": "Time for a bit to travel the link = distance ÷ signal speed (about 2 × 10^8 m/s in cable)."
+                  },
+                  {
+                    "id": "cn-delays-queuing",
+                    "tag": "Delays & Switching",
+                    "term": "Queuing & Processing",
+                    "note": "Time waiting in router buffers plus time to examine headers; variable."
+                  },
+                  {
+                    "id": "cn-delays-rtt",
+                    "tag": "Delays & Switching",
+                    "term": "RTT",
+                    "note": "Round-trip time = 2 × propagation (plus processing) for small packets."
+                  },
+                  {
+                    "id": "cn-delays-bdp",
+                    "tag": "Delays & Switching",
+                    "term": "Bandwidth-Delay",
+                    "note": "Bits in flight on a link = bandwidth × propagation delay; the window needed to keep a link busy grows with it."
+                  },
+                  {
+                    "id": "cn-delays-circuit",
+                    "tag": "Delays & Switching",
+                    "term": "Circuit Switching",
+                    "note": "Reserves a path for the whole call: set-up delay, then data flows with no per-hop queuing."
+                  },
+                  {
+                    "id": "cn-delays-packet",
+                    "tag": "Delays & Switching",
+                    "term": "Packet Switching",
+                    "note": "Store-and-forward each packet: with k links and n packets, total time = (k + n − 1) × transmission + k × propagation for equal links."
+                  },
+                  {
+                    "id": "cn-delays-msg-vs-pkt",
+                    "tag": "Delays & Switching",
+                    "term": "Message vs Packet",
+                    "note": "Splitting a message into packets pipelines the hops, cutting total delay despite extra headers."
+                  }
+                ]
               }
             ]
           },
@@ -6900,37 +9660,283 @@ window.SUBJECT = {
                 "id": "cn-framing",
                 "tag": "Framing",
                 "term": "Framing & Bit Stuffing",
-                "note": "HDLC frames start and end with 01111110; the sender stuffs a 0 after five consecutive 1s in the data, and the receiver removes it."
+                "note": "HDLC frames start and end with 01111110; the sender stuffs a 0 after five consecutive 1s in the data, and the receiver removes it.",
+                "q": "How are frames delimited and how does stuffing keep data transparent?",
+                "a": [
+                  {
+                    "id": "cn-framing-byte-stuff",
+                    "tag": "Framing & Bit Stuffing",
+                    "term": "Byte Stuffing",
+                    "note": "A flag byte marks frame boundaries; an escape byte is inserted before any flag or escape byte in the data."
+                  },
+                  {
+                    "id": "cn-framing-bit-stuff",
+                    "tag": "Framing & Bit Stuffing",
+                    "term": "Bit Stuffing",
+                    "note": "HDLC's flag is 01111110; the sender inserts a 0 after every five consecutive 1s, and the receiver removes it."
+                  },
+                  {
+                    "id": "cn-framing-count",
+                    "tag": "Framing & Bit Stuffing",
+                    "term": "Character Count",
+                    "note": "A length field gives the frame size; a corrupted count loses synchronisation."
+                  },
+                  {
+                    "id": "cn-framing-encoding",
+                    "tag": "Framing & Bit Stuffing",
+                    "term": "Line Coding",
+                    "note": "NRZ, Manchester (a transition in every bit, so the baud rate is twice the bit rate) and differential Manchester keep the clock recoverable."
+                  }
+                ]
               },
               {
                 "id": "cn-error",
                 "tag": "Errors",
                 "term": "Error Detection & Correction",
-                "note": "CRC appends the remainder of dividing data x^r by the generator. Parity detects odd numbers of bit errors. Hamming distance d detects d - 1 errors and corrects (d - 1) / 2."
+                "note": "CRC appends the remainder of dividing data x^r by the generator. Parity detects odd numbers of bit errors. Hamming distance d detects d - 1 errors and corrects (d - 1) / 2.",
+                "q": "How do parity, checksums, CRC and Hamming codes detect or correct errors?",
+                "a": [
+                  {
+                    "id": "cn-error-parity",
+                    "tag": "Error Detection & Correction",
+                    "term": "Parity",
+                    "note": "One bit makes the count of 1s even (or odd); detects any odd number of bit errors. 2-D parity can correct a single error."
+                  },
+                  {
+                    "id": "cn-error-checksum",
+                    "tag": "Error Detection & Correction",
+                    "term": "Checksum",
+                    "note": "The 1's complement of the 1's complement sum of the data words; the receiver's sum including it is all 1s."
+                  },
+                  {
+                    "id": "cn-error-crc",
+                    "tag": "Error Detection & Correction",
+                    "term": "CRC",
+                    "note": "Append r zeros (r = generator degree), divide by the generator mod 2, and send the data with the remainder. The receiver's division leaves 0."
+                  },
+                  {
+                    "id": "cn-error-crc-power",
+                    "tag": "Error Detection & Correction",
+                    "term": "CRC Strength",
+                    "note": "A generator with r check bits detects all bursts of length ≤ r; one with a factor (x + 1) detects all odd numbers of errors."
+                  },
+                  {
+                    "id": "cn-error-hamming-dist",
+                    "tag": "Error Detection & Correction",
+                    "term": "Hamming Distance",
+                    "note": "The number of differing bits. A code with minimum distance d detects d − 1 errors and corrects ⌊(d − 1)/2⌋."
+                  },
+                  {
+                    "id": "cn-error-hamming-code",
+                    "tag": "Error Detection & Correction",
+                    "term": "Hamming Code",
+                    "note": "Check bits at positions 1, 2, 4, …; m data bits need r check bits with 2^r ≥ m + r + 1. The syndrome gives the error's position."
+                  }
+                ]
               },
               {
                 "id": "cn-flow",
                 "tag": "Flow control",
                 "term": "Stop-and-Wait & Sliding Window",
-                "note": "Utilisation of stop-and-wait = 1 / (1 + 2a) with a = propagation ÷ transmission time. A window of W frames gives W / (1 + 2a). Go-Back-N needs W < 2^k; Selective Repeat needs W ≤ 2^(k-1)."
+                "note": "Utilisation of stop-and-wait = 1 / (1 + 2a) with a = propagation ÷ transmission time. A window of W frames gives W / (1 + 2a). Go-Back-N needs W < 2^k; Selective Repeat needs W ≤ 2^(k-1).",
+                "q": "How do stop-and-wait and sliding window protocols use the link?",
+                "a": [
+                  {
+                    "id": "cn-flow-stop-wait",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Stop-and-Wait",
+                    "note": "Send one frame and wait for its ACK. Efficiency = 1 ÷ (1 + 2a) with a = propagation ÷ transmission time."
+                  },
+                  {
+                    "id": "cn-flow-window",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Window Efficiency",
+                    "note": "With window W: efficiency = W ÷ (1 + 2a) if W < 1 + 2a, else 1. To fill the link, W ≥ 1 + 2a."
+                  },
+                  {
+                    "id": "cn-flow-gbn",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Go-Back-N",
+                    "note": "Sender window up to 2^k − 1 with k-bit sequence numbers, receiver window 1; a lost frame resends it and everything after it."
+                  },
+                  {
+                    "id": "cn-flow-sr",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Selective Repeat",
+                    "note": "Sender and receiver windows up to 2^(k−1); only lost frames are resent; the receiver buffers out-of-order frames."
+                  },
+                  {
+                    "id": "cn-flow-seq-bits",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Sequence Bits",
+                    "note": "Bits needed = ⌈log2 (sender window + receiver window)⌉."
+                  },
+                  {
+                    "id": "cn-flow-throughput",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Throughput",
+                    "note": "Throughput = efficiency × bandwidth = window bits per round trip when the window is the limit."
+                  },
+                  {
+                    "id": "cn-flow-lost-frames",
+                    "tag": "Stop-and-Wait & Sliding Window",
+                    "term": "Counting Resends",
+                    "note": "Trace each window: in GBN every frame after a lost one is resent too; in SR only the lost one."
+                  }
+                ]
               },
               {
                 "id": "cn-mac",
                 "tag": "Access",
                 "term": "Medium Access (ALOHA & CSMA/CD)",
-                "note": "Pure ALOHA peaks at 18.4% throughput and slotted ALOHA at 36.8%. CSMA/CD needs frames long enough that transmission time ≥ 2 x propagation delay to detect collisions."
+                "note": "Pure ALOHA peaks at 18.4% throughput and slotted ALOHA at 36.8%. CSMA/CD needs frames long enough that transmission time ≥ 2 x propagation delay to detect collisions.",
+                "q": "How do ALOHA, CSMA and CSMA/CD share a channel?",
+                "a": [
+                  {
+                    "id": "cn-mac-pure-aloha",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "Pure ALOHA",
+                    "note": "Send whenever ready; vulnerable period 2 frame times. Throughput S = G·e^(−2G), maximum 18.4% at G = 0.5."
+                  },
+                  {
+                    "id": "cn-mac-slotted-aloha",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "Slotted ALOHA",
+                    "note": "Send only at slot starts; vulnerable period 1 frame time. S = G·e^(−G), maximum 36.8% at G = 1."
+                  },
+                  {
+                    "id": "cn-mac-csma",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "CSMA",
+                    "note": "Listen before sending. 1-persistent sends at once when idle, non-persistent waits a random time, p-persistent sends with probability p."
+                  },
+                  {
+                    "id": "cn-mac-csma-cd",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "CSMA/CD",
+                    "note": "Stop on detecting a collision and send a jam signal. Needs transmission time ≥ 2 × propagation: minimum frame = 2 × bandwidth × propagation delay."
+                  },
+                  {
+                    "id": "cn-mac-efficiency",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "CD Efficiency",
+                    "note": "Ethernet efficiency ≈ 1 ÷ (1 + 6.44a), where a = propagation ÷ transmission time."
+                  },
+                  {
+                    "id": "cn-mac-backoff",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "Binary Backoff",
+                    "note": "After the n-th collision, wait a random K from 0 to 2^n − 1 slot times (n capped at 10, give up after 16)."
+                  },
+                  {
+                    "id": "cn-mac-csma-ca",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "CSMA/CA",
+                    "note": "Wireless networks avoid collisions with random waits, RTS/CTS and ACKs, since collisions cannot be detected while sending."
+                  },
+                  {
+                    "id": "cn-mac-token",
+                    "tag": "Medium Access (ALOHA & CSMA/CD)",
+                    "term": "Token Passing",
+                    "note": "Only the holder of a circulating token may send, so there are no collisions; delay includes the ring latency."
+                  }
+                ]
               },
               {
                 "id": "cn-lan",
                 "tag": "LANs",
                 "term": "Ethernet & LANs",
-                "note": "Ethernet frames are 64 to 1518 bytes, with binary exponential backoff after collisions. Token ring passes a token instead. Wi-Fi uses CSMA/CA because it cannot detect collisions."
+                "note": "Ethernet frames are 64 to 1518 bytes, with binary exponential backoff after collisions. Token ring passes a token instead. Wi-Fi uses CSMA/CA because it cannot detect collisions.",
+                "q": "What are the key properties of Ethernet and other LANs?",
+                "a": [
+                  {
+                    "id": "cn-lan-frame",
+                    "tag": "Ethernet & LANs",
+                    "term": "Ethernet Frame",
+                    "note": "Preamble 8 bytes, destination and source MAC 6 each, type 2, data 46–1500, CRC 4: 64 to 1518 bytes excluding the preamble."
+                  },
+                  {
+                    "id": "cn-lan-mac",
+                    "tag": "Ethernet & LANs",
+                    "term": "MAC Address",
+                    "note": "48 bits, written as six hex bytes; the first half identifies the manufacturer."
+                  },
+                  {
+                    "id": "cn-lan-min-frame",
+                    "tag": "Ethernet & LANs",
+                    "term": "Minimum Frame",
+                    "note": "64 bytes in 10 Mbps Ethernet so a collision is detected before sending ends; short data is padded."
+                  },
+                  {
+                    "id": "cn-lan-token-ring",
+                    "tag": "Ethernet & LANs",
+                    "term": "Token Ring",
+                    "note": "A token circulates; a station holds it for at most a set time. Ring latency = propagation + 1 bit delay per station."
+                  },
+                  {
+                    "id": "cn-lan-wifi",
+                    "tag": "Ethernet & LANs",
+                    "term": "Wireless LAN",
+                    "note": "802.11 uses CSMA/CA, ACKs and RTS/CTS to deal with hidden stations."
+                  },
+                  {
+                    "id": "cn-lan-vlan",
+                    "tag": "Ethernet & LANs",
+                    "term": "VLANs",
+                    "note": "Split one switch into several logical LANs, each its own broadcast domain."
+                  }
+                ]
               },
               {
                 "id": "cn-devices",
                 "tag": "Devices",
                 "term": "Bridges, Switches & ARP",
-                "note": "Bridges and switches forward frames by learned MAC addresses and build a spanning tree to avoid loops. ARP finds the MAC address for an IP address on the local network."
+                "note": "Bridges and switches forward frames by learned MAC addresses and build a spanning tree to avoid loops. ARP finds the MAC address for an IP address on the local network.",
+                "q": "Which devices work at which layer, and how do they forward traffic?",
+                "a": [
+                  {
+                    "id": "cn-devices-hub",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "Hub & Repeater",
+                    "note": "Physical layer: repeat bits to every port; one collision domain and one broadcast domain."
+                  },
+                  {
+                    "id": "cn-devices-switch",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "Switch & Bridge",
+                    "note": "Data link: learn source MAC addresses per port and forward frames only where needed; each port is its own collision domain."
+                  },
+                  {
+                    "id": "cn-devices-router",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "Router",
+                    "note": "Network layer: forward packets by IP prefix; each interface is its own broadcast domain."
+                  },
+                  {
+                    "id": "cn-devices-stp",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "Spanning Tree",
+                    "note": "Bridges elect a root (lowest ID) and disable redundant links so frames cannot loop."
+                  },
+                  {
+                    "id": "cn-devices-arp",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "ARP",
+                    "note": "Finds the MAC address for an IP address on the local network by broadcasting a request; the owner replies by unicast."
+                  },
+                  {
+                    "id": "cn-devices-rarp",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "RARP & Proxy ARP",
+                    "note": "RARP maps a MAC to an IP (replaced by DHCP); proxy ARP lets a router answer for hosts on another network."
+                  },
+                  {
+                    "id": "cn-devices-domains",
+                    "tag": "Bridges, Switches & ARP",
+                    "term": "Counting Domains",
+                    "note": "Collision domains: one per switch or router port (a hub's ports share one). Broadcast domains: one per router interface."
+                  }
+                ]
               }
             ]
           },
@@ -6945,31 +9951,238 @@ window.SUBJECT = {
                 "id": "cn-ip-addressing",
                 "tag": "Addressing",
                 "term": "IP Addressing",
-                "note": "IPv4 addresses are 32 bits. Classful A, B and C use 8, 16 and 24 network bits; CIDR writes /n for any prefix. A block of /n has 2^(32-n) addresses, two of which are reserved."
+                "note": "IPv4 addresses are 32 bits. Classful A, B and C use 8, 16 and 24 network bits; CIDR writes /n for any prefix. A block of /n has 2^(32-n) addresses, two of which are reserved.",
+                "q": "How are IPv4 addresses structured?",
+                "a": [
+                  {
+                    "id": "cn-ip-addressing-format",
+                    "tag": "IP Addressing",
+                    "term": "Format",
+                    "note": "32 bits in dotted decimal; a network prefix and a host part."
+                  },
+                  {
+                    "id": "cn-ip-addressing-classes",
+                    "tag": "IP Addressing",
+                    "term": "Classes",
+                    "note": "Class A starts with 0 (/8), B with 10 (/16), C with 110 (/24), D (1110) is multicast, E (1111) reserved."
+                  },
+                  {
+                    "id": "cn-ip-addressing-cidr",
+                    "tag": "IP Addressing",
+                    "term": "CIDR",
+                    "note": "a.b.c.d/n has an n-bit prefix; the block holds 2^(32 − n) addresses and must start at a multiple of its size."
+                  },
+                  {
+                    "id": "cn-ip-addressing-special",
+                    "tag": "IP Addressing",
+                    "term": "Special Addresses",
+                    "note": "Host bits all 0 name the network, all 1 the broadcast; 127.x.x.x is loopback; 0.0.0.0 means this host."
+                  },
+                  {
+                    "id": "cn-ip-addressing-private",
+                    "tag": "IP Addressing",
+                    "term": "Private Ranges",
+                    "note": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private; NAT maps them to a public address with port numbers."
+                  },
+                  {
+                    "id": "cn-ip-addressing-ipv6",
+                    "tag": "IP Addressing",
+                    "term": "IPv6",
+                    "note": "128-bit addresses in hex groups (:: abbreviates zeros), a fixed 40-byte header, no router fragmentation and no checksum."
+                  }
+                ]
               },
               {
                 "id": "cn-subnetting",
                 "tag": "Subnets",
                 "term": "Subnetting",
-                "note": "AND the address with the mask to get the network. Borrowing s host bits gives 2^s subnets, each with 2^h - 2 usable hosts. Longest prefix match picks the route."
+                "note": "AND the address with the mask to get the network. Borrowing s host bits gives 2^s subnets, each with 2^h - 2 usable hosts. Longest prefix match picks the route.",
+                "q": "How do you split a network into subnets and route by mask?",
+                "a": [
+                  {
+                    "id": "cn-subnetting-mask",
+                    "tag": "Subnetting",
+                    "term": "Masks",
+                    "note": "AND an address with the mask to get its network address."
+                  },
+                  {
+                    "id": "cn-subnetting-hosts",
+                    "tag": "Subnetting",
+                    "term": "Host Count",
+                    "note": "With h host bits, 2^h addresses and 2^h − 2 usable hosts."
+                  },
+                  {
+                    "id": "cn-subnetting-subnets",
+                    "tag": "Subnetting",
+                    "term": "Subnet Count",
+                    "note": "Borrowing s bits from the host part gives 2^s subnets."
+                  },
+                  {
+                    "id": "cn-subnetting-range",
+                    "tag": "Subnetting",
+                    "term": "Address Range",
+                    "note": "First usable = network + 1, last = broadcast − 1, broadcast = network with host bits all 1."
+                  },
+                  {
+                    "id": "cn-subnetting-vlsm",
+                    "tag": "Subnetting",
+                    "term": "VLSM",
+                    "note": "Subnets of different sizes: allocate the largest first, each aligned to its own size."
+                  },
+                  {
+                    "id": "cn-subnetting-supernet",
+                    "tag": "Subnetting",
+                    "term": "Supernetting",
+                    "note": "Combine contiguous aligned blocks into one shorter prefix for route aggregation."
+                  },
+                  {
+                    "id": "cn-subnetting-lpm",
+                    "tag": "Subnetting",
+                    "term": "Longest Prefix",
+                    "note": "A router picks the matching table entry with the longest prefix; a default route 0.0.0.0/0 matches everything."
+                  }
+                ]
               },
               {
                 "id": "cn-ip-packet",
                 "tag": "Datagram",
                 "term": "IP Header & Fragmentation",
-                "note": "The IPv4 header is 20 to 60 bytes. Fragment offsets count 8-byte units, and every fragment except the last has the more-fragments bit set. TTL drops packets that loop."
+                "note": "The IPv4 header is 20 to 60 bytes. Fragment offsets count 8-byte units, and every fragment except the last has the more-fragments bit set. TTL drops packets that loop.",
+                "q": "What do the IPv4 header fields do, and how does fragmentation work?",
+                "a": [
+                  {
+                    "id": "cn-ip-packet-header",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Header Size",
+                    "note": "20 bytes minimum, up to 60 with options; the HLEN field counts 4-byte words."
+                  },
+                  {
+                    "id": "cn-ip-packet-total-length",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Total Length",
+                    "note": "16 bits, counting header plus data in bytes: at most 65,535."
+                  },
+                  {
+                    "id": "cn-ip-packet-ttl",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "TTL",
+                    "note": "Decremented at each router; the packet is dropped at 0 and an ICMP time-exceeded message is sent."
+                  },
+                  {
+                    "id": "cn-ip-packet-frag-fields",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Fragment Fields",
+                    "note": "Identification groups fragments; the DF flag forbids fragmenting; MF is 1 on every fragment but the last."
+                  },
+                  {
+                    "id": "cn-ip-packet-offset",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Offset",
+                    "note": "Counts 8-byte units from the start of the original data, so every fragment's data except the last is a multiple of 8 bytes."
+                  },
+                  {
+                    "id": "cn-ip-packet-fragmenting",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Fragmenting",
+                    "note": "Data per fragment = largest multiple of 8 ≤ MTU − header. Each fragment repeats the header; only the destination reassembles."
+                  },
+                  {
+                    "id": "cn-ip-packet-checksum",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Header Checksum",
+                    "note": "Covers only the header and is recomputed at each router, since TTL changes."
+                  },
+                  {
+                    "id": "cn-ip-packet-protocol",
+                    "tag": "IP Header & Fragmentation",
+                    "term": "Protocol Field",
+                    "note": "Names the payload's protocol: 1 ICMP, 6 TCP, 17 UDP."
+                  }
+                ]
               },
               {
                 "id": "cn-routing",
                 "tag": "Routing",
                 "term": "Routing Algorithms",
-                "note": "Distance vector (RIP) shares tables with neighbours using Bellman-Ford and suffers count-to-infinity. Link state (OSPF) floods link costs and runs Dijkstra."
+                "note": "Distance vector (RIP) shares tables with neighbours using Bellman-Ford and suffers count-to-infinity. Link state (OSPF) floods link costs and runs Dijkstra.",
+                "q": "How do distance vector and link state routing build their tables?",
+                "a": [
+                  {
+                    "id": "cn-routing-dv",
+                    "tag": "Routing Algorithms",
+                    "term": "Distance Vector",
+                    "note": "Each router sends its distance table to its neighbours and updates with Bellman-Ford: D(x, y) = min over v of c(x, v) + D(v, y). RIP uses it."
+                  },
+                  {
+                    "id": "cn-routing-count-inf",
+                    "tag": "Routing Algorithms",
+                    "term": "Count to Infinity",
+                    "note": "After a link fails, routers may keep raising each other's distances slowly. Split horizon and poison reverse help with two-node loops."
+                  },
+                  {
+                    "id": "cn-routing-ls",
+                    "tag": "Routing Algorithms",
+                    "term": "Link State",
+                    "note": "Each router floods its link costs to all; every router runs Dijkstra on the full map. OSPF uses it."
+                  },
+                  {
+                    "id": "cn-routing-compare",
+                    "tag": "Routing Algorithms",
+                    "term": "DV vs LS",
+                    "note": "LS converges faster and avoids count-to-infinity but needs more memory and flooding; DV exchanges only with neighbours."
+                  },
+                  {
+                    "id": "cn-routing-bgp",
+                    "tag": "Routing Algorithms",
+                    "term": "BGP",
+                    "note": "Path-vector routing between autonomous systems, choosing routes by policy and full AS paths."
+                  },
+                  {
+                    "id": "cn-routing-hierarchy",
+                    "tag": "Routing Algorithms",
+                    "term": "Intra & Inter",
+                    "note": "Interior protocols (RIP, OSPF) route within an AS; exterior ones (BGP) between ASes."
+                  }
+                ]
               },
               {
                 "id": "cn-icmp",
                 "tag": "Support",
                 "term": "ICMP & DHCP",
-                "note": "ICMP reports errors and supports ping and traceroute. DHCP assigns addresses with discover, offer, request and acknowledge messages."
+                "note": "ICMP reports errors and supports ping and traceroute. DHCP assigns addresses with discover, offer, request and acknowledge messages.",
+                "q": "What do ICMP and DHCP do?",
+                "a": [
+                  {
+                    "id": "cn-icmp-icmp-errors",
+                    "tag": "ICMP & DHCP",
+                    "term": "ICMP Errors",
+                    "note": "Destination unreachable, time exceeded, parameter problem and redirect messages report delivery problems back to the source."
+                  },
+                  {
+                    "id": "cn-icmp-ping",
+                    "tag": "ICMP & DHCP",
+                    "term": "Ping",
+                    "note": "Echo request and echo reply test reachability and round-trip time."
+                  },
+                  {
+                    "id": "cn-icmp-traceroute",
+                    "tag": "ICMP & DHCP",
+                    "term": "Traceroute",
+                    "note": "Sends packets with TTL 1, 2, 3, …; each router where TTL hits 0 replies with time exceeded, revealing the path."
+                  },
+                  {
+                    "id": "cn-icmp-dhcp",
+                    "tag": "ICMP & DHCP",
+                    "term": "DHCP",
+                    "note": "Assigns IP addresses: discover (broadcast), offer, request, acknowledge (DORA), over UDP ports 67 and 68."
+                  },
+                  {
+                    "id": "cn-icmp-nat",
+                    "tag": "ICMP & DHCP",
+                    "term": "NAT",
+                    "note": "Rewrites private source addresses and ports to a public address, keeping a translation table."
+                  }
+                ]
               }
             ]
           },
@@ -6984,25 +10197,181 @@ window.SUBJECT = {
                 "id": "cn-tcp",
                 "tag": "TCP",
                 "term": "TCP",
-                "note": "TCP opens with a three-way handshake (SYN, SYN-ACK, ACK) and numbers every byte. A 32-bit sequence number wraps after 2^32 bytes, so a fast link needs timestamps."
+                "note": "TCP opens with a three-way handshake (SYN, SYN-ACK, ACK) and numbers every byte. A 32-bit sequence number wraps after 2^32 bytes, so a fast link needs timestamps.",
+                "q": "How does TCP set up connections and deliver bytes reliably?",
+                "a": [
+                  {
+                    "id": "cn-tcp-handshake",
+                    "tag": "TCP",
+                    "term": "Handshake",
+                    "note": "SYN, SYN-ACK, ACK. Each SYN consumes one sequence number; data sequence numbers start at ISN + 1."
+                  },
+                  {
+                    "id": "cn-tcp-close",
+                    "tag": "TCP",
+                    "term": "Connection Close",
+                    "note": "FIN and ACK in each direction (four segments, or three if combined); the closer waits in TIME_WAIT for 2 × MSL."
+                  },
+                  {
+                    "id": "cn-tcp-header",
+                    "tag": "TCP",
+                    "term": "Header",
+                    "note": "20 to 60 bytes: ports, sequence and acknowledgement numbers, header length, flags (SYN, ACK, FIN, RST, PSH, URG), window, checksum, urgent pointer."
+                  },
+                  {
+                    "id": "cn-tcp-seq",
+                    "tag": "TCP",
+                    "term": "Sequence Numbers",
+                    "note": "Number every byte; the ACK is the next byte expected (cumulative)."
+                  },
+                  {
+                    "id": "cn-tcp-wrap",
+                    "tag": "TCP",
+                    "term": "Wrap-Around",
+                    "note": "32-bit sequence numbers wrap after 2^32 bytes; wrap time = 2^32 ÷ bandwidth in bytes per second, which must exceed the segment lifetime."
+                  },
+                  {
+                    "id": "cn-tcp-flow",
+                    "tag": "TCP",
+                    "term": "Flow Control",
+                    "note": "The receiver advertises a window of free buffer; the sender keeps unacknowledged bytes within it."
+                  },
+                  {
+                    "id": "cn-tcp-rto",
+                    "tag": "TCP",
+                    "term": "Timeout",
+                    "note": "RTT estimate: EstimatedRTT = (1 − α)·Est + α·Sample; RTO = Est + 4 × DevRTT, doubled after each timeout."
+                  },
+                  {
+                    "id": "cn-tcp-states",
+                    "tag": "TCP",
+                    "term": "States",
+                    "note": "LISTEN, SYN_SENT, SYN_RCVD, ESTABLISHED, FIN_WAIT, CLOSE_WAIT, LAST_ACK, TIME_WAIT, CLOSED."
+                  }
+                ]
               },
               {
                 "id": "cn-congestion",
                 "tag": "Congestion",
                 "term": "Congestion Control",
-                "note": "Slow start doubles the window each RTT up to the threshold, then congestion avoidance adds one MSS per RTT. On a timeout the threshold halves and the window drops to 1."
+                "note": "Slow start doubles the window each RTT up to the threshold, then congestion avoidance adds one MSS per RTT. On a timeout the threshold halves and the window drops to 1.",
+                "q": "How does TCP's congestion window grow and shrink?",
+                "a": [
+                  {
+                    "id": "cn-congestion-slow-start",
+                    "tag": "Congestion Control",
+                    "term": "Slow Start",
+                    "note": "The window starts at 1 MSS and grows by 1 MSS per ACK, doubling every RTT, until it reaches the threshold."
+                  },
+                  {
+                    "id": "cn-congestion-avoidance",
+                    "tag": "Congestion Control",
+                    "term": "Avoidance",
+                    "note": "Above the threshold, the window grows by 1 MSS per RTT (additive increase)."
+                  },
+                  {
+                    "id": "cn-congestion-timeout",
+                    "tag": "Congestion Control",
+                    "term": "On Timeout",
+                    "note": "Threshold = half the current window; the window restarts at 1 MSS in slow start."
+                  },
+                  {
+                    "id": "cn-congestion-triple-dup",
+                    "tag": "Congestion Control",
+                    "term": "Triple Dup ACK",
+                    "note": "Fast retransmit resends the missing segment; fast recovery (Reno) sets threshold = half and the window to the threshold, skipping slow start."
+                  },
+                  {
+                    "id": "cn-congestion-tahoe-reno",
+                    "tag": "Congestion Control",
+                    "term": "Tahoe vs Reno",
+                    "note": "Tahoe returns to 1 MSS on any loss; Reno does so only on timeout and halves on triple duplicate ACKs."
+                  },
+                  {
+                    "id": "cn-congestion-send-window",
+                    "tag": "Congestion Control",
+                    "term": "Send Window",
+                    "note": "The sender may have min(congestion window, receiver window) bytes unacknowledged."
+                  },
+                  {
+                    "id": "cn-congestion-tracing",
+                    "tag": "Congestion Control",
+                    "term": "Tracing RTTs",
+                    "note": "Questions count RTTs until a window size is reached: double until the threshold, then add one per RTT."
+                  }
+                ]
               },
               {
                 "id": "cn-udp",
                 "tag": "UDP",
                 "term": "UDP & Sockets",
-                "note": "UDP is connectionless with an 8-byte header and no reliability. A server socket calls socket, bind, listen and accept; a client calls socket and connect."
+                "note": "UDP is connectionless with an 8-byte header and no reliability. A server socket calls socket, bind, listen and accept; a client calls socket and connect.",
+                "q": "What do UDP and the socket calls provide?",
+                "a": [
+                  {
+                    "id": "cn-udp-udp",
+                    "tag": "UDP & Sockets",
+                    "term": "UDP",
+                    "note": "Connectionless, unreliable, no ordering or congestion control; 8-byte header: source port, destination port, length, checksum."
+                  },
+                  {
+                    "id": "cn-udp-uses",
+                    "tag": "UDP & Sockets",
+                    "term": "Uses",
+                    "note": "DNS queries, DHCP, streaming, VoIP and games, where low delay matters more than reliability."
+                  },
+                  {
+                    "id": "cn-udp-ports",
+                    "tag": "UDP & Sockets",
+                    "term": "Ports",
+                    "note": "16-bit numbers identifying processes; well-known ports are 0–1023."
+                  },
+                  {
+                    "id": "cn-udp-server",
+                    "tag": "UDP & Sockets",
+                    "term": "Server Calls",
+                    "note": "socket, bind, listen, accept (blocks for a client, returns a new socket), then read and write."
+                  },
+                  {
+                    "id": "cn-udp-client",
+                    "tag": "UDP & Sockets",
+                    "term": "Client Calls",
+                    "note": "socket, connect (performs the handshake), then read and write; close ends it."
+                  }
+                ]
               },
               {
                 "id": "cn-token-bucket",
                 "tag": "Shaping",
                 "term": "Token Bucket",
-                "note": "Tokens arrive at rate r into a bucket of size b. A burst can last t = b / (M - r) seconds at the maximum rate M before the bucket empties."
+                "note": "Tokens arrive at rate r into a bucket of size b. A burst can last t = b / (M - r) seconds at the maximum rate M before the bucket empties.",
+                "q": "How do token and leaky buckets shape traffic?",
+                "a": [
+                  {
+                    "id": "cn-token-bucket-token",
+                    "tag": "Token Bucket",
+                    "term": "Token Bucket",
+                    "note": "Tokens arrive at rate r into a bucket of capacity b; sending a byte uses a token. Allows bursts up to b."
+                  },
+                  {
+                    "id": "cn-token-bucket-burst",
+                    "tag": "Token Bucket",
+                    "term": "Burst Length",
+                    "note": "At peak rate M the burst lasts S = b ÷ (M − r) seconds; the data sent in it is M × S."
+                  },
+                  {
+                    "id": "cn-token-bucket-leaky",
+                    "tag": "Token Bucket",
+                    "term": "Leaky Bucket",
+                    "note": "Output leaves at a constant rate whatever the input; excess input beyond the buffer is dropped."
+                  },
+                  {
+                    "id": "cn-token-bucket-compare",
+                    "tag": "Token Bucket",
+                    "term": "Token vs Leaky",
+                    "note": "The token bucket allows saved-up bursts; the leaky bucket smooths output completely."
+                  }
+                ]
               }
             ]
           },
@@ -7010,7 +10379,52 @@ window.SUBJECT = {
             "id": "cn-app",
             "tag": "Core 05",
             "term": "Application Layer",
-            "note": "DNS maps names to addresses over UDP port 53. HTTP (80) and SMTP (25) run over TCP; FTP uses port 21 for control and 20 for data. Persistent HTTP reuses one connection for many objects."
+            "note": "DNS maps names to addresses over UDP port 53. HTTP (80) and SMTP (25) run over TCP; FTP uses port 21 for control and 20 for data. Persistent HTTP reuses one connection for many objects.",
+            "q": "Which application protocols, ports and transports should you know?",
+            "a": [
+              {
+                "id": "cn-app-dns",
+                "tag": "Application Layer",
+                "term": "DNS",
+                "note": "Maps names to addresses over UDP port 53 (TCP for zone transfers). Queries are recursive or iterative; records include A, AAAA, MX, NS, CNAME."
+              },
+              {
+                "id": "cn-app-http",
+                "tag": "Application Layer",
+                "term": "HTTP",
+                "note": "Request-response over TCP port 80 (HTTPS 443). Non-persistent HTTP opens one connection per object (2 RTTs each); persistent reuses one."
+              },
+              {
+                "id": "cn-app-smtp",
+                "tag": "Application Layer",
+                "term": "SMTP",
+                "note": "Pushes mail between servers over TCP port 25; POP3 (110) and IMAP (143) let clients fetch mail."
+              },
+              {
+                "id": "cn-app-ftp",
+                "tag": "Application Layer",
+                "term": "FTP",
+                "note": "Control on TCP port 21, data on port 20 or a negotiated port; the control channel is out-of-band."
+              },
+              {
+                "id": "cn-app-others",
+                "tag": "Application Layer",
+                "term": "Other Ports",
+                "note": "SSH 22, Telnet 23, DHCP 67/68 (UDP), TFTP 69 (UDP), SNMP 161 (UDP)."
+              },
+              {
+                "id": "cn-app-transport-choice",
+                "tag": "Application Layer",
+                "term": "TCP or UDP?",
+                "note": "HTTP, SMTP, FTP, SSH and Telnet use TCP; DNS queries, DHCP, TFTP, SNMP and RIP use UDP."
+              },
+              {
+                "id": "cn-app-security",
+                "tag": "Application Layer",
+                "term": "Security",
+                "note": "TLS encrypts above TCP; symmetric ciphers share one key, public-key ciphers use a public and a private key; digital signatures sign with the private key."
+              }
+            ]
           }
         ]
       }

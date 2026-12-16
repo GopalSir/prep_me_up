@@ -16,7 +16,7 @@ GATE Concept Explorer: a zero-build static web app (`index.html`, `style.css`, `
 
 ## 1. Zero-Hallucination Content Rule (Mandatory)
 - **Never invent or synthesize questions from LLM memory.** Every question is a real past-year question with a `source_url` to its page on examside (questions.examside.com) or GATE Overflow.
-- `data.js` is GENERATED. Concept tree: `pipeline/graph.json`. Questions: `pipeline/questions.json` (exactly one easy, one medium and one hard per node, or none yet: a pending topic shows an explicit "no question yet" note on Tab). The concept tree covers every topic in the GATE Overflow subject-wise PYQ books; never drop a topic because its questions are not ready. Build with `python3 pipeline/build_data.py`; never hand-edit `data.js`.
+- `data.js` is GENERATED. Concept tree: `pipeline/graph.json`. Questions: `pipeline/questions.json` (exactly one easy, one medium and one hard per node, or none yet: a pending topic shows an explicit "no question yet" note on Tab). The concept tree covers every topic in the GATE Overflow subject-wise PYQ books; never drop a topic because its questions are not ready. Every topic goes down to its atomic concepts (for example Addressing Modes → Immediate, Direct, Indirect, …): a node is a leaf only when it is one concept, never a chapter or a list. Card titles stay short (no word over 12 letters unless hyphenated) because the card shows only the title. Build with `python3 pipeline/build_data.py`; never hand-edit `data.js`.
 - Before committing question changes, run all three:
   1. `python3 pipeline/ingest_pyq.py` (schema, coverage, answer shape)
   2. `python3 pipeline/verify_answers.py` (recomputes every numerical/algorithmic answer by simulation; add a check for any new computable question)
